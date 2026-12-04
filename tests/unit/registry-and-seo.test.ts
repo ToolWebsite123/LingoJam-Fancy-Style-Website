@@ -1,0 +1,133 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { BRAND_CONFIG } from "@/lib/config/brand";
+import {
+  getLiveNavigationItems,
+  getLiveTools,
+  MASTER_TOOL_REGISTRY,
+} from "@/lib/constants/tools";
+import { buildCanonicalUrl, safeJsonLdStringify } from "@/lib/seo/metadata";
+import {
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildWebApplicationSchema,
+  buildWebSiteSchema,
+} from "@/lib/seo/schema";
+import { copyTextToClipboard, readTextFromClipboard } from "@/lib/utils/clipboard";
+import {
+  isLocalStorageAvailable,
+  safeGetStorageItem,
+  safeRemoveStorageItem,
+  safeSetStorageItem,
+} from "@/lib/utils/storage";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
+  it("contains all 36 canonical tools with unique root-level URLs and unique IDs", () => {
+    expect(MASTER_TOOL_REGISTRY.length).toBe(36);
+
+    const urls = new Set<string>();
+    const ids = new Set<string>();
+
+    for (const tool of MASTER_TOOL_REGISTRY) {
+      expect(tool.url.startsWith("/")).toBe(true);
+      // Route groups and nested /tools/ or /translators/ prefixes must never appear
+      expect(tool.url).not.toMatch(/^\/(tools|translators|platforms|gaming)\//);
+      expect(tool.url).not.toContain("(");
+      expect(tool.url).toBe(tool.url.toLowerCase());
+      expect(tool.primaryKeyword.trim().length).toBeGreaterThan(0);
+
+      urls.add(tool.url);
+      ids.add(tool.id);
+    }
+
+    expect(urls.size).toBe(MASTER_TOOL_REGISTRY.length);
+    expect(ids.size).toBe(MASTER_TOOL_REGISTRY.length);
+    // /fancy-text-generator must NEVER be a published registry route (301 redirect only)
+    expect(urls.has("/fancy-text-generator")).toBe(false);
+  });
+
+  it("exposes only live Phase 1 routes in live tools and navigation", () => {
+    const liveTools = getLiveTools();
+    expect(liveTools.map((t) => t.url)).toEqual(["/"]);
+
+    const liveNav = getLiveNavigationItems();
+    expect(liveNav.map((n) => n.href)).toEqual(["/"]);
+    // Later-phase sections must remain hidden until their pages are live
+    const labels = liveNav.map((n) => n.label);
+    expect(labels).not.toContain("Gaming Names");
+    expect(labels).not.toContain("Text Translators");
+    expect(labels).not.toContain("Blog");
+  });
+});
+
+describe("Central Brand Config & SEO Helpers (PRD Section 11)", () => {
+  it("normalizes canonical URLs cleanly without double slashes", () => {
+    expect(buildCanonicalUrl("/")).toBe(`${BRAND_CONFIG.siteUrl}/`);
+    expect(buildCanonicalUrl("/cursive-font-generator/")).toBe(
+      `${BRAND_CONFIG.siteUrl}/cursive-font-generator`,
+    );
+  });
+
+  it("escapes HTML/script breakout characters inside JSON-LD", () => {
+    const dangerous = { text: "</script><script>alert('xss')</script>&" };
+    const serialized = safeJsonLdStringify(dangerous);
+    expect(serialized).not.toContain("</script>");
+    expect(serialized).toContain("\\u003c/script\\u003e");
+    expect(serialized).toContain("\\u0026");
+  });
+
+  it("produces honest Schema.org objects without fabricated ratings or unbuilt SearchAction", () => {
+    const org = buildOrganizationSchema();
+    const site = buildWebSiteSchema();
+    const app = buildWebApplicationSchema({
+      name: "Fancy Text Generator",
+      description: "Test description",
+      path: "/",
+    });
+    const faq = buildFaqSchema([{ question: "Q1?", answer: "A1." }]);
+
+    expect(org["@type"]).toBe("Organization");
+    expect(site["@type"]).toBe("WebSite");
+    expect("potentialAction" in site).toBe(false);
+    expect(app["@type"]).toBe("WebApplication");
+    expect("aggregateRating" in app).toBe(false);
+    expect(faq["@type"]).toBe("FAQPage");
+    expect(faq.mainEntity).toHaveLength(1);
+  });
+});
+
+describe("Resilient Clipboard & Storage Fallbacks (Failure Edge Cases)", () => {
+  it("handles missing window/clipboard gracefully without throwing", async () => {
+    const copyRes = await copyTextToClipboard("hello");
+    expect(copyRes.ok).toBe(false);
+    expect(copyRes.method).toBe("unsupported");
+
+    const pasteRes = await readTextFromClipboard();
+    expect(pasteRes.ok).toBe(false);
+    expect(pasteRes.errorMessage).toContain("Ctrl+V");
+  });
+
+  it("handles blocked localStorage (private browsing SecurityError) without throwing", () => {
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: () => {
+          throw new Error("SecurityError: storage blocked");
+        },
+        setItem: () => {
+          throw new Error("QuotaExceededError");
+        },
+        removeItem: () => {
+          throw new Error("SecurityError");
+        },
+      },
+    });
+
+    expect(isLocalStorageAvailable()).toBe(false);
+    expect(safeGetStorageItem("favorites")).toBeNull();
+    expect(safeSetStorageItem("favorites", "[]")).toBe(false);
+    expect(safeRemoveStorageItem("favorites")).toBe(false);
+  });
+});
