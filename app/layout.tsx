@@ -64,6 +64,9 @@ const plusJakartaSans = localFont({
   fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
 
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
+const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND_CONFIG.siteUrl),
   title: {
@@ -73,6 +76,16 @@ export const metadata: Metadata = {
   description: BRAND_CONFIG.description,
   applicationName: BRAND_CONFIG.name,
   manifest: BRAND_CONFIG.assets.manifest,
+  ...(gscVerification || bingVerification
+    ? {
+        verification: {
+          ...(gscVerification ? { google: gscVerification } : {}),
+          ...(bingVerification
+            ? { other: { "msvalidate.01": bingVerification } }
+            : {}),
+        },
+      }
+    : {}),
   icons: {
     icon: [
       { url: BRAND_CONFIG.assets.faviconIco, sizes: "32x32" },

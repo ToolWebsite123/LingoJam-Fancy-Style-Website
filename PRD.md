@@ -3,7 +3,7 @@
 
 **Project Type:** SEO-focused Web Application / Online Utility Tools  
 **Working Brand Name:** NovaText (temporary placeholder; final brand must be approved)  
-**Brand Deadline:** The final brand name and logo must be approved before Phase 1 is completed, because the favicon, Open Graph images, web manifest and on-page branding depend on them.  
+**Brand Deadline:** The final brand name and logo will match the final domain name before production launch; Phase 2 proceeds using the centralized `lib/config/brand.ts` placeholder (`NovaText`) per product owner approval so brand text, metadata, manifest, and Open Graph assets can be switched in one place before deploy.  
 **Domain:** To be finalized after brand and trademark clearance  
 **Technology:** Next.js + TypeScript + Tailwind CSS  
 **Deployment:** Cloudflare Workers  
@@ -2054,7 +2054,7 @@ IMPORTANT: Follow these instructions when implementing the project.
 38. Show navigation items and homepage sections only for pages that are live.
 39. Use the phase numbers from Section 19 everywhere; the Master Tool Registry and Section 19 must always match.
 40. A phase is complete only when its Acceptance Criteria in Section 23 pass.
-41. Do not proceed beyond Phase 1 until the final brand name and logo are approved.
+41. Finalize the brand name and logo (matching the chosen domain) before production deployment; keep all branding centralized in `lib/config/brand.ts`.
 
 ## Required Development Workflow
 
