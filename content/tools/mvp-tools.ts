@@ -75,7 +75,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     howToUse: [
       "Enter or paste your phrase (up to 1,000 characters) in the box above.",
-      "Press Generate or hit Enter to build your cursive script variations locally in your browser.",
+      "Watch every cursive and calligraphy script style update live locally in your browser.",
       "Click any box or copy icon to copy the script style you like, then paste it into your bio, caption, or message.",
     ],
     useCases: [
@@ -151,7 +151,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     howToUse: [
       "Type or paste up to 1,000 characters into the text box above.",
-      "Click Generate (or press Enter) to create serif, sans-serif, italic, and Fraktur bold variants.",
+      "Preview serif, sans-serif, italic, and Fraktur bold variants updating live as you type.",
       "Click any bold box or its copy icon to copy immediately and paste into posts, bios, or profiles.",
     ],
     useCases: [
@@ -227,7 +227,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     howToUse: [
       "Enter or paste your quote or caption into the input box above.",
-      "Press Generate or Enter to view serif, sans-serif, and bold italic options.",
+      "Browse serif, sans-serif, and bold italic options updating live as you type.",
       "Click any box or copy icon to copy immediately, then paste into your favorite app.",
     ],
     useCases: [
@@ -255,9 +255,9 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
           "Sans Italic blends smoothly with Instagram's sans-serif interface font, while Serif Italic gives quotes a classic bookish look.",
       },
       {
-        question: "Can I use Shift+Enter to italicize multi-line quotes?",
+        question: "Can I adjust the preview size or switch between Grid and List view?",
         answer:
-          "Yes. Press Shift+Enter to insert line breaks inside your quote, then press Enter or click Generate.",
+          "Yes. Use the Aa slider in the toolbar to scale previews from 14px to 28px, or switch between Grid and List layouts anytime.",
       },
       {
         question: "Does italic text affect punctuation or emoji?",
@@ -302,7 +302,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     howToUse: [
       "Type a short word, handle, or heading into the input field above.",
-      "Click Generate or press Enter to create Gothic Fraktur, Bold Gothic, and Double-Struck variants.",
+      "Preview Gothic Fraktur, Bold Gothic, and Double-Struck variants updating live in your browser.",
       "Click any box to copy and paste it into your profile bio, nickname, or server name.",
     ],
     useCases: [
@@ -377,7 +377,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     howToUse: [
       "Enter a short word, label, or number into the text box above.",
-      "Press Generate or Enter to compare Open Bubble, Filled Bubble, Parenthesized, Squared, and Filled Squared styles.",
+      "Compare Open Bubble, Filled Bubble, Parenthesized, Squared, and Filled Squared styles live as you type.",
       "Click any box to copy instantly and paste into profiles, playlists, or labels.",
     ],
     useCases: [
@@ -452,7 +452,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     howToUse: [
       "Enter your text (up to 1,000 characters) above.",
-      "Click Generate or hit Enter to view Small Caps, Superscript, Subscript, Tiny Text, and Spaced Small Caps.",
+      "Watch Small Caps, Superscript, Subscript, Tiny Text, and Spaced Small Caps update live.",
       "Click any box to copy immediately and paste into your bio, caption, or footnote.",
     ],
     useCases: [
@@ -527,7 +527,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     howToUse: [
       "Type or paste the text you want to flip in the box above.",
-      "Press Generate or Enter to create Upside Down, Mirror, and Reversed variations.",
+      "Watch Upside Down, Mirror, and Reversed variations update live in your browser.",
       "Click the Upside Down box to copy and paste it into chats, comments, or profiles.",
     ],
     useCases: [
@@ -610,7 +610,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     howToUse: [
       "Enter your name, title, or phrase in any language into the input box above.",
-      "Press Generate or Enter to wrap your text in 14 curated symbol and decorative borders.",
+      "Browse 14 curated symbol and decorative borders wrapping your text live as you type.",
       "Click any box to copy immediately and paste into profiles, bios, channels, or games.",
     ],
     useCases: [
@@ -694,7 +694,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     howToUse: [
       "Type your Instagram bio line, display name, or caption hook into the input box above.",
-      "Press Generate (or Enter) to preview the styles best suited for Instagram's layout.",
+      "Preview the styles best suited for Instagram's layout updating live in real time.",
       "Tap or click your favorite box to copy it, open Instagram → Edit Profile (or your caption), and paste.",
     ],
     useCases: [
@@ -777,7 +777,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     howToUse: [
       "Type your Discord display name, role title, or channel heading above.",
-      "Click Generate or hit Enter to browse Discord-friendly Unicode styles and bracket dividers.",
+      "Browse Discord-friendly Unicode styles and bracket dividers updating live as you type.",
       "Click any box to copy, then paste directly into Discord User Settings → Profiles or Server Settings.",
     ],
     useCases: [

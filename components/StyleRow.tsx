@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useEffect, useId, useRef, useState } from "react";
-import { Check, Copy, Info } from "lucide-react";
+import { Check, Copy, Heart, Info } from "lucide-react";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { cn } from "@/lib/utils/cn";
 import type { TextStyle } from "@/types/style";
@@ -9,24 +9,27 @@ import type { TextStyle } from "@/types/style";
 interface StyleRowProps {
   styleItem: TextStyle;
   output: string;
-  index: number;
+  fontSize: number;
+  isFavorite: boolean;
+  deferRender?: boolean;
+  onToggleFavorite: (styleId: string) => void;
   onStyleCopied?: (styleItem: TextStyle) => void;
 }
 
 /**
- * PRD v1.5 Section 3.2 — Clean Minimalist Style Row inside ONE rounded container.
- *
- * - Left: muted uppercase style name (11–12px, letter-spaced) + quiet (i) tooltip.
- * - Center: large generated text (22–26px), unmistakable focus of the row.
- * - Right: ghost copy icon that strengthens on hover.
- * - Hover background: #F3F1FF. Whole row clickable to copy with soft accent flash.
- * - Quick subtle stagger fade-in (150–250ms total, zero bounce).
+ * PRD v1.6 Section 3.2 — List View Style Row (one row per style).
+ * - Left: muted style label + (i) info + generated text left-aligned at Aa slider size.
+ * - Right: Favorite ♡ button + Copy button.
+ * - Whole row clickable to copy with subtle #F3F1FF highlight and toast feedback.
  * - Security: output rendered strictly as a React text node (never HTML).
  */
 export const StyleRow = memo(function StyleRow({
   styleItem,
   output,
-  index,
+  fontSize,
+  isFavorite,
+  deferRender = false,
+  onToggleFavorite,
   onStyleCopied,
 }: StyleRowProps) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
@@ -74,27 +77,23 @@ export const StyleRow = memo(function StyleRow({
     void triggerCopy();
   }
 
-  // Total stagger completes cleanly inside ~240ms (180ms animation + <= 60ms delay)
-  const delayMs = Math.min(index * 10, 60);
-
   return (
     <div
       data-testid={`style-row-${styleItem.id}`}
       data-copy-state={copyState}
       onClick={handleRowClick}
-      style={{ animationDelay: `${delayMs}ms` }}
       className={cn(
-        "style-row-enter group relative flex cursor-pointer items-center justify-between gap-3 px-4 py-4 transition-colors duration-150 first:rounded-t-[20px] last:rounded-b-[20px] sm:px-6 md:grid md:grid-cols-[164px_minmax(0,1fr)_auto] md:gap-6",
+        "group relative flex min-w-0 cursor-pointer items-center justify-between gap-3 px-4 py-3.5 transition-colors duration-150 first:rounded-t-[18px] last:rounded-b-[18px] sm:px-5",
+        deferRender && "style-row-perf",
         copyState === "copied"
           ? "bg-[#F3F1FF] ring-1 ring-inset ring-brand-primary/35"
           : "bg-white hover:bg-[#F3F1FF]",
       )}
     >
-      {/* Mobile stacked wrapper (Label + Output) / Desktop separated Left & Center columns */}
-      <div className="min-w-0 flex-1 space-y-1.5 md:contents">
-        {/* Left: Small muted uppercase style label + quiet (i) compatibility info */}
+      {/* Left: Style name + generated text left-aligned */}
+      <div className="min-w-0 flex-1 space-y-1">
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className="truncate text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
+          <span className="truncate text-[11px] font-semibold tracking-[0.07em] text-text-secondary uppercase">
             {styleItem.name}
           </span>
 
@@ -128,7 +127,7 @@ export const StyleRow = memo(function StyleRow({
                   setHoverOpen(false);
                 }
               }}
-              className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-text-secondary/55 transition-colors hover:text-brand-primary focus-visible:text-brand-primary"
+              className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-text-secondary/65 transition-colors hover:text-brand-primary focus-visible:text-brand-primary"
             >
               <Info className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -145,20 +144,44 @@ export const StyleRow = memo(function StyleRow({
           </div>
         </div>
 
-        {/* Center: Large generated fancy text (22–26px, primary visual focus) */}
         <p
           data-testid={`style-output-${styleItem.id}`}
-          className="font-unicode-preview max-h-36 overflow-y-auto text-[22px] leading-snug text-text-main sm:text-[25px]"
+          style={{ fontSize: `${fontSize}px` }}
+          className="font-unicode-preview max-h-32 overflow-y-auto text-left leading-snug text-text-main"
         >
           {output}
         </p>
       </div>
 
-      {/* Right: Ghost copy icon button (appears stronger on hover, accent on copied) */}
+      {/* Right: Favorite ♡ + Copy button */}
       <div
-        className="shrink-0"
+        className="flex shrink-0 items-center gap-1"
         onClick={(event) => event.stopPropagation()}
       >
+        <button
+          type="button"
+          onClick={() => onToggleFavorite(styleItem.id)}
+          aria-pressed={isFavorite}
+          aria-label={
+            isFavorite
+              ? `Remove ${styleItem.name} from favorites`
+              : `Add ${styleItem.name} to favorites`
+          }
+          data-testid={`favorite-style-${styleItem.id}`}
+          data-favorited={isFavorite ? "true" : "false"}
+          className={cn(
+            "inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl transition-colors",
+            isFavorite
+              ? "text-brand-primary hover:bg-brand-primary/10"
+              : "text-text-secondary/65 hover:bg-white hover:text-brand-primary",
+          )}
+        >
+          <Heart
+            className={cn("h-4 w-4", isFavorite ? "fill-current" : "")}
+            aria-hidden="true"
+          />
+        </button>
+
         <button
           type="button"
           onClick={() => void triggerCopy()}
@@ -170,18 +193,24 @@ export const StyleRow = memo(function StyleRow({
           data-testid={`copy-style-${styleItem.id}`}
           data-copy-state={copyState}
           className={cn(
-            "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2.5 text-xs font-medium transition-all",
+            "inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors",
             copyState === "copied"
-              ? "bg-brand-primary/12 text-brand-primary"
-              : "bg-transparent text-text-secondary/55 group-hover:text-text-main hover:bg-white hover:text-brand-primary focus-visible:text-brand-primary",
+              ? "border-brand-primary/45 bg-brand-primary text-white"
+              : "border-border-subtle bg-white text-text-secondary group-hover:border-brand-primary/45 group-hover:text-text-main hover:border-brand-primary hover:text-brand-primary",
           )}
         >
           {copyState === "copied" ? (
-            <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <>
+              <Check className="h-3.5 w-3.5 shrink-0 sm:hidden" aria-hidden="true" />
+              <span className="hidden sm:inline">Copied ✓</span>
+            </>
           ) : copyState === "error" ? (
             <span>Blocked</span>
           ) : (
-            <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <>
+              <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">Copy</span>
+            </>
           )}
         </button>
 
@@ -196,4 +225,3 @@ export const StyleRow = memo(function StyleRow({
     </div>
   );
 });
-

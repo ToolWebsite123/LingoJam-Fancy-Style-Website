@@ -21,6 +21,7 @@ import {
   LIVE_STATIC_PAGES,
   MASTER_TOOL_REGISTRY,
 } from "@/lib/constants/tools";
+import { searchLocalCatalog } from "@/lib/search";
 import { buildCanonicalUrl, safeJsonLdStringify } from "@/lib/seo/metadata";
 import {
   buildArticleSchema,
@@ -34,6 +35,27 @@ import { buildMvpToolMetadata } from "@/lib/seo/tool-metadata";
 import { getStyleById } from "@/lib/unicode/registry";
 import { copyTextToClipboard, readTextFromClipboard } from "@/lib/utils/clipboard";
 import {
+  clampPreviewFontSize,
+  clearRecentInputs,
+  DEFAULT_PREVIEW_FONT_SIZE,
+  DEFAULT_VIEW_MODE,
+  FAVORITES_STORAGE_KEY,
+  FONT_SIZE_STORAGE_KEY,
+  loadFavoriteStyleIds,
+  loadPreviewFontSize,
+  loadRecentInputs,
+  loadViewMode,
+  MAX_PREVIEW_FONT_SIZE,
+  MAX_RECENT_HISTORY_ITEMS,
+  MIN_PREVIEW_FONT_SIZE,
+  recordRecentInput,
+  resetPreferencesCacheForTesting,
+  saveFavoriteStyleIds,
+  savePreviewFontSize,
+  saveViewMode,
+  VIEW_MODE_STORAGE_KEY,
+} from "@/lib/utils/preferences";
+import {
   isLocalStorageAvailable,
   safeGetStorageItem,
   safeRemoveStorageItem,
@@ -42,6 +64,7 @@ import {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  resetPreferencesCacheForTesting();
 });
 
 describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
@@ -327,6 +350,126 @@ describe("Privacy-Safe Analytics Events (PRD v1.3 Section 15)", () => {
     expect(trackAnalyticsEvent("generate_clicked", { trigger: "button" })).toBe(
       false,
     );
+  });
+});
+
+describe("MVP User Preferences Persistence (PRD v1.6 — Favorites, Font Size & View Mode)", () => {
+  it("clamps preview font sizes safely between 14px and 28px", () => {
+    expect(clampPreviewFontSize(8)).toBe(MIN_PREVIEW_FONT_SIZE);
+    expect(clampPreviewFontSize(40)).toBe(MAX_PREVIEW_FONT_SIZE);
+    expect(clampPreviewFontSize(22)).toBe(22);
+    expect(clampPreviewFontSize(Number.NaN)).toBe(DEFAULT_PREVIEW_FONT_SIZE);
+  });
+
+  it("saves and restores valid favorites, font size, and view mode while ignoring corrupted/unknown data", () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, val: string) => store.set(key, val),
+        removeItem: (key: string) => store.delete(key),
+      },
+    });
+
+    expect(loadFavoriteStyleIds()).toEqual([]);
+    expect(loadPreviewFontSize()).toBe(DEFAULT_PREVIEW_FONT_SIZE);
+    expect(loadViewMode()).toBe(DEFAULT_VIEW_MODE);
+
+    saveFavoriteStyleIds(["bold", "script"]);
+    savePreviewFontSize(24);
+    saveViewMode("list");
+
+    expect(loadFavoriteStyleIds()).toEqual(["bold", "script"]);
+    expect(loadPreviewFontSize()).toBe(24);
+    expect(loadViewMode()).toBe("list");
+
+    // Corrupted JSON or unknown style IDs are filtered out safely
+    store.set(FAVORITES_STORAGE_KEY, '["bold", "unknown-id", 123, "bold"]');
+    expect(loadFavoriteStyleIds()).toEqual(["bold"]);
+
+    store.set(FONT_SIZE_STORAGE_KEY, "999");
+    expect(loadPreviewFontSize()).toBe(MAX_PREVIEW_FONT_SIZE);
+
+    store.set(VIEW_MODE_STORAGE_KEY, "invalid-mode");
+    expect(loadViewMode()).toBe(DEFAULT_VIEW_MODE);
+  });
+
+  it("falls back safely when localStorage throws SecurityError", () => {
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: () => {
+          throw new Error("SecurityError");
+        },
+        setItem: () => {
+          throw new Error("SecurityError");
+        },
+        removeItem: () => {
+          throw new Error("SecurityError");
+        },
+      },
+    });
+
+    expect(loadFavoriteStyleIds()).toEqual([]);
+    expect(loadRecentInputs()).toEqual([]);
+    expect(loadPreviewFontSize()).toBe(DEFAULT_PREVIEW_FONT_SIZE);
+    expect(loadViewMode()).toBe(DEFAULT_VIEW_MODE);
+    expect(saveFavoriteStyleIds(["bold"])).toBe(false);
+    expect(recordRecentInput("Test")).toBe(false);
+    expect(savePreviewFontSize(22)).toBe(false);
+    expect(saveViewMode("list")).toBe(false);
+  });
+
+  it("records, deduplicates, caps, and clears Recent History cleanly in localStorage", () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, val: string) => store.set(key, val),
+        removeItem: (key: string) => store.delete(key),
+      },
+    });
+
+    for (let i = 1; i <= 8; i += 1) {
+      recordRecentInput(`Entry ${i}`);
+    }
+    const recent = loadRecentInputs();
+    expect(recent).toHaveLength(MAX_RECENT_HISTORY_ITEMS);
+    expect(recent[0]).toBe("Entry 8");
+
+    // Re-recording an older item moves it to the top without duplicating
+    recordRecentInput("Entry 4");
+    expect(loadRecentInputs()[0]).toBe("Entry 4");
+    expect(
+      loadRecentInputs().filter((entry) => entry === "Entry 4"),
+    ).toHaveLength(1);
+
+    clearRecentInputs();
+    expect(loadRecentInputs()).toEqual([]);
+  });
+});
+
+describe("Local Client-Side Search Index & LingoJam Brand Config (PRD v1.7)", () => {
+  it("uses approved LingoJam.online brand metadata and searches only live tools + styles", () => {
+    expect(BRAND_CONFIG.name).toBe("LingoJam");
+    expect(BRAND_CONFIG.siteUrl).toBe("https://lingojam.online");
+    expect(BRAND_CONFIG.contactEmail).toBe("hello@lingojam.online");
+
+    const cursiveRes = searchLocalCatalog("cursive");
+    expect(cursiveRes.tools.some((t) => t.href === "/cursive-font-generator")).toBe(
+      true,
+    );
+    expect(cursiveRes.styles.some((s) => s.id === "script")).toBe(true);
+
+    const zalgoRes = searchLocalCatalog("zalgo");
+    expect(zalgoRes.styles.some((s) => s.id === "zalgo")).toBe(true);
+
+    // Unbuilt Phase 4-5 tools must NEVER appear in live search results
+    const unbuiltRes = searchLocalCatalog("free fire");
+    expect(unbuiltRes.tools).toHaveLength(0);
+
+    const noMatch = searchLocalCatalog("zzzz-nonexistent-query");
+    expect(noMatch.tools).toHaveLength(0);
+    expect(noMatch.styles).toHaveLength(0);
   });
 });
 

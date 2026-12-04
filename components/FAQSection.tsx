@@ -20,7 +20,7 @@ export function FAQSection({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="scroll-mt-24 space-y-6"
+      className="scroll-mt-36 space-y-6"
     >
       <h2
         id={`${id}-heading`}

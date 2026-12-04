@@ -7,33 +7,37 @@ interface BrandLogoProps {
 }
 
 /**
- * Reusable Brand Logo mark & wordmark driven exclusively by BRAND_CONFIG.
- * Clean single-accent (#6D4AFF) design without gradients or glow effects.
+ * Original geometric LingoJam brand mark & wordmark driven by BRAND_CONFIG.
  */
 export function BrandLogo({ className, showTagline = false }: BrandLogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <span
         aria-hidden="true"
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-primary text-white"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-primary text-white shadow-2xs"
       >
         <svg
-          width="17"
-          height="17"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           role="presentation"
         >
+          {/* Original geometric stylized L + dot typography emblem */}
           <path
-            d="M5 19V5h2.8l8.4 10.2V5H19v14h-2.8L7.8 8.8V19H5Z"
+            d="M6.5 5.5H9.75V15.4H16.5V18.5H6.5V5.5Z"
             fill="currentColor"
           />
+          <circle cx="16.25" cy="8.25" r="2.25" fill="currentColor" />
         </svg>
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-heading text-base font-bold tracking-[-0.02em] text-text-main sm:text-[17px]">
+        <span className="font-heading text-base font-extrabold tracking-[-0.025em] text-text-main sm:text-[17px]">
           {BRAND_CONFIG.name}
+          <span className="hidden font-medium text-brand-primary min-[380px]:inline">
+            .online
+          </span>
         </span>
         {showTagline ? (
           <span className="mt-1 text-xs text-text-secondary">

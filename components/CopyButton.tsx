@@ -6,7 +6,8 @@ import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { cn } from "@/lib/utils/cn";
 
 interface CopyButtonProps {
-  text: string;
+  text?: string;
+  getText?: () => string;
   label?: string;
   copiedLabel?: string;
   ariaLabel: string;
@@ -25,6 +26,7 @@ interface CopyButtonProps {
  */
 export function CopyButton({
   text,
+  getText,
   label = "Copy",
   copiedLabel = "Copied ✓",
   ariaLabel,
@@ -47,8 +49,15 @@ export function CopyButton({
     };
   }, []);
 
+  const isEmpty = !getText && (!text || text.length === 0);
+
   async function handleCopy() {
-    if (disabled || text.length === 0) {
+    if (disabled || isEmpty) {
+      return;
+    }
+
+    const payload = getText ? getText() : (text ?? "");
+    if (payload.length === 0) {
       return;
     }
 
@@ -56,7 +65,7 @@ export function CopyButton({
       clearTimeout(resetTimerRef.current);
     }
 
-    const result = await copyTextToClipboard(text);
+    const result = await copyTextToClipboard(payload);
     if (result.ok) {
       setStatus("copied");
       setErrorDetail("");
@@ -100,7 +109,7 @@ export function CopyButton({
       <button
         type="button"
         onClick={handleCopy}
-        disabled={disabled || text.length === 0}
+        disabled={disabled || isEmpty}
         aria-label={ariaLabel}
         data-testid={testId}
         data-copy-state={status}

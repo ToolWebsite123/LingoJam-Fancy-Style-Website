@@ -1,39 +1,67 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Heart, Menu, Search, X } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+
+const HeaderSearchModal = dynamic(
+  () =>
+    import("@/components/HeaderSearchModal").then(
+      (mod) => mod.HeaderSearchModal,
+    ),
+  { ssr: false },
+);
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import {
   getLiveNavigationItems,
   getLiveToolsBySection,
 } from "@/lib/constants/tools";
+import {
+  getPreferencesSnapshot,
+  getServerPreferencesSnapshot,
+  notifySelectFavorites,
+  subscribePreferences,
+} from "@/lib/utils/preferences";
 
 /**
- * PRD v1.5 Section 2.5 — Frosted Glass Light Header.
+ * PRD v1.7 Section 2.5 — Single-Line 64px Frosted Glass Header for LingoJam.online.
  *
- * Rules enforced:
- * - Frosted glass surface, logo on the left, max 4–5 live nav links on desktop.
- * - Only links to live working pages driven by Master Tool Registry.
- * - Light Theme only in MVP (Dark Mode toggle deferred to Phase 6; Search to Phase 3).
+ * - Left: Original LingoJam logo.
+ * - Center (>= 1024px): Live navigation links strictly on ONE line (never wraps).
+ * - Right: Working Search icon (local tools + styles) & Favorites icon (with live count).
+ * - Collapses into a 44x44 menu button below 1024px (`lg:`).
+ * - Strictly NO dead links to unbuilt Gaming/Translator pages and NO theme toggle in MVP.
  */
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const mobileMenuId = useId();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const preferences = useSyncExternalStore(
+    subscribePreferences,
+    getPreferencesSnapshot,
+    getServerPreferencesSnapshot,
+  );
+  const favoriteCount = preferences.favoriteIds.length;
+
   const liveNavItems = getLiveNavigationItems();
   const liveFontTools = getLiveToolsBySection("font-generator");
   const liveTextTools = getLiveToolsBySection("text-styles");
   const liveSocialTools = getLiveToolsBySection("social-media");
 
   useEffect(() => {
-    if (!mobileMenuOpen) {
-      return;
-    }
-
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && mobileMenuOpen) {
         setMobileMenuOpen(false);
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchOpen((prev) => !prev);
       }
     };
 
@@ -41,137 +69,197 @@ export function Header() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileMenuOpen]);
 
-  return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle/75 bg-[#FAFAF7]/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[960px] items-center justify-between gap-4 px-4 sm:px-6">
-        <Link
-          href="/"
-          aria-label={BRAND_CONFIG.logo.ariaLabel}
-          className="rounded-lg transition-opacity hover:opacity-85"
-        >
-          <BrandLogo />
-        </Link>
+  function handleFavoritesClick() {
+    setMobileMenuOpen(false);
+    if (pathname === "/") {
+      notifySelectFavorites();
+      const results = document.getElementById("results-anchor");
+      results?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      router.push("/?view=favorites#results-anchor");
+    }
+  }
 
-        <div className="flex items-center gap-1">
+  return (
+    <>
+      <header className="sticky top-0 z-40 border-b border-border-subtle/80 bg-[#FAFAF7]/88 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-3 px-3 sm:px-6">
+          <Link
+            href="/"
+            aria-label={BRAND_CONFIG.logo.ariaLabel}
+            className="shrink-0 rounded-lg transition-opacity hover:opacity-85"
+          >
+            <BrandLogo />
+          </Link>
+
+          {/* Center single-line live navigation (>= 1024px) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-1 lg:flex"
           >
             {liveNavItems.map((item) => (
               <Link
                 key={item.id}
                 href={item.href}
-                className="rounded-lg px-3.5 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-bg-subtle/75 hover:text-text-main"
+                className="shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium whitespace-nowrap text-text-secondary transition-colors hover:bg-bg-subtle/80 hover:text-text-main"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <button
-            type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-subtle bg-white/80 text-text-main transition-colors hover:border-border-strong hover:bg-white md:hidden"
-            aria-label={
-              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
-            }
-            aria-expanded={mobileMenuOpen}
-            aria-controls={mobileMenuId}
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-          >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </div>
+          {/* Right action icons: Search, Favorites, and Mobile Menu (< 1024px) */}
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setSearchOpen(true);
+              }}
+              aria-label="Search tools and styles"
+              data-testid="header-search-button"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border-subtle bg-white/85 text-text-main transition-colors hover:border-brand-primary/50 hover:bg-[#F3F1FF] hover:text-brand-primary"
+            >
+              <Search className="h-[18px] w-[18px]" aria-hidden="true" />
+            </button>
 
-      {/* Mobile navigation drawer — organized by live MVP sections */}
-      {mobileMenuOpen ? (
-        <nav
-          id={mobileMenuId}
-          aria-label="Mobile navigation"
-          className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border-subtle bg-[#FAFAF7]/95 px-4 py-5 backdrop-blur-md md:hidden"
-        >
-          <div className="mx-auto max-w-[960px] space-y-5">
-            <ul className="space-y-1">
-              <li>
-                <Link
-                  href="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center rounded-xl px-3 text-base font-semibold text-text-main transition-colors hover:bg-bg-card-hover"
+            <button
+              type="button"
+              onClick={handleFavoritesClick}
+              aria-label={`View favorite styles (${favoriteCount} saved)`}
+              data-testid="header-favorites-button"
+              className="relative inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border-subtle bg-white/85 text-text-main transition-colors hover:border-brand-primary/50 hover:bg-[#F3F1FF] hover:text-brand-primary"
+            >
+              <Heart
+                className={`h-[18px] w-[18px] ${
+                  favoriteCount > 0 ? "fill-brand-primary text-brand-primary" : ""
+                }`}
+                aria-hidden="true"
+              />
+              {favoriteCount > 0 ? (
+                <span
+                  data-testid="header-favorites-badge"
+                  className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-[10px] font-bold text-white tabular-nums"
                 >
-                  Home
-                </Link>
-              </li>
-            </ul>
+                  {favoriteCount}
+                </span>
+              ) : null}
+            </button>
 
-            {liveFontTools.length > 0 ? (
-              <div className="space-y-1">
-                <p className="px-3 text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
-                  Font Generator
-                </p>
-                <ul className="space-y-0.5">
-                  {liveFontTools.map((tool) => (
-                    <li key={tool.id}>
-                      <Link
-                        href={tool.url}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-text-main transition-colors hover:bg-bg-card-hover"
-                      >
-                        {tool.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            {liveTextTools.length > 0 ? (
-              <div className="space-y-1">
-                <p className="px-3 text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
-                  Text Styles
-                </p>
-                <ul className="space-y-0.5">
-                  {liveTextTools.map((tool) => (
-                    <li key={tool.id}>
-                      <Link
-                        href={tool.url}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-text-main transition-colors hover:bg-bg-card-hover"
-                      >
-                        {tool.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            {liveSocialTools.length > 0 ? (
-              <div className="space-y-1">
-                <p className="px-3 text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
-                  Social Media
-                </p>
-                <ul className="space-y-0.5">
-                  {liveSocialTools.map((tool) => (
-                    <li key={tool.id}>
-                      <Link
-                        href={tool.url}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-text-main transition-colors hover:bg-bg-card-hover"
-                      >
-                        {tool.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border-subtle bg-white/85 text-text-main transition-colors hover:border-border-strong hover:bg-white lg:hidden"
+              aria-label={
+                mobileMenuOpen
+                  ? "Close navigation menu"
+                  : "Open navigation menu"
+              }
+              aria-expanded={mobileMenuOpen}
+              aria-controls={mobileMenuId}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
           </div>
-        </nav>
+        </div>
+
+        {/* Responsive navigation drawer below 1024px */}
+        {mobileMenuOpen ? (
+          <nav
+            id={mobileMenuId}
+            aria-label="Mobile navigation"
+            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border-subtle bg-[#FAFAF7]/95 px-4 py-5 backdrop-blur-md lg:hidden"
+          >
+            <div className="mx-auto max-w-[1280px] space-y-5">
+              <ul className="space-y-1">
+                <li>
+                  <Link
+                    href="/"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex min-h-11 items-center rounded-xl px-3 text-base font-semibold text-text-main transition-colors hover:bg-bg-card-hover"
+                  >
+                    Home
+                  </Link>
+                </li>
+              </ul>
+
+              {liveFontTools.length > 0 ? (
+                <div className="space-y-1">
+                  <p className="px-3 text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
+                    Font Generator
+                  </p>
+                  <ul className="space-y-0.5">
+                    {liveFontTools.map((tool) => (
+                      <li key={tool.id}>
+                        <Link
+                          href={tool.url}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-text-main transition-colors hover:bg-bg-card-hover"
+                        >
+                          {tool.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {liveTextTools.length > 0 ? (
+                <div className="space-y-1">
+                  <p className="px-3 text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
+                    Text Styles
+                  </p>
+                  <ul className="space-y-0.5">
+                    {liveTextTools.map((tool) => (
+                      <li key={tool.id}>
+                        <Link
+                          href={tool.url}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-text-main transition-colors hover:bg-bg-card-hover"
+                        >
+                          {tool.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {liveSocialTools.length > 0 ? (
+                <div className="space-y-1">
+                  <p className="px-3 text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
+                    Social Media
+                  </p>
+                  <ul className="space-y-0.5">
+                    {liveSocialTools.map((tool) => (
+                      <li key={tool.id}>
+                        <Link
+                          href={tool.url}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-text-main transition-colors hover:bg-bg-card-hover"
+                        >
+                          {tool.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+          </nav>
+        ) : null}
+      </header>
+
+      {searchOpen ? (
+        <HeaderSearchModal
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+        />
       ) : null}
-    </header>
+    </>
   );
 }

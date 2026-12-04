@@ -43,6 +43,13 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
 
       const h1Matches = html.match(/<h1\b/gi) ?? [];
       expect(h1Matches.length, `Expected exactly 1 H1 on ${route}`).toBe(1);
+
+      const canonicalMatches = html.match(/<link rel="canonical"[^>]+>/gi) ?? [];
+      expect(
+        canonicalMatches.length,
+        `Expected exactly 1 canonical tag on SSR HTML for ${route}`,
+      ).toBe(1);
+      expect(canonicalMatches[0]).toContain(route);
     }
 
     expect(seenTitles.size).toBe(
@@ -67,7 +74,7 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
     expect(blogMissingRes.status()).toBe(404);
   });
 
-  test("navigates from homepage to /cursive-font-generator, validates breadcrumbs/JSON-LD, generates curated row list, and copies output with toast", async ({
+  test("navigates from homepage to /cursive-font-generator, validates breadcrumbs/JSON-LD, live-updates curated cards, and copies output with toast", async ({
     page,
     context,
   }) => {
@@ -96,15 +103,12 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
       page.getByRole("navigation", { name: "Breadcrumb" }),
     ).toBeVisible();
 
-    const canonical = await page
-      .locator('link[rel="canonical"]')
-      .getAttribute("href");
-    expect(canonical).toContain("/cursive-font-generator");
-
-    const ogImage = await page
-      .locator('meta[property="og:image"]')
-      .getAttribute("content");
-    expect(ogImage).toContain("/og/cursive-font-generator.png");
+    await expect(
+      page.locator('link[rel="canonical"][href*="/cursive-font-generator"]'),
+    ).toHaveCount(1);
+    await expect(
+      page.locator('meta[property="og:image"][content*="/og/cursive-font-generator.png"]'),
+    ).toHaveCount(1);
 
     const jsonLdTypes = (
       await page
@@ -115,23 +119,19 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
       expect.arrayContaining(["BreadcrumbList", "WebApplication", "FAQPage"]),
     );
 
-    // Empty state before Generate; no category tablist on focused single-style page
-    await expect(page.getByTestId("results-section")).toHaveCount(0);
-    await expect(page.getByRole("tablist")).toHaveCount(0);
+    // Curated styles render immediately with "Your Name" placeholder
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(6);
+    await expect(page.getByTestId("style-output-script")).toHaveText(
+      "𝒴ℴ𝓊𝓇 𝒩𝒶𝓂ℯ",
+    );
 
-    // Generate cursive styles
+    // Typing updates live immediately (with Letterlike holes e -> ℯ and g -> ℊ preserved)
     await page.getByTestId("generator-input").fill("Dream Big");
-    await page.getByTestId("generate-button").click();
-
-    await expect(page.getByTestId("results-section")).toBeVisible();
-    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(6);
-
-    // Verify exact Unicode script output (with Letterlike holes e -> ℯ and g -> ℊ preserved)
     await expect(page.getByTestId("style-output-script")).toHaveText(
       "𝒟𝓇ℯ𝒶𝓂 ℬ𝒾ℊ",
     );
 
-    // Click copy icon and confirm clipboard + bottom-center "Copied ✓" toast
+    // Click copy button and confirm clipboard + bottom-center "Copied ✓" toast
     await page.getByTestId("copy-style-script").click();
     await expect(page.getByTestId("copy-style-script")).toHaveAttribute(
       "data-copy-state",
@@ -158,12 +158,15 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
 
     await page.goto("/instagram-fonts");
     await expect(page.locator("h1")).toContainText("Instagram Fonts");
+    await expect(page.getByTestId("active-category-count")).toHaveText("14");
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(9);
+    await page.getByTestId("show-all-styles-button").click();
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(14);
 
     await page.getByTestId("generator-input").fill("Creator Bio");
-    await page.getByTestId("generate-button").click();
-    await expect(page.getByTestId("results-section")).toBeVisible();
-    // All 14 curated Instagram styles fit within the initial 15-row threshold
-    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(14);
+    await expect(page.getByTestId("style-output-bold-sans")).toHaveText(
+      "𝗖𝗿𝗲𝗮𝘁𝗼𝗿 𝗕𝗶𝗼",
+    );
 
     // Related tool link navigates cleanly to Discord Fonts
     await page.locator('main a[href="/discord-fonts"]').first().click();

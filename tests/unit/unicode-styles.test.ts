@@ -15,6 +15,11 @@ import {
   INITIAL_POPULAR_DISPLAY_COUNT,
   TEXT_STYLES,
 } from "@/lib/unicode/registry";
+import {
+  getTopNicknamesBatch,
+  TOP_NICKNAMES_BATCH_COUNT,
+  TOP_NICKNAMES_BATCH_SIZE,
+} from "@/lib/unicode/nicknames";
 import { toGlitch, toZalgo } from "@/lib/unicode/transforms";
 
 /**
@@ -98,14 +103,23 @@ describe("Central Style Registry — Exhaustive Style Coverage", () => {
     expect(testedIds).toEqual(registeredIds);
   });
 
-  it("has unique style IDs, 11 non-empty categories, and the top 15 popular styles ordered first", () => {
+  it("has unique style IDs, 20 non-empty categories, and the top 15 popular styles ordered first", () => {
     const uniqueIds = new Set(TEXT_STYLES.map((s) => s.id));
     expect(uniqueIds.size).toBe(TEXT_STYLES.length);
-    expect(STYLE_CATEGORIES).toHaveLength(11);
+    expect(STYLE_CATEGORIES).toHaveLength(20);
 
     const counts = getCategoryCounts();
     expect(counts.all).toBe(TEXT_STYLES.length);
     expect(counts.popular).toBe(INITIAL_POPULAR_DISPLAY_COUNT);
+    expect(counts.script).toBeGreaterThanOrEqual(2);
+    expect(counts.blackletter).toBeGreaterThanOrEqual(2);
+    expect(counts.superscript).toBeGreaterThanOrEqual(1);
+    expect(counts.subscript).toBeGreaterThanOrEqual(1);
+    expect(counts["double-struck"]).toBeGreaterThanOrEqual(1);
+    expect(counts.monospace).toBeGreaterThanOrEqual(1);
+    expect(counts.vaporwave).toBeGreaterThanOrEqual(2);
+    expect(counts.glitch).toBeGreaterThanOrEqual(2);
+    expect(counts.zalgo).toBeGreaterThanOrEqual(1);
     expect(INITIAL_POPULAR_DISPLAY_COUNT).toBe(15);
 
     // First 15 styles in registry must all be tagged popular so default "All" surfaces top 15 first
@@ -262,5 +276,34 @@ describe("Input Limits & Combining Mark Safety (PRD Section 3.4 & 16.1)", () => 
     const huge = "A".repeat(1500);
     const out = bold?.transform(huge) ?? "";
     expect(countUnicodeCharacters(out)).toBe(MAX_INPUT_LENGTH);
+  });
+});
+
+describe("Top Nicknames Shuffle Engine (PRD v1.6 Section 3.2)", () => {
+  it("generates 5 distinct decorated nicknames per batch and shuffles cleanly across batches", () => {
+    expect(TOP_NICKNAMES_BATCH_SIZE).toBe(5);
+    expect(TOP_NICKNAMES_BATCH_COUNT).toBeGreaterThanOrEqual(4);
+
+    const batch0 = getTopNicknamesBatch("Your Name", 0);
+    const batch1 = getTopNicknamesBatch("Your Name", 1);
+
+    expect(batch0).toHaveLength(5);
+    expect(batch1).toHaveLength(5);
+
+    const ids0 = new Set(batch0.map((n) => n.id));
+    const ids1 = new Set(batch1.map((n) => n.id));
+    expect(ids0.size).toBe(5);
+    expect(ids1.size).toBe(5);
+
+    // Shuffling to the next batch produces 5 strictly different templates
+    for (const id of ids1) {
+      expect(ids0.has(id)).toBe(false);
+    }
+
+    // Preserves Urdu/Arabic text and emoji safely inside decorative frames
+    const urduBatch = getTopNicknamesBatch("سلام 🔥", 0);
+    for (const item of urduBatch) {
+      expect(item.output).toContain("سلام 🔥");
+    }
   });
 });

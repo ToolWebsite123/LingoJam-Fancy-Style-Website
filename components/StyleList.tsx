@@ -1,7 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Heart } from "lucide-react";
+import { StyleCard } from "@/components/StyleCard";
 import { StyleRow } from "@/components/StyleRow";
+import type { GeneratorViewMode } from "@/lib/utils/preferences";
 import type { TextStyle } from "@/types/style";
 
 export interface RenderedStyleItem {
@@ -10,65 +13,134 @@ export interface RenderedStyleItem {
 }
 
 interface StyleListProps {
-  items: readonly RenderedStyleItem[];
-  labelledById: string;
-  isTabPanel?: boolean;
+  styles: readonly TextStyle[];
+  liveText: string;
+  viewMode: GeneratorViewMode;
+  fontSize: number;
+  favoriteSet: ReadonlySet<string>;
+  isFavoritesFilter?: boolean;
+  onToggleFavorite: (styleId: string) => void;
   onStyleCopied?: (styleItem: TextStyle) => void;
+  onBrowseAllClick?: () => void;
 }
 
 /**
- * PRD v1.5 Section 3.2 — Show the 15 Popular styles first, with a "Show all N styles"
- * button below instead of dumping all 45 styles at once.
+ * PRD Section 3.4 & 11 — Progressive rendering for large style grids.
+ * Initial 9 cards = 3 full desktop rows of 3, keeping initial hydration and TBT
+ * ultra-fast while letting users reveal all remaining styles on click without
+ * infinite-scroll pushing the How-to-Use / FAQ sections out of reach.
  */
-export const INITIAL_VISIBLE_STYLES = 15;
+export const INITIAL_LAZY_RENDER_COUNT = 9;
 
-/**
- * Single rounded white container of hairline-divided rows (no big empty cards).
- */
 export function StyleList({
-  items,
-  labelledById,
-  isTabPanel = true,
+  styles,
+  liveText,
+  viewMode,
+  fontSize,
+  favoriteSet,
+  isFavoritesFilter = false,
+  onToggleFavorite,
   onStyleCopied,
+  onBrowseAllClick,
 }: StyleListProps) {
-  const [showAll, setShowAll] = useState(false);
+  const [visibleCount, setVisibleCount] = useState<number>(
+    INITIAL_LAZY_RENDER_COUNT,
+  );
 
-  const hasHiddenStyles = !showAll && items.length > INITIAL_VISIBLE_STYLES;
-  const visibleItems = hasHiddenStyles
-    ? items.slice(0, INITIAL_VISIBLE_STYLES)
-    : items;
+  const effectiveVisibleCount = Math.min(visibleCount, styles.length);
+  const hasMore = effectiveVisibleCount < styles.length;
+
+  // Transform only the visible slice so initial load never computes off-screen styles
+  const visibleItems: RenderedStyleItem[] = useMemo(() => {
+    const slice = hasMore ? styles.slice(0, effectiveVisibleCount) : styles;
+    return slice.map((style) => ({
+      style,
+      output: style.transform(liveText),
+    }));
+  }, [styles, liveText, hasMore, effectiveVisibleCount]);
+
+  if (styles.length === 0) {
+    return (
+      <div
+        data-testid="empty-results-state"
+        className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-white px-6 py-12 text-center ring-1 ring-[#0F0F14]/[0.07]"
+      >
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3F1FF] text-brand-primary">
+          <Heart className="h-5 w-5" aria-hidden="true" />
+        </div>
+        <p className="font-heading text-base font-bold text-text-main">
+          {isFavoritesFilter ? "No favorite styles yet" : "No styles found"}
+        </p>
+        <p className="max-w-sm text-sm text-text-secondary">
+          {isFavoritesFilter
+            ? "Click the heart icon on any style card to save your go-to fonts here for quick access."
+            : "Choose another category or clear your search filter to browse available Unicode styles."}
+        </p>
+        {onBrowseAllClick ? (
+          <button
+            type="button"
+            onClick={onBrowseAllClick}
+            className="mt-1 inline-flex min-h-11 cursor-pointer items-center rounded-xl bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-primary-strong"
+          >
+            Browse all styles
+          </button>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
-    <div
-      id="style-results-panel"
-      role={isTabPanel ? "tabpanel" : undefined}
-      aria-labelledby={labelledById}
-      className="space-y-5"
-    >
-      <div
-        data-testid="style-list"
-        className="results-list-surface divide-y divide-border-subtle/80 rounded-[20px] bg-white ring-1 ring-[#0F0F14]/[0.07]"
-      >
-        {visibleItems.map(({ style, output }, index) => (
-          <StyleRow
-            key={style.id}
-            styleItem={style}
-            output={output}
-            index={index}
-            onStyleCopied={onStyleCopied}
-          />
-        ))}
-      </div>
+    <div id="style-results-panel" className="space-y-4">
+      {viewMode === "list" ? (
+        <div
+          data-testid="style-list"
+          className="results-list-surface divide-y divide-border-subtle/80 rounded-[18px] bg-white ring-1 ring-[#0F0F14]/[0.07]"
+        >
+          {visibleItems.map(({ style, output }, index) => (
+            <StyleRow
+              key={style.id}
+              styleItem={style}
+              output={output}
+              fontSize={fontSize}
+              isFavorite={favoriteSet.has(style.id)}
+              deferRender={index >= INITIAL_LAZY_RENDER_COUNT}
+              onToggleFavorite={onToggleFavorite}
+              onStyleCopied={onStyleCopied}
+            />
+          ))}
+        </div>
+      ) : (
+        <div
+          data-testid="style-grid"
+          className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
+        >
+          {visibleItems.map(({ style, output }, index) => (
+            <StyleCard
+              key={style.id}
+              styleItem={style}
+              output={output}
+              fontSize={fontSize}
+              isFavorite={favoriteSet.has(style.id)}
+              deferRender={index >= INITIAL_LAZY_RENDER_COUNT}
+              onToggleFavorite={onToggleFavorite}
+              onStyleCopied={onStyleCopied}
+            />
+          ))}
+        </div>
+      )}
 
-      {hasHiddenStyles ? (
-        <div className="flex justify-center pt-1">
+      {hasMore ? (
+        <div
+          data-testid="lazy-load-sentinel"
+          className="flex justify-center pt-1"
+        >
           <button
             type="button"
             data-testid="show-all-styles-button"
-            onClick={() => setShowAll(true)}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-white px-6 py-2.5 text-sm font-medium text-text-main transition-colors hover:border-brand-primary hover:bg-[#F3F1FF] hover:text-brand-primary"
+            onClick={() => setVisibleCount(styles.length)}
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-white px-6 py-2 text-sm font-medium text-text-main transition-colors hover:border-brand-primary hover:bg-[#F3F1FF] hover:text-brand-primary"
           >
-            Show all {items.length} styles
+            Show all {styles.length} styles
           </button>
         </div>
       ) : null}
