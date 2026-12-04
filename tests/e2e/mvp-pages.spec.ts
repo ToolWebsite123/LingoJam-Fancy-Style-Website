@@ -32,6 +32,14 @@ const LIVE_TOOL_ROUTES = [
   "/roblox-username-generator",
   "/gaming-name-generator",
   "/clan-name-generator",
+  // Phase 5 Converters & Translators
+  "/morse-code-translator",
+  "/pig-latin-translator",
+  "/old-english-text-generator",
+  "/binary-text-converter",
+  "/text-reverser",
+  "/unicode-text-converter",
+  "/text-repeater",
 ] as const;
 
 const PUBLISHED_BLOG_ROUTES = [
@@ -52,8 +60,8 @@ const LEGAL_AND_STATIC_ROUTES = [
   "/accessibility",
 ] as const;
 
-test.describe("Phase 2 + Phase 3 Live Tool Pages, Legal Pages, Navigation & Published Blog", () => {
-  test("all 17 dedicated tool pages, 17 tool OG PNGs, 3 published blog guides, and 7 legal/static pages return 200 with unique titles and single H1", async ({
+test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & Published Blog", () => {
+  test("all 35 dedicated tool pages, 35 tool OG PNGs, published blog guides, and 7 legal/static pages return 200 with unique titles and single H1", async ({
     request,
   }) => {
     const seenTitles = new Set<string>();
@@ -301,6 +309,68 @@ test.describe("Phase 2 + Phase 3 Live Tool Pages, Legal Pages, Navigation & Publ
     await page.getByTestId("gaming-prefix-select").selectOption("★ ");
     await page.locator('[data-testid^="gaming-card-"]').first().click();
     await expect(page.getByTestId("copy-toast")).toContainText("Copied ✓");
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflow).toBe(false);
+  });
+
+  test("Phase 5 Converters (/morse-code-translator, /old-english-text-generator, /binary-text-converter) and Homepage Studio (Custom Style Builder & PNG Export) work end-to-end", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+
+    // Morse Code Translator encode + decode
+    await page.goto("/morse-code-translator");
+    await expect(page.locator("h1")).toContainText("Morse Code Translator");
+    await page.getByTestId("converter-input").fill("SOS");
+    await expect(page.getByTestId("converter-output")).toHaveText("... --- ...");
+    await page.getByTestId("converter-dir-decode").click();
+    await page.getByTestId("converter-input").fill("... --- ...");
+    await expect(page.getByTestId("converter-output")).toHaveText("SOS");
+
+    // Old English Style Converter honest disclaimer + Blackletter output
+    await page.goto("/old-english-text-generator");
+    await expect(page.getByTestId("old-english-disclaimer")).toContainText(
+      "Anglo-Saxon",
+    );
+    await page.getByTestId("converter-input").fill("Gothic");
+    await expect(page.getByTestId("converter-output-fraktur")).toHaveText(
+      "𝔊𝔬𝔱𝔥𝔦𝔠",
+    );
+
+    // Binary Text Converter encode + invalid input handling
+    await page.goto("/binary-text-converter");
+    await page.getByTestId("converter-input").fill("Hi");
+    await expect(page.getByTestId("converter-output")).toHaveText(
+      "01001000 01101001",
+    );
+    await page.getByTestId("converter-dir-decode").click();
+    await page.getByTestId("converter-input").fill("not-binary");
+    await expect(page.getByTestId("converter-error")).toBeVisible();
+
+    // Homepage Custom Style Builder & PNG Image Export Studio
+    await page.goto("/");
+    await expect(page.getByTestId("custom-style-builder")).toBeVisible();
+    await page.getByTestId("custom-builder-input").fill("Nova");
+    await page.getByTestId("custom-builder-style").selectOption("bold");
+    await expect(page.getByTestId("custom-builder-output")).toHaveText(
+      "꧁ 𝐍𝐨𝐯𝐚 ꧂",
+    );
+    await page.getByTestId("custom-builder-copy").click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "꧁ 𝐍𝐨𝐯𝐚 ꧂",
+    );
+
+    await expect(page.getByTestId("png-export-tool")).toBeVisible();
+    await page.getByTestId("png-text-input").fill("LingoJam");
+    await page.getByTestId("png-bg-transparent").click();
+    const canvasDataUrl = await page
+      .getByTestId("png-export-canvas")
+      .evaluate((el) => (el as HTMLCanvasElement).toDataURL("image/png"));
+    expect(canvasDataUrl.startsWith("data:image/png;base64,")).toBe(true);
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,

@@ -55,6 +55,7 @@ export function Header() {
   const liveTextTools = getLiveToolsBySection("text-styles");
   const liveSocialTools = getLiveToolsBySection("social-media");
   const liveGamingTools = getLiveToolsBySection("gaming-names");
+  const liveTranslatorTools = getLiveToolsBySection("text-translators");
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -103,7 +104,7 @@ export function Header() {
               <Link
                 key={item.id}
                 href={item.href}
-                className="shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium whitespace-nowrap text-text-secondary transition-colors hover:bg-bg-subtle/80 hover:text-text-main"
+                className="shrink-0 rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap text-text-secondary transition-colors hover:bg-bg-subtle/80 hover:text-text-main xl:px-3.5"
               >
                 {item.label}
               </Link>
@@ -270,6 +271,27 @@ export function Header() {
                   </p>
                   <ul className="space-y-0.5">
                     {liveGamingTools.map((tool) => (
+                      <li key={tool.id}>
+                        <Link
+                          href={tool.url}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-text-main transition-colors hover:bg-bg-card-hover"
+                        >
+                          {tool.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {liveTranslatorTools.length > 0 ? (
+                <div className="space-y-1">
+                  <p className="px-3 text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
+                    Text Translators
+                  </p>
+                  <ul className="space-y-0.5">
+                    {liveTranslatorTools.map((tool) => (
                       <li key={tool.id}>
                         <Link
                           href={tool.url}

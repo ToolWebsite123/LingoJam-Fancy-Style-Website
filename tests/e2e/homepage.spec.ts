@@ -322,10 +322,10 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
       .toBeLessThan(80);
   });
 
-  test("guarantees ZERO horizontal page overflow across 320px, 390px, 768px, 1440px, and 1920px viewports", async ({
+  test("guarantees ZERO horizontal page overflow across 320px, 390px, 768px, 1024px, 1440px, and 1920px viewports", async ({
     page,
   }) => {
-    const widths = [320, 390, 768, 1440, 1920] as const;
+    const widths = [320, 390, 768, 1024, 1440, 1920] as const;
 
     await page.goto("/");
     await page.getByTestId("generator-input").fill("Stylish Name 2026 ✨");
@@ -491,7 +491,8 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     expect(sitemapXml).toContain("/blog/best-instagram-bio-fonts");
     expect(sitemapXml).toContain("/tiktok-fonts");
     expect(sitemapXml).toContain("/free-fire-stylish-name");
-    expect(sitemapXml).not.toContain("/morse-code-translator");
+    expect(sitemapXml).toContain("/morse-code-translator");
+    expect(sitemapXml).toContain("/text-repeater");
     expect(sitemapXml).not.toContain("/fancy-text-generator");
 
     expect((await request.get("/favicon.ico")).status()).toBe(200);

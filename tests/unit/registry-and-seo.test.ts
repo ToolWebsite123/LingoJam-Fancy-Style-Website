@@ -93,18 +93,19 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
     expect(urls.has("/fancy-text-generator")).toBe(false);
   });
 
-  it("exposes all 29 live Phase 2–4 routes & Blog while hiding unbuilt Phase 5 Translators", () => {
+  it("exposes all 36 live Phase 2–5 routes, all 7 navigation items, and Blog", () => {
     const liveTools = getLiveTools();
-    expect(liveTools).toHaveLength(29);
+    expect(liveTools).toHaveLength(36);
     expect(liveTools.map((t) => t.url)).toContain("/instagram-bio-fonts");
     expect(liveTools.map((t) => t.url)).toContain("/tiktok-fonts");
     expect(liveTools.map((t) => t.url)).toContain("/free-fire-stylish-name");
     expect(liveTools.map((t) => t.url)).toContain("/clan-name-generator");
+    expect(liveTools.map((t) => t.url)).toContain("/morse-code-translator");
+    expect(liveTools.map((t) => t.url)).toContain("/text-repeater");
 
-    // Only Phase 5 tools (7 translators/converters) remain inactive before Phase 5
-    const unbuiltTools = MASTER_TOOL_REGISTRY.filter((t) => t.phase > 4);
-    expect(unbuiltTools.length).toBe(7);
-    expect(unbuiltTools.every((t) => !t.isLive)).toBe(true);
+    // All 36 Master Tool Registry tools are now live
+    const unbuiltTools = MASTER_TOOL_REGISTRY.filter((t) => !t.isLive);
+    expect(unbuiltTools).toHaveLength(0);
 
     const liveNav = getLiveNavigationItems();
     expect(liveNav.map((n) => n.label)).toEqual([
@@ -113,11 +114,9 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
       "Text Styles",
       "Social Media",
       "Gaming Names",
+      "Text Translators",
       "Blog",
     ]);
-    // Unbuilt Phase 5 section must remain hidden until live
-    const labels = liveNav.map((n) => n.label);
-    expect(labels).not.toContain("Text Translators");
     expect(IS_BLOG_LIVE).toBe(true);
   });
 });
@@ -213,7 +212,7 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     }
   });
 
-  it("generates an accurate sitemap containing live Phase 2–4 tools, static pages, and published blog posts (no Phase 5 URLs)", () => {
+  it("generates an accurate sitemap containing all 36 live tools, static pages, and published blog posts", () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
     const posts = getAllBlogPosts();
@@ -227,12 +226,14 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     expect(urls).toContain(buildCanonicalUrl("/tiktok-fonts"));
     expect(urls).toContain(buildCanonicalUrl("/free-fire-stylish-name"));
     expect(urls).toContain(buildCanonicalUrl("/clan-name-generator"));
+    expect(urls).toContain(buildCanonicalUrl("/morse-code-translator"));
+    expect(urls).toContain(buildCanonicalUrl("/binary-text-converter"));
+    expect(urls).toContain(buildCanonicalUrl("/text-repeater"));
     expect(urls).toContain(buildCanonicalUrl("/blog"));
     expect(urls).toContain(buildCanonicalUrl("/blog/free-fire-stylish-name-guide"));
     expect(urls).toContain(buildCanonicalUrl("/privacy-policy"));
 
     expect(urls).not.toContain(buildCanonicalUrl("/fancy-text-generator"));
-    expect(urls).not.toContain(buildCanonicalUrl("/morse-code-translator"));
   });
 });
 
@@ -482,14 +483,16 @@ describe("Local Client-Side Search Index & LingoJam Brand Config (PRD v1.7)", ()
     const zalgoRes = searchLocalCatalog("zalgo");
     expect(zalgoRes.styles.some((s) => s.id === "zalgo")).toBe(true);
 
-    // Free Fire is now live in Phase 4, while Phase 5 Translators stay hidden
+    // Phase 4 & Phase 5 tools are now live in the local search index
     const ffRes = searchLocalCatalog("free fire");
     expect(ffRes.tools.some((t) => t.href === "/free-fire-stylish-name")).toBe(
       true,
     );
 
-    const unbuiltRes = searchLocalCatalog("morse code");
-    expect(unbuiltRes.tools).toHaveLength(0);
+    const morseRes = searchLocalCatalog("morse code");
+    expect(morseRes.tools.some((t) => t.href === "/morse-code-translator")).toBe(
+      true,
+    );
 
     const noMatch = searchLocalCatalog("zzzz-nonexistent-query");
     expect(noMatch.tools).toHaveLength(0);

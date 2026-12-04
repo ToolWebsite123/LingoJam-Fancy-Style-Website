@@ -224,6 +224,49 @@ const OG_PAGES = [
     title: "GOTHIC TEXT GUIDE",
     subtitle: "FRAKTUR AND BLACKLETTER UNICODE",
   },
+  // Phase 5 — Text Translators & Converters
+  {
+    filename: "morse-code-translator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  TRANSLATORS`,
+    title: "MORSE CODE TRANSLATOR",
+    subtitle: "ENCODE AND DECODE ITU MORSE",
+  },
+  {
+    filename: "pig-latin-translator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  TRANSLATORS`,
+    title: "PIG LATIN TRANSLATOR",
+    subtitle: "ENGLISH TO PIG LATIN INSTANTLY",
+  },
+  {
+    filename: "old-english-text-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  TRANSLATORS`,
+    title: "OLD ENGLISH STYLE",
+    subtitle: "BLACKLETTER AND FRAKTUR UNICODE",
+  },
+  {
+    filename: "binary-text-converter.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  TRANSLATORS`,
+    title: "BINARY TEXT CONVERTER",
+    subtitle: "UTF 8 BINARY ENCODE AND DECODE",
+  },
+  {
+    filename: "text-reverser.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  TRANSLATORS`,
+    title: "TEXT REVERSER",
+    subtitle: "REVERSE CHARS WORDS AND LINES",
+  },
+  {
+    filename: "unicode-text-converter.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  TRANSLATORS`,
+    title: "UNICODE CONVERTER",
+    subtitle: "CODE POINTS ESCAPES AND ENTITIES",
+  },
+  {
+    filename: "text-repeater.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  TRANSLATORS`,
+    title: "TEXT REPEATER",
+    subtitle: "SAFE REPETITIONS AND SEPARATORS",
+  },
 ];
 
 // Clean 5x7 uppercase bitmap font for sharp, readable OG preview cards

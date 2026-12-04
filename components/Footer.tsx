@@ -16,6 +16,7 @@ export function Footer() {
   const textTools = getLiveToolsBySection("text-styles");
   const socialTools = getLiveToolsBySection("social-media");
   const gamingTools = getLiveToolsBySection("gaming-names");
+  const translatorTools = getLiveToolsBySection("text-translators");
   const currentYear = new Date().getFullYear();
 
   return (
@@ -60,22 +61,24 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Live Social Media & Gaming Tools */}
+          {/* Live Social Media, Gaming & Translators */}
           <div>
             <h2 className="text-[11px] font-semibold tracking-[0.08em] text-text-main uppercase">
-              Social &amp; Gaming
+              Social, Gaming &amp; Translators
             </h2>
             <ul className="mt-3.5 space-y-2.5 text-sm">
-              {[...socialTools, ...gamingTools].map((tool) => (
-                <li key={tool.id}>
-                  <Link
-                    href={tool.url}
-                    className="text-text-secondary transition-colors hover:text-brand-primary"
-                  >
-                    {tool.name}
-                  </Link>
-                </li>
-              ))}
+              {[...socialTools, ...gamingTools, ...translatorTools].map(
+                (tool) => (
+                  <li key={tool.id}>
+                    <Link
+                      href={tool.url}
+                      className="text-text-secondary transition-colors hover:text-brand-primary"
+                    >
+                      {tool.name}
+                    </Link>
+                  </li>
+                ),
+              )}
             </ul>
           </div>
 

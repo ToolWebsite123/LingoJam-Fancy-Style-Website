@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CompatibilityChecker } from "@/components/CompatibilityChecker";
+import { CustomStyleBuilder } from "@/components/CustomStyleBuilder";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { FAQSection } from "@/components/FAQSection";
 import { JsonLd } from "@/components/JsonLd";
@@ -134,6 +135,12 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
               initialText={realExamples[0]?.output ?? "𝐋𝐢𝐧𝐠𝐨𝐉𝐚𝐦"}
             />
           </div>
+        </div>
+      ) : null}
+
+      {slug === "decorated-text-generator" || slug === "fancy-symbols" ? (
+        <div className="mx-auto max-w-[1000px] px-3 pb-10 sm:px-6">
+          <CustomStyleBuilder />
         </div>
       ) : null}
 

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CustomStyleBuilder } from "@/components/CustomStyleBuilder";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { FAQSection } from "@/components/FAQSection";
 import { JsonLd } from "@/components/JsonLd";
+import { PngExportTool } from "@/components/PngExportTool";
 import { getAllBlogPosts } from "@/content/blog/posts";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getLiveToolsBySection } from "@/lib/constants/tools";
@@ -77,6 +79,7 @@ export default function HomePage() {
   ];
   const liveSocialTools = getLiveToolsBySection("social-media");
   const liveGamingTools = getLiveToolsBySection("gaming-names");
+  const liveTranslatorTools = getLiveToolsBySection("text-translators");
   const liveGuides = getAllBlogPosts();
 
   return (
@@ -113,6 +116,14 @@ export default function HomePage() {
 
       {/* Live Tool-First Workspace */}
       <FancyTextGenerator toolPath="/" />
+
+      {/* Phase 5 Creative Studio: Custom Style Builder & Client-Side PNG Export */}
+      <div className="editorial-section-perf mx-auto max-w-[1280px] space-y-6 px-3 pb-12 sm:px-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <CustomStyleBuilder />
+          <PngExportTool />
+        </div>
+      </div>
 
       {/* Below-the-Tool Editorial Content Sections (~680px max width) */}
       <div className="editorial-section-perf mx-auto max-w-[680px] space-y-20 border-t border-border-subtle/80 px-4 pt-16 pb-16 sm:px-6 sm:pb-24">
@@ -239,6 +250,37 @@ export default function HomePage() {
                 </h3>
                 <ul className="divide-y divide-border-subtle border-y border-border-subtle">
                   {liveGamingTools.map((tool) => (
+                    <li key={tool.id}>
+                      <Link
+                        href={tool.url}
+                        className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
+                      >
+                        <div className="min-w-0">
+                          <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
+                            {tool.name}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
+                            {tool.shortDescription}
+                          </span>
+                        </div>
+                        <ArrowRight
+                          className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {liveTranslatorTools.length > 0 ? (
+              <div className="space-y-2">
+                <h3 className="text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
+                  Text Translators &amp; Converters
+                </h3>
+                <ul className="divide-y divide-border-subtle border-y border-border-subtle">
+                  {liveTranslatorTools.map((tool) => (
                     <li key={tool.id}>
                       <Link
                         href={tool.url}
