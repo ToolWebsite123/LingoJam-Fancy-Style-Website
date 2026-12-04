@@ -1,13 +1,17 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV !== "production";
+
 /**
  * Content Security Policy designed for Phase 1 self-hosted assets while
  * pre-permitting approved Phase 2+ analytics (GA4), Google AdSense,
  * Google CMP (Funding Choices), and Cloudflare Turnstile without weakening XSS defenses.
+ * Note: 'unsafe-eval' is permitted ONLY in local development (React dev tooling) and
+ * is strictly omitted from production builds.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google https://challenges.cloudflare.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.google-analytics.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google",
   "font-src 'self' data:",
@@ -59,3 +63,4 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+

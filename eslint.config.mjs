@@ -8,6 +8,7 @@ const eslintConfig = [
       ".vinext/**",
       ".open-next/**",
       ".wrangler/**",
+      ".cloudflare/**",
       "dist/**",
       "node_modules/**",
       "playwright-report/**",

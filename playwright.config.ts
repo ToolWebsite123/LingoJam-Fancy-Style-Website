@@ -1,7 +1,15 @@
-import { defineConfig, devices } from "@playwright/test";
+import fs from "node:fs";
+import { chromium, defineConfig, devices } from "@playwright/test";
 
-const PORT = Number(process.env.PORT ?? 3000);
+const PORT = Number(process.env.PLAYWRIGHT_PORT ?? 3101);
 const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${PORT}`;
+
+/**
+ * Use Playwright's bundled Chromium when installed; otherwise fall back cleanly
+ * to the system-installed Chrome channel (helpful on Windows without extra downloads).
+ */
+const hasBundledChromium = fs.existsSync(chromium.executablePath());
+const browserChannel = hasBundledChromium ? undefined : "chrome";
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -12,6 +20,7 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: BASE_URL,
+    channel: browserChannel,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -43,7 +52,8 @@ export default defineConfig({
     : {
         command: `npx next start -H 127.0.0.1 -p ${PORT}`,
         url: BASE_URL,
-        reuseExistingServer: !process.env.CI,
+        reuseExistingServer: false,
         timeout: 60_000,
       },
 });
+

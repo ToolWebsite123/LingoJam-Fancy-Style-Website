@@ -13,29 +13,42 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "test:lighthouse": "lhci autorun",
-    "test:all": "npm run typecheck && npm run lint && npm run test && npm run test:e2e"
+    "test:lighthouse": "node scripts/run-lighthouse.mjs",
+    "test:all": "npm run typecheck && npm run lint && npm run test && npm run test:e2e",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
+    "@vinext/cloudflare": "^1.5.0",
     "lucide-react": "^1.87.0",
     "next": "^16.5.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
+    "vinext": "^1.4.7"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.0",
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.0.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "cf": "^1.0.0-rc.7",
     "eslint": "^9.39.2",
     "eslint-config-next": "^16.5.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
+    "vite": "^8.3.0",
     "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.0.0"
-  }
+  },
+  "type": "module"
 }
