@@ -9,8 +9,8 @@
 **Deployment:** Cloudflare Workers  
 **Primary Audience:** USA, UK, India, Pakistan and Global  
 **Business Model:** Free tools + Google AdSense + future monetization  
-**Document Version:** 1.3  
-**Previous Version:** 1.2  
+**Document Version:** 1.4  
+**Previous Version:** 1.3  
 **Project Status:** New project — development from zero
 
 ---
@@ -91,23 +91,32 @@ Do not make the interface look like an old-fashioned utility website.
 
 ## 2.2 Color Palette
 
-Use the following initial design tokens:
+Support **Light Mode as the default theme** alongside **Dark Mode** via a header theme toggle, using a single primary purple accent (`#7C3AED` / `#8B5CF6`) without heavy gradients or glow effects.
+
+### Light Mode Tokens (Default)
+
+| Element | Color |
+|---|---|
+| Main background | #F8FAFC |
+| Secondary / Card background | #FFFFFF |
+| Card hover | #F1F5F9 |
+| Primary accent | #8B5CF6 (strong button fill #7C3AED, accessible text #6D28D9) |
+| Main text | #0F172A |
+| Secondary text | #475569 |
+| Borders | #E2E8F0 (strong #CBD5E1) |
+
+### Dark Mode Tokens (Toggleable)
 
 | Element | Color |
 |---|---|
 | Main background | #0B1020 |
 | Secondary background | #111A30 |
 | Card background | #151F38 |
-| Primary purple | #8B5CF6 |
-| Accent blue | #38BDF8 |
-| Accent pink | #EC4899 |
+| Card hover | #192542 |
+| Primary accent | #8B5CF6 (strong button fill #7C3AED, accessible text #C4B5FD) |
 | Main text | #F8FAFC |
 | Secondary text | #94A3B8 |
-| Borders | #26334F |
-
-Use subtle gradients rather than excessive glowing effects.
-
-Support light mode in a future phase.
+| Borders | #26334F (strong #36476B) |
 
 ## 2.3 Typography
 
@@ -150,17 +159,17 @@ Desktop navigation:
 - Blog
 
 Right side:
+- Light / Dark Theme Toggle (included from Phase 1; defaults to Light Mode and persists safely in localStorage when available)
 - Search (added in Phase 3 together with the header search system; not shown in MVP)
 
 IMPORTANT:
 - A navigation item is shown only when at least one live, working page exists in that section. For example, "Gaming Names" and "Text Translators" appear only after their first tools are launched.
 - Do not link to pages that do not exist yet.
-- Do not include a theme toggle in the MVP navigation.
-- Do not implement light mode in MVP.
-- Light mode and the theme toggle will be introduced together in Phase 6.
+- Theme toggle must never crash when browser storage is blocked (private browsing) and must avoid theme flash on reload.
 
 Mobile navigation:
 - Logo
+- Theme toggle button
 - Search icon (Phase 3 only)
 - Menu button
 
@@ -216,7 +225,7 @@ Primary tool interface must appear immediately below the heading.
 
 Layout:
 
-Use a single centered column (maximum width around 760px on desktop) with generous whitespace, fewer borders, and minimal nested containers.
+Use a focused centered layout: centered input hero (`max-width: 760px`) above a centered 2-column results area (`max-width: 1000px`) on desktop, collapsing cleanly to a single column on mobile. Generous whitespace, single accent color, and zero heavy gradients or glow effects.
 
 TOP OF PAGE & INPUT AREA:
 - Clear H1 and one short supporting line (no decorative badge above the heading).
@@ -228,13 +237,11 @@ TOP OF PAGE & INPUT AREA:
 RESULTS SECTION (MVP — shown ONLY after the user clicks Generate):
 - Sticky compact bar at the top of the results showing the current generated input text (shortened if long), an `"Edit"` button that scrolls back to the input, and `Copy All`.
 - Single horizontal scrollable row of category tabs (`All`, `Popular`, `Bold`, `Italic`, `Cursive`, `Gothic`, `Bubble`, `Small`, `Decorative`, `Special`, `Symbols`).
-- Clean vertical LIST layout (one row per style, not large cards):
-  - Small muted style name on the left or top.
-  - LARGE generated fancy text as the clear primary visual focus.
-  - One small neutral (outline/ghost) copy icon button on the right, using accent color only on hover, focus, and `"Copied"` state.
-  - Whole row clickable to copy; briefly highlights and displays `"Copied ✓"` feedback on copy.
-  - Optional compact info `(i)` icon tooltip per style showing compatibility notes (no category chips, no script badges, no paragraph descriptions, and no `"SAMPLE"` labels in the homepage list).
-- Show the 15 most popular styles first, followed by a `"Show all styles (N)"` button that reveals the remaining styles (`N` derived directly from the real style registry).
+- **2-per-line stylish animated boxes** on desktop/tablet (`grid-cols-1 md:grid-cols-2`), 1 per line on mobile:
+  - Clean content inside each stylish box: small muted style name + compact info `(i)` icon tooltip for compatibility notes, LARGE generated fancy text as the clear primary visual focus, and one small neutral (outline/ghost) copy icon button on the right, using accent color only on hover, focus, and `"Copied ✓"` state.
+  - Whole box is clickable to copy; briefly highlights and displays `"Copied ✓"` feedback on copy.
+  - No category chips, no script badges, no paragraph descriptions, and no `"SAMPLE"` labels.
+  - Smooth, lightweight GPU-composited scroll-reveal entrance animations (honoring `prefers-reduced-motion` and causing zero CLS) combined with progressive scroll loading (initial batch of 12 boxes / 6 rows of 2, automatically revealing and loading more boxes as the user scrolls, plus an accessible fallback button).
 - Accessibility warning rendered as one compact line of muted text below the results with a `"Copy plain text"` action link (not a large warning box).
 
 RESULTS SECTION (added in Phase 3):
@@ -244,8 +251,8 @@ RESULTS SECTION (added in Phase 3):
 Do not show favorite buttons or a style search field in the MVP. They must appear only when they are fully working in Phase 3.
 
 Visual rules:
-- One accent color only; remove heavy gradients and glow effects.
-- Mobile: full-width input and full-width Generate button, single-column results list, tap targets at least 44px, and zero horizontal overflow.
+- Light Mode default + Dark Mode toggle in header; one accent color only; remove heavy gradients and glow effects.
+- Mobile: full-width input and full-width Generate button, single-column stylish boxes, tap targets at least 44px, and zero horizontal overflow.
 
 ## 3.3 Generator Interaction
 
@@ -1569,13 +1576,14 @@ Use Playwright to test real user interactions.
 
 Required E2E scenarios:
 
-- User opens homepage and sees the clean empty state with no style rows displayed yet.
+- User opens homepage in Light Mode by default and can switch cleanly between Light and Dark Mode using the header theme toggle (persisted across reloads when storage is available).
+- User opens homepage and sees the clean empty state with no style boxes displayed yet.
 - Generate button is disabled when input is empty or whitespace-only.
 - User enters text and clicks Generate (or presses Enter; Shift+Enter inserts a newline).
-- Generated results appear only after Generate is triggered.
+- Generated results appear only after Generate is triggered, displayed as 2 stylish boxes per row on desktop and 1 per row on mobile.
+- Scrolling down smoothly reveals and progressively loads additional style boxes beyond the initial batch (with an accessible fallback load-more button).
 - Editing text after generating displays the `"Text changed — press Generate to update"` notice while keeping previous results until Generate is pressed again.
-- Show all styles (`"Show all styles (N)"`) reveals remaining styles beyond the initial 15 popular styles.
-- User copies an individual style (via copy icon button or clicking the row) and sees `"Copied ✓"` feedback.
+- User copies an individual style (via copy icon button or clicking the box) and sees `"Copied ✓"` feedback.
 - User uses Copy All and Edit button in the sticky results bar.
 - User adds a favorite (Phase 3, when favorites are delivered).
 - User removes a favorite (Phase 3, when favorites are delivered).
@@ -1853,9 +1861,9 @@ Build:
 - Portuguese support.
 - Indonesian support.
 - Proper RTL implementation.
-- Light mode.
-- Theme toggle.
 - Additional advanced features based on user demand.
+
+(Note: Light mode and the header theme toggle were moved forward to Phase 1 in PRD v1.4.)
 
 Deliverable:
 
@@ -2034,7 +2042,7 @@ IMPORTANT: Follow these instructions when implementing the project.
 26. Follow the Master Tool Registry for all public tool URLs.
 27. Do not create duplicate tools or duplicate canonical URLs.
 28. Keep the homepage as the main Fancy Text Generator landing page.
-29. Do not add a theme toggle before Phase 6.
+29. Support Light Mode as default with a clean, accessible Light/Dark theme toggle in the header (moved from Phase 6 to Phase 1 in v1.4).
 30. Implement cookie consent and Google Consent Mode v2 before AdSense application.
 31. Run Vitest, Playwright and Lighthouse CI tests.
 32. Enforce the 1,000-character main input limit.
@@ -2078,7 +2086,7 @@ Work in this order:
 
 **Step M:** Phases 4 and 5 — add platform, gaming and converter tools, the custom style builder and PNG export.
 
-**Step N:** Phase 6 — implement internationalization, RTL, light mode and the theme toggle.
+**Step N:** Phase 6 — implement internationalization and RTL support.
 
 At the end of every phase:
 - Explain what was completed.
@@ -2128,7 +2136,7 @@ Criteria marked [MVP] must pass before the MVP launch (Phase 2). Criteria marked
 - [ ] [MVP] No horizontal overflow.
 - [ ] [MVP] Consistent spacing and typography.
 - [ ] [MVP] Navigation and homepage sections link only to live pages.
-- [ ] [MVP] No theme toggle before Phase 6.
+- [ ] [MVP] Light Mode default and Light/Dark theme toggle work smoothly with accessible contrast in both modes.
 
 ## 23.3 SEO
 
@@ -2425,4 +2433,20 @@ This section documents the homepage redesign and Generate-on-click behavior upda
 - Added `generate_clicked` to Section 15.1 Required Events (strictly privacy-safe — never sends user text).
 - Updated Section 16.2 E2E test scenarios and Section 23.1 Acceptance Criteria for the Generate-on-click flow.
 
-**END OF PRD VERSION 1.3**
+---
+
+# 27. CHANGELOG v1.4
+
+This section documents the Light/Dark theme promotion and 2-per-line scroll-animated stylish boxes update made from PRD Version 1.3 to Version 1.4.
+
+## 27.1 Light Mode Default & Header Theme Toggle (Moved to Phase 1)
+- Promoted Light Mode (now the default) and the Light/Dark header Theme Toggle from Phase 6 into Phase 1 per explicit product owner approval.
+- Defined WCAG AA+ Light Mode tokens alongside the existing Dark Mode tokens, maintaining a single purple accent color (`#8B5CF6` / `#7C3AED`) with no glows or heavy gradients.
+- Added safe localStorage persistence with zero-flash initial theme script and private-browsing fallback.
+
+## 27.2 2-Per-Line Stylish Animated Boxes & Scroll-Reveal Loading
+- Updated the post-Generate results layout to 2 stylish animated boxes per row on desktop/tablet (`max-width: 1000px`) and 1 per row on mobile, keeping the clean interior layout (muted style name + `(i)` compatibility tooltip, large generated text, neutral copy icon, full-box click to copy with `"Copied ✓"`).
+- Added lightweight, `prefers-reduced-motion`-respecting scroll-reveal entrance animations and automatic progressive loading as the user scrolls (12 initial boxes / 6 rows of 2, revealing more batches on scroll plus an accessible fallback button).
+- Preserved Generate-on-click behavior, Enter/Shift+Enter shortcuts, `"Text changed — press Generate to update"` notice, Clear full reset, compact sticky bar, 1-line muted accessibility notice, and readable SEO prose sections.
+
+**END OF PRD VERSION 1.4**
