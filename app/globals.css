@@ -120,10 +120,13 @@ h4 {
   animation: toastEnter 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Accessible visible keyboard focus ring using single accent color */
-:focus-visible {
-  outline: 2px solid var(--brand-primary);
-  outline-offset: 2px;
+/* Accessible visible keyboard focus ring using single accent color
+ * Wrapped in @layer base so Tailwind v4 utility overrides like focus-visible:outline-none work cleanly. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
 }
 
 /* Hidden scrollbar for horizontal category strip (paired with fade edges on overflow) */

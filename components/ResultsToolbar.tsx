@@ -75,7 +75,7 @@ export function ResultsToolbar({
       {/* Right controls: Style Search + Aa font size slider + Grid/List toggle */}
       <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
         {showStyleSearch ? (
-          <div className="relative flex min-w-0 items-center rounded-xl border border-border-subtle bg-[#FAFAF7] focus-within:border-brand-primary focus-within:bg-white">
+          <div className="relative flex min-w-0 items-center rounded-xl border border-border-subtle bg-[#FAFAF7] transition-colors focus-within:border-border-strong focus-within:bg-white">
             <Search
               className="ml-2.5 h-3.5 w-3.5 shrink-0 text-text-secondary"
               aria-hidden="true"

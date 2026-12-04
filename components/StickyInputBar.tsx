@@ -63,7 +63,7 @@ export function StickyInputBar({
       <div className="mx-auto max-w-[1280px] px-3 py-2.5 sm:px-6 sm:py-3">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           {/* Elevated white live input container */}
-          <div className="command-bar-surface relative flex min-w-0 flex-1 items-center rounded-2xl bg-white ring-1 ring-[#0F0F14]/[0.1] transition-shadow focus-within:ring-2 focus-within:ring-brand-primary">
+          <div className="command-bar-surface relative flex min-w-0 flex-1 items-center rounded-2xl border border-[#0F0F14]/[0.1] bg-white transition-colors focus-within:border-[#0F0F14]/[0.24]">
             <label htmlFor="fancy-text-input" className="sr-only">
               Type or paste your text here
             </label>
