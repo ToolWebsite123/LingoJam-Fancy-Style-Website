@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { FAQSection } from "@/components/FAQSection";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_CONFIG } from "@/lib/config/brand";
+import { getLiveToolsBySection } from "@/lib/constants/tools";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   buildFaqSchema,
@@ -49,6 +52,12 @@ const HOMEPAGE_FAQS: readonly FaqEntry[] = [
 ];
 
 export default function HomePage() {
+  const liveStyleTools = [
+    ...getLiveToolsBySection("font-generator"),
+    ...getLiveToolsBySection("text-styles"),
+  ];
+  const liveSocialTools = getLiveToolsBySection("social-media");
+
   return (
     <div className="mx-auto max-w-[1000px] space-y-16 px-4 py-10 sm:px-6 sm:py-14">
       <JsonLd
@@ -77,11 +86,95 @@ export default function HomePage() {
           </p>
         </div>
 
-        <FancyTextGenerator />
+        <FancyTextGenerator toolPath="/" />
       </section>
 
-      {/* PRD v1.4 Section 3.6 — Clean, readable SEO typography sections (no card grids) */}
+      {/* PRD v1.4 Section 3.6 — Readable SEO sections + contextual links to live MVP tools only */}
       <div className="mx-auto max-w-[760px] space-y-12 border-t border-border-subtle/80 pt-12">
+        {/* Live Dedicated Style & Social Tools (only live Phase 2 routes) */}
+        {liveStyleTools.length > 0 || liveSocialTools.length > 0 ? (
+          <section
+            id="explore-tools"
+            aria-labelledby="explore-tools-heading"
+            className="scroll-mt-24 space-y-6"
+          >
+            <div className="space-y-2">
+              <h2
+                id="explore-tools-heading"
+                className="font-heading text-xl font-bold tracking-tight text-text-main sm:text-2xl"
+              >
+                Dedicated Font &amp; Social Media Tools
+              </h2>
+              <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
+                Open a focused generator for specific Unicode styles or
+                platforms, complete with examples and compatibility guidance.
+              </p>
+            </div>
+
+            {liveSocialTools.length > 0 ? (
+              <div className="space-y-2">
+                <h3 className="font-heading text-xs font-semibold tracking-wider text-text-secondary uppercase">
+                  Social Media Fonts
+                </h3>
+                <ul className="divide-y divide-border-subtle/70 border-y border-border-subtle/70">
+                  {liveSocialTools.map((tool) => (
+                    <li key={tool.id}>
+                      <Link
+                        href={tool.url}
+                        className="group flex min-h-12 items-center justify-between gap-4 py-3 transition-colors"
+                      >
+                        <div className="min-w-0">
+                          <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary-soft sm:text-base">
+                            {tool.name}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
+                            {tool.shortDescription}
+                          </span>
+                        </div>
+                        <ArrowRight
+                          className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary-soft"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {liveStyleTools.length > 0 ? (
+              <div className="space-y-2">
+                <h3 className="font-heading text-xs font-semibold tracking-wider text-text-secondary uppercase">
+                  Popular Font &amp; Text Styles
+                </h3>
+                <ul className="divide-y divide-border-subtle/70 border-y border-border-subtle/70">
+                  {liveStyleTools.map((tool) => (
+                    <li key={tool.id}>
+                      <Link
+                        href={tool.url}
+                        className="group flex min-h-12 items-center justify-between gap-4 py-3 transition-colors"
+                      >
+                        <div className="min-w-0">
+                          <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary-soft sm:text-base">
+                            {tool.name}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
+                            {tool.shortDescription}
+                          </span>
+                        </div>
+                        <ArrowRight
+                          className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary-soft"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+
         <section
           id="how-to-use"
           aria-labelledby="how-to-use-heading"
@@ -108,14 +201,14 @@ export default function HomePage() {
             </li>
             <li>
               <strong className="font-medium text-text-main">
-                Browse categories or expand all styles
+                Browse categories or scroll down
               </strong>{" "}
-              to compare bold, cursive, gothic, bubble, small, decorative,
+              to reveal more bold, cursive, gothic, bubble, small, decorative,
               special, and symbol variations.
             </li>
             <li>
               <strong className="font-medium text-text-main">
-                Click any row or copy icon
+                Click any box or copy icon
               </strong>{" "}
               to copy immediately, then paste into Instagram, Discord, TikTok,
               WhatsApp, or supported games.

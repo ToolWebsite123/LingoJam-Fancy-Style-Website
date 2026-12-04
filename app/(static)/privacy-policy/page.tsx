@@ -1,0 +1,106 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LegalPageLayout } from "@/components/LegalPageLayout";
+import { BRAND_CONFIG } from "@/lib/config/brand";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: `Privacy Policy`,
+  description: `How ${BRAND_CONFIG.name} handles privacy: 100% browser-side text transformations, no user text stored on servers, and consent-based analytics disclosures.`,
+  path: "/privacy-policy",
+});
+
+export default function PrivacyPolicyPage() {
+  return (
+    <LegalPageLayout
+      title="Privacy Policy"
+      breadcrumbLabel="Privacy Policy"
+      path="/privacy-policy"
+      subtitle={`How ${BRAND_CONFIG.name} protects your privacy when using our online Unicode text tools.`}
+      lastUpdated="December 4, 2026"
+    >
+      <section className="space-y-3">
+        <h2>1. Your Text Stays in Your Browser</h2>
+        <p>
+          All fancy text transformations on <strong>{BRAND_CONFIG.name}</strong>{" "}
+          run locally inside your web browser. We do not send the text you type,
+          paste, or generate to our servers, and we do not store your generated
+          text in any database.
+        </p>
+        <p>
+          You do not need an account, username, or password to use this website.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2>2. Local Browser Storage</h2>
+        <p>
+          We may store non-personal interface preferences locally in your
+          browser&apos;s <code>localStorage</code>—currently your Light or Dark
+          theme selection (<code>nt-theme</code>), and in future updates local
+          favorites or history that stay strictly on your device. You can clear
+          this data at any time through your browser settings, and the generator
+          continues working even if local storage is blocked.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2>3. Analytics, Advertising &amp; Consent</h2>
+        <p>
+          We plan to use privacy-configured analytics (Google Analytics 4) to
+          measure high-level interactions—such as which tool pages are opened or
+          when a Copy or Generate button is used—and advertising (Google
+          AdSense) to keep our tools free.
+        </p>
+        <ul>
+          <li>
+            We <strong>never</strong> include text you type or generated Unicode
+            output in analytics events or advertising requests.
+          </li>
+          <li>
+            Before enabling advertising or non-essential analytics for visitors
+            in regions requiring consent (including the EEA, UK, and
+            Switzerland), we will present a Google-certified Consent Management
+            Platform (CMP) with Google Consent Mode v2 so you can accept,
+            reject, or update your choices at any time.
+          </li>
+        </ul>
+        <p>
+          For full details about browser storage and cookies, please read our{" "}
+          <Link
+            href="/cookie-policy"
+            className="font-medium text-brand-primary-soft underline underline-offset-4"
+          >
+            Cookie Policy
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2>4. Infrastructure &amp; Server Logs</h2>
+        <p>
+          Our website is served via Cloudflare edge infrastructure. Standard
+          network request metadata (such as IP address, browser user agent, and
+          requested URL path) may be processed temporarily by our hosting
+          provider for security, DDoS protection, and delivery reliability.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2>5. Contacting Us About Privacy</h2>
+        <p>
+          If you have any questions about this Privacy Policy, email us at{" "}
+          <a
+            href={`mailto:${BRAND_CONFIG.contactEmail}`}
+            className="font-medium text-brand-primary-soft underline underline-offset-4"
+          >
+            {BRAND_CONFIG.contactEmail}
+          </a>
+          . If you email us, we use your message solely to reply to your inquiry.
+        </p>
+      </section>
+    </LegalPageLayout>
+  );
+}
+

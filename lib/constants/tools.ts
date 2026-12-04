@@ -34,7 +34,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Font Styles",
     primaryKeyword: "cursive font generator",
     phase: 2,
-    isLive: false,
+    isLive: true,
     navSection: "font-generator",
     shortDescription: "Generate flowing script and handwriting-style Unicode text.",
   },
@@ -45,7 +45,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Font Styles",
     primaryKeyword: "bold font generator",
     phase: 2,
-    isLive: false,
+    isLive: true,
     navSection: "font-generator",
     shortDescription: "Convert text into bold serif, sans-serif, and Fraktur Unicode styles.",
   },
@@ -56,7 +56,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Font Styles",
     primaryKeyword: "italic font generator",
     phase: 2,
-    isLive: false,
+    isLive: true,
     navSection: "font-generator",
     shortDescription: "Create slanted italic and bold-italic Unicode text for posts and bios.",
   },
@@ -67,7 +67,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Font Styles",
     primaryKeyword: "gothic font generator",
     phase: 2,
-    isLive: false,
+    isLive: true,
     navSection: "font-generator",
     shortDescription: "Turn letters into Fraktur, blackletter, and gothic Unicode characters.",
   },
@@ -78,7 +78,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Font Styles",
     primaryKeyword: "bubble text generator",
     phase: 2,
-    isLive: false,
+    isLive: true,
     navSection: "font-generator",
     shortDescription: "Wrap characters in circles, dark bubbles, parentheses, and squares.",
   },
@@ -89,7 +89,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Font Styles",
     primaryKeyword: "small text generator",
     phase: 2,
-    isLive: false,
+    isLive: true,
     navSection: "font-generator",
     shortDescription: "Shrink text into superscript, subscript, and compact tiny characters.",
   },
@@ -100,7 +100,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Text Styles",
     primaryKeyword: "upside down text",
     phase: 2,
-    isLive: false,
+    isLive: true,
     navSection: "text-styles",
     shortDescription: "Flip letters upside down and reverse order for playful messages.",
   },
@@ -111,7 +111,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Symbols",
     primaryKeyword: "fancy symbols",
     phase: 2,
-    isLive: false,
+    isLive: true,
     navSection: "text-styles",
     shortDescription: "Frame any name or phrase with aesthetic Unicode symbols and borders.",
   },
@@ -122,7 +122,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Social Media",
     primaryKeyword: "instagram fonts",
     phase: 2,
-    isLive: false,
+    isLive: true,
     navSection: "social-media",
     shortDescription: "Copy-and-paste Unicode styles tailored for Instagram bios and captions.",
   },
@@ -133,7 +133,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Social Media",
     primaryKeyword: "discord fonts",
     phase: 2,
-    isLive: false,
+    isLive: true,
     navSection: "social-media",
     shortDescription: "Style Discord nicknames, server channels, and profile bios with Unicode.",
   },
@@ -453,6 +453,25 @@ const NAVIGATION_ORDER: readonly NavigationSectionId[] = [
 
 /** Set true in Phase 3 when the first published blog article goes live (PRD Section 10.7). */
 export const IS_BLOG_LIVE = false;
+
+export interface StaticPageEntry {
+  label: string;
+  url: string;
+}
+
+/**
+ * PRD Section 10.1 & 19 (Phase 2) — Live indexable static & legal pages.
+ * Drives Footer links and /sitemap.xml from one authoritative list.
+ */
+export const LIVE_STATIC_PAGES: readonly StaticPageEntry[] = [
+  { label: "About", url: "/about" },
+  { label: "Contact", url: "/contact" },
+  { label: "Privacy Policy", url: "/privacy-policy" },
+  { label: "Cookie Policy", url: "/cookie-policy" },
+  { label: "Terms", url: "/terms" },
+  { label: "Disclaimer", url: "/disclaimer" },
+  { label: "Accessibility", url: "/accessibility" },
+];
 
 export function getLiveTools(): ToolRegistryEntry[] {
   return MASTER_TOOL_REGISTRY.filter((tool) => tool.isLive);

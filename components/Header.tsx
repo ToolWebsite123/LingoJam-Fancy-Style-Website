@@ -6,30 +6,27 @@ import { Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { BRAND_CONFIG } from "@/lib/config/brand";
-import { getLiveNavigationItems } from "@/lib/constants/tools";
-
-interface QuickAnchorLink {
-  label: string;
-  href: string;
-}
-
-const HOMEPAGE_SECTION_LINKS: readonly QuickAnchorLink[] = [
-  { label: "How to Use", href: "/#how-to-use" },
-  { label: "FAQ", href: "/#faq" },
-];
+import {
+  getLiveNavigationItems,
+  getLiveToolsBySection,
+} from "@/lib/constants/tools";
 
 /**
  * PRD v1.4 Section 2.5 — Clean Responsive Header with Light/Dark Theme Toggle.
  *
  * Rules enforced:
- * - Only links to live pages (driven by Master Tool Registry) or live homepage sections.
- * - Includes Light/Dark Theme Toggle (moved to Phase 1 in PRD v1.4).
+ * - Only links to live pages driven by Master Tool Registry (Home, Font Generator,
+ *   Text Styles, Social Media in Phase 2; Gaming Names, Text Translators, Blog remain hidden).
+ * - Includes Light/Dark Theme Toggle.
  * - NO Search control in MVP (added in Phase 3).
  */
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuId = useId();
   const liveNavItems = getLiveNavigationItems();
+  const liveFontTools = getLiveToolsBySection("font-generator");
+  const liveTextTools = getLiveToolsBySection("text-styles");
+  const liveSocialTools = getLiveToolsBySection("social-media");
 
   useEffect(() => {
     if (!mobileMenuOpen) {
@@ -72,15 +69,6 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            {HOMEPAGE_SECTION_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-main"
-              >
-                {link.label}
-              </Link>
-            ))}
           </nav>
 
           <ThemeToggle />
@@ -104,37 +92,89 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile navigation drawer */}
+      {/* Mobile navigation drawer — organized by live MVP sections */}
       {mobileMenuOpen ? (
         <nav
           id={mobileMenuId}
           aria-label="Mobile navigation"
-          className="border-t border-border-subtle bg-bg-secondary px-4 py-3 md:hidden"
+          className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border-subtle bg-bg-secondary px-4 py-4 md:hidden"
         >
-          <ul className="mx-auto flex max-w-[1000px] flex-col gap-1">
-            {liveNavItems.map((item) => (
-              <li key={item.id}>
+          <div className="mx-auto max-w-[1000px] space-y-5">
+            <ul className="space-y-1">
+              <li>
                 <Link
-                  href={item.href}
+                  href="/"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center rounded-lg px-3 text-base font-medium text-text-main transition-colors hover:bg-bg-card-hover"
+                  className="flex min-h-11 items-center rounded-lg px-3 text-base font-semibold text-text-main transition-colors hover:bg-bg-card-hover"
                 >
-                  {item.label}
+                  Home
                 </Link>
               </li>
-            ))}
-            {HOMEPAGE_SECTION_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center rounded-lg px-3 text-base font-medium text-text-secondary transition-colors hover:bg-bg-card-hover hover:text-text-main"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+            </ul>
+
+            {liveFontTools.length > 0 ? (
+              <div className="space-y-1">
+                <p className="px-3 text-xs font-semibold tracking-wider text-text-secondary uppercase">
+                  Font Generator
+                </p>
+                <ul className="space-y-0.5">
+                  {liveFontTools.map((tool) => (
+                    <li key={tool.id}>
+                      <Link
+                        href={tool.url}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-text-main transition-colors hover:bg-bg-card-hover"
+                      >
+                        {tool.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {liveTextTools.length > 0 ? (
+              <div className="space-y-1">
+                <p className="px-3 text-xs font-semibold tracking-wider text-text-secondary uppercase">
+                  Text Styles
+                </p>
+                <ul className="space-y-0.5">
+                  {liveTextTools.map((tool) => (
+                    <li key={tool.id}>
+                      <Link
+                        href={tool.url}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-text-main transition-colors hover:bg-bg-card-hover"
+                      >
+                        {tool.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {liveSocialTools.length > 0 ? (
+              <div className="space-y-1">
+                <p className="px-3 text-xs font-semibold tracking-wider text-text-secondary uppercase">
+                  Social Media
+                </p>
+                <ul className="space-y-0.5">
+                  {liveSocialTools.map((tool) => (
+                    <li key={tool.id}>
+                      <Link
+                        href={tool.url}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-text-main transition-colors hover:bg-bg-card-hover"
+                      >
+                        {tool.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
         </nav>
       ) : null}
     </header>
