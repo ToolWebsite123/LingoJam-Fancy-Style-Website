@@ -3,6 +3,10 @@ import {
   getStyleToolConfig,
   type LiveStyleToolSlug,
 } from "@/content/tools";
+import {
+  getGamingPageConfig,
+  type Phase4GamingSlug,
+} from "@/content/tools/phase4-gaming";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 /**
@@ -10,6 +14,17 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
  */
 export function buildToolMetadata(slug: LiveStyleToolSlug): Metadata {
   const config = getStyleToolConfig(slug);
+  return buildPageMetadata({
+    title: config.seoTitle,
+    description: config.seoDescription,
+    path: config.url,
+    ogImage: config.ogImage,
+  });
+}
+
+/** Generates unique Metadata API objects for every dedicated Gaming Name Generator page. */
+export function buildGamingMetadata(slug: Phase4GamingSlug): Metadata {
+  const config = getGamingPageConfig(slug);
   return buildPageMetadata({
     title: config.seoTitle,
     description: config.seoDescription,

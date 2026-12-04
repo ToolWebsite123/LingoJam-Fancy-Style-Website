@@ -20,12 +20,26 @@ const LIVE_TOOL_ROUTES = [
   "/monospace-font-generator",
   "/mirror-text-generator",
   "/decorated-text-generator",
+  // Phase 4 Platforms & Gaming
+  "/instagram-bio-fonts",
+  "/tiktok-fonts",
+  "/whatsapp-fonts",
+  "/facebook-fonts",
+  "/x-fonts",
+  "/free-fire-stylish-name",
+  "/pubg-stylish-name",
+  "/bgmi-stylish-name",
+  "/roblox-username-generator",
+  "/gaming-name-generator",
+  "/clan-name-generator",
 ] as const;
 
-const PHASE3_BLOG_ROUTES = [
+const PUBLISHED_BLOG_ROUTES = [
   "/blog/best-instagram-bio-fonts",
   "/blog/how-unicode-fancy-text-works",
   "/blog/why-fancy-text-shows-as-boxes",
+  "/blog/free-fire-stylish-name-guide",
+  "/blog/gothic-text-guide",
 ] as const;
 
 const LEGAL_AND_STATIC_ROUTES = [
@@ -45,7 +59,7 @@ test.describe("Phase 2 + Phase 3 Live Tool Pages, Legal Pages, Navigation & Publ
     const seenTitles = new Set<string>();
     const allRoutes = [
       ...LIVE_TOOL_ROUTES,
-      ...PHASE3_BLOG_ROUTES,
+      ...PUBLISHED_BLOG_ROUTES,
       "/blog",
       ...LEGAL_AND_STATIC_ROUTES,
     ];
@@ -90,7 +104,7 @@ test.describe("Phase 2 + Phase 3 Live Tool Pages, Legal Pages, Navigation & Publ
     expect(blogHtml).not.toMatch(/<meta name="robots" content="noindex/i);
     expect(blogHtml).toContain("/blog/best-instagram-bio-fonts");
 
-    for (const blogRoute of PHASE3_BLOG_ROUTES) {
+    for (const blogRoute of PUBLISHED_BLOG_ROUTES) {
       const slug = blogRoute.replace("/blog/", "");
       const ogRes = await request.get(`/og/blog-${slug}.png`);
       expect(ogRes.status(), `Blog OG image for ${slug} should return 200`).toBe(
@@ -250,6 +264,43 @@ test.describe("Phase 2 + Phase 3 Live Tool Pages, Legal Pages, Navigation & Publ
         .allTextContents()
     ).map((raw) => JSON.parse(raw)["@type"]);
     expect(jsonLdTypes).toEqual(expect.arrayContaining(["Article"]));
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflow).toBe(false);
+  });
+
+  test("Phase 4 Platform Preview, Compatibility Checker, and Gaming Name Generator (/free-fire-stylish-name) work end-to-end", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+
+    // Platform Preview & Compatibility Checker on /tiktok-fonts
+    await page.goto("/tiktok-fonts");
+    await expect(page.getByTestId("platform-preview")).toBeVisible();
+    await page.getByTestId("preview-tab-discord-profile").click();
+    await page.getByTestId("platform-preview-input").fill("Pro Gamer");
+    await expect(page.getByTestId("platform-preview-output")).toContainText(
+      "𝗣𝗿𝗼 𝗚𝗮𝗺𝗲𝗿",
+    );
+
+    await expect(page.getByTestId("compatibility-checker")).toBeVisible();
+    await page.getByTestId("compat-target-free-fire").click();
+    await expect(page.getByTestId("compat-status-badge")).toBeVisible();
+
+    // Gaming Name Generator (/free-fire-stylish-name)
+    await page.goto("/free-fire-stylish-name");
+    await expect(page.locator("h1")).toContainText("Free Fire Stylish Name");
+    await expect(page.getByTestId("gaming-empty-state")).toBeVisible();
+
+    await page.getByTestId("gaming-name-input").fill("Shadow");
+    await expect(page.getByTestId("gaming-results-grid")).toBeVisible();
+    await page.getByTestId("gaming-cat-royal").click();
+    await page.getByTestId("gaming-prefix-select").selectOption("★ ");
+    await page.locator('[data-testid^="gaming-card-"]').first().click();
+    await expect(page.getByTestId("copy-toast")).toContainText("Copied ✓");
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,

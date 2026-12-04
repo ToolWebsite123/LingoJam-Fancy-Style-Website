@@ -15,6 +15,7 @@ export function Footer() {
   const fontTools = getLiveToolsBySection("font-generator");
   const textTools = getLiveToolsBySection("text-styles");
   const socialTools = getLiveToolsBySection("social-media");
+  const gamingTools = getLiveToolsBySection("gaming-names");
   const currentYear = new Date().getFullYear();
 
   return (
@@ -46,7 +47,7 @@ export function Footer() {
                   Fancy Text Generator
                 </Link>
               </li>
-              {fontTools.map((tool) => (
+              {[...fontTools, ...textTools].map((tool) => (
                 <li key={tool.id}>
                   <Link
                     href={tool.url}
@@ -59,13 +60,13 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Live Text Styles & Social Media */}
+          {/* Live Social Media & Gaming Tools */}
           <div>
             <h2 className="text-[11px] font-semibold tracking-[0.08em] text-text-main uppercase">
-              Styles &amp; Social Media
+              Social &amp; Gaming
             </h2>
             <ul className="mt-3.5 space-y-2.5 text-sm">
-              {[...textTools, ...socialTools].map((tool) => (
+              {[...socialTools, ...gamingTools].map((tool) => (
                 <li key={tool.id}>
                   <Link
                     href={tool.url}

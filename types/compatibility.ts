@@ -1,8 +1,4 @@
-/**
- * PRD Section 5.2 — Compatibility data types (maintained separately from the
- * transformation engine). Full interactive Compatibility Checker ships in Phase 4.
- */
-export type CompatibilityPlatform =
+export type CompatibilityTargetId =
   | "android"
   | "iphone"
   | "windows"
@@ -17,9 +13,22 @@ export type CompatibilityStatus =
   | "not-verified"
   | "potentially-unsupported";
 
-export interface PlatformCompatibilityRecord {
-  platform: CompatibilityPlatform;
-  status: CompatibilityStatus;
-  note?: string;
+export interface CompatibilityTargetMeta {
+  id: CompatibilityTargetId;
+  label: string;
+  kind: "os" | "social" | "game";
+  caveat: string;
 }
 
+export interface CompatibilityEvaluation {
+  target: CompatibilityTargetMeta;
+  status: CompatibilityStatus;
+  statusLabel: string;
+  summary: string;
+  reasons: readonly string[];
+  hasCombiningMarks: boolean;
+  hasAstralGlyphs: boolean;
+  hasExtendedSymbols: boolean;
+  characterCount: number;
+  utf16Length: number;
+}

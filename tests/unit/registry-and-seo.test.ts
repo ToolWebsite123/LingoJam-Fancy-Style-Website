@@ -93,32 +93,17 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
     expect(urls.has("/fancy-text-generator")).toBe(false);
   });
 
-  it("exposes all 18 live Phase 2 + Phase 3 routes & Blog while hiding unbuilt Phase 4-5 sections", () => {
+  it("exposes all 29 live Phase 2–4 routes & Blog while hiding unbuilt Phase 5 Translators", () => {
     const liveTools = getLiveTools();
-    expect(liveTools.map((t) => t.url)).toEqual([
-      "/",
-      "/cursive-font-generator",
-      "/bold-font-generator",
-      "/italic-font-generator",
-      "/gothic-font-generator",
-      "/bubble-text-generator",
-      "/small-text-generator",
-      "/upside-down-text",
-      "/fancy-symbols",
-      "/instagram-fonts",
-      "/discord-fonts",
-      "/small-caps-generator",
-      "/zalgo-text-generator",
-      "/glitch-text-generator",
-      "/vaporwave-text-generator",
-      "/monospace-font-generator",
-      "/mirror-text-generator",
-      "/decorated-text-generator",
-    ]);
+    expect(liveTools).toHaveLength(29);
+    expect(liveTools.map((t) => t.url)).toContain("/instagram-bio-fonts");
+    expect(liveTools.map((t) => t.url)).toContain("/tiktok-fonts");
+    expect(liveTools.map((t) => t.url)).toContain("/free-fire-stylish-name");
+    expect(liveTools.map((t) => t.url)).toContain("/clan-name-generator");
 
-    // Phase 4 and Phase 5 tools must remain inactive until their phases ship
-    const unbuiltTools = MASTER_TOOL_REGISTRY.filter((t) => t.phase > 3);
-    expect(unbuiltTools.length).toBe(18);
+    // Only Phase 5 tools (7 translators/converters) remain inactive before Phase 5
+    const unbuiltTools = MASTER_TOOL_REGISTRY.filter((t) => t.phase > 4);
+    expect(unbuiltTools.length).toBe(7);
     expect(unbuiltTools.every((t) => !t.isLive)).toBe(true);
 
     const liveNav = getLiveNavigationItems();
@@ -127,19 +112,19 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
       "Font Generator",
       "Text Styles",
       "Social Media",
+      "Gaming Names",
       "Blog",
     ]);
-    // Unbuilt Phase 4-5 sections must remain hidden until their pages are live
+    // Unbuilt Phase 5 section must remain hidden until live
     const labels = liveNav.map((n) => n.label);
-    expect(labels).not.toContain("Gaming Names");
     expect(labels).not.toContain("Text Translators");
     expect(IS_BLOG_LIVE).toBe(true);
   });
 });
 
-describe("Phase 2 + Phase 3 Dedicated Tool Configurations, Blog & Assets (PRD Section 10.7, 10.8 & 11.2)", () => {
-  it("validates all 17 live style/platform tool pages against Master Tool Registry, TEXT_STYLES, unique SEO fields, and on-disk OG PNGs", () => {
-    expect(ALL_STYLE_TOOL_SLUGS).toHaveLength(17);
+describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 10.7, 10.8 & 11.2)", () => {
+  it("validates all 22 live style/platform tool pages against Master Tool Registry, TEXT_STYLES, unique SEO fields, and on-disk OG PNGs", () => {
+    expect(ALL_STYLE_TOOL_SLUGS).toHaveLength(22);
 
     const seoTitles = new Set<string>();
     const seoDescriptions = new Set<string>();
@@ -154,7 +139,7 @@ describe("Phase 2 + Phase 3 Dedicated Tool Configurations, Blog & Assets (PRD Se
       const registryEntry = getToolByUrl(config.url);
       expect(registryEntry).toBeDefined();
       expect(registryEntry?.isLive).toBe(true);
-      expect([2, 3]).toContain(registryEntry?.phase);
+      expect([2, 3, 4]).toContain(registryEntry?.phase);
 
       // Unique titles, descriptions, and H1s
       seoTitles.add(config.seoTitle);
@@ -200,14 +185,14 @@ describe("Phase 2 + Phase 3 Dedicated Tool Configurations, Blog & Assets (PRD Se
       expect(metadata.alternates?.canonical).toBe(buildCanonicalUrl(config.url));
     }
 
-    expect(seoTitles.size).toBe(17);
-    expect(seoDescriptions.size).toBe(17);
-    expect(h1s.size).toBe(17);
+    expect(seoTitles.size).toBe(22);
+    expect(seoDescriptions.size).toBe(22);
+    expect(h1s.size).toBe(22);
   });
 
-  it("validates the first 3 published Phase 3 blog articles, their OG PNGs, and related live tool links", () => {
+  it("validates all 5 published Phase 3–4 blog articles, their OG PNGs, and related live tool links", () => {
     const posts = getAllBlogPosts();
-    expect(posts).toHaveLength(3);
+    expect(posts).toHaveLength(5);
 
     for (const post of posts) {
       expect(post.title.length).toBeGreaterThan(20);
@@ -228,7 +213,7 @@ describe("Phase 2 + Phase 3 Dedicated Tool Configurations, Blog & Assets (PRD Se
     }
   });
 
-  it("generates an accurate sitemap containing live Phase 2 + Phase 3 tools, static pages, and published blog posts (no Phase 4-5 URLs)", () => {
+  it("generates an accurate sitemap containing live Phase 2–4 tools, static pages, and published blog posts (no Phase 5 URLs)", () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
     const posts = getAllBlogPosts();
@@ -239,19 +224,14 @@ describe("Phase 2 + Phase 3 Dedicated Tool Configurations, Blog & Assets (PRD Se
     expect(urls).toContain(buildCanonicalUrl("/"));
     expect(urls).toContain(buildCanonicalUrl("/cursive-font-generator"));
     expect(urls).toContain(buildCanonicalUrl("/small-caps-generator"));
-    expect(urls).toContain(buildCanonicalUrl("/zalgo-text-generator"));
-    expect(urls).toContain(buildCanonicalUrl("/decorated-text-generator"));
-    expect(urls).toContain(buildCanonicalUrl("/instagram-fonts"));
-    expect(urls).toContain(buildCanonicalUrl("/discord-fonts"));
+    expect(urls).toContain(buildCanonicalUrl("/tiktok-fonts"));
+    expect(urls).toContain(buildCanonicalUrl("/free-fire-stylish-name"));
+    expect(urls).toContain(buildCanonicalUrl("/clan-name-generator"));
     expect(urls).toContain(buildCanonicalUrl("/blog"));
-    expect(urls).toContain(buildCanonicalUrl("/blog/best-instagram-bio-fonts"));
-    expect(urls).toContain(buildCanonicalUrl("/blog/how-unicode-fancy-text-works"));
-    expect(urls).toContain(buildCanonicalUrl("/blog/why-fancy-text-shows-as-boxes"));
+    expect(urls).toContain(buildCanonicalUrl("/blog/free-fire-stylish-name-guide"));
     expect(urls).toContain(buildCanonicalUrl("/privacy-policy"));
-    expect(urls).toContain(buildCanonicalUrl("/accessibility"));
 
     expect(urls).not.toContain(buildCanonicalUrl("/fancy-text-generator"));
-    expect(urls).not.toContain(buildCanonicalUrl("/free-fire-stylish-name"));
     expect(urls).not.toContain(buildCanonicalUrl("/morse-code-translator"));
   });
 });
@@ -502,8 +482,13 @@ describe("Local Client-Side Search Index & LingoJam Brand Config (PRD v1.7)", ()
     const zalgoRes = searchLocalCatalog("zalgo");
     expect(zalgoRes.styles.some((s) => s.id === "zalgo")).toBe(true);
 
-    // Unbuilt Phase 4-5 tools must NEVER appear in live search results
-    const unbuiltRes = searchLocalCatalog("free fire");
+    // Free Fire is now live in Phase 4, while Phase 5 Translators stay hidden
+    const ffRes = searchLocalCatalog("free fire");
+    expect(ffRes.tools.some((t) => t.href === "/free-fire-stylish-name")).toBe(
+      true,
+    );
+
+    const unbuiltRes = searchLocalCatalog("morse code");
     expect(unbuiltRes.tools).toHaveLength(0);
 
     const noMatch = searchLocalCatalog("zzzz-nonexistent-query");

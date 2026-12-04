@@ -54,6 +54,7 @@ export function Header() {
   const liveFontTools = getLiveToolsBySection("font-generator");
   const liveTextTools = getLiveToolsBySection("text-styles");
   const liveSocialTools = getLiveToolsBySection("social-media");
+  const liveGamingTools = getLiveToolsBySection("gaming-names");
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -248,6 +249,27 @@ export function Header() {
                   </p>
                   <ul className="space-y-0.5">
                     {liveSocialTools.map((tool) => (
+                      <li key={tool.id}>
+                        <Link
+                          href={tool.url}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-text-main transition-colors hover:bg-bg-card-hover"
+                        >
+                          {tool.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {liveGamingTools.length > 0 ? (
+                <div className="space-y-1">
+                  <p className="px-3 text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
+                    Gaming Names
+                  </p>
+                  <ul className="space-y-0.5">
+                    {liveGamingTools.map((tool) => (
                       <li key={tool.id}>
                         <Link
                           href={tool.url}

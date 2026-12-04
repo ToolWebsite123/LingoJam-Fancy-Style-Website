@@ -76,6 +76,7 @@ export default function HomePage() {
     ...getLiveToolsBySection("text-styles"),
   ];
   const liveSocialTools = getLiveToolsBySection("social-media");
+  const liveGamingTools = getLiveToolsBySection("gaming-names");
   const liveGuides = getAllBlogPosts();
 
   return (
@@ -207,6 +208,37 @@ export default function HomePage() {
                 </h3>
                 <ul className="divide-y divide-border-subtle border-y border-border-subtle">
                   {liveStyleTools.map((tool) => (
+                    <li key={tool.id}>
+                      <Link
+                        href={tool.url}
+                        className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
+                      >
+                        <div className="min-w-0">
+                          <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
+                            {tool.name}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
+                            {tool.shortDescription}
+                          </span>
+                        </div>
+                        <ArrowRight
+                          className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {liveGamingTools.length > 0 ? (
+              <div className="space-y-2">
+                <h3 className="text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
+                  Gaming Name Generators
+                </h3>
+                <ul className="divide-y divide-border-subtle border-y border-border-subtle">
+                  {liveGamingTools.map((tool) => (
                     <li key={tool.id}>
                       <Link
                         href={tool.url}

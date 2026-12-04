@@ -168,6 +168,84 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "/",
     ],
   },
+  {
+    slug: "free-fire-stylish-name-guide",
+    title: "Free Fire Stylish Name Guide: Clean Symbols, Clan Tags & Naming Rules",
+    description:
+      "How to pick compact, readable Free Fire nicknames, pair guild tags with symbols like 亗 and 『 』, and avoid wasted Diamonds from broken in-game fonts.",
+    datePublished: "2026-12-04",
+    dateModified: "2026-12-04",
+    readingTimeMinutes: 5,
+    ogImage: "/og/blog-free-fire-stylish-name-guide.png",
+    sections: [
+      {
+        heading: "Keep Nicknames Compact for Free Fire Character Caps",
+        paragraphs: [
+          "Free Fire's in-game rename field enforces tight length caps, and complex decorative wings or mathematical letters take up extra character units. Aim for a 4–7 letter core tag paired with one crisp emblem or bracket rather than stacking five symbols on each side.",
+          "Shorter handles also look dramatically cleaner inside kill feeds, lobby rosters, and tournament scoreboards.",
+        ],
+      },
+      {
+        heading: "Building Unified Guild & Clan Tags",
+        paragraphs: [
+          "The cleanest squads share a 2–3 character prefix framed inside heavy brackets (`【TAG】`), corner brackets (`『TAG』`), or crown emblems (`亗TAG×`), followed by each member's name in Small Caps or Bold Sans.",
+          "Use our Clan Name Generator and Free Fire Stylish Name Generator to standardize one prefix/suffix combo that every teammate can copy effortlessly.",
+        ],
+      },
+      {
+        heading: "Always Test Before Spending Diamonds or a Name Change Card",
+        paragraphs: [
+          "Game clients bundle slim custom fonts that omit many rare Unicode blocks. Paste your chosen nickname into Free Fire's edit preview first—if any character displays as an empty rectangle or triggers a filter warning, switch to universal geometric symbols (★, ✦, ×, 『 』) before confirming.",
+        ],
+      },
+    ],
+    relatedToolUrls: [
+      "/free-fire-stylish-name",
+      "/clan-name-generator",
+      "/gaming-name-generator",
+      "/pubg-stylish-name",
+      "/fancy-symbols",
+    ],
+  },
+  {
+    slug: "gothic-text-guide",
+    title: "Gothic & Fraktur Unicode Text Guide: History, Styling & Best Uses",
+    description:
+      "Learn the difference between Gothic Fraktur Unicode visuals and historical Old English language, how Letterlike exceptions work, and where blackletter shines.",
+    datePublished: "2026-12-04",
+    dateModified: "2026-12-04",
+    readingTimeMinutes: 5,
+    ogImage: "/og/blog-gothic-text-guide.png",
+    sections: [
+      {
+        heading: "Visual Blackletter Style vs. Historical Old English",
+        paragraphs: [
+          "Many people search for 'Old English font' when they mean dramatic blackletter calligraphy (𝔊𝔬𝔱𝔥𝔦𝔠 / 𝕲𝖔𝖙𝖍𝖎𝖈). In typography, this dramatic broken-stroke style is called Blackletter or Fraktur.",
+          "It is strictly a visual Unicode character mapping for modern English letters—not a translation into the historical Anglo-Saxon Old English language spoken a thousand years ago.",
+        ],
+      },
+      {
+        heading: "Light Fraktur vs. Bold Gothic vs. Double-Struck",
+        paragraphs: [
+          "Light Fraktur (𝔉𝔯𝔞𝔨𝔱𝔲𝔯) mixes Mathematical Fraktur with five Letterlike Symbol exceptions (ℭ, ℌ, ℑ, ℜ, ℨ). Bold Gothic (𝕭𝖔𝖑𝖉 𝕲𝖔𝖙𝖍𝖎𝖈) sits in one contiguous block and is thicker and easier to read on dark themes like Discord.",
+          "Double-Struck (𝔻𝕠𝕦𝕓𝕝𝕖-𝕊𝕥𝕣𝕦𝕔𝕜) gives an outlined blackboard look and even supports stylized numbers 0–9.",
+        ],
+      },
+      {
+        heading: "Where Gothic Typography Looks Best",
+        paragraphs: [
+          "Because Fraktur letterforms are ornate, avoid setting full paragraphs in Gothic text. Reserve it for short 1–3 word titles, Discord display names, band/gaming clan headers, and dramatic bio accents paired with plain body copy.",
+        ],
+      },
+    ],
+    relatedToolUrls: [
+      "/gothic-font-generator",
+      "/discord-fonts",
+      "/gaming-name-generator",
+      "/bold-font-generator",
+      "/",
+    ],
+  },
 ];
 
 export function getAllBlogPosts(): readonly BlogPost[] {

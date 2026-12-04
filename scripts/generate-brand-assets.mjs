@@ -143,6 +143,87 @@ const OG_PAGES = [
     title: "WHY BOXES APPEAR",
     subtitle: "HOW TO FIX UNICODE TOFU GLYPHS",
   },
+  // Phase 4 — Social Media Platform Pages
+  {
+    filename: "instagram-bio-fonts.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  SOCIAL MEDIA`,
+    title: "INSTAGRAM BIO FONTS",
+    subtitle: "CLEAN AESTHETIC PROFILE TEXT",
+  },
+  {
+    filename: "tiktok-fonts.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  SOCIAL MEDIA`,
+    title: "TIKTOK FONTS",
+    subtitle: "BIOS DISPLAY NAMES AND COMMENTS",
+  },
+  {
+    filename: "whatsapp-fonts.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  SOCIAL MEDIA`,
+    title: "WHATSAPP FONTS",
+    subtitle: "CHATS STATUS AND GROUP TITLES",
+  },
+  {
+    filename: "facebook-fonts.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  SOCIAL MEDIA`,
+    title: "FACEBOOK FONTS",
+    subtitle: "BOLD HEADLINES AND BIO TEXT",
+  },
+  {
+    filename: "x-fonts.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  SOCIAL MEDIA`,
+    title: "X TWITTER FONTS",
+    subtitle: "BIOS THREADS AND DISPLAY NAMES",
+  },
+  // Phase 4 — Gaming Name Generators
+  {
+    filename: "free-fire-stylish-name.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  GAMING NAMES`,
+    title: "FREE FIRE NAMES",
+    subtitle: "STYLISH SYMBOLS AND GUILD TAGS",
+  },
+  {
+    filename: "pubg-stylish-name.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  GAMING NAMES`,
+    title: "PUBG STYLISH NAMES",
+    subtitle: "PRO PLAYER AND SQUAD NICKNAMES",
+  },
+  {
+    filename: "bgmi-stylish-name.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  GAMING NAMES`,
+    title: "BGMI STYLISH NAMES",
+    subtitle: "IN GAME TAGS AND SQUAD NAMES",
+  },
+  {
+    filename: "roblox-username-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  GAMING NAMES`,
+    title: "ROBLOX USERNAMES",
+    subtitle: "DISPLAY NAME AND BIO IDEAS",
+  },
+  {
+    filename: "gaming-name-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  GAMING NAMES`,
+    title: "GAMING NICKNAMES",
+    subtitle: "9 CATEGORIES AND CUSTOM SYMBOLS",
+  },
+  {
+    filename: "clan-name-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  GAMING NAMES`,
+    title: "CLAN NAME GENERATOR",
+    subtitle: "ESPORTS TAGS AND GUILD FRAMES",
+  },
+  // Phase 4 — Blog Guides
+  {
+    filename: "blog-free-fire-stylish-name-guide.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  BLOG GUIDE`,
+    title: "FREE FIRE NAME GUIDE",
+    subtitle: "CLEAN SYMBOLS AND CLAN TAGS",
+  },
+  {
+    filename: "blog-gothic-text-guide.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  BLOG GUIDE`,
+    title: "GOTHIC TEXT GUIDE",
+    subtitle: "FRAKTUR AND BLACKLETTER UNICODE",
+  },
 ];
 
 // Clean 5x7 uppercase bitmap font for sharp, readable OG preview cards

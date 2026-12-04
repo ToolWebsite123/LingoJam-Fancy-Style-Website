@@ -489,7 +489,8 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     expect(sitemapXml).toContain("/zalgo-text-generator");
     expect(sitemapXml).toContain("/blog");
     expect(sitemapXml).toContain("/blog/best-instagram-bio-fonts");
-    expect(sitemapXml).not.toContain("/free-fire-stylish-name");
+    expect(sitemapXml).toContain("/tiktok-fonts");
+    expect(sitemapXml).toContain("/free-fire-stylish-name");
     expect(sitemapXml).not.toContain("/morse-code-translator");
     expect(sitemapXml).not.toContain("/fancy-text-generator");
 

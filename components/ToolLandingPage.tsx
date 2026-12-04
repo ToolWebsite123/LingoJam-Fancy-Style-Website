@@ -1,13 +1,34 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CompatibilityChecker } from "@/components/CompatibilityChecker";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { FAQSection } from "@/components/FAQSection";
 import { JsonLd } from "@/components/JsonLd";
 import {
+  PlatformPreview,
+  type PlatformPreviewMode,
+} from "@/components/PlatformPreview";
+import {
   getStyleToolConfig,
   type LiveStyleToolSlug,
 } from "@/content/tools";
+import type { CompatibilityTargetId } from "@/types/compatibility";
+
+const PLATFORM_PREVIEW_BY_SLUG: Partial<
+  Record<
+    LiveStyleToolSlug,
+    { mode: PlatformPreviewMode; compatTarget: CompatibilityTargetId }
+  >
+> = {
+  "instagram-fonts": { mode: "instagram-caption", compatTarget: "instagram" },
+  "instagram-bio-fonts": { mode: "instagram-bio", compatTarget: "instagram" },
+  "discord-fonts": { mode: "discord-profile", compatTarget: "discord" },
+  "tiktok-fonts": { mode: "tiktok-bio", compatTarget: "android" },
+  "whatsapp-fonts": { mode: "whatsapp", compatTarget: "android" },
+  "facebook-fonts": { mode: "facebook", compatTarget: "windows" },
+  "x-fonts": { mode: "x-profile", compatTarget: "iphone" },
+};
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getToolByUrl } from "@/lib/constants/tools";
 import {
@@ -99,6 +120,22 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         curatedTitle={config.shortTitle}
         toolPath={config.url}
       />
+
+      {/* Platform Preview & Honest Compatibility Checker on Platform Tool Pages (PRD Section 5.1 & 5.2) */}
+      {PLATFORM_PREVIEW_BY_SLUG[slug] ? (
+        <div className="mx-auto max-w-[1280px] space-y-6 px-3 pb-10 sm:px-6">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <PlatformPreview
+              defaultPlatform={PLATFORM_PREVIEW_BY_SLUG[slug]!.mode}
+              initialText={config.examplePhrases[0] ?? "LingoJam Studio"}
+            />
+            <CompatibilityChecker
+              defaultTarget={PLATFORM_PREVIEW_BY_SLUG[slug]!.compatTarget}
+              initialText={realExamples[0]?.output ?? "𝐋𝐢𝐧𝐠𝐨𝐉𝐚𝐦"}
+            />
+          </div>
+        </div>
+      ) : null}
 
       {/* Calm Editorial SEO Content Sections (~680px max width) */}
       <div className="editorial-section-perf mx-auto max-w-[680px] space-y-16 border-t border-border-subtle/80 px-4 pt-14 pb-16 sm:px-6 sm:pb-24">
