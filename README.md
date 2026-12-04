@@ -1,6 +1,6 @@
 # NovaText — Fancy Text Generator & Unicode Tools Platform
 
-> **Brand Status:** `NovaText` is a temporary working placeholder. Per `PRD.md` (v1.3), all brand settings (name, logo, canonical URL, contact email, and sample phrases) live in [`lib/config/brand.ts`](./lib/config/brand.ts) so the final approved brand can be swapped in from one place.
+> **Brand Status:** `NovaText` is a temporary working placeholder. Per `PRD.md` (v1.4), all brand settings (name, logo, canonical URL, contact email, and sample phrases) live in [`lib/config/brand.ts`](./lib/config/brand.ts) so the final approved brand can be swapped in from one place.
 
 A modern, fast, browser-side Fancy Text Generator built with **Next.js 16 (App Router)**, **TypeScript (strict mode)**, **Tailwind CSS v4**, and **Cloudflare Workers (`vinext`)**.
 
@@ -19,7 +19,7 @@ Every Unicode transformation runs 100% in the browser — user text is never sen
 │   ├── error.tsx             # Client error boundary
 │   ├── sitemap.ts            # Dynamic XML sitemap (live routes only)
 │   └── robots.ts             # Dynamic robots.txt
-├── components/               # Reusable UI components (Header, Footer, GeneratorInput, StyleList, StyleRow, etc.)
+├── components/               # Reusable UI components (Header, ThemeToggle, Footer, GeneratorInput, StyleList, StyleBox, etc.)
 ├── lib/
 │   ├── analytics/events.ts   # Privacy-safe GA4 event dispatcher (generate_clicked, style_copied, etc. — never sends user text)
 │   ├── config/brand.ts       # Single source of truth for brand name, URL, logo, metadata

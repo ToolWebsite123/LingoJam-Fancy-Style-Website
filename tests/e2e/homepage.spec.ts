@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibility, Security & SEO", () => {
-  test("loads cleanly in empty state with no results, disabled Generate, exact H1, SEO metadata, and zero console errors", async ({
+test.describe("Phase 1 Homepage (v1.4) — Light/Dark Theme, Generate-on-Click, 2-Col Scroll Boxes & SEO", () => {
+  test("loads in Light Mode by default with empty state, disabled Generate, working Light/Dark toggle, SEO metadata, and zero console errors", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -13,10 +13,48 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
       }
     });
     page.on("requestfailed", (req) => {
-      failedRequests.push(`${req.method()} ${req.url()}`);
+      if (req.failure()?.errorText !== "net::ERR_ABORTED") {
+        failedRequests.push(`${req.method()} ${req.url()}`);
+      }
     });
 
     await page.goto("/");
+
+    // Light Mode default on initial load
+    const themeToggle = page.getByTestId("theme-toggle");
+    await expect(themeToggle).toBeVisible();
+    await expect(themeToggle).toHaveAttribute("data-theme", "light");
+    expect(
+      await page.evaluate(() =>
+        document.documentElement.classList.contains("dark"),
+      ),
+    ).toBe(false);
+
+    // Toggle to Dark Mode and verify persistence across reload
+    await themeToggle.click();
+    await expect(themeToggle).toHaveAttribute("data-theme", "dark");
+    expect(
+      await page.evaluate(() =>
+        document.documentElement.classList.contains("dark"),
+      ),
+    ).toBe(true);
+
+    await page.reload();
+    await expect(themeToggle).toHaveAttribute("data-theme", "dark");
+    expect(
+      await page.evaluate(() =>
+        document.documentElement.classList.contains("dark"),
+      ),
+    ).toBe(true);
+
+    // Toggle back cleanly to Light Mode
+    await themeToggle.click();
+    await expect(themeToggle).toHaveAttribute("data-theme", "light");
+    expect(
+      await page.evaluate(() =>
+        document.documentElement.classList.contains("dark"),
+      ),
+    ).toBe(false);
 
     // Exactly one H1 matching PRD Section 3.1
     const h1s = page.locator("h1");
@@ -49,9 +87,9 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
       ]),
     );
 
-    // Empty initial state: NO results rendered before Generate
+    // Empty initial state: NO style boxes rendered before Generate
     await expect(page.getByTestId("results-section")).toHaveCount(0);
-    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(0);
+    await expect(page.locator('[data-testid^="style-box-"]')).toHaveCount(0);
     await expect(page.getByTestId("empty-input-hint")).toHaveText(
       "Type your text and press Generate.",
     );
@@ -64,12 +102,9 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
     await expect(generateBtn).toBeDisabled();
     await expect(page.getByTestId("results-section")).toHaveCount(0);
 
-    // Strictly NO Phase 3+ or Phase 6 UI controls in MVP
+    // Strictly NO Phase 3 features in MVP (no search box, no favorite buttons)
     await expect(page.getByRole("searchbox")).toHaveCount(0);
     await expect(page.getByRole("button", { name: /favorite/i })).toHaveCount(0);
-    await expect(
-      page.getByRole("button", { name: /theme|light mode|dark mode/i }),
-    ).toHaveCount(0);
 
     // Zero horizontal overflow before Generate
     const overflow = await page.evaluate(
@@ -81,9 +116,10 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
     expect(failedRequests).toEqual([]);
   });
 
-  test("generates on Enter (Shift+Enter adds newline), fires privacy-safe generate_clicked, shows 15 popular then Show all styles (N), and copies cleanly", async ({
+  test("generates on Enter (Shift+Enter adds newline), displays 2 boxes per row on desktop/tablet and 1 on mobile, loads more on scroll, and copies cleanly", async ({
     page,
     context,
+    isMobile,
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
@@ -127,7 +163,7 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
       "Hello World! 123 🔥",
     );
 
-    // Verify generate_clicked analytics event fired without ANY user text
+    // Verify generate_clicked fired without ANY user text
     const tracked = await page.evaluate(
       () =>
         (
@@ -148,12 +184,37 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
     expect(JSON.stringify(tracked)).not.toContain("Hello");
     expect(JSON.stringify(tracked)).not.toContain("World");
 
-    // First 15 popular styles shown initially + "Show all styles (45)" button
-    const rows = page.locator('[data-testid^="style-row-"]');
-    await expect(rows).toHaveCount(15);
+    // Initial batch renders 12 stylish boxes (6 symmetrical rows of 2 on desktop)
+    const boxes = page.locator('[data-testid^="style-box-"]');
+    await expect(boxes).toHaveCount(12);
 
-    const showAllBtn = page.getByTestId("show-all-styles-button");
-    await expect(showAllBtn).toHaveText("Show all styles (45)");
+    // Wait for smooth scroll + entrance transition to settle before measuring simultaneous layout geometry
+    await page.waitForTimeout(450);
+
+    // Verify 2 boxes per row on desktop/tablet vs 1 per row on mobile in one atomic frame
+    const layoutMetrics = await page.evaluate(() => {
+      const el1 = document.querySelector('[data-testid="style-box-bold"]');
+      const el2 = document.querySelector('[data-testid="style-box-bold-sans"]');
+      if (!el1 || !el2) return null;
+      const r1 = el1.getBoundingClientRect();
+      const r2 = el2.getBoundingClientRect();
+      return {
+        b1: { x: r1.x, y: r1.y, width: r1.width, height: r1.height },
+        b2: { x: r2.x, y: r2.y, width: r2.width, height: r2.height },
+      };
+    });
+    expect(layoutMetrics).not.toBeNull();
+    if (layoutMetrics) {
+      const { b1, b2 } = layoutMetrics;
+      if (isMobile) {
+        // Stacked in a single column on 390px mobile
+        expect(b2.y).toBeGreaterThan(b1.y + 40);
+      } else {
+        // Side-by-side 2 per line on tablet (768px) and desktop (1440px)
+        expect(Math.abs(b1.y - b2.y)).toBeLessThan(4);
+        expect(b2.x).toBeGreaterThan(b1.x + 100);
+      }
+    }
 
     // Check Bold exact output and copy via Copy icon button
     await expect(page.getByTestId("style-output-bold")).toHaveText(
@@ -169,13 +230,13 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
     ).replace(/\r\n/g, "\n");
     expect(boldClipboard).toBe("𝐇𝐞𝐥𝐥𝐨\n𝐖𝐨𝐫𝐥𝐝! 𝟏𝟐𝟑 🔥");
 
-    // Clicking the whole row also copies cleanly and highlights the row
-    const cursiveRow = page.getByTestId("style-row-script");
-    await cursiveRow.click();
-    await expect(cursiveRow).toHaveAttribute("data-copy-state", "copied");
+    // Clicking the whole stylish box copies cleanly and highlights the box
+    const cursiveBox = page.getByTestId("style-box-script");
+    await cursiveBox.click();
+    await expect(cursiveBox).toHaveAttribute("data-copy-state", "copied");
     await expect(page.getByTestId("copy-style-script")).toContainText("Copied ✓");
 
-    // Clicking (i) compatibility info tooltip displays note without failing
+    // Clicking (i) compatibility info tooltip displays note cleanly
     const boldInfoBtn = page.getByRole("button", {
       name: "Compatibility info for Bold",
       exact: true,
@@ -183,14 +244,16 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
     await boldInfoBtn.click();
     await expect(page.getByRole("tooltip")).toBeVisible();
 
-    // Clicking "Show all styles (45)" reveals all 45 rows
-    await showAllBtn.click();
-    await expect(rows).toHaveCount(45);
-    await expect(showAllBtn).toHaveCount(0);
+    // Scrolling down triggers automatic progressive loading of more stylish boxes
+    const sentinel = page.getByTestId("scroll-load-sentinel");
+    await sentinel.scrollIntoViewIfNeeded();
+    await expect
+      .poll(async () => boxes.count(), { timeout: 5000 })
+      .toBeGreaterThan(12);
 
     // Category filtering works and Copy All copies the active category
     await page.getByTestId("category-tab-bold").click();
-    await expect(rows).toHaveCount(5);
+    await expect(boxes).toHaveCount(5);
 
     await page.getByTestId("copy-all-button").click();
     await expect(page.getByTestId("copy-all-button")).toHaveAttribute(
@@ -207,18 +270,18 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
     await page.getByTestId("edit-input-button").click();
     await expect(input).toBeFocused();
 
-    // Zero horizontal overflow & rows fit inside viewport after Generate
+    // Zero horizontal overflow & stylish boxes fit inside viewport
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
     expect(overflow).toBe(false);
 
-    const rowBox = await page.getByTestId("style-row-bold").boundingBox();
     const viewport = page.viewportSize();
-    expect(rowBox).not.toBeNull();
-    if (rowBox && viewport) {
-      expect(rowBox.x).toBeGreaterThanOrEqual(0);
-      expect(rowBox.x + rowBox.width).toBeLessThanOrEqual(viewport.width + 1);
+    if (layoutMetrics && viewport) {
+      expect(layoutMetrics.b1.x).toBeGreaterThanOrEqual(0);
+      expect(layoutMetrics.b1.x + layoutMetrics.b1.width).toBeLessThanOrEqual(
+        viewport.width + 1,
+      );
     }
   });
 
@@ -232,7 +295,6 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
     const input = page.getByTestId("generator-input");
     const generateBtn = page.getByTestId("generate-button");
 
-    // Initial Generate click
     await input.fill("Alpha");
     await generateBtn.click();
     await expect(page.getByTestId("style-output-bold")).toHaveText("𝐀𝐥𝐩𝐡𝐚");
@@ -245,7 +307,7 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
     );
     await expect(page.getByTestId("style-output-bold")).toHaveText("𝐀𝐥𝐩𝐡𝐚");
 
-    // Pressing Generate updates results and clears the notice
+    // Pressing Generate updates results and clears notice
     await generateBtn.click();
     await expect(page.getByTestId("text-changed-notice")).toHaveCount(0);
     await expect(page.getByTestId("style-output-bold")).toHaveText("𝐁𝐞𝐭𝐚");
@@ -278,7 +340,7 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
     await expect(generateBtn).toBeDisabled();
   });
 
-  test("prevents XSS execution and survives blocked clipboard / blocked localStorage gracefully", async ({
+  test("prevents XSS execution and survives blocked clipboard / blocked localStorage gracefully (including theme toggle)", async ({
     page,
   }) => {
     await page.addInitScript(() => {
@@ -297,6 +359,13 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
     });
 
     await page.goto("/");
+
+    // Theme toggle still switches cleanly even with blocked localStorage
+    await page.getByTestId("theme-toggle").click();
+    await expect(page.getByTestId("theme-toggle")).toHaveAttribute(
+      "data-theme",
+      "dark",
+    );
 
     const payload = `<img src=x onerror="window.__xssRan=1"><script>window.__xssRan=2</script>`;
     await page.getByTestId("generator-input").fill(payload);
@@ -330,6 +399,9 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
       expect(generateBox.width).toBeGreaterThanOrEqual(300);
     }
 
+    const themeBox = await page.getByTestId("theme-toggle").boundingBox();
+    expect(themeBox && themeBox.height >= 44 && themeBox.width >= 44).toBe(true);
+
     const menuBtn = page.getByRole("button", { name: /open navigation menu/i });
     const menuBox = await menuBtn.boundingBox();
     expect(menuBox && menuBox.height >= 44 && menuBox.width >= 44).toBe(true);
@@ -342,7 +414,6 @@ test.describe("Phase 1 Homepage (v1.3) — Generate-on-Click, Layout, Accessibil
     await page.keyboard.press("Escape");
     await expect(mobileNav).toHaveCount(0);
 
-    // Generate and verify copy button tap target >= 44px
     await page.getByTestId("generator-input").fill("Mobile Test");
     await page.getByTestId("generate-button").click();
     const copyBtnBox = await page.getByTestId("copy-style-bold").boundingBox();
