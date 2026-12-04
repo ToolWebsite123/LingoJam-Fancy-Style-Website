@@ -12,6 +12,7 @@ export interface RenderedStyleItem {
 interface StyleListProps {
   items: readonly RenderedStyleItem[];
   labelledById: string;
+  isTabPanel?: boolean;
   onStyleCopied?: (styleItem: TextStyle) => void;
 }
 
@@ -32,6 +33,7 @@ const SCROLL_BATCH_INCREMENT = 12;
 export function StyleList({
   items,
   labelledById,
+  isTabPanel = true,
   onStyleCopied,
 }: StyleListProps) {
   const [visibleCount, setVisibleCount] = useState<number>(
@@ -73,7 +75,7 @@ export function StyleList({
   return (
     <div
       id="style-results-panel"
-      role="tabpanel"
+      role={isTabPanel ? "tabpanel" : undefined}
       aria-labelledby={labelledById}
       className="space-y-6"
     >

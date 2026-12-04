@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CategoryTabs } from "@/components/CategoryTabs";
 import { CopyButton } from "@/components/CopyButton";
 import { GeneratorInput } from "@/components/GeneratorInput";
@@ -13,9 +13,21 @@ import { STYLE_CATEGORIES } from "@/lib/constants/categories";
 import { enforceInputLimit, MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
 import {
   getCategoryCounts,
+  getStyleById,
   getStylesByCategory,
 } from "@/lib/unicode/registry";
 import type { StyleCategoryId, TextStyle } from "@/types/style";
+
+interface FancyTextGeneratorProps {
+  /** Optional curated list of style IDs from TEXT_STYLES for dedicated tool pages */
+  styleIds?: readonly string[];
+  /** Show category tabs (true on homepage; false on focused single-style tool pages) */
+  showCategoryTabs?: boolean;
+  /** Optional custom placeholder for dedicated tool pages */
+  inputPlaceholder?: string;
+  /** Canonical path of the current tool for privacy-safe tool_opened analytics */
+  toolPath?: string;
+}
 
 function prefersReducedMotion(): boolean {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
@@ -25,20 +37,16 @@ function prefersReducedMotion(): boolean {
 }
 
 /**
- * PRD v1.4 Sections 3.2, 3.3, 5.3 & 15 — Generate-on-Click Studio with
+ * PRD v1.4 Sections 3.2, 3.3, 5.3 & 15 — Reusable Generate-on-Click Studio with
  * 2-Per-Line Animated Stylish Boxes & Scroll-Triggered Progressive Reveal.
- *
- * Behavior:
- * 1. On initial load, displays only the clean input area (NO style boxes).
- * 2. Clicking Generate or pressing Enter (Shift+Enter inserts newline) runs
- *    transformations in the browser, fires privacy-safe `generate_clicked`, and
- *    smoothly scrolls to the 2-column stylish box results.
- * 3. Scrolling smoothly animates boxes in and progressively loads more batches.
- * 4. Editing text after generating shows "Text changed — press Generate to update"
- *    while preserving existing results until Generate is pressed again.
- * 5. Clear resets both input text and generated results back to the empty state.
+ * Powers both the homepage (all 45 styles + 11 category tabs) and dedicated tool pages.
  */
-export function FancyTextGenerator() {
+export function FancyTextGenerator({
+  styleIds,
+  showCategoryTabs = true,
+  inputPlaceholder,
+  toolPath = "/",
+}: FancyTextGeneratorProps) {
   const [inputText, setInputText] = useState<string>("");
   const [charCount, setCharCount] = useState<number>(0);
   const [wasTruncated, setWasTruncated] = useState<boolean>(false);
@@ -49,6 +57,11 @@ export function FancyTextGenerator() {
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const inputSectionRef = useRef<HTMLDivElement | null>(null);
   const resultsSectionRef = useRef<HTMLElement | null>(null);
+
+  // Fire privacy-safe tool_opened once when visiting a tool page (PRD Section 15.1)
+  useEffect(() => {
+    trackAnalyticsEvent("tool_opened", { tool_url: toolPath });
+  }, [toolPath]);
 
   const canGenerate = inputText.trim().length > 0;
   const hasGeneratedResults = generatedText !== null;
@@ -63,10 +76,26 @@ export function FancyTextGenerator() {
     [activeCategory],
   );
 
-  const filteredStyles = useMemo(
-    () => getStylesByCategory(activeCategory),
-    [activeCategory],
-  );
+  const curatedStyles = useMemo(() => {
+    if (!styleIds || styleIds.length === 0) {
+      return null;
+    }
+    const resolved: TextStyle[] = [];
+    for (const id of styleIds) {
+      const found = getStyleById(id);
+      if (found) {
+        resolved.push(found);
+      }
+    }
+    return resolved;
+  }, [styleIds]);
+
+  const filteredStyles = useMemo(() => {
+    if (curatedStyles) {
+      return curatedStyles;
+    }
+    return getStylesByCategory(activeCategory);
+  }, [curatedStyles, activeCategory]);
 
   const renderedItems: RenderedStyleItem[] = useMemo(() => {
     if (generatedText === null) {
@@ -84,8 +113,9 @@ export function FancyTextGenerator() {
       .join("\n\n");
   }, [renderedItems]);
 
-  const copyAllScopeLabel =
-    activeCategory === "all"
+  const copyAllScopeLabel = curatedStyles
+    ? `Copy All — copies all ${renderedItems.length} styles on this page`
+    : activeCategory === "all"
       ? `Copy All — copies all ${renderedItems.length} styles`
       : `Copy All — copies ${renderedItems.length} ${activeCategoryMeta?.label ?? activeCategory} styles`;
 
@@ -117,6 +147,7 @@ export function FancyTextGenerator() {
     // PRD v1.4 Section 15 — Fire privacy-safe event (NEVER includes user text)
     trackAnalyticsEvent("generate_clicked", {
       trigger,
+      tool_url: toolPath,
       input_length_bucket: getInputLengthBucket(charCount),
     });
 
@@ -153,7 +184,7 @@ export function FancyTextGenerator() {
   function handleCopyAllResult(ok: boolean) {
     if (ok) {
       trackAnalyticsEvent("copy_all_used", {
-        category: activeCategory,
+        category: curatedStyles ? toolPath : activeCategory,
         style_count: renderedItems.length,
       });
     }
@@ -175,6 +206,7 @@ export function FancyTextGenerator() {
           canGenerate={canGenerate}
           hasGeneratedResults={hasGeneratedResults}
           hasUnappliedChanges={hasUnappliedChanges}
+          placeholder={inputPlaceholder}
           onChange={handleInputChange}
           onGenerate={handleGenerate}
           onClear={handleClear}
@@ -224,18 +256,25 @@ export function FancyTextGenerator() {
             />
           </div>
 
-          {/* Horizontal scrollable category tabs */}
-          <CategoryTabs
-            activeCategory={activeCategory}
-            counts={categoryCounts}
-            onSelectCategory={handleSelectCategory}
-          />
+          {/* Horizontal scrollable category tabs (shown on main generator) */}
+          {showCategoryTabs && !curatedStyles ? (
+            <CategoryTabs
+              activeCategory={activeCategory}
+              counts={categoryCounts}
+              onSelectCategory={handleSelectCategory}
+            />
+          ) : null}
 
           {/* 2-per-line stylish animated boxes revealed & loaded on scroll */}
           <StyleList
-            key={`${activeCategory}-${generationCycle}`}
+            key={`${curatedStyles ? toolPath : activeCategory}-${generationCycle}`}
             items={renderedItems}
-            labelledById={`category-tab-${activeCategory}`}
+            isTabPanel={showCategoryTabs && !curatedStyles}
+            labelledById={
+              showCategoryTabs && !curatedStyles
+                ? `category-tab-${activeCategory}`
+                : "hero-heading"
+            }
             onStyleCopied={handleStyleCopied}
           />
 

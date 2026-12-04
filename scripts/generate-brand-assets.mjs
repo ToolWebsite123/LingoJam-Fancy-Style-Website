@@ -1,16 +1,130 @@
 /**
- * Zero-dependency brand icon, favicon, and default Open Graph PNG generator.
- * Uses Node.js built-in zlib to produce valid PNG and ICO files matching the
- * PRD Section 2.2 dark-mode design palette.
+ * Zero-dependency brand icon, favicon, and dedicated Open Graph PNG generator.
+ * Uses Node.js built-in zlib to render valid PNG and ICO assets matching our
+ * single-accent v1.4 brand identity, including dedicated 1200x630 OG images
+ * for the homepage and all Phase 2 MVP tool pages (PRD Section 11.7).
  *
- * Re-run (`node scripts/generate-brand-assets.mjs`) after updating brand colors
- * or finalizing the brand identity.
+ * Re-run (`node scripts/generate-brand-assets.mjs`) after updating BRAND_NAME
+ * when finalizing the production domain brand.
  */
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 
 const ROOT = process.cwd();
+const BRAND_NAME = (process.env.NEXT_PUBLIC_BRAND_NAME || "NovaText").trim();
+
+const OG_PAGES = [
+  {
+    filename: "default.png",
+    eyebrow: BRAND_NAME.toUpperCase(),
+    title: "FANCY TEXT GENERATOR",
+    subtitle: "CREATE STYLISH UNICODE TEXT INSTANTLY",
+  },
+  {
+    filename: "cursive-font-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  FONT STYLES`,
+    title: "CURSIVE FONT GENERATOR",
+    subtitle: "COPY AND PASTE FLOWING SCRIPT TEXT",
+  },
+  {
+    filename: "bold-font-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  FONT STYLES`,
+    title: "BOLD FONT GENERATOR",
+    subtitle: "SERIF SANS ITALIC AND FRAKTUR BOLD",
+  },
+  {
+    filename: "italic-font-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  FONT STYLES`,
+    title: "ITALIC FONT GENERATOR",
+    subtitle: "SLANTED SERIF AND SANS UNICODE TEXT",
+  },
+  {
+    filename: "gothic-font-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  FONT STYLES`,
+    title: "GOTHIC FONT GENERATOR",
+    subtitle: "FRAKTUR BLACKLETTER AND DOUBLE STRUCK",
+  },
+  {
+    filename: "bubble-text-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  FONT STYLES`,
+    title: "BUBBLE TEXT GENERATOR",
+    subtitle: "CIRCLED FILLED AND SQUARED LETTERS",
+  },
+  {
+    filename: "small-text-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  FONT STYLES`,
+    title: "SMALL TEXT GENERATOR",
+    subtitle: "SMALL CAPS SUPERSCRIPT AND TINY TEXT",
+  },
+  {
+    filename: "upside-down-text.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  TEXT STYLES`,
+    title: "UPSIDE DOWN TEXT",
+    subtitle: "FLIP INVERT AND REVERSE TEXT SAFELY",
+  },
+  {
+    filename: "fancy-symbols.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  SYMBOLS`,
+    title: "FANCY SYMBOLS",
+    subtitle: "AESTHETIC BORDERS FOR ALL LANGUAGES",
+  },
+  {
+    filename: "instagram-fonts.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  SOCIAL MEDIA`,
+    title: "INSTAGRAM FONTS",
+    subtitle: "STYLISH TEXT FOR BIOS AND CAPTIONS",
+  },
+  {
+    filename: "discord-fonts.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  SOCIAL MEDIA`,
+    title: "DISCORD FONTS",
+    subtitle: "STYLISH NICKNAMES BIOS AND CHANNELS",
+  },
+];
+
+// Clean 5x7 uppercase bitmap font for sharp, readable OG preview cards
+const FONT_5X7 = {
+  A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+  B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+  C: ["01110", "10001", "10000", "10000", "10000", "10001", "01110"],
+  D: ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
+  E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+  F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+  G: ["01110", "10001", "10000", "10111", "10001", "10001", "01110"],
+  H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+  I: ["01110", "00100", "00100", "00100", "00100", "00100", "01110"],
+  J: ["00111", "00010", "00010", "00010", "10010", "10010", "01100"],
+  K: ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+  L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+  M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+  N: ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+  O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+  P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+  Q: ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
+  R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+  S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+  T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+  U: ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+  V: ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+  W: ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
+  X: ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
+  Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+  Z: ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
+  "0": ["01110", "10011", "10101", "10101", "11001", "10001", "01110"],
+  "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+  "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
+  "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+  "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+  "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+  "6": ["01110", "10000", "11110", "10001", "10001", "10001", "01110"],
+  "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+  "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+  "9": ["01110", "10001", "10001", "01111", "00001", "00001", "01110"],
+  "/": ["00001", "00010", "00010", "00100", "01000", "01000", "10000"],
+  "-": ["00000", "00000", "00000", "11111", "00000", "00000", "00000"],
+  " ": ["00000", "00000", "00000", "00000", "00000", "00000", "00000"],
+};
 
 function crc32(buffer) {
   let crc = 0xffffffff;
@@ -38,8 +152,8 @@ function encodePng(width, height, rgba) {
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0);
   ihdr.writeUInt32BE(height, 4);
-  ihdr[8] = 8; // bit depth
-  ihdr[9] = 6; // RGBA
+  ihdr[8] = 8;
+  ihdr[9] = 6;
   ihdr[10] = 0;
   ihdr[11] = 0;
   ihdr[12] = 0;
@@ -48,7 +162,7 @@ function encodePng(width, height, rgba) {
   const raw = Buffer.alloc(stride * height);
   for (let y = 0; y < height; y += 1) {
     const rowStart = y * stride;
-    raw[rowStart] = 0; // filter None
+    raw[rowStart] = 0;
     rgba.copy(raw, rowStart + 1, y * width * 4, (y + 1) * width * 4);
   }
 
@@ -59,10 +173,6 @@ function encodePng(width, height, rgba) {
     makeChunk("IDAT", idat),
     makeChunk("IEND", Buffer.alloc(0)),
   ]);
-}
-
-function lerp(a, b, t) {
-  return Math.round(a + (b - a) * t);
 }
 
 function setPixel(rgba, width, height, x, y, r, g, b, a = 255) {
@@ -82,210 +192,145 @@ function setPixel(rgba, width, height, x, y, r, g, b, a = 255) {
   }
 }
 
-function drawRoundedRectBg(rgba, width, height, radius) {
-  for (let y = 0; y < height; y += 1) {
-    for (let x = 0; x < width; x += 1) {
-      const t = (x + y) / (width + height);
-      const r = lerp(21, 11, t);
-      const g = lerp(31, 16, t);
-      const b = lerp(56, 32, t);
+function fillRect(rgba, width, height, x0, y0, w, h, r, g, b, a = 255) {
+  for (let y = y0; y < y0 + h; y += 1) {
+    for (let x = x0; x < x0 + w; x += 1) {
+      setPixel(rgba, width, height, x, y, r, g, b, a);
+    }
+  }
+}
 
-      let inside = true;
-      if (radius > 0) {
-        const dx =
-          x < radius ? radius - x : x >= width - radius ? x - (width - radius - 1) : 0;
-        const dy =
-          y < radius ? radius - y : y >= height - radius ? y - (height - radius - 1) : 0;
-        if (dx > 0 && dy > 0 && dx * dx + dy * dy > radius * radius) {
-          inside = false;
-        }
-      }
-
-      const idx = (y * width + x) * 4;
-      if (inside) {
-        rgba[idx] = r;
-        rgba[idx + 1] = g;
-        rgba[idx + 2] = b;
-        rgba[idx + 3] = 255;
-      } else {
-        rgba[idx + 3] = 0;
+function drawRoundedRect(rgba, width, height, x0, y0, w, h, radius, r, g, b) {
+  for (let y = y0; y < y0 + h; y += 1) {
+    for (let x = x0; x < x0 + w; x += 1) {
+      const lx = x - x0;
+      const ly = y - y0;
+      const dx =
+        lx < radius ? radius - lx : lx >= w - radius ? lx - (w - radius - 1) : 0;
+      const dy =
+        ly < radius ? radius - ly : ly >= h - radius ? ly - (h - radius - 1) : 0;
+      if (dx * dx + dy * dy <= radius * radius) {
+        setPixel(rgba, width, height, x, y, r, g, b, 255);
       }
     }
+  }
+}
+
+function drawText(rgba, width, height, text, startX, startY, scale, r, g, b) {
+  const upper = text.toUpperCase();
+  let cursorX = startX;
+  for (const ch of upper) {
+    const glyph = FONT_5X7[ch] ?? FONT_5X7[" "];
+    for (let row = 0; row < glyph.length; row += 1) {
+      const bits = glyph[row];
+      for (let col = 0; col < bits.length; col += 1) {
+        if (bits[col] === "1") {
+          fillRect(
+            rgba,
+            width,
+            height,
+            cursorX + col * scale,
+            startY + row * scale,
+            scale,
+            scale,
+            r,
+            g,
+            b,
+            255,
+          );
+        }
+      }
+    }
+    cursorX += 6 * scale;
   }
 }
 
 function renderBrandIcon(size) {
   const rgba = Buffer.alloc(size * size * 4);
   const radius = Math.round(size * 0.22);
-  drawRoundedRectBg(rgba, size, size, radius);
+  drawRoundedRect(rgba, size, size, 0, 0, size, size, radius, 124, 58, 237);
 
-  // Subtle purple-to-cyan N prism mark in center
+  // Crisp white geometric N monogram
   const pad = Math.round(size * 0.24);
-  const stroke = Math.max(2, Math.round(size * 0.1));
+  const stroke = Math.max(2, Math.round(size * 0.11));
   const leftX = pad;
   const rightX = size - pad - stroke;
   const topY = pad;
   const bottomY = size - pad;
 
-  const paintGradient = (x, y) => {
-    const t = Math.min(1, Math.max(0, (x - leftX) / Math.max(1, size - 2 * pad)));
-    const r = t < 0.55 ? lerp(139, 56, t / 0.55) : lerp(56, 236, (t - 0.55) / 0.45);
-    const g = t < 0.55 ? lerp(92, 189, t / 0.55) : lerp(189, 72, (t - 0.55) / 0.45);
-    const b = t < 0.55 ? lerp(246, 248, t / 0.55) : lerp(248, 153, (t - 0.55) / 0.45);
-    setPixel(rgba, size, size, x, y, r, g, b, 255);
-  };
-
-  // Left and right vertical stems
   for (let y = topY; y <= bottomY; y += 1) {
     for (let dx = 0; dx < stroke; dx += 1) {
-      paintGradient(leftX + dx, y);
-      paintGradient(rightX + dx, y);
+      setPixel(rgba, size, size, leftX + dx, y, 255, 255, 255, 255);
+      setPixel(rgba, size, size, rightX + dx, y, 255, 255, 255, 255);
     }
   }
 
-  // Diagonal connecting bar
   const heightSpan = Math.max(1, bottomY - topY);
   const widthSpan = Math.max(1, rightX - leftX);
   for (let y = topY; y <= bottomY; y += 1) {
     const progress = (y - topY) / heightSpan;
     const cx = Math.round(leftX + progress * widthSpan);
     for (let dx = 0; dx < stroke; dx += 1) {
-      paintGradient(cx + dx, y);
-    }
-  }
-
-  // Top-right spark diamond
-  const sx = Math.round(size * 0.76);
-  const sy = Math.round(size * 0.24);
-  const sr = Math.max(2, Math.round(size * 0.08));
-  for (let dy = -sr; dy <= sr; dy += 1) {
-    for (let dx = -sr; dx <= sr; dx += 1) {
-      if (Math.abs(dx) + Math.abs(dy) <= sr) {
-        setPixel(rgba, size, size, sx + dx, sy + dy, 56, 189, 248, 255);
-      }
+      setPixel(rgba, size, size, cx + dx, y, 255, 255, 255, 255);
     }
   }
 
   return encodePng(size, size, rgba);
 }
 
-function renderDefaultOgPng() {
+function renderOgCardPng({ eyebrow, title, subtitle }) {
   const width = 1200;
   const height = 630;
   const rgba = Buffer.alloc(width * height * 4);
 
-  // Dark studio background with subtle radial ambient glow
-  for (let y = 0; y < height; y += 1) {
-    for (let x = 0; x < width; x += 1) {
-      let r = 11;
-      let g = 16;
-      let b = 32;
+  // Clean Light-mode studio canvas (#F8FAFC)
+  fillRect(rgba, width, height, 0, 0, width, height, 248, 250, 252, 255);
 
-      const d1 = Math.hypot(x - 240, y - 140) / 520;
-      if (d1 < 1) {
-        const w = (1 - d1) * (1 - d1) * 0.35;
-        r += Math.round(139 * w);
-        g += Math.round(92 * w);
-        b += Math.round(246 * w);
-      }
+  // Subtle top accent bar (#7C3AED)
+  fillRect(rgba, width, height, 0, 0, width, 10, 124, 58, 237, 255);
 
-      const d2 = Math.hypot(x - 980, y - 480) / 520;
-      if (d2 < 1) {
-        const w = (1 - d2) * (1 - d2) * 0.25;
-        r += Math.round(56 * w);
-        g += Math.round(189 * w);
-        b += Math.round(248 * w);
-      }
+  // Crisp elevated white card (#FFFFFF) with subtle #E2E8F0 border
+  drawRoundedRect(rgba, width, height, 72, 76, 1056, 478, 28, 226, 232, 240);
+  drawRoundedRect(rgba, width, height, 74, 78, 1052, 474, 26, 255, 255, 255);
 
-      setPixel(
-        rgba,
-        width,
-        height,
-        x,
-        y,
-        Math.min(255, r),
-        Math.min(255, g),
-        Math.min(255, b),
-      );
-    }
-  }
+  // Brand monogram tile inside card
+  drawRoundedRect(rgba, width, height, 132, 140, 72, 72, 16, 124, 58, 237);
+  drawText(rgba, width, height, BRAND_NAME.slice(0, 1), 153, 155, 6, 255, 255, 255);
 
-  // Central studio card frame
-  const cardX = 100;
-  const cardY = 85;
-  const cardW = 1000;
-  const cardH = 460;
-  for (let y = cardY; y < cardY + cardH; y += 1) {
-    for (let x = cardX; x < cardX + cardW; x += 1) {
-      const isBorder =
-        x < cardX + 2 ||
-        x >= cardX + cardW - 2 ||
-        y < cardY + 2 ||
-        y >= cardY + cardH - 2;
-      if (isBorder) {
-        setPixel(rgba, width, height, x, y, 54, 71, 107, 255);
-      } else {
-        setPixel(rgba, width, height, x, y, 21, 31, 56, 225);
-      }
-    }
-  }
+  // Eyebrow next to monogram (#6D28D9)
+  drawText(rgba, width, height, eyebrow, 226, 164, 3, 109, 40, 217);
 
-  // Stylized brand prism emblem inside card
-  const emblemSize = 180;
-  const ox = 175;
-  const oy = 225;
-  const stroke = 20;
-  for (let y = 0; y < emblemSize; y += 1) {
-    for (let dx = 0; dx < stroke; dx += 1) {
-      const progress = y / emblemSize;
-      const diagX = Math.round(progress * (emblemSize - stroke));
-      const r = lerp(139, 56, progress);
-      const g = lerp(92, 189, progress);
-      const b = lerp(246, 248, progress);
-      setPixel(rgba, width, height, ox + dx, oy + y, 139, 92, 246, 255);
-      setPixel(rgba, width, height, ox + emblemSize - stroke + dx, oy + y, 56, 189, 248, 255);
-      setPixel(rgba, width, height, ox + diagX + dx, oy + y, r, g, b, 255);
-    }
-  }
+  // Primary Title (#0F172A) — scale cleanly to fit width
+  const titleScale = title.length > 20 ? 7 : 8;
+  drawText(rgba, width, height, title, 132, 265, titleScale, 15, 23, 42);
 
-  // Accent preview bars representing styled typography rows on right side of card
-  const barColors = [
-    [139, 92, 246],
-    [56, 189, 248],
-    [236, 72, 153],
-    [148, 163, 184],
-  ];
-  barColors.forEach(([br, bg, bb], i) => {
-    const bx = 430;
-    const by = 200 + i * 62;
-    const bw = 560 - i * 48;
-    const bh = 36;
-    for (let y = by; y < by + bh; y += 1) {
-      for (let x = bx; x < bx + bw; x += 1) {
-        setPixel(rgba, width, height, x, y, br, bg, bb, i === 3 ? 110 : 210);
-      }
-    }
-  });
+  // Subtitle (#475569)
+  drawText(rgba, width, height, subtitle, 132, 360, 4, 71, 85, 105);
+
+  // Two clean decorative accent bars representing 2-per-line stylish boxes
+  drawRoundedRect(rgba, width, height, 132, 434, 444, 62, 14, 241, 245, 249);
+  drawRoundedRect(rgba, width, height, 604, 434, 444, 62, 14, 241, 245, 249);
+  fillRect(rgba, width, height, 158, 459, 260, 12, 124, 58, 237, 220);
+  fillRect(rgba, width, height, 630, 459, 220, 12, 15, 23, 42, 180);
 
   return encodePng(width, height, rgba);
 }
 
 function buildIcoFromPng(png32) {
-  // Modern ICO container embedding a 32x32 PNG image
   const header = Buffer.alloc(6);
-  header.writeUInt16LE(0, 0); // reserved
-  header.writeUInt16LE(1, 2); // ICO type
-  header.writeUInt16LE(1, 4); // 1 image
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(1, 4);
 
   const entry = Buffer.alloc(16);
-  entry[0] = 32; // width
-  entry[1] = 32; // height
-  entry[2] = 0; // color palette
-  entry[3] = 0; // reserved
-  entry.writeUInt16LE(1, 4); // planes
-  entry.writeUInt16LE(32, 6); // bpp
+  entry[0] = 32;
+  entry[1] = 32;
+  entry[2] = 0;
+  entry[3] = 0;
+  entry.writeUInt16LE(1, 4);
+  entry.writeUInt16LE(32, 6);
   entry.writeUInt32LE(png32.length, 8);
-  entry.writeUInt32LE(22, 12); // offset = 6 + 16
+  entry.writeUInt32LE(22, 12);
 
   return Buffer.concat([header, entry, png32]);
 }
@@ -309,10 +354,14 @@ fs.writeFileSync(
   path.join(ROOT, "public", "favicon.ico"),
   buildIcoFromPng(renderBrandIcon(32)),
 );
-fs.writeFileSync(
-  path.join(ROOT, "public", "og", "default.png"),
-  renderDefaultOgPng(),
+
+for (const og of OG_PAGES) {
+  fs.writeFileSync(
+    path.join(ROOT, "public", "og", og.filename),
+    renderOgCardPng(og),
+  );
+}
+
+console.log(
+  `Generated icons, favicon.ico, and ${OG_PAGES.length} dedicated OG PNG images successfully.`,
 );
-
-console.log("Generated brand icons, favicon.ico, and default OG PNG successfully.");
-

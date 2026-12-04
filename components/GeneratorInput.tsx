@@ -14,6 +14,7 @@ interface GeneratorInputProps {
   canGenerate: boolean;
   hasGeneratedResults: boolean;
   hasUnappliedChanges: boolean;
+  placeholder?: string;
   onChange: (nextValue: string) => void;
   onGenerate: (trigger: "button" | "enter") => void;
   onClear: () => void;
@@ -35,6 +36,7 @@ export function GeneratorInput({
   canGenerate,
   hasGeneratedResults,
   hasUnappliedChanges,
+  placeholder = "Enter or paste your text...",
   onChange,
   onGenerate,
   onClear,
@@ -97,7 +99,7 @@ export function GeneratorInput({
         }}
         onKeyDown={handleKeyDown}
         rows={4}
-        placeholder="Enter or paste your text..."
+        placeholder={placeholder}
         spellCheck={false}
         aria-describedby="generator-input-hint"
         className="w-full resize-y rounded-xl border border-border-subtle bg-bg-main px-4 py-3.5 text-base leading-relaxed text-text-main placeholder:text-text-secondary/65 transition-colors focus:border-brand-primary focus:outline-none sm:text-lg"
