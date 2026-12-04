@@ -9,8 +9,8 @@
 **Deployment:** Cloudflare Workers  
 **Primary Audience:** USA, UK, India, Pakistan and Global  
 **Business Model:** Free tools + Google AdSense + future monetization  
-**Document Version:** 1.8  
-**Previous Version:** 1.7  
+**Document Version:** 1.9  
+**Previous Version:** 1.8  
 **Project Status:** New project — development from zero
 
 ---
@@ -205,21 +205,22 @@ Tool-first workspace on warm off-white (`#FAFAF7`) using NovaText's typography (
    - Clear `(×)` icon inside the input and live character counter (`0 / 1,000`).
    - `"Copy All"` button on the right (copies the active filtered styles cleanly).
 
-2. **"Top Nicknames for {Text}" Box** (directly below the sticky bar on the homepage):
-   - Displays **5 decorated combinations** of the user's live text (default `"Your Name"`), each clickable with a Copy button.
-   - Includes a `"Generate another"` button that shuffles 5 fresh decorated combinations locally in the browser.
+2. **Empty Input State (Initial Load & After Clear):**
+   - When the input is empty (or whitespace only), hide generated results, Top Nicknames, and category navigation, and display a clean centered empty-state prompt card inviting the user to type or paste text.
+   - `"Copy All"` is disabled until text is entered.
 
-3. **Main Full-Width Style Area:**
-   - **No category sidebar and no mobile category chips** — gives the full `1280px` workspace directly to live Unicode style cards.
-   - **Toolbar:** Active view title (`All Styles` or `Favorite Styles` with a `"Show all styles"` back pill) + live style count, inline `Filter styles…` search box (matching style names, descriptions, and category metadata), `"Aa"` preview font-size slider (`14–28px`, default `18px`, persisted in `localStorage`), and **Grid / List view toggle** (persisted in `localStorage`).
-   - **Grid View (default):** Full-width `4`-column grid on xl desktop (`3` columns on lg desktop, `2` columns on tablet, `1` column on mobile), showing 12 cards initially (3 full xl rows) plus a `"Show all N styles"` button. Each card shows the generated text centered at the chosen font size, a compact Copy button, a `♡` Favorite toggle in the corner (saved in `localStorage`), and a quiet `(i)` compatibility info tooltip. Clicking anywhere on the card copies immediately and shows a bottom-center `"Copied ✓"` toast.
+3. **Active Results Workspace (Shown Immediately When User Types):**
+   - **Top Nicknames Showcase Box** (homepage): Displays 5 decorated combinations of the live text with one-click copy and a `"Generate another"` shuffle button.
+   - **Pill-Shaped Category Navigation** (above the toolbar and style grid on the homepage): Displays `All Styles`, `Popular`, `Bold`, `Italic`, `Cursive`, `Gothic`, `Bubble`, `Small Text`, `Decorative`, `Symbols`, `Glitch`, and `Zalgo` (plus `Favorites` when saved), each with a live count badge from `TEXT_STYLES`. Wraps cleanly on desktop and scrolls horizontally on mobile without page overflow. Switching categories preserves user input.
+   - **Generator Toolbar:** Active category title + live matching count, inline `Filter styles…` search box, `"Aa"` preview font-size slider (`14–28px`, default `18px`, persisted in `localStorage`), and **Grid / List view toggle** (persisted in `localStorage`).
+   - **Grid View (default):** Full-width `4`-column desktop card grid (`2` columns on tablet, `1–2` columns on mobile), showing 12 cards initially (3 full desktop rows) plus a `"Show all N styles"` lazy-load button. Each card has consistent height, small uppercase style name + `(i)` compatibility tooltip top-left, Favorite `♡` top-right, large centered transformed text preview as the main focus, full-width Copy button at bottom, subtle border/shadow, and smooth hover lift animation.
    - **List View:** Single clean hairline-divided container, one row per style with generated text on the left and Favorite `♡` + Copy on the right.
    - Compact one-line muted accessibility notice under results with `"Copy plain text"` action link.
 
 4. **Floating Back-to-Top Button:** Fixed bottom-right, appearing only after scrolling down.
 
 5. **Mobile & Tablet (`< 1024px`):**
-   - Sticky input bar at top, compact Top Nicknames box, toolbar, and responsive results grid (`1` column on mobile, `2` on tablet).
+   - Sticky input bar at top; when typing, horizontally scrollable category pills, Top Nicknames, compact toolbar, and responsive results grid (`1–2` columns on mobile, `2` on tablet).
    - **Zero horizontal page overflow at every viewport width from `320px` to `1920px`.**
    - Tap targets at least `44px`.
 
@@ -232,17 +233,17 @@ Do not show history or search controls in the MVP. They appear only when built i
 ## 3.3 Generator Interaction (Instant Live Preview)
 
 Initial load:
-1. Immediately display live generated styles and 5 Top Nicknames using the default preview text `"Your Name"` — users see working results on the first screen without clicking a separate Generate button.
-2. Restore saved `localStorage` preferences safely (favorites list, preview font size `14–28px`, and Grid/List view mode) without crashing in private browsing or causing hydration mismatches.
+1. When the input is empty, hide generated results and category pills and display a clean empty-state prompt card; `"Copy All"` is disabled.
+2. Restore saved `localStorage` preferences safely (favorites list, recent history, preview font size `14–28px`, and Grid/List view mode) without crashing in private browsing or causing hydration mismatches.
 
 As the user interacts:
-1. Typing or pasting updates ALL visible styles, Top Nicknames, and the character counter (`0 / 1,000`) live in the browser with zero server calls.
-2. Clicking **Clear (`×`)** resets the input to empty and returns live previews cleanly to `"Your Name"`.
+1. Typing or pasting immediately reveals the category pills, Top Nicknames, generator toolbar, and responsive 4-column card grid — updating ALL visible styles and the character counter (`0 / 1,000`) live in the browser with zero server calls.
+2. Clicking **Clear (`×`)** resets the input to empty, hides category pills and results, and returns cleanly to the empty-state prompt.
 3. Clicking **Generate another** in the Top Nicknames box rotates/shuffles 5 new decorated combinations immediately.
-4. Typing in **`Filter styles…`** (or opening the Header Search modal) filters styles immediately across style names and underlying category tags, updating the toolbar count and `Copy All` scope.
-5. Clicking the Header **`♡` Favorites** button filters to saved Favorite styles (with a one-click `"Show all styles"` return button in the toolbar).
+4. Clicking any pill category (`All Styles`, `Popular`, `Bold`, `Italic`, `Cursive`, `Gothic`, `Bubble`, `Small Text`, `Decorative`, `Symbols`, `Glitch`, `Zalgo`, or `Favorites`) filters results immediately while preserving the user's input text.
+5. Typing in **`Filter styles…`** (or opening the Header Search modal) filters styles immediately across style names and category metadata, updating the toolbar count and `Copy All` scope.
 6. Dragging the **`Aa` font size slider (`14–28px`)** or switching **Grid / List view** updates previews immediately and persists safely in `localStorage`.
-7. Clicking the **`♡` favorite icon** toggles that style in `localStorage` Favorites (updating the Header Favorites count badge live) without triggering copy.
+7. Clicking the **`♡` favorite icon** toggles that style in `localStorage` Favorites (updating the Header Favorites count badge and Favorites pill live) without triggering copy.
 8. Clicking any style card/row or its **Copy** button copies the text to clipboard, flashes subtle accent confirmation, shows the bottom-center `"Copied ✓"` toast, and announces to screen readers.
 
 No page reload.
@@ -2488,3 +2489,16 @@ This section documents the full-width homepage cleanup requested by the product 
 - Retained inline **`Filter styles…`** search (still matching underlying category metadata in `TEXT_STYLES`), the **Header Search modal**, **Header Favorites (`♡`) shortcut** (with a `"Show all styles"` return pill in the toolbar), **Recent History**, **`Aa` font-size slider**, and **Grid/List view toggle**.
 
 **END OF PRD VERSION 1.8**
+
+---
+
+# 32. CHANGELOG v1.9
+
+This section documents the Generator UI Polish (v1.2 spec) applied from PRD Version 1.8 to Version 1.9.
+
+## 32.1 Empty-State Input Flow, Pill Category Navigation & Card Grid Polish
+- Empty input now cleanly hides generated results and category pills behind a focused empty-state prompt card; typing instantly reveals category navigation, Top Nicknames, generator toolbar, and live results (and Clear returns to the empty state).
+- Added a pill-shaped horizontal category tab bar directly above the generator toolbar (`All Styles`, `Popular`, `Bold`, `Italic`, `Cursive`, `Gothic`, `Bubble`, `Small Text`, `Decorative`, `Symbols`, `Glitch`, `Zalgo`, plus `Favorites` when saved) with live registry counts, wrapping cleanly on desktop and scrolling horizontally on mobile while preserving user input on category switch.
+- Refined the responsive card grid to 4 columns on desktop (`>= 1024px`), 2 columns on tablet, and 1–2 columns on mobile with consistent card heights, soft shadows, subtle hover lift animations, and larger centered Unicode previews.
+
+**END OF PRD VERSION 1.9**

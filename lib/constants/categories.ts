@@ -106,3 +106,30 @@ export const STYLE_CATEGORIES: readonly StyleCategoryMeta[] = [
     description: "Ornate gaming and aesthetic symbol wrappers that preserve non-Latin text.",
   },
 ] as const;
+
+/**
+ * Curated pill-tab category IDs displayed above the generator style grid.
+ */
+export const GENERATOR_CATEGORY_TAB_IDS = [
+  "all",
+  "popular",
+  "bold",
+  "italic",
+  "cursive",
+  "gothic",
+  "bubble",
+  "small-text",
+  "decorative",
+  "symbols",
+  "glitch",
+  "zalgo",
+] as const;
+
+export const GENERATOR_CATEGORY_TABS: readonly StyleCategoryMeta[] =
+  GENERATOR_CATEGORY_TAB_IDS.map((id) => {
+    const match = STYLE_CATEGORIES.find((cat) => cat.id === id);
+    if (!match) {
+      throw new Error(`Missing category metadata for "${id}"`);
+    }
+    return match;
+  });

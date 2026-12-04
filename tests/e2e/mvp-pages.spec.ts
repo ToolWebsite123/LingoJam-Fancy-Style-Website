@@ -119,14 +119,13 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
       expect.arrayContaining(["BreadcrumbList", "WebApplication", "FAQPage"]),
     );
 
-    // Curated styles render immediately with "Your Name" placeholder
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(6);
-    await expect(page.getByTestId("style-output-script")).toHaveText(
-      "𝒴ℴ𝓊𝓇 𝒩𝒶𝓂ℯ",
-    );
+    // Empty input hides results until user types, then reveals curated cards live
+    await expect(page.getByTestId("empty-input-state")).toBeVisible();
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(0);
 
     // Typing updates live immediately (with Letterlike holes e -> ℯ and g -> ℊ preserved)
     await page.getByTestId("generator-input").fill("Dream Big");
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(6);
     await expect(page.getByTestId("style-output-script")).toHaveText(
       "𝒟𝓇ℯ𝒶𝓂 ℬ𝒾ℊ",
     );
@@ -158,12 +157,13 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
 
     await page.goto("/instagram-fonts");
     await expect(page.locator("h1")).toContainText("Instagram Fonts");
+    await expect(page.getByTestId("empty-input-state")).toBeVisible();
+
+    await page.getByTestId("generator-input").fill("Creator Bio");
     await expect(page.getByTestId("active-category-count")).toHaveText("14");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(12);
     await page.getByTestId("show-all-styles-button").click();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(14);
-
-    await page.getByTestId("generator-input").fill("Creator Bio");
     await expect(page.getByTestId("style-output-bold-sans")).toHaveText(
       "𝗖𝗿𝗲𝗮𝘁𝗼𝗿 𝗕𝗶𝗼",
     );

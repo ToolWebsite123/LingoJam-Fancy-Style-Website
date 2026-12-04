@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("LingoJam.online Homepage (v1.8) — Full-Width Live Studio, Search, Favorites, Recent History & Zero-Overflow", () => {
-  test("loads with LingoJam branding, purple-indigo hero band, live 'Your Name' results immediately above the fold, single-line desktop nav, SEO metadata, and zero console errors", async ({
+test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories, 4-Col Card Grid, Search, Favorites & Zero-Overflow", () => {
+  test("loads with LingoJam branding, purple-indigo hero band, clean empty state (hiding results & categories until typing), single-line desktop nav, SEO metadata, and zero console errors", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -53,18 +53,13 @@ test.describe("LingoJam.online Homepage (v1.8) — Full-Width Live Studio, Searc
       }
     }
 
-    // Immediate live preview on page load using placeholder "Your Name"
+    // Empty input hides generated results & category pills and shows clean empty state
     await expect(page.getByTestId("sticky-input-bar")).toBeVisible();
-    await expect(page.getByTestId("top-nicknames-box")).toBeVisible();
-    await expect(page.getByTestId("top-nicknames-box")).toContainText(
-      "Top Nicknames for Your Name",
-    );
-    await expect(page.getByTestId("style-grid")).toBeVisible();
-    await expect(page.getByTestId("category-sidebar")).toHaveCount(0);
-    await expect(page.getByTestId("mobile-category-chips")).toHaveCount(0);
-    await expect(page.getByTestId("active-category-count")).toHaveText("45");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(12);
-    await expect(page.getByTestId("style-output-bold")).toHaveText("𝐘𝐨𝐮𝐫 𝐍𝐚𝐦𝐞");
+    await expect(page.getByTestId("empty-input-state")).toBeVisible();
+    await expect(page.getByTestId("category-tabs")).toHaveCount(0);
+    await expect(page.getByTestId("results-section")).toHaveCount(0);
+    await expect(page.getByTestId("top-nicknames-box")).toHaveCount(0);
+    await expect(page.getByTestId("copy-all-button")).toBeDisabled();
     await expect(page.getByTestId("character-count")).toHaveText("0 / 1,000");
 
     // Header Search & Favorites icons present
@@ -100,16 +95,25 @@ test.describe("LingoJam.online Homepage (v1.8) — Full-Width Live Studio, Searc
     expect(failedRequests).toEqual([]);
   });
 
-  test("updates live as user types, shuffles Top Nicknames, filters via inline & header search, records Recent History, copies with toast, and clears cleanly", async ({
+  test("generates styles instantly on type, shows pill categories & preserves input across tabs, filters via search, copies with toast, and clears back to empty state", async ({
     page,
     context,
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/");
 
-    // Live typing updates all style cards and Top Nicknames immediately
+    // Starts empty with results & categories hidden
+    await expect(page.getByTestId("empty-input-state")).toBeVisible();
+    await expect(page.getByTestId("category-tabs")).toHaveCount(0);
+
+    // Live typing immediately reveals category pills, Top Nicknames, toolbar & 12-card grid
     const input = page.getByTestId("generator-input");
     await input.fill("Lingo 2026 🔥");
+    await expect(page.getByTestId("empty-input-state")).toHaveCount(0);
+    await expect(page.getByTestId("category-tabs")).toBeVisible();
+    await expect(page.getByTestId("style-grid")).toBeVisible();
+    await expect(page.getByTestId("active-category-count")).toHaveText("45");
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(12);
     await expect(page.getByTestId("character-count")).toHaveText("12 / 1,000");
     await expect(page.getByTestId("style-output-bold")).toHaveText(
       "𝐋𝐢𝐧𝐠𝐨 𝟐𝟎𝟐𝟔 🔥",
@@ -158,9 +162,24 @@ test.describe("LingoJam.online Homepage (v1.8) — Full-Width Live Studio, Searc
       .click();
     await expect(page.getByRole("tooltip")).toBeVisible();
 
-    // Category sidebar and mobile chips are removed in v1.8
-    await expect(page.getByTestId("category-sidebar")).toHaveCount(0);
-    await expect(page.getByTestId("mobile-category-chips")).toHaveCount(0);
+    // Pill category tabs above toolbar filter styles cleanly & preserve user input
+    await page.getByTestId("category-tab-bold").click();
+    await expect(input).toHaveValue("Lingo 2026 🔥");
+    await expect(page.getByTestId("active-category-heading")).toHaveText(
+      "Bold Styles",
+    );
+    await expect(page.getByTestId("active-category-count")).toHaveText("5");
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(5);
+
+    await page.getByTestId("category-tab-zalgo").click();
+    await expect(input).toHaveValue("Lingo 2026 🔥");
+    await expect(page.getByTestId("active-category-heading")).toHaveText(
+      "Zalgo Styles",
+    );
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(1);
+
+    await page.getByTestId("category-tab-all").click();
+    await expect(page.getByTestId("active-category-count")).toHaveText("45");
 
     // Inline Style Search filters across all styles cleanly (including category keywords)
     await page.getByTestId("style-search-input").fill("vaporwave");
@@ -184,8 +203,8 @@ test.describe("LingoJam.online Homepage (v1.8) — Full-Width Live Studio, Searc
     await page.getByTestId("header-search-close").click();
     await expect(page.getByTestId("header-search-modal")).toHaveCount(0);
 
-    // Filter to bold styles and verify Copy All copies active filtered styles
-    await page.getByTestId("style-search-input").fill("bold");
+    // Switch to Bold category tab and verify Copy All copies active filtered styles
+    await page.getByTestId("category-tab-bold").click();
     await page.getByTestId("copy-all-button").click();
     await expect(page.getByTestId("copy-all-button")).toHaveAttribute(
       "data-copy-state",
@@ -196,7 +215,6 @@ test.describe("LingoJam.online Homepage (v1.8) — Full-Width Live Studio, Searc
     ).replace(/\r\n/g, "\n");
     expect(copiedAll).toContain("Bold:\n𝐋𝐢𝐧𝐠𝐨 𝟐𝟎𝟐𝟔 🔥");
     expect(copiedAll).toContain("Bold Sans:\n𝗟𝗶𝗻𝗴𝗼 𝟮𝟬𝟮𝟲 🔥");
-    await page.getByTestId("clear-style-search").click();
 
     // 1,000-character limit enforcement
     await input.fill("A".repeat(1050));
@@ -204,15 +222,18 @@ test.describe("LingoJam.online Homepage (v1.8) — Full-Width Live Studio, Searc
     await expect(page.getByTestId("character-count")).toHaveText("1,000 / 1,000");
     await expect(page.getByTestId("input-limit-message")).toBeVisible();
 
-    // Inline Clear (×) button clears input & restores "Your Name" live preview
+    // Inline Clear (×) button clears input, hides results & categories, and shows empty state
     await page.getByTestId("clear-button").click();
     await expect(input).toHaveValue("");
     await expect(page.getByTestId("character-count")).toHaveText("0 / 1,000");
-    await expect(page.getByTestId("style-output-bold")).toHaveText("𝐘𝐨𝐮𝐫 𝐍𝐚𝐦𝐞");
+    await expect(page.getByTestId("empty-input-state")).toBeVisible();
+    await expect(page.getByTestId("category-tabs")).toHaveCount(0);
+    await expect(page.getByTestId("results-section")).toHaveCount(0);
 
-    // Clicking Recent History chip re-applies saved phrase; Clear removes history bar
+    // Clicking Recent History chip re-applies saved phrase and reveals results immediately
     await page.getByTestId("recent-history-item-0").click();
     await expect(input).toHaveValue("Lingo 2026 🔥");
+    await expect(page.getByTestId("results-section")).toBeVisible();
     await page.getByTestId("clear-recent-history").click();
     await expect(page.getByTestId("recent-history-bar")).toHaveCount(0);
 
@@ -232,6 +253,10 @@ test.describe("LingoJam.online Homepage (v1.8) — Full-Width Live Studio, Searc
       "data-hydrated",
       "true",
     );
+
+    // Type text so toolbar and results cards render
+    await page.getByTestId("generator-input").fill("LingoJam");
+    await expect(page.getByTestId("style-grid")).toBeVisible();
 
     // Default Aa slider is 18px; set to 26px and verify live output font size changes
     const slider = page.getByTestId("font-size-slider");
@@ -257,15 +282,16 @@ test.describe("LingoJam.online Homepage (v1.8) — Full-Width Live Studio, Searc
     await page.getByTestId("favorite-style-script").click();
     await expect(page.getByTestId("header-favorites-badge")).toHaveText("2");
 
-    // Reload page and confirm font size, List view, and Favorites all persisted in localStorage
+    // Reload page, type text, and confirm font size, List view, and Favorites persisted in localStorage
     await page.reload();
     await expect(page.locator("#generator")).toHaveAttribute(
       "data-hydrated",
       "true",
     );
+    await expect(page.getByTestId("header-favorites-badge")).toHaveText("2");
+    await page.getByTestId("generator-input").fill("LingoJam");
     await expect(page.getByTestId("font-size-value")).toHaveText("26px");
     await expect(page.getByTestId("style-list")).toBeVisible();
-    await expect(page.getByTestId("header-favorites-badge")).toHaveText("2");
 
     // Clicking the Header Favorites icon filters directly to Favorite Styles
     await page.getByTestId("header-favorites-button").click();
@@ -396,6 +422,12 @@ test.describe("LingoJam.online Homepage (v1.8) — Full-Width Live Studio, Searc
     await page.keyboard.press("Escape");
     await expect(mobileNav).toHaveCount(0);
 
+    // Type text so cards & category pills appear, then verify >= 44px tap targets
+    await page.getByTestId("generator-input").fill("Hello");
+    await expect(page.getByTestId("category-tab-bold")).toBeVisible();
+    const catTabBox = await page.getByTestId("category-tab-bold").boundingBox();
+    expect(catTabBox && catTabBox.height >= 44).toBe(true);
+
     const copyBtnBox = await page.getByTestId("copy-style-bold").boundingBox();
     expect(copyBtnBox && copyBtnBox.height >= 44 && copyBtnBox.width >= 44).toBe(
       true,
@@ -412,12 +444,18 @@ test.describe("LingoJam.online Homepage (v1.8) — Full-Width Live Studio, Searc
   test("verifies 301 redirect, 404 status, sitemap, robots.txt, assets, and security headers", async ({
     request,
   }) => {
-    const redirectRes = await request.get("/fancy-text-generator", {
-      maxRedirects: 0,
-    });
-    expect(redirectRes.status()).toBe(301);
-    const location = redirectRes.headers()["location"] ?? "";
-    expect(location === "/" || location.endsWith("/")).toBe(true);
+    for (const redirectPath of [
+      "/fancy-text-generator",
+      "/font-generator",
+      "/stylish-text-generator",
+    ]) {
+      const redirectRes = await request.get(redirectPath, {
+        maxRedirects: 0,
+      });
+      expect(redirectRes.status()).toBe(301);
+      const location = redirectRes.headers()["location"] ?? "";
+      expect(location === "/" || location.endsWith("/")).toBe(true);
+    }
 
     const homeRes = await request.get("/");
     expect(homeRes.status()).toBe(200);

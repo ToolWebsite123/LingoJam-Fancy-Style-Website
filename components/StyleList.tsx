@@ -112,7 +112,7 @@ export function StyleList({
       ) : (
         <div
           data-testid="style-grid"
-          className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          className="grid grid-cols-1 items-stretch gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4"
         >
           {visibleItems.map(({ style, output }, index) => (
             <StyleCard

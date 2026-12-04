@@ -2,7 +2,7 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 
 export default defineConfig({
   worker: defineWorker({
-    name: "novatext-fancy-text-generator",
+    name: "lingojam-online",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-04",
     assets: {

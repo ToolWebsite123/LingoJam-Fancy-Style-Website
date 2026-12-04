@@ -1,5 +1,5 @@
 {
-  "name": "novatext-fancy-text-generator",
+  "name": "lingojam-online",
   "version": "0.1.0",
   "private": true,
   "description": "Modern Fancy Text Generator and Unicode Tools Platform built with Next.js, TypeScript, Tailwind CSS, and Cloudflare Workers.",

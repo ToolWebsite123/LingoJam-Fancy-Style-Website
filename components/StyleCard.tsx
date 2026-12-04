@@ -17,10 +17,10 @@ interface StyleCardProps {
 }
 
 /**
- * PRD v1.6 Section 3.2 — Compact Grid Card (3 cols desktop, 2 cols tablet, 1 col mobile).
- * - Generated text centered and sized dynamically by the Aa slider (14–28px).
- * - Favorite ♡ toggle in the top-right corner (persisted in localStorage).
- * - Small Copy button + whole card clickable to copy with bottom-center "Copied ✓" toast.
+ * Responsive Font Style Card (4 cols desktop, 2 cols tablet, 1–2 cols mobile).
+ * - Small style name + (i) compatibility tooltip at top-left, Favorite ♡ top-right.
+ * - Large, readable transformed text preview centered as the main visual focus.
+ * - Full-width Copy button at the bottom with smooth hover lift and subtle shadow.
  * - Security: output rendered strictly as a React text node (never HTML).
  */
 export const StyleCard = memo(function StyleCard({
@@ -83,11 +83,11 @@ export const StyleCard = memo(function StyleCard({
       data-copy-state={copyState}
       onClick={handleCardClick}
       className={cn(
-        "group relative flex min-w-0 cursor-pointer flex-col justify-between gap-2.5 rounded-2xl p-3.5 transition-colors duration-150 sm:p-4",
+        "group relative flex h-full min-h-[196px] min-w-0 cursor-pointer flex-col justify-between gap-3 rounded-2xl border p-4 transition-all duration-200",
         deferRender && "style-card-perf",
         copyState === "copied"
-          ? "bg-[#F3F1FF] ring-1 ring-brand-primary/45"
-          : "bg-white ring-1 ring-[#0F0F14]/[0.08] hover:bg-[#F3F1FF] hover:ring-brand-primary/35",
+          ? "border-brand-primary/50 bg-[#F3F1FF] shadow-[0_8px_24px_-12px_rgba(109,74,255,0.28)]"
+          : "border-[#0F0F14]/[0.08] bg-white shadow-[0_1px_2px_rgba(15,15,20,0.04),0_6px_18px_-10px_rgba(15,15,20,0.08)] hover:-translate-y-0.5 hover:border-brand-primary/45 hover:bg-[#FAF9FF] hover:shadow-[0_12px_28px_-12px_rgba(109,74,255,0.22)]",
       )}
     >
       {/* Top row: Muted style name + (i) tooltip on left; Favorite ♡ in corner */}
@@ -173,12 +173,12 @@ export const StyleCard = memo(function StyleCard({
         </button>
       </div>
 
-      {/* Center: Generated fancy text (centered and scaled via Aa slider) */}
-      <div className="flex min-h-[3.75rem] items-center justify-center px-1 py-1.5">
+      {/* Center: Large, readable transformed text preview (main visual focus) */}
+      <div className="flex min-h-[4.5rem] flex-1 items-center justify-center px-1.5 py-2">
         <p
           data-testid={`style-output-${styleItem.id}`}
           style={{ fontSize: `${fontSize}px` }}
-          className="font-unicode-preview line-clamp-3 w-full text-center leading-snug text-text-main"
+          className="font-unicode-preview line-clamp-3 w-full text-center leading-snug font-medium text-text-main"
         >
           {output}
         </p>

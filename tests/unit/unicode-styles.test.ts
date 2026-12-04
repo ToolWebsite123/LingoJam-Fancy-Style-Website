@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { STYLE_CATEGORIES } from "@/lib/constants/categories";
+import {
+  GENERATOR_CATEGORY_TABS,
+  STYLE_CATEGORIES,
+} from "@/lib/constants/categories";
 import {
   countUnicodeCharacters,
   enforceInputLimit,
@@ -130,6 +133,25 @@ describe("Central Style Registry — Exhaustive Style Coverage", () => {
     for (const cat of STYLE_CATEGORIES) {
       expect(counts[cat.id]).toBeGreaterThan(0);
       expect(getStylesByCategory(cat.id).length).toBe(counts[cat.id]);
+    }
+
+    // Verify all 12 pill-tab categories exist with real non-empty style counts
+    expect(GENERATOR_CATEGORY_TABS.map((c) => c.id)).toEqual([
+      "all",
+      "popular",
+      "bold",
+      "italic",
+      "cursive",
+      "gothic",
+      "bubble",
+      "small-text",
+      "decorative",
+      "symbols",
+      "glitch",
+      "zalgo",
+    ]);
+    for (const tab of GENERATOR_CATEGORY_TABS) {
+      expect(counts[tab.id]).toBeGreaterThan(0);
     }
   });
 
