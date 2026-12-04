@@ -1,4 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  getInputLengthBucket,
+  sanitizeAnalyticsParams,
+  trackAnalyticsEvent,
+} from "@/lib/analytics/events";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import {
   getLiveNavigationItems,
@@ -131,3 +136,51 @@ describe("Resilient Clipboard & Storage Fallbacks (Failure Edge Cases)", () => {
     expect(safeRemoveStorageItem("favorites")).toBe(false);
   });
 });
+
+describe("Privacy-Safe Analytics Events (PRD v1.3 Section 15)", () => {
+  it("dispatches generate_clicked via gtag while stripping any forbidden user-text parameters", () => {
+    const gtagMock = vi.fn();
+    vi.stubGlobal("window", { gtag: gtagMock });
+
+    const sent = trackAnalyticsEvent("generate_clicked", {
+      trigger: "button",
+      input_length_bucket: getInputLengthBucket(18),
+      text: "SECRET USER TEXT",
+      output: "𝐒𝐄𝐂𝐑𝐄𝐓",
+    });
+
+    expect(sent).toBe(true);
+    expect(gtagMock).toHaveBeenCalledTimes(1);
+    expect(gtagMock).toHaveBeenCalledWith("event", "generate_clicked", {
+      trigger: "button",
+      input_length_bucket: "short",
+    });
+
+    const sanitized = sanitizeAnalyticsParams({
+      category: "bold",
+      input: "private",
+      query: "private",
+    });
+    expect(sanitized).toEqual({ category: "bold" });
+    expect(getInputLengthBucket(10)).toBe("short");
+    expect(getInputLengthBucket(80)).toBe("medium");
+    expect(getInputLengthBucket(400)).toBe("long");
+  });
+
+  it("fails silently when analytics is unavailable or blocked", () => {
+    vi.stubGlobal("window", {
+      gtag: () => {
+        throw new Error("Blocked by privacy extension");
+      },
+    });
+    expect(trackAnalyticsEvent("generate_clicked", { trigger: "enter" })).toBe(
+      false,
+    );
+
+    vi.stubGlobal("window", {});
+    expect(trackAnalyticsEvent("generate_clicked", { trigger: "button" })).toBe(
+      false,
+    );
+  });
+});
+

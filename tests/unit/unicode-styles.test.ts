@@ -12,6 +12,7 @@ import {
   getCategoryCounts,
   getStyleById,
   getStylesByCategory,
+  INITIAL_POPULAR_DISPLAY_COUNT,
   TEXT_STYLES,
 } from "@/lib/unicode/registry";
 import { toGlitch, toZalgo } from "@/lib/unicode/transforms";
@@ -97,12 +98,21 @@ describe("Central Style Registry — Exhaustive Style Coverage", () => {
     expect(testedIds).toEqual(registeredIds);
   });
 
-  it("has unique style IDs and non-empty categories across all 14 tabs", () => {
+  it("has unique style IDs, 11 non-empty categories, and the top 15 popular styles ordered first", () => {
     const uniqueIds = new Set(TEXT_STYLES.map((s) => s.id));
     expect(uniqueIds.size).toBe(TEXT_STYLES.length);
+    expect(STYLE_CATEGORIES).toHaveLength(11);
 
     const counts = getCategoryCounts();
     expect(counts.all).toBe(TEXT_STYLES.length);
+    expect(counts.popular).toBe(INITIAL_POPULAR_DISPLAY_COUNT);
+    expect(INITIAL_POPULAR_DISPLAY_COUNT).toBe(15);
+
+    // First 15 styles in registry must all be tagged popular so default "All" surfaces top 15 first
+    for (const topStyle of TEXT_STYLES.slice(0, INITIAL_POPULAR_DISPLAY_COUNT)) {
+      expect(topStyle.categories).toContain("popular");
+    }
+
     for (const cat of STYLE_CATEGORIES) {
       expect(counts[cat.id]).toBeGreaterThan(0);
       expect(getStylesByCategory(cat.id).length).toBe(counts[cat.id]);

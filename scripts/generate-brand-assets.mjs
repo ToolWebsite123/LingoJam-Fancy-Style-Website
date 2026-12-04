@@ -315,3 +315,4 @@ fs.writeFileSync(
 );
 
 console.log("Generated brand icons, favicon.ico, and default OG PNG successfully.");
+
