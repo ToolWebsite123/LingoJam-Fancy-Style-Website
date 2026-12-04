@@ -1,6 +1,6 @@
 # NovaText — Fancy Text Generator & Unicode Tools Platform
 
-> **Brand Status:** `NovaText` is a temporary working placeholder. Per `PRD.md` (v1.4), all brand settings (name, logo, canonical URL, contact email, and sample phrases) live in [`lib/config/brand.ts`](./lib/config/brand.ts) so the final approved brand can be swapped in from one place.
+> **Brand Status:** `NovaText` is a temporary working placeholder. Per `PRD.md` (v1.5), all brand settings (name, logo, canonical URL, contact email, and sample phrases) live in [`lib/config/brand.ts`](./lib/config/brand.ts) so the final approved brand can be swapped in from one place.
 
 A modern, fast, browser-side Fancy Text Generator built with **Next.js 16 (App Router)**, **TypeScript (strict mode)**, **Tailwind CSS v4**, and **Cloudflare Workers (`vinext`)**.
 
@@ -16,14 +16,14 @@ Every Unicode transformation runs 100% in the browser — user text is never sen
 │   ├── (platforms)/          # 2 Phase 2 social media tool pages (/instagram-fonts, /discord-fonts)
 │   ├── (static)/             # 7 legal & trust pages (/about, /contact, /privacy-policy, etc.)
 │   ├── blog/                 # Phase 3-ready blog scaffold (noindex while empty in Phase 2)
-│   ├── fonts/                # Self-hosted Inter & Plus Jakarta Sans (.woff2)
+│   ├── fonts/                # Self-hosted Plus Jakarta Sans & Instrument Serif (.woff2)
 │   ├── layout.tsx            # Root layout, next/font/local, verification tags, Organization/WebSite JSON-LD
 │   ├── page.tsx              # Homepage Fancy Text Generator (/)
 │   ├── not-found.tsx         # Branded HTTP 404 page
 │   ├── error.tsx             # Client error boundary
 │   ├── sitemap.ts            # Dynamic XML sitemap (live indexable routes only)
 │   └── robots.ts             # Dynamic robots.txt
-├── components/               # Reusable UI components (Header, ThemeToggle, Footer, ToolLandingPage, LegalPageLayout, Breadcrumbs, FancyTextGenerator, StyleList, StyleBox, etc.)
+├── components/               # Reusable UI components (Header, Footer, HeroDemoStrip, ToolLandingPage, LegalPageLayout, Breadcrumbs, FancyTextGenerator, StyleList, StyleRow, etc.)
 ├── content/
 │   ├── tools/mvp-tools.ts    # Original copy, curated styleIds, examples, and FAQs for all 10 MVP tool pages
 │   └── blog/posts.ts         # Blog article registry (empty in Phase 2)
@@ -39,7 +39,7 @@ Every Unicode transformation runs 100% in the browser — user text is never sen
 │   │   ├── transforms.ts     # Pure transformation functions
 │   │   └── registry.ts       # Single central TextStyle registry
 │   ├── seo/                  # Canonical URL builder, Metadata API helpers, Breadcrumb/Article/WebApp/FAQ JSON-LD
-│   └── utils/                # Resilient clipboard, theme, & localStorage helpers
+│   └── utils/                # Resilient clipboard & localStorage helpers
 ├── public/                   # Favicon, PNG/SVG icons, manifest.webmanifest, 11 Open Graph PNGs (/og/)
 ├── scripts/                  # Brand icon/OG PNG generator + Windows Lighthouse runner (zero extra dependencies)
 ├── tests/

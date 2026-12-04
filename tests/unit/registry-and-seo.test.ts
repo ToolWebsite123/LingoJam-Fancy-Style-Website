@@ -39,12 +39,6 @@ import {
   safeRemoveStorageItem,
   safeSetStorageItem,
 } from "@/lib/utils/storage";
-import {
-  DEFAULT_THEME,
-  readStoredTheme,
-  THEME_INIT_SCRIPT,
-  THEME_STORAGE_KEY,
-} from "@/lib/utils/theme";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -333,38 +327,6 @@ describe("Privacy-Safe Analytics Events (PRD v1.3 Section 15)", () => {
     expect(trackAnalyticsEvent("generate_clicked", { trigger: "button" })).toBe(
       false,
     );
-  });
-});
-
-describe("Theme Mode Helpers (PRD v1.4 — Light Default + Dark Toggle)", () => {
-  it("defaults to light mode and falls back safely when localStorage is blocked", () => {
-    expect(DEFAULT_THEME).toBe("light");
-    expect(THEME_INIT_SCRIPT).toContain(THEME_STORAGE_KEY);
-    expect(THEME_INIT_SCRIPT).toContain("catch");
-
-    // Blocked storage returns default light mode without throwing
-    vi.stubGlobal("window", {
-      localStorage: {
-        getItem: () => {
-          throw new Error("SecurityError");
-        },
-        setItem: () => {
-          throw new Error("SecurityError");
-        },
-        removeItem: () => {
-          throw new Error("SecurityError");
-        },
-      },
-    });
-    expect(readStoredTheme()).toBe("light");
-
-    // Stored "dark" preference resolves cleanly
-    vi.stubGlobal("window", {
-      localStorage: {
-        getItem: (key: string) => (key === THEME_STORAGE_KEY ? "dark" : null),
-      },
-    });
-    expect(readStoredTheme()).toBe("dark");
   });
 });
 

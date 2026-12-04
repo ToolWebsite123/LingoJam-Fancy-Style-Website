@@ -67,10 +67,9 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
     expect(blogMissingRes.status()).toBe(404);
   });
 
-  test("navigates from homepage to /cursive-font-generator, validates breadcrumbs/JSON-LD, generates curated styles, and copies output", async ({
+  test("navigates from homepage to /cursive-font-generator, validates breadcrumbs/JSON-LD, generates curated row list, and copies output with toast", async ({
     page,
     context,
-    isMobile,
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
@@ -125,46 +124,20 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
     await page.getByTestId("generate-button").click();
 
     await expect(page.getByTestId("results-section")).toBeVisible();
-    const boxes = page.locator('[data-testid^="style-box-"]');
-    await expect(boxes).toHaveCount(6);
-
-    // Verify 2 boxes per row on desktop/tablet and 1 per row on mobile
-    await page.waitForTimeout(400);
-    const layoutMetrics = await page.evaluate(() => {
-      const el1 = document.querySelector('[data-testid="style-box-script"]');
-      const el2 = document.querySelector(
-        '[data-testid="style-box-bold-script"]',
-      );
-      if (!el1 || !el2) return null;
-      const r1 = el1.getBoundingClientRect();
-      const r2 = el2.getBoundingClientRect();
-      return {
-        b1: { x: r1.x, y: r1.y },
-        b2: { x: r2.x, y: r2.y },
-      };
-    });
-    expect(layoutMetrics).not.toBeNull();
-    if (layoutMetrics) {
-      if (isMobile) {
-        expect(layoutMetrics.b2.y).toBeGreaterThan(layoutMetrics.b1.y + 40);
-      } else {
-        expect(Math.abs(layoutMetrics.b1.y - layoutMetrics.b2.y)).toBeLessThan(
-          4,
-        );
-        expect(layoutMetrics.b2.x).toBeGreaterThan(layoutMetrics.b1.x + 100);
-      }
-    }
+    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(6);
 
     // Verify exact Unicode script output (with Letterlike holes e -> ℯ and g -> ℊ preserved)
     await expect(page.getByTestId("style-output-script")).toHaveText(
       "𝒟𝓇ℯ𝒶𝓂 ℬ𝒾ℊ",
     );
 
-    // Click copy icon and confirm clipboard + "Copied ✓"
+    // Click copy icon and confirm clipboard + bottom-center "Copied ✓" toast
     await page.getByTestId("copy-style-script").click();
-    await expect(page.getByTestId("copy-style-script")).toContainText(
-      "Copied ✓",
+    await expect(page.getByTestId("copy-style-script")).toHaveAttribute(
+      "data-copy-state",
+      "copied",
     );
+    await expect(page.getByTestId("copy-toast")).toContainText("Copied ✓");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       "𝒟𝓇ℯ𝒶𝓂 ℬ𝒾ℊ",
     );
@@ -189,13 +162,8 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
     await page.getByTestId("generator-input").fill("Creator Bio");
     await page.getByTestId("generate-button").click();
     await expect(page.getByTestId("results-section")).toBeVisible();
-    // Scroll to bottom of results to ensure progressive scroll loading reveals all 14 curated Instagram styles
-    const igBoxes = page.locator('[data-testid^="style-box-"]');
-    await expect
-      .poll(async () => igBoxes.count(), { timeout: 5000 })
-      .toBeGreaterThanOrEqual(12);
-    await page.getByTestId("accessibility-warning").scrollIntoViewIfNeeded();
-    await expect.poll(async () => igBoxes.count(), { timeout: 5000 }).toBe(14);
+    // All 14 curated Instagram styles fit within the initial 15-row threshold
+    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(14);
 
     // Related tool link navigates cleanly to Discord Fonts
     await page.locator('main a[href="/discord-fonts"]').first().click();

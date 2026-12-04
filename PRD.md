@@ -9,8 +9,8 @@
 **Deployment:** Cloudflare Workers  
 **Primary Audience:** USA, UK, India, Pakistan and Global  
 **Business Model:** Free tools + Google AdSense + future monetization  
-**Document Version:** 1.4  
-**Previous Version:** 1.3  
+**Document Version:** 1.5  
+**Previous Version:** 1.4  
 **Project Status:** New project — development from zero
 
 ---
@@ -79,59 +79,36 @@ Build an original product with a completely different interface and interaction 
 
 ## 2.1 Design Direction
 
-Create a premium modern SaaS-style utility website.
-
-Visual inspiration:
-- Modern productivity dashboards.
-- Typography tools.
-- Creative design applications.
-- Modern dark-mode web applications.
+Create a premium, balanced modern design-tool interface (inspired by Linear, Raycast, and Framer — clean, confident, warm, with a few memorable typographic and micro-interaction details rather than generic templates or over-design).
 
 Do not make the interface look like an old-fashioned utility website.
 
 ## 2.2 Color Palette
 
-Support **Light Mode as the default theme** alongside **Dark Mode** via a header theme toggle, using a single primary purple accent (`#7C3AED` / `#8B5CF6`) without heavy gradients or glow effects.
-
-### Light Mode Tokens (Default)
+**Light Theme Only in MVP** (Dark Mode theme toggle returns to Phase 6 per Section 19).
 
 | Element | Color |
 |---|---|
-| Main background | #F8FAFC |
-| Secondary / Card background | #FFFFFF |
-| Card hover | #F1F5F9 |
-| Primary accent | #8B5CF6 (strong button fill #7C3AED, accessible text #6D28D9) |
-| Main text | #0F172A |
-| Secondary text | #475569 |
-| Borders | #E2E8F0 (strong #CBD5E1) |
+| Main background (warm off-white) | `#FAFAF7` |
+| Card / Surface background | `#FFFFFF` |
+| Row hover highlight | `#F3F1FF` |
+| Subtle neutral fill | `#F1EFE9` |
+| Single brand accent (rich violet) | `#6D4AFF` (hover button fill `#5B38F5`) |
+| Main text / Headings (deep ink) | `#0F0F14` |
+| Secondary text | `#5B5B66` |
+| Hairline borders | `#E8E6DF` (strong `#D6D3C9`) |
 
-### Dark Mode Tokens (Toggleable)
-
-| Element | Color |
-|---|---|
-| Main background | #0B1020 |
-| Secondary background | #111A30 |
-| Card background | #151F38 |
-| Card hover | #192542 |
-| Primary accent | #8B5CF6 (strong button fill #7C3AED, accessible text #C4B5FD) |
-| Main text | #F8FAFC |
-| Secondary text | #94A3B8 |
-| Borders | #26334F (strong #36476B) |
+Rules:
+- Use `#6D4AFF` strictly for the Generate button, active category tab, focus rings, H1 italic accent word, and `"Copied"` state.
+- One very soft radial glow (violet/pink at 8–12% opacity) behind the hero only. No other gradients on buttons, cards, or elsewhere on the page.
+- All color combinations must meet WCAG AA contrast.
 
 ## 2.3 Typography
 
-Recommended fonts:
-- Inter for interface text.
-- Plus Jakarta Sans for headings.
-- System fallback for performance.
-
-Implementation requirements:
-- Load Inter and Plus Jakarta Sans using Next.js `next/font`.
-- Self-host the font files through the Next.js font system.
-- Load only the required font weights.
-- Avoid unnecessary font variants.
-- Use appropriate system fallbacks.
-- Ensure generated Unicode characters use suitable fallback fonts.
+Strictly **2 self-hosted font families** loaded via Next.js `next/font/local`:
+- **Plus Jakarta Sans** (weights 400, 500, 600, 700, 800) for UI, body, and headings.
+- **Instrument Serif** (400 normal and 400 italic) for distinctive display accents (the H1 italic highlight word and big "How to Use" step numerals).
+- Appropriate system fallbacks for Unicode preview rendering and zero external font requests.
 
 ## 2.4 Design Rules
 
@@ -159,17 +136,17 @@ Desktop navigation:
 - Blog
 
 Right side:
-- Light / Dark Theme Toggle (included from Phase 1; defaults to Light Mode and persists safely in localStorage when available)
 - Search (added in Phase 3 together with the header search system; not shown in MVP)
+- Theme toggle (added in Phase 6; Light Mode only in MVP)
+
+Header surface: Frosted glass (`#FAFAF7/80` + backdrop blur), logo on the left, maximum 4–5 live nav links on desktop.
 
 IMPORTANT:
 - A navigation item is shown only when at least one live, working page exists in that section. For example, "Gaming Names" and "Text Translators" appear only after their first tools are launched.
 - Do not link to pages that do not exist yet.
-- Theme toggle must never crash when browser storage is blocked (private browsing) and must avoid theme flash on reload.
 
 Mobile navigation:
 - Logo
-- Theme toggle button
 - Search icon (Phase 3 only)
 - Menu button
 
@@ -211,38 +188,36 @@ The homepage is the primary Fancy Text Generator landing page and targets the ma
 
 ## 3.1 Hero Section
 
-Main heading:
-
-"Fancy Text Generator – Create Stylish Text Instantly"
-
-Supporting text:
-
-"Transform your normal text into beautiful fancy, aesthetic and Unicode styles. Choose your favourite design, copy it and use it anywhere."
-
-Primary tool interface must appear immediately below the heading.
+- Small pill above H1 using the real registry count: `"45 styles · Free · No signup"`.
+- Main heading (`<h1>`, large tight display scale: desktop ~64px, mobile ~38px, line-height 1.05, slight negative letter-spacing), keeping the primary SEO keyword `"Fancy Text Generator"` at the start and styling the accent highlight in italic Instrument Serif + `#6D4AFF`:
+  `"Fancy Text Generator — make your text stand out"` (`stand out` in italic serif + accent violet).
+- Concise supporting subtitle directly underneath.
+- Subtle live `"demo strip"` decoration below the subtitle cycling the word `"Stylish"` slowly through 4–5 real styles (`𝓢𝓽𝔂𝓵𝓲𝓼𝓱 → 𝐒𝐭𝐲𝐥𝐢𝐬𝐡 → 𝔖𝔱𝔶𝔩𝔦𝔰𝔥 → Ⓢⓣⓨⓛⓘⓢⓗ → 𝕊𝕥𝕪𝕝𝕚𝕤𝕙`) with a soft CSS fade (respecting `prefers-reduced-motion` with no animation).
+- Primary command-bar tool interface appears immediately below.
 
 ## 3.2 Main Generator Interface
 
 Layout:
 
-Use a focused centered layout: centered input hero (`max-width: 760px`) above a centered 2-column results area (`max-width: 1000px`) on desktop, collapsing cleanly to a single column on mobile. Generous whitespace, single accent color, and zero heavy gradients or glow effects.
+Premium centered design-tool layout on warm off-white (`#FAFAF7`) with generous whitespace, single accent `#6D4AFF`, and one subtle radial glow behind the hero only.
 
-TOP OF PAGE & INPUT AREA:
-- Clear H1 and one short supporting line (no decorative badge above the heading).
-- Large text input area with a short hint below/near it: `"Type your text and press Generate."`
-- Character counter (`0 / 1,000`).
-- Paste and Clear as small secondary text buttons.
-- Large primary `"Generate"` button below the input (disabled while input is empty or whitespace-only; also triggered by pressing Enter, while Shift+Enter inserts a new line).
+INPUT ("COMMAND BAR" FEEL):
+- One large pure white card (`#FFFFFF`, `border-radius: 20px`) with a soft layered shadow and no heavy border.
+- Seamless `20px` textarea (`"Type your name or text…"`), Enter to Generate and Shift+Enter for newline.
+- Bottom row inside the card: muted character counter (`0 / 1,000`) on the left, small ghost `Paste` and `Clear` buttons, and the `#6D4AFF` `Generate` button on the right (inline on desktop with an `Enter ↵` keyboard hint; full-width on mobile).
+- Subtle `"Type your text and press Generate."` hint when empty and `"Text changed — press Generate to update"` notice if edited after generating.
 
 RESULTS SECTION (MVP — shown ONLY after the user clicks Generate):
-- Sticky compact bar at the top of the results showing the current generated input text (shortened if long), an `"Edit"` button that scrolls back to the input, and `Copy All`.
-- Single horizontal scrollable row of category tabs (`All`, `Popular`, `Bold`, `Italic`, `Cursive`, `Gothic`, `Bubble`, `Small`, `Decorative`, `Special`, `Symbols`).
-- **2-per-line stylish animated boxes** on desktop/tablet (`grid-cols-1 md:grid-cols-2`), 1 per line on mobile:
-  - Clean content inside each stylish box: small muted style name + compact info `(i)` icon tooltip for compatibility notes, LARGE generated fancy text as the clear primary visual focus, and one small neutral (outline/ghost) copy icon button on the right, using accent color only on hover, focus, and `"Copied ✓"` state.
-  - Whole box is clickable to copy; briefly highlights and displays `"Copied ✓"` feedback on copy.
-  - No category chips, no script badges, no paragraph descriptions, and no `"SAMPLE"` labels.
-  - Smooth, lightweight GPU-composited scroll-reveal entrance animations (honoring `prefers-reduced-motion` and causing zero CLS) combined with progressive scroll loading (initial batch of 12 boxes / 6 rows of 2, automatically revealing and loading more boxes as the user scrolls, plus an accessible fallback button).
-- Accessibility warning rendered as one compact line of muted text below the results with a `"Copy plain text"` action link (not a large warning box).
+- Frosted glass sticky bar (`bg-white/80 backdrop-blur-md`) showing the shortened input text, `"Edit"` button (scrolls back and focuses input), and `Copy All`.
+- Pill-style category tabs (`All`, `Popular`, `Bold`, `Italic`, `Cursive`, `Gothic`, `Bubble`, `Small`, `Decorative`, `Special`, `Symbols`) with accent fill on the active tab only, hidden scrollbar, and fade edges on horizontal overflow.
+- **Single rounded white container with hairline-divided rows** (not big cards):
+  - Left: small muted uppercase-ish style name (`11–12px`, letter-spaced) + quiet `(i)` compatibility tooltip.
+  - Center: large generated fancy text (`22–26px`) as the clear primary focus.
+  - Right: ghost copy icon that strengthens on hover.
+  - Subtle row hover background (`#F3F1FF`); clicking anywhere on the row copies immediately, softly flashes the accent highlight on the row, and displays a sleek bottom-center `"Copied ✓"` toast.
+  - Quick subtle stagger fade-in (`150–250ms` total, zero bounce, honoring `prefers-reduced-motion`).
+  - Initially displays the **15 Popular styles**, with a `"Show all N styles"` button below (using the real registry count `N`, never dumping all 45 rows at once).
+- Compact one-line muted accessibility notice under results with `"Copy plain text"` action link.
 
 RESULTS SECTION (added in Phase 3):
 - Favorite buttons.
@@ -251,8 +226,8 @@ RESULTS SECTION (added in Phase 3):
 Do not show favorite buttons or a style search field in the MVP. They must appear only when they are fully working in Phase 3.
 
 Visual rules:
-- Light Mode default + Dark Mode toggle in header; one accent color only; remove heavy gradients and glow effects.
-- Mobile: full-width input and full-width Generate button, single-column stylish boxes, tap targets at least 44px, and zero horizontal overflow.
+- Light Mode only in MVP (Dark Mode toggle returns in Phase 6).
+- Strictly one accent color (`#6D4AFF`), max 2 font families (`Plus Jakarta Sans` + `Instrument Serif`), no gradients on buttons/cards, WCAG AA contrast throughout, and zero horizontal overflow on mobile.
 
 ## 3.3 Generator Interaction
 
@@ -2449,4 +2424,20 @@ This section documents the Light/Dark theme promotion and 2-per-line scroll-anim
 - Added lightweight, `prefers-reduced-motion`-respecting scroll-reveal entrance animations and automatic progressive loading as the user scrolls (12 initial boxes / 6 rows of 2, revealing more batches on scroll plus an accessible fallback button).
 - Preserved Generate-on-click behavior, Enter/Shift+Enter shortcuts, `"Text changed — press Generate to update"` notice, Clear full reset, compact sticky bar, 1-line muted accessibility notice, and readable SEO prose sections.
 
-**END OF PRD VERSION 1.4**
+---
+
+# 28. CHANGELOG v1.5
+
+This section documents the premium editorial design-tool visual redesign applied from PRD Version 1.4 to Version 1.5.
+
+## 28.1 Warm Light Visual System & Editorial Typography
+- Switched to Light Theme only in MVP (returning the Dark Mode toggle to Phase 6 per Section 19) using warm off-white `#FAFAF7`, deep ink `#0F0F14`, muted slate `#5B5B66`, and single rich violet accent `#6D4AFF` (with one subtle violet/pink 8–12% radial glow behind the hero only and zero gradients on buttons or cards).
+- Standardized strictly on 2 self-hosted font families loaded via `next/font/local`: **Plus Jakarta Sans** (UI/body/headings) and **Instrument Serif** (italic H1 accent word + big editorial step numerals).
+
+## 28.2 Hero, Command-Bar Input & Minimalist Row List
+- Upgraded the homepage hero with an honest registry-count pill (`45 styles · Free · No signup`), tight editorial display H1 (`Fancy Text Generator — make your text stand out`), and a reduced-motion-safe live demo strip cycling `"Stylish"` through real Unicode styles.
+- Redesigned the input into a shadow-layered 20px-radius command bar with `20px` textarea, inline right-aligned `Generate` + `Enter ↵` hint on desktop (full-width on mobile), ghost `Paste`/`Clear`, and frosted glass header and sticky results bar.
+- Replaced card boxes with ONE clean rounded white container of hairline-divided rows (muted uppercase label left, large `22–26px` generated text center, ghost copy icon right, `#F3F1FF` hover, quick 150–250ms fade-in, bottom-center `"Copied ✓"` toast), showing the 15 Popular styles first with a `"Show all N styles"` button below.
+- Refined below-the-fold sections to a calm `~680px` editorial width, including a 3-step horizontal `"How to Use"` row with large Instrument Serif numerals and a hairline-divided FAQ accordion.
+
+**END OF PRD VERSION 1.5**
