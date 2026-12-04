@@ -1,8 +1,8 @@
 /**
- * PRD v1.3 Section 3.5 — Supported generator style categories.
- * "all" represents the "All" view; every concrete style belongs to
+ * PRD v1.7 Section 3.5 — Supported generator style categories.
+ * "all" represents the "All Styles" view; every concrete style belongs to
  * one primary category and may also appear in additional categories
- * (such as "popular") without duplicating canonical tool URLs.
+ * without duplicating canonical tool URLs (PRD Section 10.8 Rule 4).
  */
 export type StyleCategoryId =
   | "all"
@@ -10,11 +10,20 @@ export type StyleCategoryId =
   | "bold"
   | "italic"
   | "cursive"
+  | "script"
   | "gothic"
+  | "blackletter"
   | "bubble"
   | "small-text"
-  | "decorative"
+  | "superscript"
+  | "subscript"
+  | "double-struck"
+  | "monospace"
+  | "vaporwave"
+  | "glitch"
+  | "zalgo"
   | "special"
+  | "decorative"
   | "symbols";
 
 export type ConcreteStyleCategoryId = Exclude<StyleCategoryId, "all">;

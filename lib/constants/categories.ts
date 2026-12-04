@@ -1,13 +1,13 @@
 import type { StyleCategoryMeta } from "@/types/style";
 
 /**
- * PRD v1.3 Section 3.5 — Official generator category tabs in one scrollable row.
- * Counts are computed dynamically from the central style registry (never hardcoded).
+ * PRD v1.7 Section 3.5 — Complete registry-backed generator categories.
+ * Counts are computed dynamically from the central TEXT_STYLES registry (never hardcoded).
  */
 export const STYLE_CATEGORIES: readonly StyleCategoryMeta[] = [
   {
     id: "all",
-    label: "All",
+    label: "All Styles",
     description: "All available Unicode text styles.",
   },
   {
@@ -28,12 +28,22 @@ export const STYLE_CATEGORIES: readonly StyleCategoryMeta[] = [
   {
     id: "cursive",
     label: "Cursive",
-    description: "Flowing script and handwriting-inspired Unicode letterforms.",
+    description: "Flowing handwriting-inspired Unicode letterforms.",
+  },
+  {
+    id: "script",
+    label: "Script",
+    description: "Calligraphy Mathematical Script and sparkle script styles.",
   },
   {
     id: "gothic",
     label: "Gothic",
     description: "Blackletter, Fraktur, and double-struck dramatic styles.",
+  },
+  {
+    id: "blackletter",
+    label: "Blackletter",
+    description: "Classic Old-English Fraktur and Bold Fraktur letterforms.",
   },
   {
     id: "bubble",
@@ -42,18 +52,53 @@ export const STYLE_CATEGORIES: readonly StyleCategoryMeta[] = [
   },
   {
     id: "small-text",
-    label: "Small",
+    label: "Small Text",
     description: "Compact small caps, superscript, subscript, and tiny styles.",
+  },
+  {
+    id: "superscript",
+    label: "Superscript",
+    description: "Raised miniature Unicode letters, digits, and tiny text.",
+  },
+  {
+    id: "subscript",
+    label: "Subscript",
+    description: "Lowered Unicode subscript digits and letters.",
+  },
+  {
+    id: "double-struck",
+    label: "Double Struck",
+    description: "Outlined blackboard-bold Unicode characters for letters and digits.",
+  },
+  {
+    id: "monospace",
+    label: "Monospace",
+    description: "Fixed-width typewriter Unicode letters and digits.",
+  },
+  {
+    id: "vaporwave",
+    label: "Vaporwave",
+    description: "Wide-spaced aesthetic fullwidth retro typography.",
+  },
+  {
+    id: "glitch",
+    label: "Glitch",
+    description: "Distorted combining-mark glitch effects capped safely at <= 10 marks.",
+  },
+  {
+    id: "zalgo",
+    label: "Zalgo",
+    description: "Stacked creepy Zalgo combining marks capped safely at <= 10 marks.",
+  },
+  {
+    id: "special",
+    label: "Special",
+    description: "Upside down, mirror, reversed, clean sans, and specialty styles.",
   },
   {
     id: "decorative",
     label: "Decorative",
     description: "Framed styles with stars, hearts, brackets, flowers, arrows, and crowns.",
-  },
-  {
-    id: "special",
-    label: "Special",
-    description: "Monospace, vaporwave, fullwidth, glitch, zalgo, upside down, mirror, and reversed styles.",
   },
   {
     id: "symbols",

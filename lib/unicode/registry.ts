@@ -108,7 +108,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "script",
     name: "Cursive Script",
     category: "cursive",
-    categories: ["popular"],
+    categories: ["popular", "script"],
     slug: "/cursive-font-generator",
     description: "Delicate calligraphy script Unicode letters using standard Letterlike code points.",
     compatibilityNotes:
@@ -119,7 +119,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "bold-script",
     name: "Bold Cursive",
     category: "cursive",
-    categories: ["popular"],
+    categories: ["popular", "script"],
     slug: "/cursive-font-generator",
     description: "Thick flowing handwriting-style Unicode script for stand-out bios.",
     compatibilityNotes:
@@ -130,7 +130,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "gothic",
     name: "Gothic (Fraktur)",
     category: "gothic",
-    categories: ["popular"],
+    categories: ["popular", "blackletter"],
     slug: "/gothic-font-generator",
     description: "Classic Old-English-style blackletter Fraktur Unicode alphabet.",
     compatibilityNotes:
@@ -141,7 +141,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "bold-fraktur",
     name: "Bold Gothic",
     category: "gothic",
-    categories: ["bold", "popular"],
+    categories: ["bold", "popular", "blackletter"],
     slug: "/gothic-font-generator",
     description: "Heavy blackletter Fraktur Unicode characters with dramatic strokes.",
     compatibilityNotes:
@@ -152,7 +152,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "double-struck",
     name: "Double-Struck",
     category: "gothic",
-    categories: ["popular"],
+    categories: ["popular", "double-struck"],
     slug: "/gothic-font-generator",
     description: "Outlined blackboard-bold Unicode characters for letters and digits.",
     compatibilityNotes:
@@ -196,7 +196,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "monospace",
     name: "Monospace",
     category: "special",
-    categories: ["popular"],
+    categories: ["popular", "monospace"],
     slug: "/monospace-font-generator",
     description: "Clean fixed-width typewriter Unicode letters and digits.",
     compatibilityNotes:
@@ -207,7 +207,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "vaporwave",
     name: "Vaporwave",
     category: "special",
-    categories: ["popular"],
+    categories: ["popular", "vaporwave"],
     slug: "/vaporwave-text-generator",
     description: "Retro wide-spaced fullwidth aesthetic typography.",
     compatibilityNotes:
@@ -255,7 +255,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "cursive-sparkle",
     name: "Sparkle Cursive",
     category: "cursive",
-    categories: ["decorative"],
+    categories: ["decorative", "script"],
     slug: "/cursive-font-generator",
     description: "Flowing cursive script framed with subtle sparkle accents.",
     compatibilityNotes:
@@ -297,6 +297,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "superscript",
     name: "Superscript",
     category: "small-text",
+    categories: ["superscript"],
     slug: "/small-text-generator",
     description: "Raised miniature Unicode letters, numbers, and basic math signs.",
     compatibilityNotes:
@@ -307,6 +308,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "subscript",
     name: "Subscript",
     category: "small-text",
+    categories: ["subscript"],
     slug: "/small-text-generator",
     description: "Lowered Unicode subscript digits and officially defined subscript letters.",
     compatibilityNotes:
@@ -317,6 +319,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "tiny-text",
     name: "Tiny Text",
     category: "small-text",
+    categories: ["superscript"],
     slug: "/small-text-generator",
     description: "Compact miniature text pairing small caps with raised lowercase glyphs.",
     compatibilityNotes:
@@ -347,6 +350,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "fullwidth",
     name: "Fullwidth",
     category: "special",
+    categories: ["vaporwave"],
     slug: "/vaporwave-text-generator",
     description: "East-Asian fullwidth Latin characters, digits, and punctuation.",
     compatibilityNotes:
@@ -387,6 +391,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "zalgo",
     name: "Zalgo",
     category: "special",
+    categories: ["zalgo", "glitch"],
     slug: "/zalgo-text-generator",
     description: "Spooky stacked combining-mark effect capped safely at 6 marks per character.",
     compatibilityNotes:
@@ -398,6 +403,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "glitch-text",
     name: "Glitch Text",
     category: "special",
+    categories: ["glitch"],
     slug: "/glitch-text-generator",
     description: "Controlled distorted overlay marks capped safely for readable glitch flair.",
     compatibilityNotes:
@@ -589,11 +595,20 @@ export function getCategoryCounts(): Record<StyleCategoryId, number> {
     bold: 0,
     italic: 0,
     cursive: 0,
+    script: 0,
     gothic: 0,
+    blackletter: 0,
     bubble: 0,
     "small-text": 0,
-    decorative: 0,
+    superscript: 0,
+    subscript: 0,
+    "double-struck": 0,
+    monospace: 0,
+    vaporwave: 0,
+    glitch: 0,
+    zalgo: 0,
     special: 0,
+    decorative: 0,
     symbols: 0,
   };
 
