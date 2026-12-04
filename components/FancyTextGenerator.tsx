@@ -14,7 +14,6 @@ import { enforceInputLimit, MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
 import {
   getCategoryCounts,
   getStylesByCategory,
-  TEXT_STYLES,
 } from "@/lib/unicode/registry";
 import type { StyleCategoryId, TextStyle } from "@/types/style";
 
@@ -26,25 +25,26 @@ function prefersReducedMotion(): boolean {
 }
 
 /**
- * PRD v1.3 Sections 3.2, 3.3, 5.3 & 15 — Single-Column Generate-on-Click Studio.
+ * PRD v1.4 Sections 3.2, 3.3, 5.3 & 15 — Generate-on-Click Studio with
+ * 2-Per-Line Animated Stylish Boxes & Scroll-Triggered Progressive Reveal.
  *
  * Behavior:
- * 1. On initial load, displays only the clean input area (NO style results).
+ * 1. On initial load, displays only the clean input area (NO style boxes).
  * 2. Clicking Generate or pressing Enter (Shift+Enter inserts newline) runs
  *    transformations in the browser, fires privacy-safe `generate_clicked`, and
- *    smoothly scrolls to the results.
- * 3. Editing text after generating shows "Text changed — press Generate to update"
+ *    smoothly scrolls to the 2-column stylish box results.
+ * 3. Scrolling smoothly animates boxes in and progressively loads more batches.
+ * 4. Editing text after generating shows "Text changed — press Generate to update"
  *    while preserving existing results until Generate is pressed again.
- * 4. Clear resets both input text and generated results back to the empty state.
- * 5. Strictly NO favorites, history, style search, or theme toggle in MVP.
+ * 5. Clear resets both input text and generated results back to the empty state.
  */
 export function FancyTextGenerator() {
   const [inputText, setInputText] = useState<string>("");
   const [charCount, setCharCount] = useState<number>(0);
   const [wasTruncated, setWasTruncated] = useState<boolean>(false);
   const [generatedText, setGeneratedText] = useState<string | null>(null);
+  const [generationCycle, setGenerationCycle] = useState<number>(0);
   const [activeCategory, setActiveCategory] = useState<StyleCategoryId>("all");
-  const [showAllStyles, setShowAllStyles] = useState<boolean>(false);
 
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const inputSectionRef = useRef<HTMLDivElement | null>(null);
@@ -112,15 +112,14 @@ export function FancyTextGenerator() {
     }
 
     setGeneratedText(inputText);
-    setShowAllStyles(false);
+    setGenerationCycle((prev) => prev + 1);
 
-    // PRD v1.3 Section 15 — Fire privacy-safe event (NEVER includes user text)
+    // PRD v1.4 Section 15 — Fire privacy-safe event (NEVER includes user text)
     trackAnalyticsEvent("generate_clicked", {
       trigger,
       input_length_bucket: getInputLengthBucket(charCount),
     });
 
-    // Smoothly scroll to results after React paints the section
     requestAnimationFrame(() => {
       scrollToElement(resultsSectionRef.current);
     });
@@ -132,7 +131,6 @@ export function FancyTextGenerator() {
     setWasTruncated(false);
     setGeneratedText(null);
     setActiveCategory("all");
-    setShowAllStyles(false);
   }
 
   function handleEditClick() {
@@ -161,14 +159,14 @@ export function FancyTextGenerator() {
     }
   }
 
-  // Single-line compact display preview of the generated input in sticky bar
   const compactGeneratedPreview = generatedText
     ? generatedText.replace(/\s+/g, " ").trim()
     : "";
 
   return (
-    <div id="generator" className="w-full space-y-8">
-      <div ref={inputSectionRef} className="scroll-mt-24">
+    <div id="generator" className="w-full space-y-10">
+      {/* Focused centered input card (~760px) */}
+      <div ref={inputSectionRef} className="mx-auto max-w-[760px] scroll-mt-24">
         <GeneratorInput
           inputRef={inputRef}
           value={inputText}
@@ -183,18 +181,18 @@ export function FancyTextGenerator() {
         />
       </div>
 
-      {/* Results section — ONLY mounted after the user clicks Generate */}
+      {/* Results section — ONLY mounted after Generate, 2 stylish animated boxes per row */}
       {generatedText !== null ? (
         <section
           ref={resultsSectionRef}
           aria-label="Generated fancy text styles"
           data-testid="results-section"
-          className="scroll-mt-20 space-y-5"
+          className="mx-auto max-w-[1000px] scroll-mt-20 space-y-5"
         >
           {/* Sticky compact bar: shortened input text + Edit + Copy All */}
           <div
             data-testid="sticky-results-bar"
-            className="sticky top-16 z-30 flex items-center justify-between gap-3 border-b border-border-subtle/80 bg-bg-main/95 py-3 backdrop-blur-sm"
+            className="sticky top-16 z-30 flex items-center justify-between gap-3 border-b border-border-subtle bg-bg-main/95 py-3 backdrop-blur-sm"
           >
             <div className="flex min-w-0 items-center gap-2">
               <span
@@ -233,21 +231,18 @@ export function FancyTextGenerator() {
             onSelectCategory={handleSelectCategory}
           />
 
-          {/* Clean vertical list: 15 most popular first + Show all styles (N) */}
+          {/* 2-per-line stylish animated boxes revealed & loaded on scroll */}
           <StyleList
+            key={`${activeCategory}-${generationCycle}`}
             items={renderedItems}
             labelledById={`category-tab-${activeCategory}`}
-            showAll={showAllStyles}
-            canExpand={activeCategory === "all"}
-            totalStylesCount={TEXT_STYLES.length}
-            onShowAll={() => setShowAllStyles(true)}
             onStyleCopied={handleStyleCopied}
           />
 
-          {/* PRD v1.3 Section 5.3 — Compact muted one-line accessibility notice under results */}
+          {/* PRD Section 5.3 — Compact muted one-line accessibility notice under results */}
           <p
             data-testid="accessibility-warning"
-            className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-xs leading-relaxed text-text-secondary"
+            className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-2 text-xs leading-relaxed text-text-secondary"
           >
             <span>
               Fancy Unicode text may not be accessible to screen readers. For

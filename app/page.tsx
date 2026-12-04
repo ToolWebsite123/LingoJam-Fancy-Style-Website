@@ -50,7 +50,7 @@ const HOMEPAGE_FAQS: readonly FaqEntry[] = [
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-[760px] space-y-16 px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-[1000px] space-y-16 px-4 py-10 sm:px-6 sm:py-14">
       <JsonLd
         data={buildWebApplicationSchema({
           name: `${BRAND_CONFIG.name} Fancy Text Generator`,
@@ -60,9 +60,9 @@ export default function HomePage() {
       />
       <JsonLd data={buildFaqSchema(HOMEPAGE_FAQS)} />
 
-      {/* PRD v1.3 Section 3.1 & 3.2 — Clean centered hero (no badge) + input studio */}
+      {/* PRD v1.4 Section 3.1 & 3.2 — Clean centered hero (no badge) + input + 2-col results */}
       <section aria-labelledby="hero-heading" className="space-y-8">
-        <div className="space-y-3 text-center">
+        <div className="mx-auto max-w-[760px] space-y-3 text-center">
           <h1
             id="hero-heading"
             className="font-heading text-3xl font-extrabold tracking-tight text-text-main sm:text-4xl"
@@ -80,8 +80,8 @@ export default function HomePage() {
         <FancyTextGenerator />
       </section>
 
-      {/* PRD v1.3 Section 3.6 — Clean, readable SEO typography sections (no card grids) */}
-      <div className="space-y-12 border-t border-border-subtle/60 pt-12">
+      {/* PRD v1.4 Section 3.6 — Clean, readable SEO typography sections (no card grids) */}
+      <div className="mx-auto max-w-[760px] space-y-12 border-t border-border-subtle/80 pt-12">
         <section
           id="how-to-use"
           aria-labelledby="how-to-use-heading"

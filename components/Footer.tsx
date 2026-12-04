@@ -4,7 +4,7 @@ import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getLiveTools } from "@/lib/constants/tools";
 
 /**
- * Minimal, clean Footer (Server Component — zero client JS).
+ * Minimal, clean Light/Dark adaptive Footer (Server Component — zero client JS).
  * Links exclusively to live routes from the Master Tool Registry and live homepage sections.
  */
 export function Footer() {
@@ -12,8 +12,8 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-20 border-t border-border-subtle/60">
-      <div className="mx-auto max-w-[760px] space-y-8 px-4 py-10 sm:px-6">
+    <footer className="mt-20 border-t border-border-subtle/80 bg-bg-secondary/60">
+      <div className="mx-auto max-w-[1000px] space-y-8 px-4 py-10 sm:px-6">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
           <div className="space-y-3">
             <Link href="/" className="inline-block rounded-lg">
@@ -56,7 +56,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-2 border-t border-border-subtle/50 pt-6 text-xs text-text-secondary sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-2 border-t border-border-subtle/70 pt-6 text-xs text-text-secondary sm:flex-row sm:items-center">
           <p>
             &copy; {currentYear} {BRAND_CONFIG.name}. All rights reserved.
           </p>

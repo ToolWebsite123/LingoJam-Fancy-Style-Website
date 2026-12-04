@@ -80,7 +80,7 @@ export function GeneratorInput({
   return (
     <section
       aria-label="Fancy text input"
-      className="rounded-2xl border border-border-subtle/80 bg-bg-secondary/75 p-4 sm:p-6"
+      className="style-box-surface rounded-2xl border border-border-subtle bg-bg-secondary p-4 sm:p-6"
     >
       <label htmlFor="fancy-text-input" className="sr-only">
         Enter your text
@@ -178,7 +178,7 @@ export function GeneratorInput({
         }}
         disabled={!canGenerate}
         data-testid="generate-button"
-        className="mt-4 inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-brand-primary-strong px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-primary disabled:cursor-not-allowed disabled:bg-bg-card disabled:text-text-secondary/60"
+        className="mt-4 inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-brand-primary-strong px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-primary disabled:cursor-not-allowed disabled:bg-bg-card-hover disabled:text-text-secondary/70"
       >
         Generate
       </button>

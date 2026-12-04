@@ -49,7 +49,7 @@ export function CategoryTabs({
   }
 
   return (
-    <div className="min-w-0">
+    <div className="min-w-0 scroll-mt-36">
       <div
         role="tablist"
         aria-label="Fancy text style categories"
@@ -72,7 +72,7 @@ export function CategoryTabs({
               onClick={() => onSelectCategory(category.id)}
               onKeyDown={(event) => handleKeyDown(event, index)}
               className={cn(
-                "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:text-sm",
+                "inline-flex min-h-11 shrink-0 scroll-mt-36 cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:text-sm",
                 isSelected
                   ? "border-brand-primary bg-brand-primary-strong text-white"
                   : "border-transparent bg-transparent text-text-secondary hover:border-border-subtle hover:bg-bg-secondary hover:text-text-main",
@@ -83,8 +83,8 @@ export function CategoryTabs({
                 className={cn(
                   "rounded-md px-1.5 py-0.5 text-[11px] tabular-nums",
                   isSelected
-                    ? "bg-bg-main/55 text-white"
-                    : "text-text-secondary/80",
+                    ? "bg-black/25 text-white"
+                    : "text-text-secondary",
                 )}
               >
                 {count}
