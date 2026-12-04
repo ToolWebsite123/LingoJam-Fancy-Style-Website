@@ -8,60 +8,28 @@ import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/seo/schema";
 import "./globals.css";
 
 /**
- * PRD v1.5 Section 2.3 — Strictly 2 self-hosted font families via next/font/local:
- * 1. Plus Jakarta Sans (400–800) for UI, body, and headings
- * 2. Instrument Serif (400 normal + italic) for distinctive display accents
- * Zero external font requests, minimal CLS, 100% Cloudflare/vinext compatible.
+ * PRD v1.7 Section 2.3 — Strictly 2 self-hosted variable font files via next/font/local:
+ * 1. Inter (100–900 variable) for crisp UI & body copy
+ * 2. Plus Jakarta Sans (200–800 variable) for expressive geometric SaaS headings
+ * 2 files total (~75 KB) — zero external font requests, minimal CLS & TBT,
+ * 100% Cloudflare/vinext compatible.
  */
-const plusJakartaSans = localFont({
-  src: [
-    {
-      path: "./fonts/plus-jakarta-sans-latin-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/plus-jakarta-sans-latin-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "./fonts/plus-jakarta-sans-latin-600-normal.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "./fonts/plus-jakarta-sans-latin-700-normal.woff2",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "./fonts/plus-jakarta-sans-latin-800-normal.woff2",
-      weight: "800",
-      style: "normal",
-    },
-  ],
-  variable: "--font-plus-jakarta",
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  style: "normal",
+  variable: "--font-inter",
   display: "swap",
   fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
 });
 
-const instrumentSerif = localFont({
-  src: [
-    {
-      path: "./fonts/instrument-serif-latin-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/instrument-serif-latin-400-italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-  ],
-  variable: "--font-instrument-serif",
+const plusJakartaSans = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+  weight: "200 800",
+  style: "normal",
+  variable: "--font-plus-jakarta",
   display: "swap",
-  fallback: ["Georgia", "Cambria", "Times New Roman", "serif"],
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
 
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
@@ -104,7 +72,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAFAF7",
+  themeColor: "#6D4AFF",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -118,7 +86,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${instrumentSerif.variable}`}
+      className={`${inter.variable} ${plusJakartaSans.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-bg-main text-text-main antialiased">
         <a

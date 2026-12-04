@@ -1,7 +1,7 @@
 {
-  "name": "NovaText — Fancy Text Generator",
-  "short_name": "NovaText",
-  "description": "Transform normal text into stylish Unicode fancy fonts instantly in your browser.",
+  "name": "LingoJam — Fancy Text Generator",
+  "short_name": "LingoJam",
+  "description": "Transform ordinary text into beautiful Unicode fonts and stylish copy-paste text instantly in your browser.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FAFAF7",

@@ -1,6 +1,6 @@
-# NovaText — Fancy Text Generator & Unicode Tools Platform
+# LingoJam — Fancy Text Generator & Unicode Tools Platform
 
-> **Brand Status:** `NovaText` is a temporary working placeholder. Per `PRD.md` (v1.5), all brand settings (name, logo, canonical URL, contact email, and sample phrases) live in [`lib/config/brand.ts`](./lib/config/brand.ts) so the final approved brand can be swapped in from one place.
+> **Brand & Domain:** Approved brand **LingoJam** (`https://lingojam.online`, `hello@lingojam.online`) configured centrally in [`lib/config/brand.ts`](./lib/config/brand.ts) per `PRD.md` (v1.7).
 
 A modern, fast, browser-side Fancy Text Generator built with **Next.js 16 (App Router)**, **TypeScript (strict mode)**, **Tailwind CSS v4**, and **Cloudflare Workers (`vinext`)**.
 
@@ -16,30 +16,32 @@ Every Unicode transformation runs 100% in the browser — user text is never sen
 │   ├── (platforms)/          # 2 Phase 2 social media tool pages (/instagram-fonts, /discord-fonts)
 │   ├── (static)/             # 7 legal & trust pages (/about, /contact, /privacy-policy, etc.)
 │   ├── blog/                 # Phase 3-ready blog scaffold (noindex while empty in Phase 2)
-│   ├── fonts/                # Self-hosted Plus Jakarta Sans & Instrument Serif (.woff2)
+│   ├── fonts/                # Self-hosted Inter & Plus Jakarta Sans (.woff2)
 │   ├── layout.tsx            # Root layout, next/font/local, verification tags, Organization/WebSite JSON-LD
 │   ├── page.tsx              # Homepage Fancy Text Generator (/)
 │   ├── not-found.tsx         # Branded HTTP 404 page
 │   ├── error.tsx             # Client error boundary
 │   ├── sitemap.ts            # Dynamic XML sitemap (live indexable routes only)
 │   └── robots.ts             # Dynamic robots.txt
-├── components/               # Reusable UI components (Header, Footer, HeroDemoStrip, ToolLandingPage, LegalPageLayout, Breadcrumbs, FancyTextGenerator, StyleList, StyleRow, etc.)
+├── components/               # Reusable UI components (Header, HeaderSearchModal, Footer, StickyInputBar, TopNicknamesBox, CategoryNavigation, ResultsToolbar, StyleCard, StyleRow, StyleList, BackToTopButton, ToolLandingPage, etc.)
 ├── content/
 │   ├── tools/mvp-tools.ts    # Original copy, curated styleIds, examples, and FAQs for all 10 MVP tool pages
 │   └── blog/posts.ts         # Blog article registry (empty in Phase 2)
 ├── lib/
-│   ├── analytics/events.ts   # Privacy-safe GA4 event dispatcher (tool_opened, generate_clicked, style_copied — never sends user text)
-│   ├── config/brand.ts       # Single source of truth for brand name, URL, logo, metadata
+│   ├── analytics/events.ts   # Privacy-safe GA4 event dispatcher (tool_opened, style_copied, favorite_added — never sends user text)
+│   ├── config/brand.ts       # Single source of truth for LingoJam brand name, URL, logo, metadata
 │   ├── constants/
 │   │   ├── tools.ts          # Authoritative Master Tool Registry (PRD Section 10.8) & LIVE_STATIC_PAGES
-│   │   └── categories.ts     # Generator style categories (11 tabs, PRD v1.3 Section 3.5)
+│   │   └── categories.ts     # 20 registry-backed style categories (PRD v1.7 Section 3.5)
+│   ├── search/index.ts       # Zero-network client-side search across all live tools & styles
 │   ├── unicode/
 │   │   ├── limits.ts         # 1,000-char grapheme limit & <= 10 combining-mark cap
 │   │   ├── maps.ts           # Verified Unicode character maps (with Letterlike fixes)
+│   │   ├── nicknames.ts      # 25 curated Top Nickname combinations (5-item shuffle batches)
 │   │   ├── transforms.ts     # Pure transformation functions
-│   │   └── registry.ts       # Single central TextStyle registry
+│   │   └── registry.ts       # Single central TextStyle registry (45 styles)
 │   ├── seo/                  # Canonical URL builder, Metadata API helpers, Breadcrumb/Article/WebApp/FAQ JSON-LD
-│   └── utils/                # Resilient clipboard & localStorage helpers
+│   └── utils/                # Resilient clipboard, localStorage, and SSR-safe preferences/history store
 ├── public/                   # Favicon, PNG/SVG icons, manifest.webmanifest, 11 Open Graph PNGs (/og/)
 ├── scripts/                  # Brand icon/OG PNG generator + Windows Lighthouse runner (zero extra dependencies)
 ├── tests/

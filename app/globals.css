@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* PRD v1.5 Section 2.2 — Premium Warm Light Theme Tokens (WCAG AA+) */
+/* PRD v1.7 Section 2.2 — LingoJam.online SaaS Light Theme Tokens (WCAG AA+) */
 :root {
   --bg-main: #fafaf7;
   --bg-secondary: #ffffff;
@@ -8,15 +8,14 @@
   --bg-card-hover: #f3f1ff;
   --bg-subtle: #f1efe9;
   --brand-primary: #6d4aff;
-  --brand-primary-strong: #5b38f5;
+  --brand-primary-strong: #4f46e5;
   --brand-primary-soft: #6d4aff;
   --text-main: #0f0f14;
   --text-secondary: #5b5b66;
   --border-subtle: #e8e6df;
   --border-strong: #d6d3c9;
-  --shadow-command: 0 1px 2px rgba(15, 15, 20, 0.04),
-    0 12px 32px -8px rgba(15, 15, 20, 0.08),
-    0 24px 52px -18px rgba(15, 15, 20, 0.06);
+  --shadow-command: 0 2px 4px rgba(15, 15, 20, 0.05),
+    0 14px 32px -8px rgba(45, 34, 120, 0.16);
   --shadow-list: 0 1px 2px rgba(15, 15, 20, 0.03),
     0 8px 24px -10px rgba(15, 15, 20, 0.06);
   color-scheme: light;
@@ -36,21 +35,19 @@
   --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
 
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui,
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui,
-    -apple-system, sans-serif;
-  --font-display: var(--font-instrument-serif), Georgia, Cambria,
-    "Times New Roman", serif;
-  --font-unicode: var(--font-plus-jakarta), "Segoe UI Symbol", "Apple Symbols",
-    "Noto Sans Symbols 2", "Cambria Math", "Segoe UI Emoji",
-    "Apple Color Emoji", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif,
+    system-ui, -apple-system, sans-serif;
+  --font-unicode: "Cambria Math", "Segoe UI Symbol", "Segoe UI",
+    "Apple Symbols", "Noto Sans Math", "Noto Sans Symbols 2",
+    "Segoe UI Emoji", "Apple Color Emoji", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   background-color: var(--bg-main);
   color: var(--text-main);
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -70,50 +67,41 @@ h4 {
   font-family: var(--font-heading);
 }
 
-.font-display {
-  font-family: var(--font-display);
-}
-
 .font-unicode-preview {
   font-family: var(--font-unicode);
   word-break: break-word;
   overflow-wrap: anywhere;
 }
 
-/* Soft radial glow behind the hero ONLY (violet/pink, 8-12% opacity; no other gradients on page) */
-.hero-radial-glow {
-  background: radial-gradient(
-    ellipse 58% 54% at 50% 22%,
-    rgba(109, 74, 255, 0.12) 0%,
-    rgba(236, 72, 153, 0.09) 40%,
-    rgba(250, 250, 247, 0) 74%
-  );
+/* Purple-indigo SaaS gradient hero band (all stops >= 5.15:1 WCAG AA contrast with white) */
+.hero-accent-band {
+  background: linear-gradient(115deg, #4338ca 0%, #5b38f5 50%, #6d4aff 100%);
 }
 
-/* Command bar layered elevation (no heavy border) */
+/* Elevated hero input container */
 .command-bar-surface {
   box-shadow: var(--shadow-command);
 }
 
-/* Single rounded results container subtle elevation */
+/* Subtle SaaS card/container elevation */
 .results-list-surface {
   box-shadow: var(--shadow-list);
 }
 
-/* Quick subtle stagger fade-in for generated rows (180ms, no bounce) */
-@keyframes rowEnter {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Lazy layout/paint skipping for off-screen style cards/rows (reduces TBT & style/layout cost) */
+.style-card-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 176px;
 }
 
-.style-row-enter {
-  animation: rowEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.style-row-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 84px;
+}
+
+.editorial-section-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 /* Bottom-center copy toast subtle entrance */
@@ -138,7 +126,7 @@ h4 {
   outline-offset: 2px;
 }
 
-/* Hidden scrollbar for pill category strip (paired with fade edges on overflow) */
+/* Hidden scrollbar for horizontal category strip (paired with fade edges on overflow) */
 .tabs-scroll-hidden {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -150,7 +138,6 @@ h4 {
 
 /* Respect OS reduced motion preferences (PRD Section 17) */
 @media (prefers-reduced-motion: reduce) {
-  .style-row-enter,
   .copy-toast-enter {
     opacity: 1 !important;
     transform: none !important;

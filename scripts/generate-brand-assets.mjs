@@ -12,7 +12,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 
 const ROOT = process.cwd();
-const BRAND_NAME = (process.env.NEXT_PUBLIC_BRAND_NAME || "NovaText").trim();
+const BRAND_NAME = (process.env.NEXT_PUBLIC_BRAND_NAME || "LingoJam").trim();
 
 const OG_PAGES = [
   {
@@ -250,30 +250,33 @@ function renderBrandIcon(size) {
   const radius = Math.round(size * 0.22);
   drawRoundedRect(rgba, size, size, 0, 0, size, size, radius, 109, 74, 255);
 
-  // Crisp white geometric N monogram
-  const pad = Math.round(size * 0.24);
-  const stroke = Math.max(2, Math.round(size * 0.11));
+  // Crisp white geometric L + accent dot emblem for LingoJam
+  const pad = Math.round(size * 0.25);
+  const stroke = Math.max(2, Math.round(size * 0.14));
   const leftX = pad;
-  const rightX = size - pad - stroke;
   const topY = pad;
   const bottomY = size - pad;
+  const rightX = size - pad;
 
-  for (let y = topY; y <= bottomY; y += 1) {
-    for (let dx = 0; dx < stroke; dx += 1) {
-      setPixel(rgba, size, size, leftX + dx, y, 255, 255, 255, 255);
-      setPixel(rgba, size, size, rightX + dx, y, 255, 255, 255, 255);
-    }
-  }
-
-  const heightSpan = Math.max(1, bottomY - topY);
-  const widthSpan = Math.max(1, rightX - leftX);
-  for (let y = topY; y <= bottomY; y += 1) {
-    const progress = (y - topY) / heightSpan;
-    const cx = Math.round(leftX + progress * widthSpan);
-    for (let dx = 0; dx < stroke; dx += 1) {
-      setPixel(rgba, size, size, cx + dx, y, 255, 255, 255, 255);
-    }
-  }
+  // Vertical stem of L
+  fillRect(rgba, size, size, leftX, topY, stroke, bottomY - topY, 255, 255, 255, 255);
+  // Horizontal base of L
+  fillRect(rgba, size, size, leftX, bottomY - stroke, rightX - leftX, stroke, 255, 255, 255, 255);
+  // Crisp geometric dot in top-right quadrant
+  const dotSize = Math.max(2, Math.round(size * 0.16));
+  drawRoundedRect(
+    rgba,
+    size,
+    size,
+    rightX - dotSize,
+    topY + Math.round(size * 0.04),
+    dotSize,
+    dotSize,
+    Math.floor(dotSize / 2),
+    255,
+    255,
+    255,
+  );
 
   return encodePng(size, size, rgba);
 }

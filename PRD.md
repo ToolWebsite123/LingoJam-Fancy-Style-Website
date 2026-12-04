@@ -2,15 +2,15 @@
 # Modern Fancy Text Generator & Unicode Tools Platform
 
 **Project Type:** SEO-focused Web Application / Online Utility Tools  
-**Working Brand Name:** NovaText (temporary placeholder; final brand must be approved)  
-**Brand Deadline:** The final brand name and logo will match the final domain name before production launch; Phase 2 proceeds using the centralized `lib/config/brand.ts` placeholder (`NovaText`) per product owner approval so brand text, metadata, manifest, and Open Graph assets can be switched in one place before deploy.  
-**Domain:** To be finalized after brand and trademark clearance  
+**Working Brand Name:** LingoJam (approved per product owner v1.7 for `https://lingojam.online`)  
+**Brand Deadline:** Brand and domain approved (`LingoJam` / `https://lingojam.online`) and centralized in `lib/config/brand.ts` (including original LingoJam logo, favicon, manifest, and dedicated Open Graph cards).  
+**Domain:** https://lingojam.online  
 **Technology:** Next.js + TypeScript + Tailwind CSS  
 **Deployment:** Cloudflare Workers  
 **Primary Audience:** USA, UK, India, Pakistan and Global  
 **Business Model:** Free tools + Google AdSense + future monetization  
-**Document Version:** 1.5  
-**Previous Version:** 1.4  
+**Document Version:** 1.7  
+**Previous Version:** 1.6  
 **Project Status:** New project — development from zero
 
 ---
@@ -99,15 +99,15 @@ Do not make the interface look like an old-fashioned utility website.
 | Hairline borders | `#E8E6DF` (strong `#D6D3C9`) |
 
 Rules:
-- Use `#6D4AFF` strictly for the Generate button, active category tab, focus rings, H1 italic accent word, and `"Copied"` state.
-- One very soft radial glow (violet/pink at 8–12% opacity) behind the hero only. No other gradients on buttons, cards, or elsewhere on the page.
+- Use `#6D4AFF` strictly for the compact hero band (subtle violet gradient), active category highlight, font-size slider accent, active view toggle, focus rings, and `"Copied"` / favorited ♡ states.
+- No heavy gradients on buttons or cards; keep the workspace crisp, airy, and readable on warm `#FAFAF7`.
 - All color combinations must meet WCAG AA contrast.
 
 ## 2.3 Typography
 
 Strictly **2 self-hosted font families** loaded via Next.js `next/font/local`:
-- **Plus Jakarta Sans** (weights 400, 500, 600, 700, 800) for UI, body, and headings.
-- **Instrument Serif** (400 normal and 400 italic) for distinctive display accents (the H1 italic highlight word and big "How to Use" step numerals).
+- **Inter** (weights 400, 500, 600, 700) for interface text and readable body copy.
+- **Plus Jakarta Sans** (weights 500, 600, 700, 800) for crisp geometric SaaS headings.
 - Appropriate system fallbacks for Unicode preview rendering and zero external font requests.
 
 ## 2.4 Design Rules
@@ -136,10 +136,11 @@ Desktop navigation:
 - Blog
 
 Right side:
-- Search (added in Phase 3 together with the header search system; not shown in MVP)
-- Theme toggle (added in Phase 6; Light Mode only in MVP)
+- Client-side Search icon (opens responsive search across all live tools & all 45 styles — promoted to MVP+ in v1.7)
+- Favorites icon with live count badge (jumps to saved `localStorage` Favorites — promoted to MVP+ in v1.7)
+- Theme toggle (deferred to Phase 6; Light Mode only in MVP)
 
-Header surface: Frosted glass (`#FAFAF7/80` + backdrop blur), logo on the left, maximum 4–5 live nav links on desktop.
+Header surface: Fixed-height `64px` frosted glass (`#FAFAF7/85` + backdrop blur), logo on the left, 4–5 live nav links on ONE single line (labels must never wrap to two lines), collapsing into a hamburger menu button below `1024px`.
 
 IMPORTANT:
 - A navigation item is shown only when at least one live, working page exists in that section. For example, "Gaming Names" and "Text Translators" appear only after their first tools are launched.
@@ -186,63 +187,63 @@ Homepage URL: /
 
 The homepage is the primary Fancy Text Generator landing page and targets the main keyword "fancy text generator".
 
-## 3.1 Hero Section
+## 3.1 Hero Section (Compact Tool-First Accent Band)
 
-- Small pill above H1 using the real registry count: `"45 styles · Free · No signup"`.
-- Main heading (`<h1>`, large tight display scale: desktop ~64px, mobile ~38px, line-height 1.05, slight negative letter-spacing), keeping the primary SEO keyword `"Fancy Text Generator"` at the start and styling the accent highlight in italic Instrument Serif + `#6D4AFF`:
-  `"Fancy Text Generator — make your text stand out"` (`stand out` in italic serif + accent violet).
-- Concise supporting subtitle directly underneath.
-- Subtle live `"demo strip"` decoration below the subtitle cycling the word `"Stylish"` slowly through 4–5 real styles (`𝓢𝓽𝔂𝓵𝓲𝓼𝓱 → 𝐒𝐭𝐲𝐥𝐢𝐬𝐡 → 𝔖𝔱𝔶𝔩𝔦𝔰𝔥 → Ⓢⓣⓨⓛⓘⓢⓗ → 𝕊𝕥𝕪𝕝𝕚𝕤𝕙`) with a soft CSS fade (respecting `prefers-reduced-motion` with no animation).
-- Primary command-bar tool interface appears immediately below.
+- Compact full-width accent band (**max ~140px tall**) using the single `#6D4AFF` violet accent with a subtle gradient and crisp white high-contrast text.
+- Main heading (`<h1>`, desktop ~36–40px, mobile ~26–28px, tight line-height) keeping the primary SEO keyword `"Fancy Text Generator"` at the start:
+  `"Fancy Text Generator — make your text stand out"` (`stand out` styled in italic Instrument Serif).
+- One concise supporting line below; zero bloated vertical whitespace so the live tool (sticky input bar, Top Nicknames box, and style cards) is immediately visible above the fold without scrolling.
 
-## 3.2 Main Generator Interface
+## 3.2 Main Generator Interface (Tool-First Two-Column Studio)
 
 Layout:
 
-Premium centered design-tool layout on warm off-white (`#FAFAF7`) with generous whitespace, single accent `#6D4AFF`, and one subtle radial glow behind the hero only.
+Tool-first workspace on warm off-white (`#FAFAF7`) using NovaText's typography (`Plus Jakarta Sans` + `Instrument Serif`) and single `#6D4AFF` accent:
 
-INPUT ("COMMAND BAR" FEEL):
-- One large pure white card (`#FFFFFF`, `border-radius: 20px`) with a soft layered shadow and no heavy border.
-- Seamless `20px` textarea (`"Type your name or text…"`), Enter to Generate and Shift+Enter for newline.
-- Bottom row inside the card: muted character counter (`0 / 1,000`) on the left, small ghost `Paste` and `Clear` buttons, and the `#6D4AFF` `Generate` button on the right (inline on desktop with an `Enter ↵` keyboard hint; full-width on mobile).
-- Subtle `"Type your text and press Generate."` hint when empty and `"Text changed — press Generate to update"` notice if edited after generating.
+1. **Sticky Live Input Bar** (sticks directly below the `64px` header while scrolling):
+   - Large search-style text input with leading icon (`"Type your name or text…"`).
+   - Clear `(×)` icon inside the input and live character counter (`0 / 1,000`).
+   - `"Copy All"` button on the right (copies the active filtered styles cleanly).
 
-RESULTS SECTION (MVP — shown ONLY after the user clicks Generate):
-- Frosted glass sticky bar (`bg-white/80 backdrop-blur-md`) showing the shortened input text, `"Edit"` button (scrolls back and focuses input), and `Copy All`.
-- Pill-style category tabs (`All`, `Popular`, `Bold`, `Italic`, `Cursive`, `Gothic`, `Bubble`, `Small`, `Decorative`, `Special`, `Symbols`) with accent fill on the active tab only, hidden scrollbar, and fade edges on horizontal overflow.
-- **Single rounded white container with hairline-divided rows** (not big cards):
-  - Left: small muted uppercase-ish style name (`11–12px`, letter-spaced) + quiet `(i)` compatibility tooltip.
-  - Center: large generated fancy text (`22–26px`) as the clear primary focus.
-  - Right: ghost copy icon that strengthens on hover.
-  - Subtle row hover background (`#F3F1FF`); clicking anywhere on the row copies immediately, softly flashes the accent highlight on the row, and displays a sleek bottom-center `"Copied ✓"` toast.
-  - Quick subtle stagger fade-in (`150–250ms` total, zero bounce, honoring `prefers-reduced-motion`).
-  - Initially displays the **15 Popular styles**, with a `"Show all N styles"` button below (using the real registry count `N`, never dumping all 45 rows at once).
-- Compact one-line muted accessibility notice under results with `"Copy plain text"` action link.
+2. **"Top Nicknames for {Text}" Box** (directly below the sticky bar on the homepage):
+   - Displays **5 decorated combinations** of the user's live text (default `"Your Name"`), each clickable with a Copy button.
+   - Includes a `"Generate another"` button that shuffles 5 fresh decorated combinations locally in the browser.
 
-RESULTS SECTION (added in Phase 3):
-- Favorite buttons.
-- Search styles.
+3. **Main Two-Column Area (Desktop `>= 1024px`):**
+   - **LEFT Sticky Sidebar (`~240px`):** `"Browse categories"` list with icon + name + real live count from `TEXT_STYLES` (`All`, `Favorites`, `Popular`, `Bold`, `Italic`, `Cursive`, `Gothic`, `Bubble`, `Small`, `Decorative`, `Symbols`, `Special`, `Aesthetic`). Active category highlighted cleanly.
+   - **RIGHT Content:**
+     - **Toolbar:** Active category title + style count, `"Aa"` preview font-size slider (`14–28px`, default `18px`, persisted in `localStorage`), and a **Grid / List view toggle** (persisted in `localStorage`).
+     - **Grid View (default):** 3-column grid of compact cards on desktop (`2` columns on tablet, `1` column on mobile). Each card shows the generated text centered at the chosen font size, a compact Copy button, a `♡` Favorite toggle in the corner (saved in `localStorage`), and a quiet `(i)` compatibility info tooltip. Clicking anywhere on the card copies immediately and shows a bottom-center `"Copied ✓"` toast.
+     - **List View:** Single clean hairline-divided container, one row per style with generated text on the left and Favorite `♡` + Copy on the right.
+   - Compact one-line muted accessibility notice under results with `"Copy plain text"` action link.
 
-Do not show favorite buttons or a style search field in the MVP. They must appear only when they are fully working in Phase 3.
+4. **Floating Back-to-Top Button:** Fixed bottom-right, appearing only after scrolling down.
 
-Visual rules:
-- Light Mode only in MVP (Dark Mode toggle returns in Phase 6).
-- Strictly one accent color (`#6D4AFF`), max 2 font families (`Plus Jakarta Sans` + `Instrument Serif`), no gradients on buttons/cards, WCAG AA contrast throughout, and zero horizontal overflow on mobile.
+5. **Mobile & Tablet (`< 1024px`):**
+   - Sticky input bar at top, horizontally scrollable category chip row (replaces the left sidebar), compact Top Nicknames box, toolbar, and responsive results grid (`1` column on mobile, `2` on tablet).
+   - **Zero horizontal page overflow at every viewport width from `320px` to `1920px`.**
+   - Tap targets at least `44px`.
 
-## 3.3 Generator Interaction
+DEFERRED TO PHASE 3:
+- Recent input/style history.
+- Header client-side search & style search field.
+
+Do not show history or search controls in the MVP. They appear only when built in Phase 3.
+
+## 3.3 Generator Interaction (Instant Live Preview)
 
 Initial load:
-1. Do NOT display generated style rows on initial load.
-2. Show the input area, `"Type your text and press Generate."` hint, character counter (`0 / 1,000`), small secondary Paste/Clear actions, and the primary `"Generate"` button (disabled while empty or whitespace-only).
+1. Immediately display live generated styles and 5 Top Nicknames using the default preview text `"Your Name"` — users see working results on the first screen without clicking a separate Generate button.
+2. Restore saved `localStorage` preferences safely (favorites list, preview font size `14–28px`, and Grid/List view mode) without crashing in private browsing or causing hydration mismatches.
 
-When the user types and generates:
-1. Capture the input and update the live character counter (enforcing the 1,000-character limit).
-2. Pressing **Generate** or **Enter** (Shift+Enter inserts a newline) runs the Unicode transformations locally in the browser and fires the privacy-safe `generate_clicked` event (never sending user text).
-3. Display the results list and smoothly scroll to the results section.
-4. If the user edits the text after generating, display a subtle notice `"Text changed — press Generate to update"` while preserving the previous results until Generate is pressed again.
-5. Clicking **Clear** removes both the input text and generated results, returning cleanly to the empty start state.
-6. Clicking a style row or its copy icon copies that style, highlights the row briefly, displays `"Copied ✓"`, and announces the copy to screen readers.
-7. Clicking **Edit** in the sticky results bar scrolls smoothly back to the input and focuses it.
+As the user interacts:
+1. Typing or pasting updates ALL visible styles, Top Nicknames, and the character counter (`0 / 1,000`) live in the browser with zero server calls.
+2. Clicking **Clear (`×`)** resets the input to empty and returns live previews cleanly to `"Your Name"`.
+3. Clicking **Generate another** in the Top Nicknames box rotates/shuffles 5 new decorated combinations immediately.
+4. Clicking any category in the sidebar (or mobile chip strip) filters results immediately and updates the toolbar count and `Copy All` scope.
+5. Dragging the **`Aa` font size slider (`14–28px`)** or switching **Grid / List view** updates previews immediately and persists safely in `localStorage`.
+6. Clicking the **`♡` favorite icon** toggles that style in `localStorage` Favorites (updating the Favorites category count live) without triggering copy.
+7. Clicking any style card/row or its **Copy** button copies the text to clipboard, flashes subtle accent confirmation, shows the bottom-center `"Copied ✓"` toast, and announces to screen readers.
 
 No page reload.
 
@@ -274,9 +275,10 @@ When the input is long and many styles are available:
 
 ## 3.5 Style Categories
 
-Create category tabs in one horizontal scrollable row:
+Displayed as a sticky `"Browse categories"` sidebar with icon + label + live count on desktop (`>= 1024px`) and a horizontally scrollable chip row on mobile/tablet (`< 1024px`):
 
 - All
+- Favorites (dynamic `localStorage` saved styles)
 - Popular
 - Bold
 - Italic
@@ -285,24 +287,24 @@ Create category tabs in one horizontal scrollable row:
 - Bubble
 - Small
 - Decorative
-- Special
 - Symbols
+- Special
+- Aesthetic
 
-(Special includes monospace, vaporwave, fullwidth, glitch/zalgo, upside down, mirror and reversed styles so every registered style remains discoverable without overcrowding the tab strip.)
-
-Show the number of available styles only after the actual style registry has been implemented.
+(Special includes monospace, vaporwave, fullwidth, glitch/zalgo, upside down, mirror and reversed styles; Aesthetic highlights soft calligraphy, spaced small caps, fullwidth, hearts, and sparkle styles. All counts come dynamically from the central style registry.)
 
 ## 3.6 Homepage Sections
 
-Below the generator (always visible, for SEO, rendered as clean, readable typographic text sections rather than grids of identical cards):
+Below the tool workspace (always visible, for SEO, rendered in our calm `~680px` editorial typography style):
 
-1. How to Use the Generator.
-2. What Is Unicode Fancy Text?
-3. Compatibility Information.
-4. Frequently Asked Questions.
-5. Footer.
+1. How to Use (3 horizontal steps with large Instrument Serif numerals).
+2. Dedicated Font & Social Media Tools (live Phase 2 MVP routes only — never linking unbuilt pages).
+3. What Is Unicode Fancy Text?
+4. Compatibility Information.
+5. Frequently Asked Questions (hairline accordion).
+6. Footer.
 
-Additional cross-link sections (such as Popular Font Styles, Instagram Fonts, Discord Fonts, Gaming Name Generators, Popular Text Translators and Related Tools) must be shown ONLY after the dedicated pages they link to are live. Do not show sections that link to pages that are not live yet.
+Additional cross-link sections (such as Gaming Name Generators or Popular Text Translators) must be shown ONLY after the dedicated pages they link to are live. Do not show sections that link to pages that are not live yet.
 
 ---
 
@@ -448,26 +450,22 @@ Add a Copy All option, with clear behavior about whether it copies the currently
 
 ## 4.5 Favorites
 
-PHASE: Phase 3 (post-launch). Not part of the MVP.
+PHASE: Phase 2 (MVP Launch — promoted from Phase 3 in v1.6 together with the font-size slider and List/Grid toggle).
 
 Allow users to:
-- Favorite a style.
+- Favorite a style (`♡` icon in card corner / list row).
 - Remove a favorite.
-- View favorite styles.
+- View favorite styles via the `Favorites` category filter.
 
-Use localStorage for anonymous users.
+Use `localStorage` safely for anonymous users (surviving blocked storage in private browsing without crashing).
 
 Do not require account registration in MVP.
 
 ## 4.6 Recent History
 
-PHASE: Phase 3 (post-launch). Not part of the MVP.
+PHASE: Phase 2 (MVP+ — promoted from Phase 3 in v1.7 alongside Header Search and Favorites).
 
-Store recently used transformations locally.
-
-Provide:
-- Recent inputs.
-- Recently selected styles.
+Store recently used inputs locally in `localStorage` (up to 6 unique entries, zero server transmission, safe private-browsing fallback) with one-click re-apply and Clear History control.
 - Clear history.
 
 Do not transmit user text to the server by default.
@@ -914,7 +912,7 @@ Do not create multiple pages targeting the same primary keyword unless the searc
 | Unicode Text Converter | /unicode-text-converter | Translators | unicode text converter | Phase 5 |
 | Text Repeater | /text-repeater | Translators | text repeater | Phase 5 |
 
-Phase values in this registry use the phase numbers defined in Section 19 (Phase 2 = MVP Launch). The phase of every tool must be the same in this registry and in Section 19.
+Phase values in this registry use the phase numbers defined in Section 19 (Phase 2 = MVP Launch). The phase of every tool must be the same in this registry and in Section 19. **v1.6 Scope Note:** All 11 MVP tool routes remain in Phase 2, while Favorites (`♡`), the preview font-size slider (`14–28px`), and the Grid/List view toggle (persisted in `localStorage`) are now included in Phase 2 (MVP). Recent history, header/style search, Phase 3–5 tool routes, and published blog articles remain in Phases 3–5.
 
 Registry rules:
 
@@ -1693,17 +1691,18 @@ PRIORITY: Get the first useful production version live as soon as possible.
 Build and launch:
 
 ### Core Product
-- Homepage as the primary Fancy Text Generator.
+- Homepage as the primary tool-first Fancy Text Generator with instant live preview (`"Your Name"` default) and Top Nicknames shuffle box.
 - Working Unicode transformations.
-- Category filtering.
-- Individual copy buttons.
-- Copy All.
-- Character counter.
-- Clear input.
-- Responsive interface.
+- Sticky category sidebar on desktop / scrollable category chips on mobile (`All`, `Favorites`, `Popular`, `Bold`, `Italic`, `Cursive`, `Gothic`, `Bubble`, `Small`, `Decorative`, `Symbols`, `Special`, `Aesthetic`).
+- Individual copy buttons + click-anywhere-to-copy with `"Copied ✓"` toast.
+- Copy All inside the sticky input bar.
+- Character counter (`0 / 1,000`) & inline Clear `(×)`.
+- Favorites (`♡`), `Aa` font-size slider (`14–28px`), and Grid/List view toggle (all safely persisted in `localStorage`).
+- Floating Back-to-Top button.
+- Responsive interface with zero horizontal overflow from `320px` to `1920px`.
 - Accessibility warning and plain-text copy option (Section 5.3).
 
-NOT in the MVP (added in Phase 3): favorites, recent history, header search and style search. Do not show buttons or fields for these features in the MVP.
+NOT in the MVP (added in Phase 3): recent history, header search, and style search. Do not show fields for these features in the MVP.
 
 ### Initial Tool Pages
 
@@ -1771,10 +1770,9 @@ Do not delay the MVP to build every advanced feature.
 
 After the MVP is live, add:
 
-- Favorites.
 - Recent history.
-- Header client-side search.
-- Additional style pages.
+- Header client-side search & style search.
+- Additional style pages:
 - Small Caps Generator.
 - Zalgo Text Generator.
 - Glitch Text Generator.
@@ -2017,15 +2015,15 @@ IMPORTANT: Follow these instructions when implementing the project.
 26. Follow the Master Tool Registry for all public tool URLs.
 27. Do not create duplicate tools or duplicate canonical URLs.
 28. Keep the homepage as the main Fancy Text Generator landing page.
-29. Support Light Mode as default with a clean, accessible Light/Dark theme toggle in the header (moved from Phase 6 to Phase 1 in v1.4).
+29. Use Light Theme only in MVP (Dark Mode toggle deferred to Phase 6 per Section 19).
 30. Implement cookie consent and Google Consent Mode v2 before AdSense application.
 31. Run Vitest, Playwright and Lighthouse CI tests.
 32. Enforce the 1,000-character main input limit.
 33. Enforce the 10 combining-mark limit for Zalgo and glitch transformations.
 34. Use virtualization or lazy rendering for large result lists.
-35. Use `next/font` for self-hosted Inter and Plus Jakarta Sans.
+35. Use `next/font` for self-hosted Plus Jakarta Sans and Instrument Serif (2 font families max).
 36. Reserve space for manual ad placements to reduce CLS.
-37. Do not show favorites, history, header search or style search in the MVP; build them in Phase 3.
+37. Include Favorites (`♡`), font-size slider, and Grid/List view toggle in MVP (promoted in v1.6); defer recent history, header search, and style search to Phase 3.
 38. Show navigation items and homepage sections only for pages that are live.
 39. Use the phase numbers from Section 19 everywhere; the Master Tool Registry and Section 19 must always match.
 40. A phase is complete only when its Acceptance Criteria in Section 23 pass.
@@ -2441,3 +2439,39 @@ This section documents the premium editorial design-tool visual redesign applied
 - Refined below-the-fold sections to a calm `~680px` editorial width, including a 3-step horizontal `"How to Use"` row with large Instrument Serif numerals and a hairline-divided FAQ accordion.
 
 **END OF PRD VERSION 1.5**
+
+---
+
+# 29. CHANGELOG v1.6
+
+This section documents the Tool-First Homepage Structure & MVP Scope Promotion applied from PRD Version 1.5 to Version 1.6.
+
+## 29.1 Instant Live Preview & Tool-First Structure
+- Replaced "Generate on click" with instant live preview on page load using the placeholder `"Your Name"` — all styles and Top Nicknames update live as the user types.
+- Compacted the hero into a tight accent-colored band (max `~140px` tall) so the live tool is visible above the fold without scrolling, while preserving NovaText's warm off-white `#FAFAF7`, single `#6D4AFF` violet accent, and `Plus Jakarta Sans` + `Instrument Serif` editorial style.
+- Updated the `64px` frosted header to enforce single-line non-wrapping navigation links on desktop (`>= 1024px`), collapsing into a mobile menu below `1024px`.
+- Added a sticky live input bar (`Type your name or text…`, inline Clear `×`, character counter, and `Copy All`), a 5-item `"Top Nicknames"` box with a `"Generate another"` shuffle button, a two-column desktop workspace (`~240px` sticky `"Browse categories"` sidebar with icons and real registry counts + right content toolbar & results), mobile horizontal category chips, and a floating Back-to-Top button.
+- Added `"Aesthetic"` to the central category registry and guaranteed zero horizontal overflow across all viewport widths from `320px` to `1920px`.
+
+## 29.2 MVP Scope Promotion (Favorites, Font Size Slider & Grid/List Toggle)
+- Promoted Favorites (`♡` button on every style card/row + `Favorites` category filter), the `"Aa"` preview font-size slider (`14–28px`, default `18px`), and the Grid/List view toggle into Phase 2 (MVP), all persisted safely in `localStorage` with private-browsing fallback.
+- Recent history, header/style search, Phase 3–5 tool routes, and published blog posts remain deferred to Phases 3–5.
+
+**END OF PRD VERSION 1.6**
+
+---
+
+# 30. CHANGELOG v1.7
+
+This section documents the **LingoJam (`https://lingojam.online`)** brand approval and merged SaaS + tool-first layout update made from PRD Version 1.6 to Version 1.7.
+
+## 30.1 Brand Approval (`LingoJam` / `https://lingojam.online`)
+- Approved final brand name **LingoJam**, canonical domain `https://lingojam.online`, public email `hello@lingojam.online`, original geometric LingoJam monogram logo, updated `manifest.webmanifest`, `favicon.ico`, and all 11 dedicated Open Graph PNGs (superseding the temporary `NovaText` placeholder in `lib/config/brand.ts`).
+
+## 30.2 Merged SaaS & Tool-First Architecture
+- Combined the clean purple–indigo gradient SaaS hero (with integrated live text input, character counter, Clear, Copy All, and Recent History chips) with the tool-first Top Nicknames 5-item shuffle box, `Aa` font-size slider (`14–28px`), Grid (3–4 col desktop / 2 tablet / 1 mobile) + List view toggle, and floating Back-to-Top button.
+- Expanded the sticky left sidebar (`Browse categories`) to all 20 real registry-backed categories (`All Styles`, `Popular`, `Favorites`, `Bold`, `Italic`, `Cursive`, `Script`, `Gothic`, `Blackletter`, `Bubble`, `Small Text`, `Superscript`, `Subscript`, `Double Struck`, `Monospace`, `Vaporwave`, `Glitch`, `Zalgo`, `Decorative`, `Symbols`) plus mobile scrollable chips and a collapsible mobile category drawer.
+- Promoted working client-side **Header Search** (live tools + styles), **Header Favorites shortcut**, and **`localStorage` Recent History** into MVP+, while keeping navigation and footer strictly limited to live working routes (no dead links to unbuilt Gaming/Translator pages).
+- Standardized self-hosted typography on **Inter** + **Plus Jakarta Sans** via `next/font/local`.
+
+**END OF PRD VERSION 1.7**

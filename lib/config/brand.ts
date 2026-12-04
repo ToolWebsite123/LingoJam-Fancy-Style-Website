@@ -1,17 +1,13 @@
 /**
- * CENTRAL BRAND CONFIGURATION — Single Source of Truth
+ * CENTRAL BRAND CONFIGURATION — Single Source of Truth (PRD v1.7)
  *
- * Update the brand name, domain, contact email, tagline, and logo details
- * here to update the entire site (Header, Footer, Metadata, Sitemap,
- * Web Manifest, and Schema.org structured data) in one place.
- *
- * NOTE: "NovaText" is a temporary placeholder. Per PRD v1.2 (Section 22 #41),
- * the final brand name and logo must be approved before Phase 1 is closed.
+ * All brand text, domain, contact email, tagline, and logo details live here
+ * so Header, Footer, Metadata, Sitemap, Manifest, and Schema.org stay synced.
  */
 
-const DEFAULT_BRAND_NAME = "NovaText";
-const DEFAULT_SITE_URL = "http://localhost:3000";
-const DEFAULT_CONTACT_EMAIL = "hello@example.com";
+const DEFAULT_BRAND_NAME = "LingoJam";
+const DEFAULT_SITE_URL = "https://lingojam.online";
+const DEFAULT_CONTACT_EMAIL = "hello@lingojam.online";
 
 function normalizeSiteUrl(rawUrl: string | undefined): string {
   const candidate = rawUrl?.trim();
@@ -46,26 +42,26 @@ const resolvedContactEmail = sanitizeText(
 );
 
 export const BRAND_CONFIG = {
-  /** Primary brand name (placeholder until approved before Phase 1 completion) */
+  /** Approved primary brand name */
   name: resolvedName,
-  /** Indicates whether the working placeholder brand is still active */
-  isPlaceholderBrand: resolvedName === DEFAULT_BRAND_NAME,
+  /** Final brand approved per PRD v1.7 */
+  isPlaceholderBrand: false,
   /** Short product descriptor */
   shortName: resolvedName,
   tagline: "Modern Fancy Text Generator & Unicode Typography Studio",
   description:
-    "Transform your normal text into beautiful fancy, aesthetic and Unicode styles instantly. Copy with one click for Instagram, Discord, TikTok, WhatsApp and gaming profiles.",
+    "Transform ordinary text into beautiful Unicode fonts and stylish copy-paste text for Instagram, TikTok, Discord, gaming, and more.",
   /** Canonical origin with no trailing slash */
   siteUrl: resolvedSiteUrl,
-  /** Public contact email (displayed on /contact in Phase 2+) */
+  /** Public contact email (displayed on /contact) */
   contactEmail: resolvedContactEmail,
-  /** PRD Section 2.2 core brand tokens */
-  themeColor: "#0B1020",
-  backgroundColor: "#0B1020",
-  accentColor: "#8B5CF6",
-  /** Logo mark settings (single place to update wordmark and accessible text) */
+  /** PRD v1.7 core brand tokens */
+  themeColor: "#6D4AFF",
+  backgroundColor: "#FAFAF7",
+  accentColor: "#6D4AFF",
+  /** Logo mark settings */
   logo: {
-    monogram: resolvedName.slice(0, 2).toUpperCase(),
+    monogram: "LJ",
     ariaLabel: `${resolvedName} — Home`,
     alt: `${resolvedName} logo`,
   },
@@ -79,9 +75,9 @@ export const BRAND_CONFIG = {
     defaultOgImage: "/og/default.png",
     manifest: "/manifest.webmanifest",
   },
-  /** Example input strings for the "Example" button in the generator */
+  /** Sample input phrases */
   sampleTexts: [
-    "Create stylish text!",
+    "Your Name",
     "Aesthetic Bio 2026 ✨",
     "Hello World 123",
     "Gaming Legend ★",
@@ -89,4 +85,3 @@ export const BRAND_CONFIG = {
 } as const;
 
 export type BrandConfig = typeof BRAND_CONFIG;
-
