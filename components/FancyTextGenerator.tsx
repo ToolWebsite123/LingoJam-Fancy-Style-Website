@@ -9,25 +9,14 @@ import {
   useSyncExternalStore,
 } from "react";
 import { BackToTopButton } from "@/components/BackToTopButton";
-import {
-  CategorySidebar,
-  MobileCategoryChips,
-  type ActiveFilterId,
-} from "@/components/CategoryNavigation";
 import { CopyButton } from "@/components/CopyButton";
 import { ResultsToolbar } from "@/components/ResultsToolbar";
 import { StickyInputBar } from "@/components/StickyInputBar";
 import { StyleList } from "@/components/StyleList";
 import { TopNicknamesBox } from "@/components/TopNicknamesBox";
 import { trackAnalyticsEvent } from "@/lib/analytics/events";
-import { STYLE_CATEGORIES } from "@/lib/constants/categories";
 import { enforceInputLimit, MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
-import {
-  getCategoryCounts,
-  getStyleById,
-  getStylesByCategory,
-  TEXT_STYLES,
-} from "@/lib/unicode/registry";
+import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import {
   clampPreviewFontSize,
   clearRecentInputs,
@@ -49,8 +38,6 @@ export const DEFAULT_PREVIEW_TEXT = "Your Name";
 interface FancyTextGeneratorProps {
   /** Optional curated list of style IDs from TEXT_STYLES for dedicated tool pages */
   styleIds?: readonly string[];
-  /** Show the left category sidebar / mobile chips (true on homepage; false on single-style pages) */
-  showCategorySidebar?: boolean;
   /** Show the 5-item "Top Nicknames" shuffle box (true on homepage) */
   showTopNicknames?: boolean;
   /** Optional custom placeholder for dedicated tool pages */
@@ -62,18 +49,17 @@ interface FancyTextGeneratorProps {
 }
 
 /**
- * PRD v1.7 — Merged LingoJam.online SaaS & Tool-First Instant Live Studio.
+ * PRD v1.8 — Full-Width LingoJam.online SaaS & Tool-First Instant Live Studio.
  *
  * - Instant live preview using "Your Name", updating live as the user types.
  * - Sticky live input bar with Clear (×), 0/1,000 counter, Copy All, and Recent History chips.
  * - Top Nicknames 5-item shuffle box.
- * - Desktop sticky 20-category sidebar + mobile scrollable chips & collapsible drawer.
+ * - Clean full-width 3–4 column cards grid (no category sidebar or category tabs).
  * - Toolbar with style search filter, Aa font size slider (14–28px), and Grid/List toggle.
  * - SSR-safe localStorage persistence for Favorites (♡), Recent History, Font Size, and View Mode.
  */
 export function FancyTextGenerator({
   styleIds,
-  showCategorySidebar = true,
   showTopNicknames = true,
   inputPlaceholder = "Type or paste your text here…",
   curatedTitle = "Curated Styles",
@@ -82,7 +68,7 @@ export function FancyTextGenerator({
   const [inputText, setInputText] = useState<string>("");
   const [charCount, setCharCount] = useState<number>(0);
   const [wasTruncated, setWasTruncated] = useState<boolean>(false);
-  const [activeCategory, setActiveCategory] = useState<ActiveFilterId>("all");
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState<boolean>(false);
   const [styleQuery, setStyleQuery] = useState<string>("");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [toastKey, setToastKey] = useState<number>(0);
@@ -113,13 +99,13 @@ export function FancyTextGenerator({
     }
 
     const handleSelectFavorites = () => {
-      setActiveCategory("favorites");
+      setShowFavoritesOnly(true);
       setStyleQuery("");
     };
 
     const handleSelectStyleSearch = (event: Event) => {
       const detail = (event as CustomEvent<string>).detail ?? "";
-      setActiveCategory("all");
+      setShowFavoritesOnly(false);
       setStyleQuery(detail);
     };
 
@@ -158,7 +144,6 @@ export function FancyTextGenerator({
     inputText.trim().length > 0 ? inputText : DEFAULT_PREVIEW_TEXT;
 
   const favoriteSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
-  const categoryCounts = useMemo(() => getCategoryCounts(), []);
 
   const curatedStyles = useMemo(() => {
     if (!styleIds || styleIds.length === 0) {
@@ -178,10 +163,10 @@ export function FancyTextGenerator({
     let base: readonly TextStyle[];
     if (curatedStyles) {
       base = curatedStyles;
-    } else if (activeCategory === "favorites") {
+    } else if (showFavoritesOnly) {
       base = TEXT_STYLES.filter((style) => favoriteSet.has(style.id));
     } else {
-      base = getStylesByCategory(activeCategory);
+      base = TEXT_STYLES;
     }
 
     const q = styleQuery.trim().toLowerCase();
@@ -195,7 +180,7 @@ export function FancyTextGenerator({
         .toLowerCase()
         .includes(q);
     });
-  }, [curatedStyles, activeCategory, favoriteSet, styleQuery]);
+  }, [curatedStyles, showFavoritesOnly, favoriteSet, styleQuery]);
 
   const getCopyAllPayload = useCallback(() => {
     return filteredStyles
@@ -203,24 +188,20 @@ export function FancyTextGenerator({
       .join("\n\n");
   }, [filteredStyles, liveText]);
 
-  const activeCategoryLabel = useMemo(() => {
+  const activeHeading = useMemo(() => {
     if (curatedStyles) {
       return curatedTitle;
     }
     if (styleQuery.trim().length > 0) {
       return `Search: "${styleQuery.trim()}"`;
     }
-    if (activeCategory === "favorites") {
+    if (showFavoritesOnly) {
       return "Favorite Styles";
     }
-    if (activeCategory === "all") {
-      return "All Styles";
-    }
-    const found = STYLE_CATEGORIES.find((cat) => cat.id === activeCategory);
-    return found ? `${found.label} Styles` : "Styles";
-  }, [curatedStyles, curatedTitle, activeCategory, styleQuery]);
+    return "All Styles";
+  }, [curatedStyles, curatedTitle, showFavoritesOnly, styleQuery]);
 
-  const copyAllAriaLabel = `Copy All — copies ${filteredStyles.length} ${activeCategoryLabel.toLowerCase()}`;
+  const copyAllAriaLabel = `Copy All — copies ${filteredStyles.length} ${activeHeading.toLowerCase()}`;
 
   function handleInputChange(nextRaw: string) {
     const limited = enforceInputLimit(nextRaw, MAX_INPUT_LENGTH);
@@ -244,12 +225,6 @@ export function FancyTextGenerator({
     setInputText("");
     setCharCount(0);
     setWasTruncated(false);
-  }
-
-  function handleSelectCategory(categoryId: ActiveFilterId) {
-    setActiveCategory(categoryId);
-    setStyleQuery("");
-    trackAnalyticsEvent("category_selected", { category: categoryId });
   }
 
   const handleToggleFavorite = useCallback((styleId: string) => {
@@ -300,7 +275,11 @@ export function FancyTextGenerator({
       }
       showCopyToast("Copied all ✓");
       trackAnalyticsEvent("copy_all_used", {
-        category: curatedStyles ? toolPath : activeCategory,
+        category: curatedStyles
+          ? toolPath
+          : showFavoritesOnly
+            ? "favorites"
+            : "all",
         style_count: filteredStyles.length,
       });
     }
@@ -312,7 +291,7 @@ export function FancyTextGenerator({
     }
   }
 
-  const useSidebarLayout = showCategorySidebar && !curatedStyles;
+  const isFullCatalog = !curatedStyles;
 
   return (
     <div id="generator" ref={setHydratedRef} className="w-full">
@@ -335,18 +314,8 @@ export function FancyTextGenerator({
         onCopyAllResult={handleCopyAllResult}
       />
 
-      {/* Main Tool Workspace */}
+      {/* Main Full-Width Tool Workspace */}
       <div className="mx-auto max-w-[1280px] space-y-5 px-3 pt-4 pb-8 sm:px-6 sm:pt-5 sm:pb-12">
-        {/* Mobile/Tablet Category Drawer Button + Scrollable Category Chips (< 1024px) */}
-        {useSidebarLayout ? (
-          <MobileCategoryChips
-            activeCategory={activeCategory}
-            counts={categoryCounts}
-            favoriteCount={favoriteIds.length}
-            onSelectCategory={handleSelectCategory}
-          />
-        ) : null}
-
         {/* Top Nicknames 5-item shuffle showcase box */}
         {showTopNicknames ? (
           <TopNicknamesBox
@@ -355,34 +324,23 @@ export function FancyTextGenerator({
           />
         ) : null}
 
-        {/* Two-Column Main Area (Desktop sticky 20-category sidebar + right content) */}
-        <div
-          id="results-anchor"
-          className={
-            useSidebarLayout
-              ? "scroll-mt-36 lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start lg:gap-6"
-              : "w-full scroll-mt-36"
-          }
-        >
-          {useSidebarLayout ? (
-            <CategorySidebar
-              activeCategory={activeCategory}
-              counts={categoryCounts}
-              favoriteCount={favoriteIds.length}
-              onSelectCategory={handleSelectCategory}
-            />
-          ) : null}
-
+        {/* Full-Width Style Results Grid / List */}
+        <div id="results-anchor" className="w-full scroll-mt-36">
           <section
             aria-label="Generated fancy text styles"
             data-testid="results-section"
             className="min-w-0 space-y-4"
           >
             <ResultsToolbar
-              title={activeCategoryLabel}
+              title={activeHeading}
               count={filteredStyles.length}
               styleQuery={styleQuery}
-              showStyleSearch={useSidebarLayout}
+              showStyleSearch={isFullCatalog}
+              showBackToAll={isFullCatalog && showFavoritesOnly}
+              onBackToAll={() => {
+                setShowFavoritesOnly(false);
+                setStyleQuery("");
+              }}
               fontSize={fontSize}
               viewMode={viewMode}
               onStyleQueryChange={setStyleQuery}
@@ -391,21 +349,21 @@ export function FancyTextGenerator({
             />
 
             <StyleList
-              key={`${curatedStyles ? toolPath : activeCategory}-${styleQuery}`}
+              key={`${curatedStyles ? toolPath : showFavoritesOnly ? "favorites" : "all"}-${styleQuery}`}
               styles={filteredStyles}
               liveText={liveText}
               viewMode={viewMode}
               fontSize={fontSize}
               favoriteSet={favoriteSet}
               isFavoritesFilter={
-                activeCategory === "favorites" && styleQuery.trim().length === 0
+                showFavoritesOnly && styleQuery.trim().length === 0
               }
               onToggleFavorite={handleToggleFavorite}
               onStyleCopied={handleStyleCopied}
               onBrowseAllClick={
-                activeCategory === "favorites" || styleQuery.trim().length > 0
+                showFavoritesOnly || styleQuery.trim().length > 0
                   ? () => {
-                      setActiveCategory("all");
+                      setShowFavoritesOnly(false);
                       setStyleQuery("");
                     }
                   : undefined

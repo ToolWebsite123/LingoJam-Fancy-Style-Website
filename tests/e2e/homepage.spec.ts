@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("LingoJam.online Homepage (v1.7) — Live Studio, 20 Categories, Search, Favorites, Recent History & Zero-Overflow", () => {
+test.describe("LingoJam.online Homepage (v1.8) — Full-Width Live Studio, Search, Favorites, Recent History & Zero-Overflow", () => {
   test("loads with LingoJam branding, purple-indigo hero band, live 'Your Name' results immediately above the fold, single-line desktop nav, SEO metadata, and zero console errors", async ({
     page,
   }) => {
@@ -60,8 +60,10 @@ test.describe("LingoJam.online Homepage (v1.7) — Live Studio, 20 Categories, S
       "Top Nicknames for Your Name",
     );
     await expect(page.getByTestId("style-grid")).toBeVisible();
+    await expect(page.getByTestId("category-sidebar")).toHaveCount(0);
+    await expect(page.getByTestId("mobile-category-chips")).toHaveCount(0);
     await expect(page.getByTestId("active-category-count")).toHaveText("45");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(9);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(12);
     await expect(page.getByTestId("style-output-bold")).toHaveText("𝐘𝐨𝐮𝐫 𝐍𝐚𝐦𝐞");
     await expect(page.getByTestId("character-count")).toHaveText("0 / 1,000");
 
@@ -98,15 +100,12 @@ test.describe("LingoJam.online Homepage (v1.7) — Live Studio, 20 Categories, S
     expect(failedRequests).toEqual([]);
   });
 
-  test("updates live as user types, shuffles Top Nicknames, filters categories & style search, records Recent History, copies with toast, and clears cleanly", async ({
+  test("updates live as user types, shuffles Top Nicknames, filters via inline & header search, records Recent History, copies with toast, and clears cleanly", async ({
     page,
     context,
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/");
-
-    const viewport = page.viewportSize();
-    const isDesktop = (viewport?.width ?? 0) >= 1024;
 
     // Live typing updates all style cards and Top Nicknames immediately
     const input = page.getByTestId("generator-input");
@@ -159,37 +158,11 @@ test.describe("LingoJam.online Homepage (v1.7) — Live Studio, 20 Categories, S
       .click();
     await expect(page.getByRole("tooltip")).toBeVisible();
 
-    // Category filtering via Desktop Sticky Sidebar OR Mobile Horizontal Chips
-    const boldCategoryBtn = page.getByTestId(
-      isDesktop ? "sidebar-category-bold" : "mobile-category-bold",
-    );
-    await boldCategoryBtn.click();
-    await expect(page.getByTestId("active-category-heading")).toHaveText(
-      "Bold Styles",
-    );
-    await expect(page.getByTestId("active-category-count")).toHaveText("5");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(5);
+    // Category sidebar and mobile chips are removed in v1.8
+    await expect(page.getByTestId("category-sidebar")).toHaveCount(0);
+    await expect(page.getByTestId("mobile-category-chips")).toHaveCount(0);
 
-    // Check new v1.7 category (e.g. Zalgo via sidebar or mobile drawer)
-    if (isDesktop) {
-      await page.getByTestId("sidebar-category-zalgo").click();
-    } else {
-      await page.getByTestId("mobile-category-drawer-button").click();
-      await expect(page.getByTestId("mobile-category-drawer")).toBeVisible();
-      await page
-        .getByTestId("mobile-category-drawer")
-        .getByRole("button", { name: /Zalgo/i })
-        .click();
-    }
-    await expect(page.getByTestId("active-category-heading")).toHaveText(
-      "Zalgo Styles",
-    );
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(1);
-
-    // Inline Style Search filters across all styles cleanly
-    await page
-      .getByTestId(isDesktop ? "sidebar-category-all" : "mobile-category-all")
-      .click();
+    // Inline Style Search filters across all styles cleanly (including category keywords)
     await page.getByTestId("style-search-input").fill("vaporwave");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(2);
     await page.getByTestId("clear-style-search").click();
@@ -211,8 +184,8 @@ test.describe("LingoJam.online Homepage (v1.7) — Live Studio, 20 Categories, S
     await page.getByTestId("header-search-close").click();
     await expect(page.getByTestId("header-search-modal")).toHaveCount(0);
 
-    // Switch to Bold and verify Copy All copies active filtered styles
-    await boldCategoryBtn.click();
+    // Filter to bold styles and verify Copy All copies active filtered styles
+    await page.getByTestId("style-search-input").fill("bold");
     await page.getByTestId("copy-all-button").click();
     await expect(page.getByTestId("copy-all-button")).toHaveAttribute(
       "data-copy-state",
@@ -223,6 +196,7 @@ test.describe("LingoJam.online Homepage (v1.7) — Live Studio, 20 Categories, S
     ).replace(/\r\n/g, "\n");
     expect(copiedAll).toContain("Bold:\n𝐋𝐢𝐧𝐠𝐨 𝟐𝟎𝟐𝟔 🔥");
     expect(copiedAll).toContain("Bold Sans:\n𝗟𝗶𝗻𝗴𝗼 𝟮𝟬𝟮𝟲 🔥");
+    await page.getByTestId("clear-style-search").click();
 
     // 1,000-character limit enforcement
     await input.fill("A".repeat(1050));
@@ -272,7 +246,7 @@ test.describe("LingoJam.online Homepage (v1.7) — Live Studio, 20 Categories, S
     // Toggle List view & verify style rows render instead of cards
     await page.getByTestId("view-toggle-list").click();
     await expect(page.getByTestId("style-list")).toBeVisible();
-    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(9);
+    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(12);
 
     // Favorite Bold & Cursive Script via ♡ buttons; Header Favorites badge updates to 2
     await page.getByTestId("favorite-style-bold").click();
@@ -300,10 +274,15 @@ test.describe("LingoJam.online Homepage (v1.7) — Live Studio, 20 Categories, S
     );
     await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(2);
 
-    // Switch back to Grid view & confirm 2 favorited cards render
+    // Switch back to Grid view & confirm 2 favorited cards render, then return to All Styles
     await page.getByTestId("view-toggle-grid").click();
     await expect(page.getByTestId("style-grid")).toBeVisible();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(2);
+    await page.getByTestId("back-to-all-styles").click();
+    await expect(page.getByTestId("active-category-heading")).toHaveText(
+      "All Styles",
+    );
+    await expect(page.getByTestId("active-category-count")).toHaveText("45");
 
     // Floating Back-to-Top button is hidden at top, appears after scrolling down, and scrolls back up
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -340,9 +319,7 @@ test.describe("LingoJam.online Homepage (v1.7) — Live Studio, 20 Categories, S
         await expect(
           page.getByRole("button", { name: /open navigation menu/i }),
         ).toBeVisible();
-        await expect(page.getByTestId("mobile-category-chips")).toBeVisible();
       } else {
-        await expect(page.getByTestId("category-sidebar")).toBeVisible();
         const navLinks = page.locator(
           'header nav[aria-label="Primary navigation"] a',
         );

@@ -25,12 +25,12 @@ interface StyleListProps {
 }
 
 /**
- * PRD Section 3.4 & 11 — Progressive rendering for large style grids.
- * Initial 9 cards = 3 full desktop rows of 3, keeping initial hydration and TBT
- * ultra-fast while letting users reveal all remaining styles on click without
- * infinite-scroll pushing the How-to-Use / FAQ sections out of reach.
+ * PRD Section 3.4 & 11 — Progressive rendering for large full-width style grids.
+ * Initial 12 cards = 3 full rows of 4 on xl desktop (4 rows of 3 on lg, 6 rows of 2 on sm),
+ * keeping initial hydration and TBT ultra-fast while letting users reveal all
+ * remaining styles on click without pushing How-to-Use / FAQ sections out of reach.
  */
-export const INITIAL_LAZY_RENDER_COUNT = 9;
+export const INITIAL_LAZY_RENDER_COUNT = 12;
 
 export function StyleList({
   styles,
@@ -112,7 +112,7 @@ export function StyleList({
       ) : (
         <div
           data-testid="style-grid"
-          className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
+          className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           {visibleItems.map(({ style, output }, index) => (
             <StyleCard

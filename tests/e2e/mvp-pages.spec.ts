@@ -159,7 +159,7 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
     await page.goto("/instagram-fonts");
     await expect(page.locator("h1")).toContainText("Instagram Fonts");
     await expect(page.getByTestId("active-category-count")).toHaveText("14");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(9);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(12);
     await page.getByTestId("show-all-styles-button").click();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(14);
 

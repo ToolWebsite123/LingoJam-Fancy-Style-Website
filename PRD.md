@@ -9,8 +9,8 @@
 **Deployment:** Cloudflare Workers  
 **Primary Audience:** USA, UK, India, Pakistan and Global  
 **Business Model:** Free tools + Google AdSense + future monetization  
-**Document Version:** 1.7  
-**Previous Version:** 1.6  
+**Document Version:** 1.8  
+**Previous Version:** 1.7  
 **Project Status:** New project — development from zero
 
 ---
@@ -209,18 +209,17 @@ Tool-first workspace on warm off-white (`#FAFAF7`) using NovaText's typography (
    - Displays **5 decorated combinations** of the user's live text (default `"Your Name"`), each clickable with a Copy button.
    - Includes a `"Generate another"` button that shuffles 5 fresh decorated combinations locally in the browser.
 
-3. **Main Two-Column Area (Desktop `>= 1024px`):**
-   - **LEFT Sticky Sidebar (`~240px`):** `"Browse categories"` list with icon + name + real live count from `TEXT_STYLES` (`All`, `Favorites`, `Popular`, `Bold`, `Italic`, `Cursive`, `Gothic`, `Bubble`, `Small`, `Decorative`, `Symbols`, `Special`, `Aesthetic`). Active category highlighted cleanly.
-   - **RIGHT Content:**
-     - **Toolbar:** Active category title + style count, `"Aa"` preview font-size slider (`14–28px`, default `18px`, persisted in `localStorage`), and a **Grid / List view toggle** (persisted in `localStorage`).
-     - **Grid View (default):** 3-column grid of compact cards on desktop (`2` columns on tablet, `1` column on mobile). Each card shows the generated text centered at the chosen font size, a compact Copy button, a `♡` Favorite toggle in the corner (saved in `localStorage`), and a quiet `(i)` compatibility info tooltip. Clicking anywhere on the card copies immediately and shows a bottom-center `"Copied ✓"` toast.
-     - **List View:** Single clean hairline-divided container, one row per style with generated text on the left and Favorite `♡` + Copy on the right.
+3. **Main Full-Width Style Area:**
+   - **No category sidebar and no mobile category chips** — gives the full `1280px` workspace directly to live Unicode style cards.
+   - **Toolbar:** Active view title (`All Styles` or `Favorite Styles` with a `"Show all styles"` back pill) + live style count, inline `Filter styles…` search box (matching style names, descriptions, and category metadata), `"Aa"` preview font-size slider (`14–28px`, default `18px`, persisted in `localStorage`), and **Grid / List view toggle** (persisted in `localStorage`).
+   - **Grid View (default):** Full-width `4`-column grid on xl desktop (`3` columns on lg desktop, `2` columns on tablet, `1` column on mobile), showing 12 cards initially (3 full xl rows) plus a `"Show all N styles"` button. Each card shows the generated text centered at the chosen font size, a compact Copy button, a `♡` Favorite toggle in the corner (saved in `localStorage`), and a quiet `(i)` compatibility info tooltip. Clicking anywhere on the card copies immediately and shows a bottom-center `"Copied ✓"` toast.
+   - **List View:** Single clean hairline-divided container, one row per style with generated text on the left and Favorite `♡` + Copy on the right.
    - Compact one-line muted accessibility notice under results with `"Copy plain text"` action link.
 
 4. **Floating Back-to-Top Button:** Fixed bottom-right, appearing only after scrolling down.
 
 5. **Mobile & Tablet (`< 1024px`):**
-   - Sticky input bar at top, horizontally scrollable category chip row (replaces the left sidebar), compact Top Nicknames box, toolbar, and responsive results grid (`1` column on mobile, `2` on tablet).
+   - Sticky input bar at top, compact Top Nicknames box, toolbar, and responsive results grid (`1` column on mobile, `2` on tablet).
    - **Zero horizontal page overflow at every viewport width from `320px` to `1920px`.**
    - Tap targets at least `44px`.
 
@@ -240,10 +239,11 @@ As the user interacts:
 1. Typing or pasting updates ALL visible styles, Top Nicknames, and the character counter (`0 / 1,000`) live in the browser with zero server calls.
 2. Clicking **Clear (`×`)** resets the input to empty and returns live previews cleanly to `"Your Name"`.
 3. Clicking **Generate another** in the Top Nicknames box rotates/shuffles 5 new decorated combinations immediately.
-4. Clicking any category in the sidebar (or mobile chip strip) filters results immediately and updates the toolbar count and `Copy All` scope.
-5. Dragging the **`Aa` font size slider (`14–28px`)** or switching **Grid / List view** updates previews immediately and persists safely in `localStorage`.
-6. Clicking the **`♡` favorite icon** toggles that style in `localStorage` Favorites (updating the Favorites category count live) without triggering copy.
-7. Clicking any style card/row or its **Copy** button copies the text to clipboard, flashes subtle accent confirmation, shows the bottom-center `"Copied ✓"` toast, and announces to screen readers.
+4. Typing in **`Filter styles…`** (or opening the Header Search modal) filters styles immediately across style names and underlying category tags, updating the toolbar count and `Copy All` scope.
+5. Clicking the Header **`♡` Favorites** button filters to saved Favorite styles (with a one-click `"Show all styles"` return button in the toolbar).
+6. Dragging the **`Aa` font size slider (`14–28px`)** or switching **Grid / List view** updates previews immediately and persists safely in `localStorage`.
+7. Clicking the **`♡` favorite icon** toggles that style in `localStorage` Favorites (updating the Header Favorites count badge live) without triggering copy.
+8. Clicking any style card/row or its **Copy** button copies the text to clipboard, flashes subtle accent confirmation, shows the bottom-center `"Copied ✓"` toast, and announces to screen readers.
 
 No page reload.
 
@@ -2475,3 +2475,16 @@ This section documents the **LingoJam (`https://lingojam.online`)** brand approv
 - Standardized self-hosted typography on **Inter** + **Plus Jakarta Sans** via `next/font/local`.
 
 **END OF PRD VERSION 1.7**
+
+---
+
+# 31. CHANGELOG v1.8
+
+This section documents the full-width homepage cleanup requested by the product owner from PRD Version 1.7 to Version 1.8.
+
+## 31.1 Removal of Category Sidebar & Mobile Category Tabs
+- Removed the desktop left `"Browse categories"` sidebar and mobile horizontal category chips / drawer completely (`CategoryNavigation.tsx` deleted) per user request for a cleaner, distraction-free workspace.
+- Expanded the style grid to full container width (`4` columns on xl desktop, `3` columns on lg desktop, `2` on tablet, `1` on mobile, 12 initial cards = 3 balanced xl rows + `"Show all N styles"`).
+- Retained inline **`Filter styles…`** search (still matching underlying category metadata in `TEXT_STYLES`), the **Header Search modal**, **Header Favorites (`♡`) shortcut** (with a `"Show all styles"` return pill in the toolbar), **Recent History**, **`Aa` font-size slider**, and **Grid/List view toggle**.
+
+**END OF PRD VERSION 1.8**

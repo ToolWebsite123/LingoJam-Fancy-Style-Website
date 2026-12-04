@@ -13,6 +13,8 @@ interface ResultsToolbarProps {
   count: number;
   styleQuery: string;
   showStyleSearch?: boolean;
+  showBackToAll?: boolean;
+  onBackToAll?: () => void;
   fontSize: number;
   viewMode: GeneratorViewMode;
   onStyleQueryChange: (nextQuery: string) => void;
@@ -21,15 +23,18 @@ interface ResultsToolbarProps {
 }
 
 /**
- * PRD v1.7 Section 3.2 — Results Toolbar above the style grid/list.
- * Displays active category title + live count, inline style search filter,
- * "Aa" preview font-size slider (14–28px), and Grid / List layout toggle.
+ * PRD v1.8 Section 3.2 — Results Toolbar above the full-width style grid/list.
+ * Displays active view title + live count, optional "All Styles" return button
+ * when viewing Favorites, inline style search filter, "Aa" preview font-size
+ * slider (14–28px), and Grid / List layout toggle.
  */
 export function ResultsToolbar({
   title,
   count,
   styleQuery,
   showStyleSearch = true,
+  showBackToAll = false,
+  onBackToAll,
   fontSize,
   viewMode,
   onStyleQueryChange,
@@ -41,7 +46,7 @@ export function ResultsToolbar({
       data-testid="results-toolbar"
       className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 ring-1 ring-[#0F0F14]/[0.07] sm:px-4"
     >
-      {/* Active category title + count */}
+      {/* Active view title + count (+ quick return to All Styles from Favorites) */}
       <div className="flex min-w-0 items-center gap-2">
         <h2
           data-testid="active-category-heading"
@@ -55,6 +60,16 @@ export function ResultsToolbar({
         >
           {count}
         </span>
+        {showBackToAll && onBackToAll ? (
+          <button
+            type="button"
+            onClick={onBackToAll}
+            data-testid="back-to-all-styles"
+            className="ml-1 inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-full border border-border-subtle bg-[#FAFAF7] px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary hover:bg-[#F3F1FF] hover:text-brand-primary"
+          >
+            Show all styles
+          </button>
+        ) : null}
       </div>
 
       {/* Right controls: Style Search + Aa font size slider + Grid/List toggle */}

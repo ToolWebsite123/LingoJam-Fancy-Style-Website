@@ -60,7 +60,7 @@ const HOW_TO_USE_STEPS = [
   {
     numeral: "02",
     title: "Browse Fancy Fonts",
-    body: "Filter by 20 categories, shuffle Top Nicknames, search styles, adjust size with Aa, or save ♡ Favorites.",
+    body: "Shuffle Top Nicknames, filter styles with search, adjust preview size with Aa, or save ♡ Favorites.",
   },
   {
     numeral: "03",
