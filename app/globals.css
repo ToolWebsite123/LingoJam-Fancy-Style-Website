@@ -1,41 +1,25 @@
 @import "tailwindcss";
 
-/* PRD v1.4 Section 2.2 — Light Mode Default Tokens (WCAG AA+ contrast) */
+/* PRD v1.5 Section 2.2 — Premium Warm Light Theme Tokens (WCAG AA+) */
 :root {
-  --bg-main: #f8fafc;
+  --bg-main: #fafaf7;
   --bg-secondary: #ffffff;
   --bg-card: #ffffff;
-  --bg-card-hover: #f1f5f9;
-  --brand-primary: #8b5cf6;
-  --brand-primary-strong: #7c3aed;
-  --brand-primary-soft: #6d28d9;
-  --text-main: #0f172a;
-  --text-secondary: #475569;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05),
-    0 4px 12px rgba(15, 23, 42, 0.04);
-  --card-shadow-hover: 0 10px 24px rgba(124, 58, 237, 0.1),
-    0 2px 6px rgba(15, 23, 42, 0.06);
+  --bg-card-hover: #f3f1ff;
+  --bg-subtle: #f1efe9;
+  --brand-primary: #6d4aff;
+  --brand-primary-strong: #5b38f5;
+  --brand-primary-soft: #6d4aff;
+  --text-main: #0f0f14;
+  --text-secondary: #5b5b66;
+  --border-subtle: #e8e6df;
+  --border-strong: #d6d3c9;
+  --shadow-command: 0 1px 2px rgba(15, 15, 20, 0.04),
+    0 12px 32px -8px rgba(15, 15, 20, 0.08),
+    0 24px 52px -18px rgba(15, 15, 20, 0.06);
+  --shadow-list: 0 1px 2px rgba(15, 15, 20, 0.03),
+    0 8px 24px -10px rgba(15, 15, 20, 0.06);
   color-scheme: light;
-}
-
-/* PRD v1.4 Section 2.2 — Dark Mode Tokens (toggled via html.dark) */
-:root.dark {
-  --bg-main: #0b1020;
-  --bg-secondary: #111a30;
-  --bg-card: #151f38;
-  --bg-card-hover: #192542;
-  --brand-primary: #8b5cf6;
-  --brand-primary-strong: #7c3aed;
-  --brand-primary-soft: #c4b5fd;
-  --text-main: #f8fafc;
-  --text-secondary: #94a3b8;
-  --border-subtle: #26334f;
-  --border-strong: #36476b;
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.22);
-  --card-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.42);
-  color-scheme: dark;
 }
 
 @theme inline {
@@ -43,6 +27,7 @@
   --color-bg-secondary: var(--bg-secondary);
   --color-bg-card: var(--bg-card);
   --color-bg-card-hover: var(--bg-card-hover);
+  --color-bg-subtle: var(--bg-subtle);
   --color-brand-primary: var(--brand-primary);
   --color-brand-primary-strong: var(--brand-primary-strong);
   --color-brand-primary-soft: var(--brand-primary-soft);
@@ -51,11 +36,13 @@
   --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif,
-    system-ui, -apple-system, sans-serif;
-  --font-unicode: var(--font-inter), "Segoe UI Symbol", "Apple Symbols",
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui,
+    -apple-system, sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, Cambria,
+    "Times New Roman", serif;
+  --font-unicode: var(--font-plus-jakarta), "Segoe UI Symbol", "Apple Symbols",
     "Noto Sans Symbols 2", "Cambria Math", "Segoe UI Emoji",
     "Apple Color Emoji", ui-sans-serif, system-ui, sans-serif;
 }
@@ -74,7 +61,6 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 180ms ease, color 180ms ease;
 }
 
 h1,
@@ -84,40 +70,41 @@ h4 {
   font-family: var(--font-heading);
 }
 
+.font-display {
+  font-family: var(--font-display);
+}
+
 .font-unicode-preview {
   font-family: var(--font-unicode);
   word-break: break-word;
   overflow-wrap: anywhere;
 }
 
-/* Stylish box elevation & GPU-only scroll-reveal animation (zero CLS) */
-.style-box-surface {
-  box-shadow: var(--card-shadow);
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 220ms ease;
+/* Soft radial glow behind the hero ONLY (violet/pink, 8-12% opacity; no other gradients on page) */
+.hero-radial-glow {
+  background: radial-gradient(
+    ellipse 58% 54% at 50% 22%,
+    rgba(109, 74, 255, 0.12) 0%,
+    rgba(236, 72, 153, 0.09) 40%,
+    rgba(250, 250, 247, 0) 74%
+  );
 }
 
-.style-box-surface:hover {
-  box-shadow: var(--card-shadow-hover);
+/* Command bar layered elevation (no heavy border) */
+.command-bar-surface {
+  box-shadow: var(--shadow-command);
 }
 
-.style-box-hidden {
-  opacity: 0;
-  transform: translateY(14px);
+/* Single rounded results container subtle elevation */
+.results-list-surface {
+  box-shadow: var(--shadow-list);
 }
 
-.style-box-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@keyframes boxEnter {
+/* Quick subtle stagger fade-in for generated rows (180ms, no bounce) */
+@keyframes rowEnter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -125,8 +112,24 @@ h4 {
   }
 }
 
-.style-box-enter {
-  animation: boxEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.style-row-enter {
+  animation: rowEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Bottom-center copy toast subtle entrance */
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.copy-toast-enter {
+  animation: toastEnter 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Accessible visible keyboard focus ring using single accent color */
@@ -135,30 +138,20 @@ h4 {
   outline-offset: 2px;
 }
 
-/* Subtle horizontal scrollbar styling for category tab strip */
-.tabs-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
+/* Hidden scrollbar for pill category strip (paired with fade edges on overflow) */
+.tabs-scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.tabs-scroll::-webkit-scrollbar {
-  height: 5px;
-}
-
-.tabs-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.tabs-scroll::-webkit-scrollbar-thumb {
-  background-color: var(--border-strong);
-  border-radius: 9999px;
+.tabs-scroll-hidden::-webkit-scrollbar {
+  display: none;
 }
 
 /* Respect OS reduced motion preferences (PRD Section 17) */
 @media (prefers-reduced-motion: reduce) {
-  .style-box-hidden,
-  .style-box-visible,
-  .style-box-enter {
+  .style-row-enter,
+  .copy-toast-enter {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;

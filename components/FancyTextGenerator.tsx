@@ -37,9 +37,11 @@ function prefersReducedMotion(): boolean {
 }
 
 /**
- * PRD v1.4 Sections 3.2, 3.3, 5.3 & 15 — Reusable Generate-on-Click Studio with
- * 2-Per-Line Animated Stylish Boxes & Scroll-Triggered Progressive Reveal.
- * Powers both the homepage (all 45 styles + 11 category tabs) and dedicated tool pages.
+ * PRD v1.5 Sections 3.2, 3.3, 5.3 & 15 — Premium Generate-on-Click Studio.
+ * - Command-bar input card with soft layered elevation.
+ * - Frosted-glass sticky bar + pill category tabs with overflow fade edges.
+ * - Single rounded container of hairline-divided rows (15 Popular first + Show all N).
+ * - Bottom-center "Copied ✓" floating toast on copy.
  */
 export function FancyTextGenerator({
   styleIds,
@@ -53,15 +55,37 @@ export function FancyTextGenerator({
   const [generatedText, setGeneratedText] = useState<string | null>(null);
   const [generationCycle, setGenerationCycle] = useState<number>(0);
   const [activeCategory, setActiveCategory] = useState<StyleCategoryId>("all");
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastKey, setToastKey] = useState<number>(0);
 
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const inputSectionRef = useRef<HTMLDivElement | null>(null);
   const resultsSectionRef = useRef<HTMLElement | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Fire privacy-safe tool_opened once when visiting a tool page (PRD Section 15.1)
   useEffect(() => {
     trackAnalyticsEvent("tool_opened", { tool_url: toolPath });
   }, [toolPath]);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) {
+        clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  function showCopyToast(message = "Copied ✓") {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
+    setToastMessage(message);
+    setToastKey((prev) => prev + 1);
+    toastTimerRef.current = setTimeout(() => {
+      setToastMessage(null);
+    }, 1800);
+  }
 
   const canGenerate = inputText.trim().length > 0;
   const hasGeneratedResults = generatedText !== null;
@@ -144,7 +168,7 @@ export function FancyTextGenerator({
     setGeneratedText(inputText);
     setGenerationCycle((prev) => prev + 1);
 
-    // PRD v1.4 Section 15 — Fire privacy-safe event (NEVER includes user text)
+    // PRD Section 15 — Fire privacy-safe event (NEVER includes user text)
     trackAnalyticsEvent("generate_clicked", {
       trigger,
       tool_url: toolPath,
@@ -175,6 +199,7 @@ export function FancyTextGenerator({
   }
 
   function handleStyleCopied(styleItem: TextStyle) {
+    showCopyToast("Copied ✓");
     trackAnalyticsEvent("style_copied", {
       style_id: styleItem.id,
       category: styleItem.category,
@@ -183,10 +208,17 @@ export function FancyTextGenerator({
 
   function handleCopyAllResult(ok: boolean) {
     if (ok) {
+      showCopyToast("Copied all ✓");
       trackAnalyticsEvent("copy_all_used", {
         category: curatedStyles ? toolPath : activeCategory,
         style_count: renderedItems.length,
       });
+    }
+  }
+
+  function handleCopyPlainResult(ok: boolean) {
+    if (ok) {
+      showCopyToast("Plain text copied ✓");
     }
   }
 
@@ -196,8 +228,8 @@ export function FancyTextGenerator({
 
   return (
     <div id="generator" className="w-full space-y-10">
-      {/* Focused centered input card (~760px) */}
-      <div ref={inputSectionRef} className="mx-auto max-w-[760px] scroll-mt-24">
+      {/* Command Bar centered input (~740px) */}
+      <div ref={inputSectionRef} className="mx-auto max-w-[740px] scroll-mt-24">
         <GeneratorInput
           inputRef={inputRef}
           value={inputText}
@@ -213,18 +245,18 @@ export function FancyTextGenerator({
         />
       </div>
 
-      {/* Results section — ONLY mounted after Generate, 2 stylish animated boxes per row */}
+      {/* Results section — ONLY mounted after Generate */}
       {generatedText !== null ? (
         <section
           ref={resultsSectionRef}
           aria-label="Generated fancy text styles"
           data-testid="results-section"
-          className="mx-auto max-w-[1000px] scroll-mt-20 space-y-5"
+          className="mx-auto max-w-[820px] scroll-mt-20 space-y-4"
         >
-          {/* Sticky compact bar: shortened input text + Edit + Copy All */}
+          {/* Frosted glass sticky compact bar: shortened input text + Edit + Copy All */}
           <div
             data-testid="sticky-results-bar"
-            className="sticky top-16 z-30 flex items-center justify-between gap-3 border-b border-border-subtle bg-bg-main/95 py-3 backdrop-blur-sm"
+            className="sticky top-[4.5rem] z-30 flex items-center justify-between gap-3 rounded-2xl border border-border-subtle/80 bg-white/80 px-4 py-2 backdrop-blur-md sm:px-5"
           >
             <div className="flex min-w-0 items-center gap-2">
               <span
@@ -238,7 +270,7 @@ export function FancyTextGenerator({
                 type="button"
                 onClick={handleEditClick}
                 data-testid="edit-input-button"
-                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-lg px-2.5 text-xs font-medium text-text-secondary transition-colors hover:text-brand-primary-soft sm:text-sm"
+                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-xl px-2.5 text-xs font-medium text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text-main sm:text-sm"
               >
                 Edit
               </button>
@@ -256,7 +288,7 @@ export function FancyTextGenerator({
             />
           </div>
 
-          {/* Horizontal scrollable category tabs (shown on main generator) */}
+          {/* Pill category tabs with hidden scrollbar & fade edges (main generator) */}
           {showCategoryTabs && !curatedStyles ? (
             <CategoryTabs
               activeCategory={activeCategory}
@@ -265,7 +297,7 @@ export function FancyTextGenerator({
             />
           ) : null}
 
-          {/* 2-per-line stylish animated boxes revealed & loaded on scroll */}
+          {/* Single rounded container of hairline-divided style rows */}
           <StyleList
             key={`${curatedStyles ? toolPath : activeCategory}-${generationCycle}`}
             items={renderedItems}
@@ -278,10 +310,10 @@ export function FancyTextGenerator({
             onStyleCopied={handleStyleCopied}
           />
 
-          {/* PRD Section 5.3 — Compact muted one-line accessibility notice under results */}
+          {/* Compact muted one-line accessibility notice under results */}
           <p
             data-testid="accessibility-warning"
-            className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-2 text-xs leading-relaxed text-text-secondary"
+            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 pt-2 text-center text-xs leading-relaxed text-text-secondary"
           >
             <span>
               Fancy Unicode text may not be accessible to screen readers. For
@@ -293,10 +325,28 @@ export function FancyTextGenerator({
               copiedLabel="Plain text copied ✓"
               ariaLabel="Copy plain text to clipboard"
               variant="link"
+              onCopied={handleCopyPlainResult}
               testId="copy-plain-text-button"
             />
           </p>
         </section>
+      ) : null}
+
+      {/* Sleek bottom-center "Copied ✓" floating toast */}
+      {toastMessage ? (
+        <div
+          key={toastKey}
+          role="status"
+          aria-live="polite"
+          data-testid="copy-toast"
+          className="copy-toast-enter pointer-events-none fixed bottom-6 left-1/2 z-50 inline-flex items-center gap-2 rounded-full bg-[#0F0F14] px-4 py-2.5 text-sm font-medium text-white shadow-lg"
+        >
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full bg-brand-primary"
+          />
+          <span>{toastMessage}</span>
+        </div>
       ) : null}
     </div>
   );

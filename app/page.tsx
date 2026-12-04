@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { FAQSection } from "@/components/FAQSection";
+import { HeroDemoStrip } from "@/components/HeroDemoStrip";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getLiveToolsBySection } from "@/lib/constants/tools";
@@ -12,6 +13,7 @@ import {
   buildWebApplicationSchema,
   type FaqEntry,
 } from "@/lib/seo/schema";
+import { TEXT_STYLES } from "@/lib/unicode/registry";
 
 const HOMEPAGE_TITLE = `Fancy Text Generator – Create Stylish Unicode Text | ${BRAND_CONFIG.name}`;
 const HOMEPAGE_DESCRIPTION =
@@ -51,7 +53,26 @@ const HOMEPAGE_FAQS: readonly FaqEntry[] = [
   },
 ];
 
+const HOW_TO_USE_STEPS = [
+  {
+    numeral: "01",
+    title: "Type your text",
+    body: "Enter or paste any name, bio line, or caption up to 1,000 characters in the command bar above.",
+  },
+  {
+    numeral: "02",
+    title: "Press Generate",
+    body: "Hit Enter or click Generate to create bold, cursive, gothic, bubble, and aesthetic styles locally.",
+  },
+  {
+    numeral: "03",
+    title: "Click to copy",
+    body: "Click any row to copy immediately, then paste straight into Instagram, Discord, TikTok, or games.",
+  },
+] as const;
+
 export default function HomePage() {
+  const styleCount = TEXT_STYLES.length;
   const liveStyleTools = [
     ...getLiveToolsBySection("font-generator"),
     ...getLiveToolsBySection("text-styles"),
@@ -59,235 +80,253 @@ export default function HomePage() {
   const liveSocialTools = getLiveToolsBySection("social-media");
 
   return (
-    <div className="mx-auto max-w-[1000px] space-y-16 px-4 py-10 sm:px-6 sm:py-14">
-      <JsonLd
-        data={buildWebApplicationSchema({
-          name: `${BRAND_CONFIG.name} Fancy Text Generator`,
-          description: HOMEPAGE_DESCRIPTION,
-          path: "/",
-        })}
+    <div className="relative overflow-x-clip">
+      {/* Subtle soft radial glow behind the hero ONLY (violet/pink 8-11% opacity) */}
+      <div
+        aria-hidden="true"
+        className="hero-radial-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px]"
       />
-      <JsonLd data={buildFaqSchema(HOMEPAGE_FAQS)} />
 
-      {/* PRD v1.4 Section 3.1 & 3.2 — Clean centered hero (no badge) + input + 2-col results */}
-      <section aria-labelledby="hero-heading" className="space-y-8">
-        <div className="mx-auto max-w-[760px] space-y-3 text-center">
-          <h1
-            id="hero-heading"
-            className="font-heading text-3xl font-extrabold tracking-tight text-text-main sm:text-4xl"
-          >
-            Fancy Text Generator – Create Stylish Text Instantly
-          </h1>
+      <div className="mx-auto max-w-[960px] space-y-24 px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
+        <JsonLd
+          data={buildWebApplicationSchema({
+            name: `${BRAND_CONFIG.name} Fancy Text Generator`,
+            description: HOMEPAGE_DESCRIPTION,
+            path: "/",
+          })}
+        />
+        <JsonLd data={buildFaqSchema(HOMEPAGE_FAQS)} />
 
-          <p className="mx-auto max-w-xl text-base leading-relaxed text-text-secondary">
-            Transform your normal text into beautiful fancy, aesthetic and
-            Unicode styles. Choose your favourite design, copy it and use it
-            anywhere.
-          </p>
-        </div>
-
-        <FancyTextGenerator toolPath="/" />
-      </section>
-
-      {/* PRD v1.4 Section 3.6 — Readable SEO sections + contextual links to live MVP tools only */}
-      <div className="mx-auto max-w-[760px] space-y-12 border-t border-border-subtle/80 pt-12">
-        {/* Live Dedicated Style & Social Tools (only live Phase 2 routes) */}
-        {liveStyleTools.length > 0 || liveSocialTools.length > 0 ? (
-          <section
-            id="explore-tools"
-            aria-labelledby="explore-tools-heading"
-            className="scroll-mt-24 space-y-6"
-          >
-            <div className="space-y-2">
-              <h2
-                id="explore-tools-heading"
-                className="font-heading text-xl font-bold tracking-tight text-text-main sm:text-2xl"
+        {/* PRD v1.5 Section 3.1 & 3.2 — Editorial Hero + Live Demo Strip + Command Bar */}
+        <section aria-labelledby="hero-heading" className="space-y-9 sm:space-y-11">
+          <div className="mx-auto max-w-[740px] space-y-5 text-center">
+            <div className="flex justify-center">
+              <span
+                data-testid="hero-pill"
+                className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-white/85 px-3.5 py-1 text-xs font-medium text-text-secondary shadow-2xs"
               >
-                Dedicated Font &amp; Social Media Tools
-              </h2>
-              <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
-                Open a focused generator for specific Unicode styles or
-                platforms, complete with examples and compatibility guidance.
-              </p>
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-brand-primary"
+                />
+                <span>{styleCount} styles · Free · No signup</span>
+              </span>
             </div>
 
-            {liveSocialTools.length > 0 ? (
-              <div className="space-y-2">
-                <h3 className="font-heading text-xs font-semibold tracking-wider text-text-secondary uppercase">
-                  Social Media Fonts
-                </h3>
-                <ul className="divide-y divide-border-subtle/70 border-y border-border-subtle/70">
-                  {liveSocialTools.map((tool) => (
-                    <li key={tool.id}>
-                      <Link
-                        href={tool.url}
-                        className="group flex min-h-12 items-center justify-between gap-4 py-3 transition-colors"
-                      >
-                        <div className="min-w-0">
-                          <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary-soft sm:text-base">
-                            {tool.name}
-                          </span>
-                          <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
-                            {tool.shortDescription}
-                          </span>
-                        </div>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary-soft"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+            <h1
+              id="hero-heading"
+              className="font-heading text-[38px] leading-[1.05] font-extrabold tracking-[-0.03em] text-text-main sm:text-[56px] lg:text-[64px]"
+            >
+              Fancy Text Generator — make your text{" "}
+              <em className="font-display text-[1.08em] font-normal tracking-normal text-brand-primary italic">
+                stand out
+              </em>
+            </h1>
 
-            {liveStyleTools.length > 0 ? (
-              <div className="space-y-2">
-                <h3 className="font-heading text-xs font-semibold tracking-wider text-text-secondary uppercase">
-                  Popular Font &amp; Text Styles
-                </h3>
-                <ul className="divide-y divide-border-subtle/70 border-y border-border-subtle/70">
-                  {liveStyleTools.map((tool) => (
-                    <li key={tool.id}>
-                      <Link
-                        href={tool.url}
-                        className="group flex min-h-12 items-center justify-between gap-4 py-3 transition-colors"
-                      >
-                        <div className="min-w-0">
-                          <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary-soft sm:text-base">
-                            {tool.name}
-                          </span>
-                          <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
-                            {tool.shortDescription}
-                          </span>
-                        </div>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary-soft"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+            <p className="mx-auto max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
+              Turn ordinary words into crisp Unicode styles for bios, captions,
+              nicknames, and messages — generated privately in your browser.
+            </p>
+
+            <HeroDemoStrip />
+          </div>
+
+          <FancyTextGenerator toolPath="/" />
+        </section>
+
+        {/* PRD v1.5 Section 3.6 — Calm Editorial Content Sections (~680px max width) */}
+        <div className="mx-auto max-w-[680px] space-y-20 border-t border-border-subtle/80 pt-16">
+          {/* How to Use — 3 numbered steps in one row with big Instrument Serif numerals */}
+          <section
+            id="how-to-use"
+            aria-labelledby="how-to-use-heading"
+            className="scroll-mt-24 space-y-8"
+          >
+            <h2
+              id="how-to-use-heading"
+              className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
+            >
+              How to Use
+            </h2>
+
+            <ol className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-7">
+              {HOW_TO_USE_STEPS.map((step) => (
+                <li key={step.numeral} className="space-y-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="font-display block text-5xl leading-none text-brand-primary"
+                  >
+                    {step.numeral}
+                  </span>
+                  <h3 className="font-heading text-base font-semibold tracking-tight text-text-main">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-text-secondary">
+                    {step.body}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </section>
-        ) : null}
 
-        <section
-          id="how-to-use"
-          aria-labelledby="how-to-use-heading"
-          className="scroll-mt-24 space-y-4"
-        >
-          <h2
-            id="how-to-use-heading"
-            className="font-heading text-xl font-bold tracking-tight text-text-main sm:text-2xl"
+          {/* Live Dedicated Style & Social Tools (strictly live Phase 2 routes) */}
+          {liveStyleTools.length > 0 || liveSocialTools.length > 0 ? (
+            <section
+              id="explore-tools"
+              aria-labelledby="explore-tools-heading"
+              className="scroll-mt-24 space-y-7"
+            >
+              <div className="space-y-2">
+                <h2
+                  id="explore-tools-heading"
+                  className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
+                >
+                  Dedicated Font &amp; Social Media Tools
+                </h2>
+                <p className="text-sm leading-[1.7] text-text-secondary sm:text-base">
+                  Open a focused generator for specific Unicode styles or
+                  platforms, complete with live examples and compatibility
+                  guidance.
+                </p>
+              </div>
+
+              {liveSocialTools.length > 0 ? (
+                <div className="space-y-2">
+                  <h3 className="text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
+                    Social Media Fonts
+                  </h3>
+                  <ul className="divide-y divide-border-subtle border-y border-border-subtle">
+                    {liveSocialTools.map((tool) => (
+                      <li key={tool.id}>
+                        <Link
+                          href={tool.url}
+                          className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
+                        >
+                          <div className="min-w-0">
+                            <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
+                              {tool.name}
+                            </span>
+                            <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
+                              {tool.shortDescription}
+                            </span>
+                          </div>
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {liveStyleTools.length > 0 ? (
+                <div className="space-y-2">
+                  <h3 className="text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
+                    Popular Font &amp; Text Styles
+                  </h3>
+                  <ul className="divide-y divide-border-subtle border-y border-border-subtle">
+                    {liveStyleTools.map((tool) => (
+                      <li key={tool.id}>
+                        <Link
+                          href={tool.url}
+                          className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
+                        >
+                          <div className="min-w-0">
+                            <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
+                              {tool.name}
+                            </span>
+                            <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
+                              {tool.shortDescription}
+                            </span>
+                          </div>
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </section>
+          ) : null}
+
+          <section
+            id="what-is-unicode"
+            aria-labelledby="what-is-unicode-heading"
+            className="scroll-mt-24 space-y-4"
           >
-            How to Use the Generator
-          </h2>
-          <ol className="list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-text-secondary sm:text-base">
-            <li>
-              <strong className="font-medium text-text-main">
-                Enter or paste your text
-              </strong>{" "}
-              (up to 1,000 characters) into the box above.
-            </li>
-            <li>
-              <strong className="font-medium text-text-main">
-                Press Generate or hit Enter
-              </strong>{" "}
-              (use Shift+Enter whenever you want a new line).
-            </li>
-            <li>
-              <strong className="font-medium text-text-main">
-                Browse categories or scroll down
-              </strong>{" "}
-              to reveal more bold, cursive, gothic, bubble, small, decorative,
-              special, and symbol variations.
-            </li>
-            <li>
-              <strong className="font-medium text-text-main">
-                Click any box or copy icon
-              </strong>{" "}
-              to copy immediately, then paste into Instagram, Discord, TikTok,
-              WhatsApp, or supported games.
-            </li>
-          </ol>
-        </section>
+            <h2
+              id="what-is-unicode-heading"
+              className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
+            >
+              What Is Unicode Fancy Text?
+            </h2>
+            <p className="text-sm leading-[1.75] text-text-secondary sm:text-base">
+              Fancy text generators do not install downloadable font files on
+              your device. Instead, they map ordinary Latin letters and digits
+              to specialized characters already defined in the international{" "}
+              <strong className="font-semibold text-text-main">Unicode</strong>{" "}
+              standard — including Mathematical Alphanumeric Symbols, Enclosed
+              Alphanumerics, Small Capitals, and Fullwidth glyphs.
+            </p>
+            <p className="text-sm leading-[1.75] text-text-secondary sm:text-base">
+              Because those glyphs are plain Unicode text characters, they
+              survive copying and pasting into apps that normally restrict
+              custom fonts. Our transformation engine processes text at Unicode
+              grapheme boundaries so emoji, surrogate pairs, whitespace, and
+              punctuation stay intact.
+            </p>
+          </section>
 
-        <section
-          id="what-is-unicode"
-          aria-labelledby="what-is-unicode-heading"
-          className="scroll-mt-24 space-y-4"
-        >
-          <h2
-            id="what-is-unicode-heading"
-            className="font-heading text-xl font-bold tracking-tight text-text-main sm:text-2xl"
+          <section
+            id="compatibility"
+            aria-labelledby="compatibility-heading"
+            className="scroll-mt-24 space-y-4"
           >
-            What Is Unicode Fancy Text?
-          </h2>
-          <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
-            Fancy text generators do not install downloadable font files on your
-            device. Instead, they map ordinary Latin letters and digits to
-            specialized characters already defined in the international{" "}
-            <strong className="font-medium text-text-main">Unicode</strong>{" "}
-            standard — including Mathematical Alphanumeric Symbols, Enclosed
-            Alphanumerics, Small Capitals, and Fullwidth glyphs.
-          </p>
-          <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
-            Because those glyphs are plain Unicode text characters, they survive
-            copying and pasting into apps that normally restrict custom fonts.
-            Our transformation engine processes text at Unicode grapheme
-            boundaries so emoji, surrogate pairs, whitespace, and punctuation
-            stay intact.
-          </p>
-        </section>
+            <h2
+              id="compatibility-heading"
+              className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
+            >
+              Compatibility Information
+            </h2>
+            <p className="text-sm leading-[1.75] text-text-secondary sm:text-base">
+              No Unicode style renders identically everywhere. Appearance
+              depends on the viewer&apos;s operating system, installed system
+              fonts, application rendering engine, and Unicode version.
+            </p>
+            <ul className="list-disc space-y-3 pl-5 text-sm leading-[1.7] text-text-secondary sm:text-base">
+              <li>
+                <strong className="font-semibold text-text-main">
+                  Latin letters &amp; digits:
+                </strong>{" "}
+                Bold, Italic, Cursive, Gothic, Bubble, and Monospace styles
+                convert English A–Z / a–z letters cleanly, while preserving
+                unsupported symbols.
+              </li>
+              <li>
+                <strong className="font-semibold text-text-main">
+                  Urdu, Arabic &amp; non-Latin scripts:
+                </strong>{" "}
+                Original letters are always preserved untouched. Use Decorative
+                and Symbols styles to frame non-Latin text without altering it.
+              </li>
+              <li>
+                <strong className="font-semibold text-text-main">
+                  Screen-reader accessibility:
+                </strong>{" "}
+                Stylized mathematical characters can be skipped or misread by
+                assistive tools. Use normal plain text (or the Copy plain text
+                link below your results) for important details.
+              </li>
+            </ul>
+          </section>
 
-        <section
-          id="compatibility"
-          aria-labelledby="compatibility-heading"
-          className="scroll-mt-24 space-y-4"
-        >
-          <h2
-            id="compatibility-heading"
-            className="font-heading text-xl font-bold tracking-tight text-text-main sm:text-2xl"
-          >
-            Compatibility Information
-          </h2>
-          <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
-            No Unicode style renders identically everywhere. Appearance depends
-            on the viewer&apos;s operating system, installed system fonts,
-            application rendering engine, and Unicode version.
-          </p>
-          <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-text-secondary sm:text-base">
-            <li>
-              <strong className="font-medium text-text-main">
-                Latin letters &amp; digits:
-              </strong>{" "}
-              Bold, Italic, Cursive, Gothic, Bubble, and Monospace styles
-              convert English A–Z / a–z letters cleanly, while preserving
-              unsupported symbols.
-            </li>
-            <li>
-              <strong className="font-medium text-text-main">
-                Urdu, Arabic &amp; non-Latin scripts:
-              </strong>{" "}
-              Original letters are always preserved untouched. Use Decorative
-              and Symbols styles to frame non-Latin text without altering it.
-            </li>
-            <li>
-              <strong className="font-medium text-text-main">
-                Screen-reader accessibility:
-              </strong>{" "}
-              Stylized mathematical characters can be skipped or misread by
-              assistive tools. Use normal plain text (or the Copy plain text
-              link below your results) for important details.
-            </li>
-          </ul>
-        </section>
-
-        <FAQSection items={HOMEPAGE_FAQS} />
+          <FAQSection items={HOMEPAGE_FAQS} />
+        </div>
       </div>
     </div>
   );

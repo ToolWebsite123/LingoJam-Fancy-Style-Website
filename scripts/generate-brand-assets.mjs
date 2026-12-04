@@ -248,7 +248,7 @@ function drawText(rgba, width, height, text, startX, startY, scale, r, g, b) {
 function renderBrandIcon(size) {
   const rgba = Buffer.alloc(size * size * 4);
   const radius = Math.round(size * 0.22);
-  drawRoundedRect(rgba, size, size, 0, 0, size, size, radius, 124, 58, 237);
+  drawRoundedRect(rgba, size, size, 0, 0, size, size, radius, 109, 74, 255);
 
   // Crisp white geometric N monogram
   const pad = Math.round(size * 0.24);
@@ -283,35 +283,34 @@ function renderOgCardPng({ eyebrow, title, subtitle }) {
   const height = 630;
   const rgba = Buffer.alloc(width * height * 4);
 
-  // Clean Light-mode studio canvas (#F8FAFC)
-  fillRect(rgba, width, height, 0, 0, width, height, 248, 250, 252, 255);
+  // Warm off-white studio canvas (#FAFAF7)
+  fillRect(rgba, width, height, 0, 0, width, height, 250, 250, 247, 255);
 
-  // Subtle top accent bar (#7C3AED)
-  fillRect(rgba, width, height, 0, 0, width, 10, 124, 58, 237, 255);
+  // Subtle top accent bar (#6D4AFF)
+  fillRect(rgba, width, height, 0, 0, width, 10, 109, 74, 255, 255);
 
-  // Crisp elevated white card (#FFFFFF) with subtle #E2E8F0 border
-  drawRoundedRect(rgba, width, height, 72, 76, 1056, 478, 28, 226, 232, 240);
+  // Crisp elevated white card (#FFFFFF) with warm hairline border (#E8E6DF)
+  drawRoundedRect(rgba, width, height, 72, 76, 1056, 478, 28, 232, 230, 223);
   drawRoundedRect(rgba, width, height, 74, 78, 1052, 474, 26, 255, 255, 255);
 
-  // Brand monogram tile inside card
-  drawRoundedRect(rgba, width, height, 132, 140, 72, 72, 16, 124, 58, 237);
+  // Brand monogram tile inside card (#6D4AFF)
+  drawRoundedRect(rgba, width, height, 132, 140, 72, 72, 16, 109, 74, 255);
   drawText(rgba, width, height, BRAND_NAME.slice(0, 1), 153, 155, 6, 255, 255, 255);
 
-  // Eyebrow next to monogram (#6D28D9)
-  drawText(rgba, width, height, eyebrow, 226, 164, 3, 109, 40, 217);
+  // Eyebrow next to monogram (#6D4AFF)
+  drawText(rgba, width, height, eyebrow, 226, 164, 3, 109, 74, 255);
 
-  // Primary Title (#0F172A) — scale cleanly to fit width
+  // Primary Title (#0F0F14) — scale cleanly to fit width
   const titleScale = title.length > 20 ? 7 : 8;
-  drawText(rgba, width, height, title, 132, 265, titleScale, 15, 23, 42);
+  drawText(rgba, width, height, title, 132, 265, titleScale, 15, 15, 20);
 
-  // Subtitle (#475569)
-  drawText(rgba, width, height, subtitle, 132, 360, 4, 71, 85, 105);
+  // Subtitle (#5B5B66)
+  drawText(rgba, width, height, subtitle, 132, 360, 4, 91, 91, 102);
 
-  // Two clean decorative accent bars representing 2-per-line stylish boxes
-  drawRoundedRect(rgba, width, height, 132, 434, 444, 62, 14, 241, 245, 249);
-  drawRoundedRect(rgba, width, height, 604, 434, 444, 62, 14, 241, 245, 249);
-  fillRect(rgba, width, height, 158, 459, 260, 12, 124, 58, 237, 220);
-  fillRect(rgba, width, height, 630, 459, 220, 12, 15, 23, 42, 180);
+  // Clean decorative accent row bar representing minimalist studio row list
+  drawRoundedRect(rgba, width, height, 132, 434, 936, 62, 14, 243, 241, 255);
+  fillRect(rgba, width, height, 162, 459, 140, 12, 91, 91, 102, 150);
+  fillRect(rgba, width, height, 344, 459, 380, 12, 109, 74, 255, 230);
 
   return encodePng(width, height, rgba);
 }

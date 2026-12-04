@@ -4,8 +4,8 @@
   "description": "Transform normal text into stylish Unicode fancy fonts instantly in your browser.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F8FAFC",
-  "theme_color": "#7C3AED",
+  "background_color": "#FAFAF7",
+  "theme_color": "#6D4AFF",
   "icons": [
     {
       "src": "/icons/icon-192.png",

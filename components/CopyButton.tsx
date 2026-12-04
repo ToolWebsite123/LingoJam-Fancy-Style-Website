@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertCircle, Check, Copy } from "lucide-react";
+import { AlertCircle, Copy } from "lucide-react";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { cn } from "@/lib/utils/cn";
 
@@ -78,22 +78,22 @@ export function CopyButton({
   const variantClasses =
     variant === "link"
       ? status === "copied"
-        ? "text-brand-primary-soft underline underline-offset-4"
-        : "text-text-secondary underline underline-offset-4 hover:text-brand-primary-soft"
+        ? "text-brand-primary underline underline-offset-4"
+        : "text-text-secondary underline underline-offset-4 hover:text-brand-primary"
       : status === "copied"
-        ? "border-brand-primary bg-brand-primary/15 text-brand-primary-soft"
+        ? "border-brand-primary/40 bg-[#F3F1FF] text-brand-primary"
         : status === "error"
-          ? "border-border-strong bg-bg-card text-text-main"
+          ? "border-border-strong bg-white text-text-main"
           : variant === "outline"
-            ? "border-border-subtle bg-transparent text-text-secondary hover:border-brand-primary hover:text-brand-primary-soft"
-            : "border-transparent bg-transparent text-text-secondary hover:border-brand-primary/60 hover:text-brand-primary-soft";
+            ? "border-border-subtle bg-white text-text-secondary hover:border-brand-primary/60 hover:bg-[#F3F1FF] hover:text-brand-primary"
+            : "border-transparent bg-transparent text-text-secondary hover:bg-bg-subtle hover:text-text-main";
 
   const sizeClasses =
     variant === "link"
       ? "min-h-11 px-1 text-xs font-medium"
       : size === "md"
-        ? "min-h-11 px-3.5 py-2 text-sm gap-2 rounded-lg border font-medium"
-        : "min-h-11 px-3 py-1.5 text-xs gap-1.5 rounded-lg border font-medium";
+        ? "min-h-11 px-3.5 py-2 text-sm gap-2 rounded-xl border font-medium"
+        : "min-h-11 px-3.5 py-1.5 text-xs gap-1.5 rounded-xl border font-medium";
 
   return (
     <span className="inline-flex items-center">
@@ -120,10 +120,7 @@ export function CopyButton({
                 : label}
           </span>
         ) : status === "copied" ? (
-          <>
-            <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{copiedLabel}</span>
-          </>
+          <span>{copiedLabel}</span>
         ) : status === "error" ? (
           <>
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

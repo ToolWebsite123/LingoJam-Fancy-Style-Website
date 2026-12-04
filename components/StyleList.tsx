@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { StyleBox } from "@/components/StyleBox";
+import { useState } from "react";
+import { StyleRow } from "@/components/StyleRow";
 import type { TextStyle } from "@/types/style";
 
 export interface RenderedStyleItem {
@@ -17,18 +17,13 @@ interface StyleListProps {
 }
 
 /**
- * Even batch size (12 = 6 clean pairs of 2 boxes per line) so rows stay symmetrical
- * while more batches load smoothly as the user scrolls down.
+ * PRD v1.5 Section 3.2 — Show the 15 Popular styles first, with a "Show all N styles"
+ * button below instead of dumping all 45 styles at once.
  */
-export const INITIAL_SCROLL_BATCH_SIZE = 12;
-const SCROLL_BATCH_INCREMENT = 12;
+export const INITIAL_VISIBLE_STYLES = 15;
 
 /**
- * PRD v1.4 Section 3.2 — 2-Per-Line Animated Stylish Box Grid with Scroll-Triggered Loading.
- *
- * - Displays 2 stylish boxes per row on desktop/tablet (grid-cols-1 md:grid-cols-2).
- * - Automatically reveals the next batch of boxes as the user scrolls via IntersectionObserver.
- * - Includes an accessible fallback "Load more styles" button for keyboard users.
+ * Single rounded white container of hairline-divided rows (no big empty cards).
  */
 export function StyleList({
   items,
@@ -36,55 +31,26 @@ export function StyleList({
   isTabPanel = true,
   onStyleCopied,
 }: StyleListProps) {
-  const [visibleCount, setVisibleCount] = useState<number>(
-    INITIAL_SCROLL_BATCH_SIZE,
-  );
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
-  const effectiveVisibleCount = Math.min(visibleCount, items.length);
-  const hasMore = effectiveVisibleCount < items.length;
-  const remainingCount = items.length - effectiveVisibleCount;
-
-  useEffect(() => {
-    if (!hasMore) {
-      return;
-    }
-
-    const node = sentinelRef.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisibleCount((prev) =>
-            Math.min(prev + SCROLL_BATCH_INCREMENT, items.length),
-          );
-        }
-      },
-      { rootMargin: "180px 0px" },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [hasMore, items.length]);
-
-  const visibleItems = items.slice(0, effectiveVisibleCount);
+  const hasHiddenStyles = !showAll && items.length > INITIAL_VISIBLE_STYLES;
+  const visibleItems = hasHiddenStyles
+    ? items.slice(0, INITIAL_VISIBLE_STYLES)
+    : items;
 
   return (
     <div
       id="style-results-panel"
       role={isTabPanel ? "tabpanel" : undefined}
       aria-labelledby={labelledById}
-      className="space-y-6"
+      className="space-y-5"
     >
       <div
-        data-testid="style-grid"
-        className="grid grid-cols-1 gap-4 md:grid-cols-2"
+        data-testid="style-list"
+        className="results-list-surface divide-y divide-border-subtle/80 rounded-[20px] bg-white ring-1 ring-[#0F0F14]/[0.07]"
       >
         {visibleItems.map(({ style, output }, index) => (
-          <StyleBox
+          <StyleRow
             key={style.id}
             styleItem={style}
             output={output}
@@ -94,23 +60,15 @@ export function StyleList({
         ))}
       </div>
 
-      {hasMore ? (
-        <div
-          ref={sentinelRef}
-          data-testid="scroll-load-sentinel"
-          className="flex flex-col items-center justify-center gap-2 pt-2"
-        >
+      {hasHiddenStyles ? (
+        <div className="flex justify-center pt-1">
           <button
             type="button"
-            data-testid="load-more-styles-button"
-            onClick={() =>
-              setVisibleCount((prev) =>
-                Math.min(prev + SCROLL_BATCH_INCREMENT, items.length),
-              )
-            }
-            className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl border border-border-subtle bg-bg-secondary px-5 py-2.5 text-sm font-medium text-text-main transition-colors hover:border-brand-primary hover:text-brand-primary-soft"
+            data-testid="show-all-styles-button"
+            onClick={() => setShowAll(true)}
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-white px-6 py-2.5 text-sm font-medium text-text-main transition-colors hover:border-brand-primary hover:bg-[#F3F1FF] hover:text-brand-primary"
           >
-            Show more styles ({remainingCount} remaining)
+            Show all {items.length} styles
           </button>
         </div>
       ) : null}

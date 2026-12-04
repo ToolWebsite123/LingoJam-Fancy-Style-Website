@@ -5,44 +5,26 @@ import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/seo/schema";
-import { THEME_INIT_SCRIPT } from "@/lib/utils/theme";
 import "./globals.css";
 
 /**
- * PRD Section 2.3 — Self-hosted Inter and Plus Jakarta Sans via next/font.
- * Uses local Latin woff2 subsets with only the required weights for zero
- * external font requests, minimal CLS, and consistent Cloudflare/vinext support.
+ * PRD v1.5 Section 2.3 — Strictly 2 self-hosted font families via next/font/local:
+ * 1. Plus Jakarta Sans (400–800) for UI, body, and headings
+ * 2. Instrument Serif (400 normal + italic) for distinctive display accents
+ * Zero external font requests, minimal CLS, 100% Cloudflare/vinext compatible.
  */
-const inter = localFont({
+const plusJakartaSans = localFont({
   src: [
     {
-      path: "./fonts/inter-latin-400-normal.woff2",
+      path: "./fonts/plus-jakarta-sans-latin-400-normal.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "./fonts/inter-latin-500-normal.woff2",
+      path: "./fonts/plus-jakarta-sans-latin-500-normal.woff2",
       weight: "500",
       style: "normal",
     },
-    {
-      path: "./fonts/inter-latin-600-normal.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "./fonts/inter-latin-700-normal.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-inter",
-  display: "swap",
-  fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
-});
-
-const plusJakartaSans = localFont({
-  src: [
     {
       path: "./fonts/plus-jakarta-sans-latin-600-normal.woff2",
       weight: "600",
@@ -61,7 +43,25 @@ const plusJakartaSans = localFont({
   ],
   variable: "--font-plus-jakarta",
   display: "swap",
-  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+});
+
+const instrumentSerif = localFont({
+  src: [
+    {
+      path: "./fonts/instrument-serif-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/instrument-serif-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+  variable: "--font-instrument-serif",
+  display: "swap",
+  fallback: ["Georgia", "Cambria", "Times New Roman", "serif"],
 });
 
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
@@ -104,11 +104,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B1020" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#FAFAF7",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -121,16 +118,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${plusJakartaSans.variable}`}
+      className={`${plusJakartaSans.variable} ${instrumentSerif.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
       <body className="flex min-h-screen flex-col bg-bg-main text-text-main antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-brand-primary-strong focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-brand-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>

@@ -8,19 +8,18 @@ interface BrandLogoProps {
 
 /**
  * Reusable Brand Logo mark & wordmark driven exclusively by BRAND_CONFIG.
- * Clean single-accent design (no multi-color gradients or glow effects).
- * Temporary placeholder until final brand name & logo approval before Phase 1 closes.
+ * Clean single-accent (#6D4AFF) design without gradients or glow effects.
  */
 export function BrandLogo({ className, showTagline = false }: BrandLogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <span
         aria-hidden="true"
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-primary-strong text-white"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-primary text-white"
       >
         <svg
-          width="18"
-          height="18"
+          width="17"
+          height="17"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -33,7 +32,7 @@ export function BrandLogo({ className, showTagline = false }: BrandLogoProps) {
         </svg>
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-heading text-base font-bold tracking-tight text-text-main sm:text-lg">
+        <span className="font-heading text-base font-bold tracking-[-0.02em] text-text-main sm:text-[17px]">
           {BRAND_CONFIG.name}
         </span>
         {showTagline ? (

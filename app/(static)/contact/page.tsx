@@ -29,7 +29,7 @@ export default function ContactPage() {
           submissions in a database, we handle inquiries directly by email:
         </p>
 
-        <div className="style-box-surface flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border-subtle bg-bg-card p-5">
+        <div className="results-list-surface flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-white p-5 ring-1 ring-[#0F0F14]/[0.07]">
           <div>
             <p className="text-xs font-medium text-text-secondary">
               Support &amp; Feedback Email

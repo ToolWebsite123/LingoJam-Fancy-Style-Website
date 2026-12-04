@@ -23,7 +23,7 @@ export default function BlogListingPage() {
   const allPosts = getAllBlogPosts();
 
   return (
-    <div className="mx-auto max-w-[760px] space-y-10 px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-[680px] space-y-10 px-4 py-10 sm:px-6 sm:py-16">
       <div className="space-y-4 border-b border-border-subtle/80 pb-8">
         <Breadcrumbs
           items={[
@@ -41,7 +41,7 @@ export default function BlogListingPage() {
       </div>
 
       {allPosts.length === 0 ? (
-        <section className="style-box-surface space-y-4 rounded-2xl border border-border-subtle bg-bg-card p-6">
+        <section className="results-list-surface space-y-4 rounded-[20px] bg-white p-6 ring-1 ring-[#0F0F14]/[0.07]">
           <h2 className="font-heading text-lg font-bold text-text-main">
             First Guides Coming Soon
           </h2>

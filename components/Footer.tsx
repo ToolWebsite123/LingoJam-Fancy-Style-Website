@@ -7,7 +7,7 @@ import {
 } from "@/lib/constants/tools";
 
 /**
- * Clean Light/Dark adaptive Footer (Server Component — zero client JS).
+ * Clean Warm Light Footer (Server Component — zero client JS).
  * Links exclusively to live routes from Master Tool Registry and live static/legal pages.
  */
 export function Footer() {
@@ -17,9 +17,9 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-20 border-t border-border-subtle/80 bg-bg-secondary/60">
-      <div className="mx-auto max-w-[1000px] space-y-10 px-4 py-12 sm:px-6">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="mt-20 border-t border-border-subtle bg-white/60">
+      <div className="mx-auto max-w-[960px] space-y-12 px-4 py-14 sm:px-6">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand summary */}
           <div className="space-y-3">
             <Link href="/" className="inline-block rounded-lg">
@@ -33,14 +33,14 @@ export function Footer() {
 
           {/* Live Font Style Tools */}
           <div>
-            <h2 className="font-heading text-xs font-semibold tracking-wider text-text-main uppercase">
+            <h2 className="text-[11px] font-semibold tracking-[0.08em] text-text-main uppercase">
               Font Generators
             </h2>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-3.5 space-y-2.5 text-sm">
               <li>
                 <Link
                   href="/"
-                  className="text-text-secondary transition-colors hover:text-brand-primary-soft"
+                  className="text-text-secondary transition-colors hover:text-brand-primary"
                 >
                   Fancy Text Generator
                 </Link>
@@ -49,7 +49,7 @@ export function Footer() {
                 <li key={tool.id}>
                   <Link
                     href={tool.url}
-                    className="text-text-secondary transition-colors hover:text-brand-primary-soft"
+                    className="text-text-secondary transition-colors hover:text-brand-primary"
                   >
                     {tool.name}
                   </Link>
@@ -60,15 +60,15 @@ export function Footer() {
 
           {/* Live Text Styles & Social Media */}
           <div>
-            <h2 className="font-heading text-xs font-semibold tracking-wider text-text-main uppercase">
+            <h2 className="text-[11px] font-semibold tracking-[0.08em] text-text-main uppercase">
               Styles &amp; Social Media
             </h2>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-3.5 space-y-2.5 text-sm">
               {[...textTools, ...socialTools].map((tool) => (
                 <li key={tool.id}>
                   <Link
                     href={tool.url}
-                    className="text-text-secondary transition-colors hover:text-brand-primary-soft"
+                    className="text-text-secondary transition-colors hover:text-brand-primary"
                   >
                     {tool.name}
                   </Link>
@@ -79,15 +79,15 @@ export function Footer() {
 
           {/* Company & Legal */}
           <div>
-            <h2 className="font-heading text-xs font-semibold tracking-wider text-text-main uppercase">
+            <h2 className="text-[11px] font-semibold tracking-[0.08em] text-text-main uppercase">
               Information &amp; Legal
             </h2>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-3.5 space-y-2.5 text-sm">
               {LIVE_STATIC_PAGES.map((page) => (
                 <li key={page.url}>
                   <Link
                     href={page.url}
-                    className="text-text-secondary transition-colors hover:text-brand-primary-soft"
+                    className="text-text-secondary transition-colors hover:text-brand-primary"
                   >
                     {page.label}
                   </Link>
@@ -97,7 +97,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-2 border-t border-border-subtle/70 pt-6 text-xs text-text-secondary sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-2 border-t border-border-subtle pt-6 text-xs text-text-secondary sm:flex-row sm:items-center">
           <p>
             &copy; {currentYear} {BRAND_CONFIG.name}. All rights reserved.
           </p>
