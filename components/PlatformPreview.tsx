@@ -135,7 +135,7 @@ export function PlatformPreview({
           text={styledOutput}
           label="Copy Preview"
           copiedLabel="Copied ✓"
-          ariaLabel="Copy styled platform preview text"
+          ariaLabel="Copy Preview text"
           size="sm"
           testId="copy-platform-preview"
         />
@@ -226,7 +226,7 @@ export function PlatformPreview({
               : "border-border-subtle bg-[#FAFAF7] text-text-main",
         )}
       >
-        <div className="mb-3 flex items-center justify-between gap-2 text-xs opacity-75">
+        <div className="mb-3 flex items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
@@ -236,10 +236,10 @@ export function PlatformPreview({
             </span>
             <div>
               <p className="font-semibold">{activeMode.handle}</p>
-              <p className="text-[11px] opacity-80">{activeMode.meta}</p>
+              <p className="text-[11px]">{activeMode.meta}</p>
             </div>
           </div>
-          <span className="rounded-full border border-current/20 px-2.5 py-0.5 text-[11px] font-medium">
+          <span className="rounded-full border border-current/25 px-2.5 py-0.5 text-[11px] font-medium">
             {activeMode.label}
           </span>
         </div>

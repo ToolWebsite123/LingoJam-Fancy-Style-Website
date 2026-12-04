@@ -48,6 +48,7 @@ const PUBLISHED_BLOG_ROUTES = [
   "/blog/why-fancy-text-shows-as-boxes",
   "/blog/free-fire-stylish-name-guide",
   "/blog/gothic-text-guide",
+  "/blog/urdu-stylish-names",
 ] as const;
 
 const LEGAL_AND_STATIC_ROUTES = [

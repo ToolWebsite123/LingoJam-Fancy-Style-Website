@@ -138,7 +138,7 @@ export function CustomStyleBuilder() {
           text={combinedOutput}
           label="Copy Custom"
           copiedLabel="Copied ✓"
-          ariaLabel="Copy custom decorated text"
+          ariaLabel="Copy Custom decorated text"
           testId="custom-builder-copy"
         />
       </div>

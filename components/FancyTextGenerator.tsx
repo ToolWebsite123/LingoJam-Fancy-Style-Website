@@ -382,7 +382,7 @@ export function FancyTextGenerator({
               appear instantly as you type.
             </p>
 
-            <p className="mt-5 text-xs font-medium text-text-secondary/80">
+            <p className="mt-5 text-xs font-medium text-text-secondary">
               100% private in your browser · Up to 1,000 characters · One-click
               copy
             </p>

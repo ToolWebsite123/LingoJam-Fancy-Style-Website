@@ -246,6 +246,46 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "/",
     ],
   },
+  {
+    slug: "urdu-stylish-names",
+    title: "Urdu & Arabic Stylish Names: Clean Symbols, Frames & RTL Tips",
+    description:
+      "Learn how to decorate Urdu and Arabic names cleanly using Unicode symbols, ornamental borders, and RTL-safe spacing without breaking connected Nastaliq letters.",
+    datePublished: "2026-12-04",
+    dateModified: "2026-12-04",
+    readingTimeMinutes: 5,
+    ogImage: "/og/blog-urdu-stylish-names.png",
+    sections: [
+      {
+        heading: "Why Mathematical Bold & Cursive Do Not Convert Urdu Letters",
+        paragraphs: [
+          "The Unicode standard defines Mathematical Alphanumeric Symbols (Bold, Italic, Script, Gothic) strictly for the Latin A–Z alphabet and basic digits. There are no separate Unicode blocks for stylized Urdu or Arabic alphabets.",
+          "If a generator attempts to alter Urdu code points or inject combining marks between connected Arabic-script letters, it breaks letter joining (ligatures) and turns readable names like علی or فاطمہ into disconnected or broken glyphs.",
+        ],
+      },
+      {
+        heading: "The Clean Way to Style Urdu & Arabic Names",
+        paragraphs: [
+          "Instead of modifying the Urdu characters themselves, preserve the natural Arabic/Nastaliq script intact and frame it with balanced Unicode decorative brackets, crowns, stars, and dividers—for example: ꧁ علی ꧂, ★ حمزہ ★, or ✿ فاطمہ ✿.",
+          "Every Decorative and Symbols style on LingoJam keeps your Urdu or Arabic text completely untouched in the center while adding clean outer frames that work across WhatsApp, Instagram bios, TikTok, and gaming profiles.",
+        ],
+      },
+      {
+        heading: "RTL & Mixed English-Urdu Naming Tips",
+        paragraphs: [
+          "When combining an Urdu name with an English clan tag or gaming symbol, put symmetrical separators (such as `|` or `•`) between the English tag and the Urdu name so right-to-left (RTL) text reordering stays predictable across iOS and Android.",
+          "Always preview your finished name directly in WhatsApp About, Instagram Bio, or your game's rename dialog before saving, especially on older Android phones where rare ornamental symbols may vary.",
+        ],
+      },
+    ],
+    relatedToolUrls: [
+      "/decorated-text-generator",
+      "/fancy-symbols",
+      "/whatsapp-fonts",
+      "/free-fire-stylish-name",
+      "/",
+    ],
+  },
 ];
 
 export function getAllBlogPosts(): readonly BlogPost[] {

@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { ConsentManager } from "@/components/ConsentManager";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/seo/schema";
+import { THEME_INIT_INLINE_SCRIPT } from "@/lib/utils/theme";
 import "./globals.css";
 
 /**
@@ -72,8 +74,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#6D4AFF",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#6D4AFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D0E14" },
+  ],
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -86,8 +91,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${plusJakartaSans.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_INLINE_SCRIPT }}
+        />
+      </head>
       <body className="flex min-h-screen flex-col bg-bg-main text-text-main antialiased">
         <a
           href="#main-content"
@@ -106,6 +117,7 @@ export default function RootLayout({
         </main>
 
         <Footer />
+        <ConsentManager />
       </body>
     </html>
   );

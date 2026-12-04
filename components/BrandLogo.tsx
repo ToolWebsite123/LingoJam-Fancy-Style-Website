@@ -11,7 +11,12 @@ interface BrandLogoProps {
  */
 export function BrandLogo({ className, showTagline = false }: BrandLogoProps) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 min-[380px]:gap-2.5",
+        className,
+      )}
+    >
       <span
         aria-hidden="true"
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-primary text-white shadow-2xs"
@@ -33,7 +38,7 @@ export function BrandLogo({ className, showTagline = false }: BrandLogoProps) {
         </svg>
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-heading text-base font-extrabold tracking-[-0.025em] text-text-main sm:text-[17px]">
+        <span className="font-heading text-[15px] font-extrabold tracking-[-0.025em] text-text-main min-[380px]:text-base sm:text-[17px]">
           {BRAND_CONFIG.name}
           <span className="hidden font-medium text-brand-primary min-[380px]:inline">
             .online

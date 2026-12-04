@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CookiePreferencesButton } from "@/components/CookiePreferencesButton";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -32,10 +33,13 @@ export default function CookiePolicyPage() {
       <section className="space-y-3">
         <h2>2. Strictly Functional Browser Storage</h2>
         <p>
-          <strong>{BRAND_CONFIG.name}</strong> uses a single optional{" "}
-          <code>localStorage</code> key (<code>nt-theme</code>) to remember
-          whether you selected Light Mode or Dark Mode. This value contains no
-          personal information and never leaves your browser.
+          <strong>{BRAND_CONFIG.name}</strong> uses lightweight{" "}
+          <code>localStorage</code> keys strictly on your device to remember
+          your Light or Dark theme selection (<code>lingojam_theme_v1</code>),
+          your Cookie Consent preferences (<code>lingojam_consent_v1</code>),
+          saved favorite styles, preview font size, Grid/List view mode, and
+          optional local recent inputs. None of these values are sent to our
+          servers.
         </p>
       </section>
 
@@ -65,9 +69,14 @@ export default function CookiePolicyPage() {
       </section>
 
       <section className="space-y-3">
-        <h2>4. Managing Browser Cookies</h2>
+        <h2>4. Managing Browser Cookies &amp; Consent</h2>
         <p>
-          You can clear cookies and local storage anytime through your browser
+          You can review or change your Google Consent Mode v2 preferences at
+          any time using our{" "}
+          <span className="inline-block underline underline-offset-4">
+            <CookiePreferencesButton />
+          </span>{" "}
+          dialog, or clear cookies and local storage through your browser
           privacy settings. See also our{" "}
           <Link
             href="/privacy-policy"

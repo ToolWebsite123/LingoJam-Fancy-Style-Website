@@ -35,12 +35,14 @@ export default function PrivacyPolicyPage() {
       <section className="space-y-3">
         <h2>2. Local Browser Storage</h2>
         <p>
-          We may store non-personal interface preferences locally in your
-          browser&apos;s <code>localStorage</code>—currently your Light or Dark
-          theme selection (<code>nt-theme</code>), and in future updates local
-          favorites or history that stay strictly on your device. You can clear
-          this data at any time through your browser settings, and the generator
-          continues working even if local storage is blocked.
+          We store non-personal interface preferences locally in your
+          browser&apos;s <code>localStorage</code>—including your Light or Dark
+          theme selection (<code>lingojam_theme_v1</code>), Cookie Consent
+          settings (<code>lingojam_consent_v1</code>), saved favorite styles,
+          preview font size, view mode, and optional recent inputs that stay
+          strictly on your device. You can clear this data at any time through
+          your browser settings, and the generator continues working even if
+          local storage is blocked.
         </p>
       </section>
 

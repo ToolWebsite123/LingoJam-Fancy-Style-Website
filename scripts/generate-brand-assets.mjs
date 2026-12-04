@@ -267,6 +267,13 @@ const OG_PAGES = [
     title: "TEXT REPEATER",
     subtitle: "SAFE REPETITIONS AND SEPARATORS",
   },
+  // Phase 6 — Final Blog Guide
+  {
+    filename: "blog-urdu-stylish-names.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  BLOG GUIDE`,
+    title: "URDU STYLISH NAMES",
+    subtitle: "CLEAN SYMBOLS FRAMES AND RTL TIPS",
+  },
 ];
 
 // Clean 5x7 uppercase bitmap font for sharp, readable OG preview cards

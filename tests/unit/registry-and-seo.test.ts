@@ -189,9 +189,9 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     expect(h1s.size).toBe(22);
   });
 
-  it("validates all 5 published Phase 3–4 blog articles, their OG PNGs, and related live tool links", () => {
+  it("validates all 6 published Phase 3–6 blog articles, their OG PNGs, and related live tool links", () => {
     const posts = getAllBlogPosts();
-    expect(posts).toHaveLength(5);
+    expect(posts).toHaveLength(6);
 
     for (const post of posts) {
       expect(post.title.length).toBeGreaterThan(20);

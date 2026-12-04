@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CustomStyleBuilder } from "@/components/CustomStyleBuilder";
+import { AdSlot } from "@/components/AdSlot";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { FAQSection } from "@/components/FAQSection";
 import { JsonLd } from "@/components/JsonLd";
-import { PngExportTool } from "@/components/PngExportTool";
+
+const CustomStyleBuilder = dynamic(() =>
+  import("@/components/CustomStyleBuilder").then(
+    (mod) => mod.CustomStyleBuilder,
+  ),
+);
+
+const PngExportTool = dynamic(() =>
+  import("@/components/PngExportTool").then((mod) => mod.PngExportTool),
+);
 import { getAllBlogPosts } from "@/content/blog/posts";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getLiveToolsBySection } from "@/lib/constants/tools";
@@ -116,6 +126,11 @@ export default function HomePage() {
 
       {/* Live Tool-First Workspace */}
       <FancyTextGenerator toolPath="/" />
+
+      {/* Reserved Manual Ad Slot (renders nothing pre-AdSense; fixed height when enabled) */}
+      <div className="px-3 sm:px-6">
+        <AdSlot placement="after-tool" />
+      </div>
 
       {/* Phase 5 Creative Studio: Custom Style Builder & Client-Side PNG Export */}
       <div className="editorial-section-perf mx-auto max-w-[1280px] space-y-6 px-3 pb-12 sm:px-6">

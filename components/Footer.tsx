@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
+import { CookiePreferencesButton } from "@/components/CookiePreferencesButton";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import {
   getLiveToolsBySection,
@@ -108,6 +109,9 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <CookiePreferencesButton />
+              </li>
             </ul>
           </div>
         </div>

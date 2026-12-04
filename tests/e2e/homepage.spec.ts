@@ -20,8 +20,12 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
 
     await page.goto("/");
 
-    // Warm light background & NO dark-mode toggle in MVP
-    await expect(page.getByTestId("theme-toggle")).toHaveCount(0);
+    // Warm light background by default & accessible Light/Dark theme toggle in header
+    await expect(page.getByTestId("theme-toggle")).toBeVisible();
+    await expect(page.getByTestId("theme-toggle")).toHaveAttribute(
+      "data-theme-state",
+      "light",
+    );
     const bodyBg = await page.evaluate(
       () => getComputedStyle(document.body).backgroundColor,
     );
@@ -489,6 +493,7 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     expect(sitemapXml).toContain("/zalgo-text-generator");
     expect(sitemapXml).toContain("/blog");
     expect(sitemapXml).toContain("/blog/best-instagram-bio-fonts");
+    expect(sitemapXml).toContain("/blog/urdu-stylish-names");
     expect(sitemapXml).toContain("/tiktok-fonts");
     expect(sitemapXml).toContain("/free-fire-stylish-name");
     expect(sitemapXml).toContain("/morse-code-translator");
@@ -498,5 +503,63 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     expect((await request.get("/favicon.ico")).status()).toBe(200);
     expect((await request.get("/manifest.webmanifest")).status()).toBe(200);
     expect((await request.get("/og/default.png")).status()).toBe(200);
+  });
+
+  test("switches cleanly between Light and Dark Mode (persisting across reload) and saves Consent Mode v2 cookie preferences", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    // Light Mode default
+    await expect(page.getByTestId("theme-toggle")).toHaveAttribute(
+      "data-theme-state",
+      "light",
+    );
+
+    // Switch to Dark Mode & verify dark background + zero horizontal overflow
+    await page.getByTestId("theme-toggle").click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.getByTestId("theme-toggle")).toHaveAttribute(
+      "data-theme-state",
+      "dark",
+    );
+    const darkBg = await page.evaluate(
+      () => getComputedStyle(document.body).backgroundColor,
+    );
+    expect(darkBg).toBe("rgb(13, 14, 20)");
+
+    // Reload persists Dark Mode cleanly without flashing back
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.getByTestId("theme-toggle")).toHaveAttribute(
+      "data-theme-state",
+      "dark",
+    );
+
+    // Switch back to Light Mode
+    await page.getByTestId("theme-toggle").click();
+    await expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark");
+    await expect(page.getByTestId("theme-toggle")).toHaveAttribute(
+      "data-theme-state",
+      "light",
+    );
+
+    // Cookie & Privacy Preferences modal (Google Consent Mode v2)
+    await page.getByTestId("cookie-preferences-button").click();
+    await expect(page.getByTestId("consent-modal")).toBeVisible();
+    await page.getByTestId("consent-analytics-toggle").check();
+    await page.getByTestId("consent-modal-save").click();
+    await expect(page.getByTestId("consent-modal")).toHaveCount(0);
+
+    // Reopen modal and verify saved Analytics consent persisted, then Reject non-essential
+    await page.getByTestId("cookie-preferences-button").click();
+    await expect(page.getByTestId("consent-analytics-toggle")).toBeChecked();
+    await page.getByTestId("consent-modal-reject").click();
+    await expect(page.getByTestId("consent-modal")).toHaveCount(0);
+
+    await page.getByTestId("cookie-preferences-button").click();
+    await expect(page.getByTestId("consent-analytics-toggle")).not.toBeChecked();
+    await page.getByTestId("consent-modal-close").click();
+    await expect(page.getByTestId("consent-modal")).toHaveCount(0);
   });
 });

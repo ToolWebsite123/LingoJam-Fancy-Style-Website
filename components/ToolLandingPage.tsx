@@ -1,15 +1,27 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { CompatibilityChecker } from "@/components/CompatibilityChecker";
-import { CustomStyleBuilder } from "@/components/CustomStyleBuilder";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { FAQSection } from "@/components/FAQSection";
 import { JsonLd } from "@/components/JsonLd";
-import {
-  PlatformPreview,
-  type PlatformPreviewMode,
-} from "@/components/PlatformPreview";
+import type { PlatformPreviewMode } from "@/components/PlatformPreview";
+
+const CompatibilityChecker = dynamic(() =>
+  import("@/components/CompatibilityChecker").then(
+    (mod) => mod.CompatibilityChecker,
+  ),
+);
+
+const CustomStyleBuilder = dynamic(() =>
+  import("@/components/CustomStyleBuilder").then(
+    (mod) => mod.CustomStyleBuilder,
+  ),
+);
+
+const PlatformPreview = dynamic(() =>
+  import("@/components/PlatformPreview").then((mod) => mod.PlatformPreview),
+);
 import {
   getStyleToolConfig,
   type LiveStyleToolSlug,

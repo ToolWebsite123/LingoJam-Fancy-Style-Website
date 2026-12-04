@@ -21,6 +21,27 @@
   color-scheme: light;
 }
 
+/* PRD Phase 6 — LingoJam.online SaaS Dark Theme Tokens (WCAG AA+ contrast) */
+:root[data-theme="dark"] {
+  --bg-main: #0d0e14;
+  --bg-secondary: #141621;
+  --bg-card: #161824;
+  --bg-card-hover: #211e38;
+  --bg-subtle: #1d2030;
+  --brand-primary: #6d4aff;
+  --brand-primary-strong: #7c5cff;
+  --brand-primary-soft: #a78bfa;
+  --text-main: #f3f4f8;
+  --text-secondary: #a1a5b8;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --shadow-command: 0 2px 6px rgba(0, 0, 0, 0.4),
+    0 16px 36px -8px rgba(0, 0, 0, 0.58);
+  --shadow-list: 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 10px 24px -10px rgba(0, 0, 0, 0.48);
+  color-scheme: dark;
+}
+
 @theme inline {
   --color-bg-main: var(--bg-main);
   --color-bg-secondary: var(--bg-secondary);
@@ -76,6 +97,111 @@ h4 {
 /* Purple-indigo SaaS gradient hero band (all stops >= 5.15:1 WCAG AA contrast with white) */
 .hero-accent-band {
   background: linear-gradient(115deg, #4338ca 0%, #5b38f5 50%, #6d4aff 100%);
+}
+
+html[data-theme="dark"] .hero-accent-band {
+  background: linear-gradient(115deg, #312688 0%, #482cc7 50%, #5e3ce6 100%);
+}
+
+/* Cohesive Dark Mode surface & WCAG AA+ contrast adaptation across all routes */
+html[data-theme="dark"] .bg-white {
+  background-color: var(--bg-card);
+}
+
+html[data-theme="dark"] .bg-white\/85,
+html[data-theme="dark"] .bg-white\/80 {
+  background-color: rgba(22, 24, 36, 0.88);
+}
+
+html[data-theme="dark"] .bg-white\/60 {
+  background-color: rgba(20, 22, 33, 0.82);
+}
+
+html[data-theme="dark"] .bg-\[\#FAFAF7\] {
+  background-color: var(--bg-main);
+}
+
+html[data-theme="dark"] .bg-\[\#FAFAF7\]\/88,
+html[data-theme="dark"] .bg-\[\#FAFAF7\]\/80 {
+  background-color: rgba(13, 14, 20, 0.88);
+}
+
+html[data-theme="dark"] .bg-\[\#FAFAF7\]\/95 {
+  background-color: rgba(13, 14, 20, 0.96);
+}
+
+html[data-theme="dark"] .bg-\[\#F3F1FF\],
+html[data-theme="dark"] .bg-\[\#F3F1FF\]\/70,
+html[data-theme="dark"] .bg-\[\#FAF9FF\] {
+  background-color: var(--bg-card-hover);
+}
+
+html[data-theme="dark"] .hover\:bg-white:hover,
+html[data-theme="dark"] .focus\:bg-white:focus {
+  background-color: var(--bg-card);
+}
+
+html[data-theme="dark"] .hover\:bg-\[\#F3F1FF\]:hover {
+  background-color: var(--bg-card-hover);
+}
+
+html[data-theme="dark"] .border-\[\#0F0F14\]\/\[0\.08\],
+html[data-theme="dark"] .border-\[\#0F0F14\]\/\[0\.09\],
+html[data-theme="dark"] .border-\[\#0F0F14\]\/\[0\.1\] {
+  border-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .border-\[\#0F0F14\]\/\[0\.24\] {
+  border-color: var(--border-strong);
+}
+
+html[data-theme="dark"] .text-brand-primary {
+  color: #a78bfa;
+}
+
+html[data-theme="dark"] .hover\:text-brand-primary:hover,
+html[data-theme="dark"] .group:hover .group-hover\:text-brand-primary {
+  color: #c4b5fd;
+}
+
+html[data-theme="dark"] .bg-\[\#0F0F14\] {
+  background-color: #232638;
+}
+
+html[data-theme="dark"] .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+html[data-theme="dark"] .text-emerald-800 {
+  color: #6ee7b7;
+}
+
+html[data-theme="dark"] .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+html[data-theme="dark"] .text-amber-900 {
+  color: #fcd34d;
+}
+
+html[data-theme="dark"] .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.16);
+  border-color: rgba(251, 113, 133, 0.3);
+}
+
+html[data-theme="dark"] .text-rose-800 {
+  color: #fda4af;
+}
+
+html[data-theme="dark"] .bg-slate-100 {
+  background-color: rgba(148, 163, 184, 0.16);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+html[data-theme="dark"] .text-slate-800 {
+  color: #e2e8f0;
 }
 
 /* Elevated hero input container */

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Heart, Menu, Search, X } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const HeaderSearchModal = dynamic(
   () =>
@@ -14,7 +15,6 @@ const HeaderSearchModal = dynamic(
     ),
   { ssr: false },
 );
-import { BRAND_CONFIG } from "@/lib/config/brand";
 import {
   getLiveNavigationItems,
   getLiveToolsBySection,
@@ -86,33 +86,34 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border-subtle/80 bg-[#FAFAF7]/88 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-3 px-3 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-1.5 px-2.5 sm:gap-3 sm:px-6">
           <Link
             href="/"
-            aria-label={BRAND_CONFIG.logo.ariaLabel}
             className="shrink-0 rounded-lg transition-opacity hover:opacity-85"
           >
             <BrandLogo />
+            <span className="sr-only"> — Home</span>
           </Link>
 
           {/* Center single-line live navigation (>= 1024px) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-0.5 lg:flex xl:gap-1"
           >
             {liveNavItems.map((item) => (
               <Link
                 key={item.id}
                 href={item.href}
-                className="shrink-0 rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap text-text-secondary transition-colors hover:bg-bg-subtle/80 hover:text-text-main xl:px-3.5"
+                className="shrink-0 rounded-lg px-2 py-2 text-[13px] font-medium whitespace-nowrap text-text-secondary transition-colors hover:bg-bg-subtle/80 hover:text-text-main xl:px-3 xl:text-sm"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          {/* Right action icons: Search, Favorites, and Mobile Menu (< 1024px) */}
+          {/* Right action icons: Theme, Search, Favorites, and Mobile Menu (< 1024px) */}
           <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+            <ThemeToggle />
             <button
               type="button"
               onClick={() => {

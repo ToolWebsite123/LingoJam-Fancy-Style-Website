@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Download } from "lucide-react";
 import { TEXT_STYLES } from "@/lib/unicode/registry";
 import { cn } from "@/lib/utils/cn";
@@ -44,6 +44,7 @@ export function PngExportTool() {
   const [downloadedNotice, setDownloadedNotice] = useState<boolean>(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [hasEnteredViewport, setHasEnteredViewport] = useState(false);
 
   const renderedText = useMemo(() => {
     const clean = rawText.trim();
@@ -53,7 +54,7 @@ export function PngExportTool() {
     return found ? found.transform(clean) : clean;
   }, [rawText, styleId]);
 
-  useEffect(() => {
+  const drawCanvas = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -61,8 +62,8 @@ export function PngExportTool() {
 
     const width = 960;
     const height = 360;
-    canvas.width = width;
-    canvas.height = height;
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
 
     ctx.clearRect(0, 0, width, height);
 
@@ -94,11 +95,49 @@ export function PngExportTool() {
     const maxTextWidth = Math.max(120, width - padding * 2);
 
     ctx.fillText(renderedText || "LingoJam", x, height / 2, maxTextWidth);
-  }, [renderedText, textColor, bgMode, bgColor, gradientId, fontSize, align, padding]);
+  }, [
+    renderedText,
+    textColor,
+    bgMode,
+    bgColor,
+    gradientId,
+    fontSize,
+    align,
+    padding,
+  ]);
+
+  // Defer below-the-fold HTML5 canvas font rasterization until visible (eliminates initial hydration TBT)
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || hasEnteredViewport) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      drawCanvas();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasEnteredViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" },
+    );
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [hasEnteredViewport, drawCanvas]);
+
+  useEffect(() => {
+    if (!hasEnteredViewport) return;
+    drawCanvas();
+  }, [hasEnteredViewport, drawCanvas]);
 
   function handleDownloadPng() {
     const canvas = canvasRef.current;
     if (!canvas || !renderedText) return;
+    drawCanvas();
     const dataUrl = canvas.toDataURL("image/png");
     const link = document.createElement("a");
     link.download = "lingojam-fancy-text.png";
@@ -155,14 +194,16 @@ export function PngExportTool() {
       >
         <canvas
           ref={canvasRef}
+          width={960}
+          height={360}
           data-testid="png-export-canvas"
           aria-label="Live PNG export preview canvas"
           className="block h-auto w-full"
         />
       </div>
 
-      {/* Controls Grid */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Controls Grid (2 comfortable columns even inside side-by-side Studio layout) */}
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
             htmlFor="png-text-input"
@@ -272,11 +313,15 @@ export function PngExportTool() {
         </div>
 
         <div>
-          <label className="mb-1 flex justify-between text-xs font-semibold text-text-secondary">
+          <label
+            htmlFor="png-font-size"
+            className="mb-1 flex justify-between text-xs font-semibold text-text-secondary"
+          >
             <span>Font size</span>
             <span className="tabular-nums">{fontSize}px</span>
           </label>
           <input
+            id="png-font-size"
             type="range"
             min={24}
             max={96}
@@ -288,11 +333,15 @@ export function PngExportTool() {
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="mb-1 flex justify-between text-xs font-semibold text-text-secondary">
+            <label
+              htmlFor="png-padding"
+              className="mb-1 flex justify-between text-xs font-semibold text-text-secondary"
+            >
               <span>Padding</span>
               <span className="tabular-nums">{padding}px</span>
             </label>
             <input
+              id="png-padding"
               type="range"
               min={24}
               max={120}
