@@ -163,7 +163,7 @@ test.describe("Phase 1 Homepage (v1.4) — Light/Dark Theme, Generate-on-Click, 
       "Hello World! 123 🔥",
     );
 
-    // Verify generate_clicked fired without ANY user text
+    // Verify tool_opened and generate_clicked fired without ANY user text
     const tracked = await page.evaluate(
       () =>
         (
@@ -175,10 +175,15 @@ test.describe("Phase 1 Homepage (v1.4) — Light/Dark Theme, Generate-on-Click, 
           }
         ).__trackedEvents,
     );
+    const openedEvent = tracked.find((e) => e.name === "tool_opened");
+    expect(openedEvent).toBeDefined();
+    expect(openedEvent?.params).toEqual({ tool_url: "/" });
+
     const generateEvent = tracked.find((e) => e.name === "generate_clicked");
     expect(generateEvent).toBeDefined();
     expect(generateEvent?.params).toEqual({
       trigger: "enter",
+      tool_url: "/",
       input_length_bucket: "short",
     });
     expect(JSON.stringify(tracked)).not.toContain("Hello");
@@ -454,9 +459,18 @@ test.describe("Phase 1 Homepage (v1.4) — Light/Dark Theme, Generate-on-Click, 
     expect(sitemapRes.status()).toBe(200);
     const sitemapXml = await sitemapRes.text();
     expect(sitemapXml).toContain("<urlset");
-    expect(sitemapXml).not.toContain("/cursive-font-generator");
+    // Phase 2 live MVP tools and static/legal pages MUST be listed
+    expect(sitemapXml).toContain("/cursive-font-generator");
+    expect(sitemapXml).toContain("/instagram-fonts");
+    expect(sitemapXml).toContain("/discord-fonts");
+    expect(sitemapXml).toContain("/privacy-policy");
+    expect(sitemapXml).toContain("/accessibility");
+    // Unbuilt Phase 3-5 tools, empty /blog, and 301 redirect alias MUST NOT be listed
+    expect(sitemapXml).not.toContain("/small-caps-generator");
     expect(sitemapXml).not.toContain("/free-fire-stylish-name");
+    expect(sitemapXml).not.toContain("/morse-code-translator");
     expect(sitemapXml).not.toContain("/fancy-text-generator");
+    expect(sitemapXml).not.toContain("/blog");
 
     expect((await request.get("/favicon.ico")).status()).toBe(200);
     expect((await request.get("/manifest.webmanifest")).status()).toBe(200);

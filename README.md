@@ -12,32 +12,39 @@ Every Unicode transformation runs 100% in the browser — user text is never sen
 
 ```text
 ├── app/                      # Next.js App Router routes & self-hosted fonts
+│   ├── (tools)/              # 8 Phase 2 dedicated font & text style tool pages (root-level URLs)
+│   ├── (platforms)/          # 2 Phase 2 social media tool pages (/instagram-fonts, /discord-fonts)
+│   ├── (static)/             # 7 legal & trust pages (/about, /contact, /privacy-policy, etc.)
+│   ├── blog/                 # Phase 3-ready blog scaffold (noindex while empty in Phase 2)
 │   ├── fonts/                # Self-hosted Inter & Plus Jakarta Sans (.woff2)
-│   ├── layout.tsx            # Root layout, next/font/local, Organization/WebSite JSON-LD
+│   ├── layout.tsx            # Root layout, next/font/local, verification tags, Organization/WebSite JSON-LD
 │   ├── page.tsx              # Homepage Fancy Text Generator (/)
 │   ├── not-found.tsx         # Branded HTTP 404 page
 │   ├── error.tsx             # Client error boundary
-│   ├── sitemap.ts            # Dynamic XML sitemap (live routes only)
+│   ├── sitemap.ts            # Dynamic XML sitemap (live indexable routes only)
 │   └── robots.ts             # Dynamic robots.txt
-├── components/               # Reusable UI components (Header, ThemeToggle, Footer, GeneratorInput, StyleList, StyleBox, etc.)
+├── components/               # Reusable UI components (Header, ThemeToggle, Footer, ToolLandingPage, LegalPageLayout, Breadcrumbs, FancyTextGenerator, StyleList, StyleBox, etc.)
+├── content/
+│   ├── tools/mvp-tools.ts    # Original copy, curated styleIds, examples, and FAQs for all 10 MVP tool pages
+│   └── blog/posts.ts         # Blog article registry (empty in Phase 2)
 ├── lib/
-│   ├── analytics/events.ts   # Privacy-safe GA4 event dispatcher (generate_clicked, style_copied, etc. — never sends user text)
+│   ├── analytics/events.ts   # Privacy-safe GA4 event dispatcher (tool_opened, generate_clicked, style_copied — never sends user text)
 │   ├── config/brand.ts       # Single source of truth for brand name, URL, logo, metadata
 │   ├── constants/
-│   │   ├── tools.ts          # Authoritative Master Tool Registry (PRD Section 10.8)
+│   │   ├── tools.ts          # Authoritative Master Tool Registry (PRD Section 10.8) & LIVE_STATIC_PAGES
 │   │   └── categories.ts     # Generator style categories (11 tabs, PRD v1.3 Section 3.5)
 │   ├── unicode/
 │   │   ├── limits.ts         # 1,000-char grapheme limit & <= 10 combining-mark cap
 │   │   ├── maps.ts           # Verified Unicode character maps (with Letterlike fixes)
 │   │   ├── transforms.ts     # Pure transformation functions
 │   │   └── registry.ts       # Single central TextStyle registry
-│   ├── seo/                  # Canonical URL builder, Metadata API helper, escaped JSON-LD
-│   └── utils/                # Resilient clipboard & localStorage helpers
-├── public/                   # Favicon, PNG/SVG icons, manifest.webmanifest, default OG PNG
-├── scripts/                  # Brand icon/OG PNG asset generator (zero extra dependencies)
+│   ├── seo/                  # Canonical URL builder, Metadata API helpers, Breadcrumb/Article/WebApp/FAQ JSON-LD
+│   └── utils/                # Resilient clipboard, theme, & localStorage helpers
+├── public/                   # Favicon, PNG/SVG icons, manifest.webmanifest, 11 Open Graph PNGs (/og/)
+├── scripts/                  # Brand icon/OG PNG generator + Windows Lighthouse runner (zero extra dependencies)
 ├── tests/
-│   ├── unit/                 # Vitest unit tests (exact output for every style + edge cases)
-│   └── e2e/                  # Playwright desktop, tablet & mobile E2E tests
+│   ├── unit/                 # Vitest unit tests (exact output for every style, MVP configs, sitemap, edge cases)
+│   └── e2e/                  # Playwright desktop, tablet & mobile E2E tests (homepage + all MVP & legal routes)
 └── types/                    # Strict TypeScript interfaces
 ```
 
@@ -120,7 +127,7 @@ Every Unicode transformation runs 100% in the browser — user text is never sen
 1. Edit [`lib/config/brand.ts`](./lib/config/brand.ts) to update `name`, `siteUrl`, `contactEmail`, `tagline`, and `logo`.
 2. Update the SVG mark in [`components/BrandLogo.tsx`](./components/BrandLogo.tsx) and [`public/icons/logo-mark.svg`](./public/icons/logo-mark.svg).
 3. Update [`public/manifest.webmanifest`](./public/manifest.webmanifest) with the final brand name.
-4. Re-generate `favicon.ico`, PNG app icons, and `/og/default.png`:
+4. Re-generate `favicon.ico`, PNG app icons, `/og/default.png`, and all dedicated tool `/og/*.png` images:
    ```powershell
    node scripts/generate-brand-assets.mjs
    ```
@@ -138,8 +145,8 @@ Every Unicode transformation runs 100% in the browser — user text is never sen
 ## How to Add a New Tool Page (Phase 2+)
 
 1. Verify the tool's canonical URL, primary keyword, and phase in `MASTER_TOOL_REGISTRY` ([`lib/constants/tools.ts`](./lib/constants/tools.ts)) and `PRD.md` Section 10.8. Never duplicate canonical URLs or publish pages ahead of their phase.
-2. Create the Next.js App Router route inside the appropriate route group (e.g., `app/(tools)/cursive-font-generator/page.tsx`) so route groups never appear in public URLs.
-3. Build the page using shared generator components, unique `buildPageMetadata(...)` metadata, Schema.org JSON-LD, real examples, compatibility notes, and FAQs.
+2. Add the tool's original copy, curated `styleIds`, examples, and FAQs to [`content/tools/mvp-tools.ts`](./content/tools/mvp-tools.ts) (or a dedicated content module) and create its Next.js App Router route inside the appropriate route group (e.g., `app/(tools)/cursive-font-generator/page.tsx`) using the shared [`ToolLandingPage`](./components/ToolLandingPage.tsx) and `buildMvpToolMetadata(...)` helper so route groups never appear in public URLs.
+3. Add a dedicated `1200x630` Open Graph card entry in [`scripts/generate-brand-assets.mjs`](./scripts/generate-brand-assets.mjs) and run `node scripts/generate-brand-assets.mjs`.
 4. Set `isLive: true` on that tool's entry in [`lib/constants/tools.ts`](./lib/constants/tools.ts). Navigation links and `sitemap.xml` update automatically.
 5. Add unit and Playwright E2E coverage, then run `npm run typecheck`, `npm run lint`, `npm run test`, `npm run build`, and `npm run test:e2e`.
 
