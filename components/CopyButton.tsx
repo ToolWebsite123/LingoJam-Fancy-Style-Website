@@ -11,7 +11,7 @@ interface CopyButtonProps {
   copiedLabel?: string;
   ariaLabel: string;
   disabled?: boolean;
-  variant?: "primary" | "secondary" | "subtle";
+  variant?: "outline" | "ghost" | "link";
   size?: "sm" | "md";
   className?: string;
   onCopied?: (ok: boolean, errorMessage?: string) => void;
@@ -19,16 +19,17 @@ interface CopyButtonProps {
 }
 
 /**
- * PRD Section 4.4 — Accessible Copy Button with Clipboard API + fallback,
- * visual feedback, and screen-reader status announcement.
+ * PRD v1.3 Section 3.2 & 4.4 — Neutral Copy Button.
+ * Neutral outline/ghost/link styling at rest; single accent color only on hover,
+ * focus, and "Copied ✓" feedback state. Includes screen-reader status announcement.
  */
 export function CopyButton({
   text,
   label = "Copy",
-  copiedLabel = "Copied",
+  copiedLabel = "Copied ✓",
   ariaLabel,
   disabled = false,
-  variant = "primary",
+  variant = "outline",
   size = "sm",
   className,
   onCopied,
@@ -75,20 +76,24 @@ export function CopyButton({
   }
 
   const variantClasses =
-    status === "copied"
-      ? "border-emerald-400/50 bg-emerald-500/20 text-emerald-200"
-      : status === "error"
-        ? "border-accent-pink/50 bg-accent-pink/15 text-pink-200"
-        : variant === "primary"
-          ? "border-brand-primary/60 bg-brand-primary-strong text-white hover:bg-brand-primary"
-          : variant === "secondary"
-            ? "border-border-strong bg-bg-secondary text-text-main hover:border-brand-primary/70 hover:bg-bg-card-hover"
-            : "border-border-subtle bg-bg-card/80 text-text-secondary hover:border-border-strong hover:text-text-main";
+    variant === "link"
+      ? status === "copied"
+        ? "text-brand-primary-soft underline underline-offset-4"
+        : "text-text-secondary underline underline-offset-4 hover:text-brand-primary-soft"
+      : status === "copied"
+        ? "border-brand-primary bg-brand-primary/15 text-brand-primary-soft"
+        : status === "error"
+          ? "border-border-strong bg-bg-card text-text-main"
+          : variant === "outline"
+            ? "border-border-subtle bg-transparent text-text-secondary hover:border-brand-primary hover:text-brand-primary-soft"
+            : "border-transparent bg-transparent text-text-secondary hover:border-brand-primary/60 hover:text-brand-primary-soft";
 
   const sizeClasses =
-    size === "md"
-      ? "min-h-10 px-4 py-2 text-sm gap-2"
-      : "min-h-9 px-3 py-1.5 text-xs gap-1.5";
+    variant === "link"
+      ? "min-h-11 px-1 text-xs font-medium"
+      : size === "md"
+        ? "min-h-11 px-3.5 py-2 text-sm gap-2 rounded-lg border font-medium"
+        : "min-h-11 px-3 py-1.5 text-xs gap-1.5 rounded-lg border font-medium";
 
   return (
     <span className="inline-flex items-center">
@@ -100,13 +105,21 @@ export function CopyButton({
         data-testid={testId}
         data-copy-state={status}
         className={cn(
-          "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl border font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45",
+          "inline-flex shrink-0 cursor-pointer items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-45",
           sizeClasses,
           variantClasses,
           className,
         )}
       >
-        {status === "copied" ? (
+        {variant === "link" ? (
+          <span>
+            {status === "copied"
+              ? copiedLabel
+              : status === "error"
+                ? "Copy blocked"
+                : label}
+          </span>
+        ) : status === "copied" ? (
           <>
             <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{copiedLabel}</span>
@@ -124,7 +137,6 @@ export function CopyButton({
         )}
       </button>
 
-      {/* Screen-reader live announcement for copy state changes */}
       <span className="sr-only" role="status" aria-live="polite">
         {status === "copied"
           ? `${copiedLabel} to clipboard.`

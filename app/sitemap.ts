@@ -18,3 +18,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: tool.url === "/" ? 1.0 : 0.8,
   }));
 }
+

@@ -119,3 +119,4 @@ export function getMaxCombiningMarksPerCharacter(text: string): number {
 
   return maxCount;
 }
+

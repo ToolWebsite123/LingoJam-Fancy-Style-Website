@@ -618,3 +618,4 @@ export const FULLWIDTH_MAP: CharMap = (() => {
   }
   return map;
 })();
+

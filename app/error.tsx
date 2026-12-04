@@ -19,7 +19,7 @@ export default function GlobalError({ error, reset }: ErrorPageProps) {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-accent-pink/40 bg-accent-pink/10 text-accent-pink">
+      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-brand-primary/40 bg-brand-primary/10 text-brand-primary-soft">
         <AlertTriangle className="h-7 w-7" aria-hidden="true" />
       </div>
 
@@ -52,3 +52,4 @@ export default function GlobalError({ error, reset }: ErrorPageProps) {
     </div>
   );
 }
+

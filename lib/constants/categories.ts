@@ -1,19 +1,19 @@
 import type { StyleCategoryMeta } from "@/types/style";
 
 /**
- * PRD Section 3.5 — Official generator style categories in display order.
+ * PRD v1.3 Section 3.5 — Official generator category tabs in one scrollable row.
  * Counts are computed dynamically from the central style registry (never hardcoded).
  */
 export const STYLE_CATEGORIES: readonly StyleCategoryMeta[] = [
   {
     id: "all",
-    label: "All Styles",
-    description: "Browse every available Unicode text style in one place.",
+    label: "All",
+    description: "All available Unicode text styles.",
   },
   {
     id: "popular",
     label: "Popular",
-    description: "Most widely used fancy fonts for bios, captions, and usernames.",
+    description: "The 15 most widely used styles for bios, posts, and usernames.",
   },
   {
     id: "bold",
@@ -42,13 +42,8 @@ export const STYLE_CATEGORIES: readonly StyleCategoryMeta[] = [
   },
   {
     id: "small-text",
-    label: "Small Text",
+    label: "Small",
     description: "Compact small caps, superscript, subscript, and tiny styles.",
-  },
-  {
-    id: "aesthetic",
-    label: "Aesthetic",
-    description: "Soft, spaced, vaporwave, and curated profile styles.",
   },
   {
     id: "decorative",
@@ -56,23 +51,13 @@ export const STYLE_CATEGORIES: readonly StyleCategoryMeta[] = [
     description: "Framed styles with stars, hearts, brackets, flowers, arrows, and crowns.",
   },
   {
-    id: "glitch",
-    label: "Glitch",
-    description: "Controlled Zalgo and glitch styles capped at 10 combining marks per character.",
+    id: "special",
+    label: "Special",
+    description: "Monospace, vaporwave, fullwidth, glitch, zalgo, upside down, mirror, and reversed styles.",
   },
   {
     id: "symbols",
     label: "Symbols",
-    description: "Ornate gaming and aesthetic symbol wrappers that also preserve non-Latin text.",
-  },
-  {
-    id: "monospace",
-    label: "Monospace",
-    description: "Clean fixed-width typewriter Unicode typography.",
-  },
-  {
-    id: "special",
-    label: "Special",
-    description: "Vaporwave, fullwidth, upside down, mirror, and reversed text effects.",
+    description: "Ornate gaming and aesthetic symbol wrappers that preserve non-Latin text.",
   },
 ] as const;

@@ -56,3 +56,4 @@ export function safeRemoveStorageItem(key: string): boolean {
     return false;
   }
 }
+

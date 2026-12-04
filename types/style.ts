@@ -1,8 +1,8 @@
 /**
- * PRD Section 3.5 — Supported generator style categories.
- * "all" represents the "All Styles" view; every concrete style belongs to
- * one primary category and may also appear in additional discovery categories
- * (e.g., "popular" or "aesthetic") without duplicating canonical tool URLs.
+ * PRD v1.3 Section 3.5 — Supported generator style categories.
+ * "all" represents the "All" view; every concrete style belongs to
+ * one primary category and may also appear in additional categories
+ * (such as "popular") without duplicating canonical tool URLs.
  */
 export type StyleCategoryId =
   | "all"
@@ -13,12 +13,9 @@ export type StyleCategoryId =
   | "gothic"
   | "bubble"
   | "small-text"
-  | "aesthetic"
   | "decorative"
-  | "glitch"
-  | "symbols"
-  | "monospace"
-  | "special";
+  | "special"
+  | "symbols";
 
 export type ConcreteStyleCategoryId = Exclude<StyleCategoryId, "all">;
 
@@ -42,11 +39,11 @@ export interface TextStyle {
   /** Canonical dedicated landing page slug from the Master Tool Registry, if applicable */
   slug?: string;
   description: string;
-  /** Honest compatibility notes — never claim universal support */
+  /** Honest compatibility notes — displayed in the (i) info tooltip and dedicated tool pages */
   compatibilityNotes: string;
   /** Pure, synchronous, Unicode-safe transformation function */
   transform: (input: string) => string;
-  /** Pre-computed or reference preview example for "NovaText" / sample copy */
+  /** Pre-computed example for unit checks and dedicated tool pages */
   example: string;
   /** Whether the style relies on combining marks (capped at <= 10 per character) */
   usesCombiningMarks?: boolean;

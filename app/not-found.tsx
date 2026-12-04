@@ -19,11 +19,11 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-border-strong bg-bg-card text-accent-blue">
+      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-border-strong bg-bg-card text-brand-primary-soft">
         <Compass className="h-7 w-7" aria-hidden="true" />
       </div>
 
-      <p className="mt-6 text-xs font-semibold tracking-widest text-brand-primary uppercase">
+      <p className="mt-6 text-xs font-semibold tracking-widest text-brand-primary-soft uppercase">
         Error 404
       </p>
 
@@ -46,3 +46,4 @@ export default function NotFound() {
     </div>
   );
 }
+

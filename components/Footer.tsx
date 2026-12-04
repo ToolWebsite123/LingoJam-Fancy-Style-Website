@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getLiveTools } from "@/lib/constants/tools";
 
 /**
- * Responsive Footer (Server Component — zero client JS).
+ * Minimal, clean Footer (Server Component — zero client JS).
  * Links exclusively to live routes from the Master Tool Registry and live homepage sections.
  */
 export function Footer() {
@@ -13,108 +12,55 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-20 border-t border-border-subtle bg-bg-secondary/70">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-3">
-          {/* Brand summary */}
-          <div className="space-y-4">
-            <Link
-              href="/"
-              aria-label={BRAND_CONFIG.logo.ariaLabel}
-              className="inline-block rounded-xl"
-            >
-              <BrandLogo showTagline />
+    <footer className="mt-20 border-t border-border-subtle/60">
+      <div className="mx-auto max-w-[760px] space-y-8 px-4 py-10 sm:px-6">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
+          <div className="space-y-3">
+            <Link href="/" className="inline-block rounded-lg">
+              <BrandLogo />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-text-secondary">
-              {BRAND_CONFIG.description}
+              100% browser-based Unicode fancy text generator. Your entered text
+              stays on your device.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-bg-card/80 px-3 py-2 text-xs text-text-secondary">
-              <ShieldCheck
-                className="h-4 w-4 shrink-0 text-accent-blue"
-                aria-hidden="true"
-              />
-              <span>
-                100% browser-based — your entered text stays on your device.
-              </span>
-            </div>
           </div>
 
-          {/* Live tools column */}
-          <div>
-            <h2 className="font-heading text-sm font-semibold tracking-wider text-text-main uppercase">
-              Live Tools
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {liveTools.map((tool) => (
-                <li key={tool.id}>
-                  <Link
-                    href={tool.url}
-                    className="text-text-secondary transition-colors hover:text-accent-blue"
-                  >
-                    {tool.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Helpful guide sections */}
-          <div>
-            <h2 className="font-heading text-sm font-semibold tracking-wider text-text-main uppercase">
-              On This Page
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link
-                  href="/#generator"
-                  className="text-text-secondary transition-colors hover:text-accent-blue"
-                >
-                  Fancy Text Generator
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#how-to-use"
-                  className="text-text-secondary transition-colors hover:text-accent-blue"
-                >
-                  How to Use the Generator
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#what-is-unicode"
-                  className="text-text-secondary transition-colors hover:text-accent-blue"
-                >
-                  What Is Unicode Fancy Text?
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#compatibility"
-                  className="text-text-secondary transition-colors hover:text-accent-blue"
-                >
-                  Compatibility Information
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#faq"
-                  className="text-text-secondary transition-colors hover:text-accent-blue"
-                >
-                  Frequently Asked Questions
-                </Link>
-              </li>
-            </ul>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {liveTools.map((tool) => (
+              <Link
+                key={tool.id}
+                href={tool.url}
+                className="text-text-secondary transition-colors hover:text-text-main"
+              >
+                {tool.url === "/" ? "Home" : tool.name}
+              </Link>
+            ))}
+            <Link
+              href="/#how-to-use"
+              className="text-text-secondary transition-colors hover:text-text-main"
+            >
+              How to Use
+            </Link>
+            <Link
+              href="/#compatibility"
+              className="text-text-secondary transition-colors hover:text-text-main"
+            >
+              Compatibility
+            </Link>
+            <Link
+              href="/#faq"
+              className="text-text-secondary transition-colors hover:text-text-main"
+            >
+              FAQ
+            </Link>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-border-subtle pt-6 text-xs text-text-secondary sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-2 border-t border-border-subtle/50 pt-6 text-xs text-text-secondary sm:flex-row sm:items-center">
           <p>
             &copy; {currentYear} {BRAND_CONFIG.name}. All rights reserved.
           </p>
-          <p>
-            Unicode styles rely on standard Unicode characters rather than downloadable font files.
-          </p>
+          <p>Generated styles use standard Unicode characters, not font files.</p>
         </div>
       </div>
     </footer>

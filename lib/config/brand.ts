@@ -89,3 +89,4 @@ export const BRAND_CONFIG = {
 } as const;
 
 export type BrandConfig = typeof BRAND_CONFIG;
+

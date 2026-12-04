@@ -50,3 +50,4 @@ export interface CopyResult {
   method: "clipboard-api" | "exec-command-fallback" | "unsupported";
   errorMessage?: string;
 }
+

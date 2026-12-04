@@ -22,3 +22,4 @@ export interface PlatformCompatibilityRecord {
   status: CompatibilityStatus;
   note?: string;
 }
+

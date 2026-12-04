@@ -502,3 +502,4 @@ export function getLiveNavigationItems(): NavigationItem[] {
 
   return items;
 }
+

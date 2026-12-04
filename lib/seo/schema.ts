@@ -80,3 +80,4 @@ export function buildFaqSchema(faqs: readonly FaqEntry[]) {
     })),
   };
 }
+

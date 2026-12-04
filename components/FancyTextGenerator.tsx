@@ -1,40 +1,59 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { CategoryTabs } from "@/components/CategoryTabs";
 import { CopyButton } from "@/components/CopyButton";
 import { GeneratorInput } from "@/components/GeneratorInput";
-import { StyleGrid, type RenderedStyleItem } from "@/components/StyleGrid";
-import { BRAND_CONFIG } from "@/lib/config/brand";
+import { StyleList, type RenderedStyleItem } from "@/components/StyleList";
+import {
+  getInputLengthBucket,
+  trackAnalyticsEvent,
+} from "@/lib/analytics/events";
 import { STYLE_CATEGORIES } from "@/lib/constants/categories";
 import { enforceInputLimit, MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
 import {
   getCategoryCounts,
   getStylesByCategory,
+  TEXT_STYLES,
 } from "@/lib/unicode/registry";
-import type { StyleCategoryId } from "@/types/style";
+import type { StyleCategoryId, TextStyle } from "@/types/style";
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 /**
- * PRD Section 3.2, 3.3, 3.4 & 4.4 — Main Two-Column Fancy Text Generator Studio.
+ * PRD v1.3 Sections 3.2, 3.3, 5.3 & 15 — Single-Column Generate-on-Click Studio.
  *
- * Strictly adheres to MVP scope:
- * - Instant client-side transformations (zero server calls).
- * - 1,000-character grapheme-safe input limit.
- * - Category filtering with live counts from the central style registry.
- * - Individual copy + transparent Copy All (states active filter & count).
- * - Accessibility warning + plain-text copy.
- * - NO favorites, NO history, NO style search in MVP (Phase 3).
+ * Behavior:
+ * 1. On initial load, displays only the clean input area (NO style results).
+ * 2. Clicking Generate or pressing Enter (Shift+Enter inserts newline) runs
+ *    transformations in the browser, fires privacy-safe `generate_clicked`, and
+ *    smoothly scrolls to the results.
+ * 3. Editing text after generating shows "Text changed — press Generate to update"
+ *    while preserving existing results until Generate is pressed again.
+ * 4. Clear resets both input text and generated results back to the empty state.
+ * 5. Strictly NO favorites, history, style search, or theme toggle in MVP.
  */
 export function FancyTextGenerator() {
   const [inputText, setInputText] = useState<string>("");
   const [charCount, setCharCount] = useState<number>(0);
   const [wasTruncated, setWasTruncated] = useState<boolean>(false);
+  const [generatedText, setGeneratedText] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<StyleCategoryId>("all");
-  const [exampleIndex, setExampleIndex] = useState<number>(0);
+  const [showAllStyles, setShowAllStyles] = useState<boolean>(false);
 
-  // Keeps typing silky smooth even at 1,000 characters while remaining immediate
-  const deferredInput = useDeferredValue(inputText);
-  const isPreviewMode = deferredInput.trim().length === 0;
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const inputSectionRef = useRef<HTMLDivElement | null>(null);
+  const resultsSectionRef = useRef<HTMLElement | null>(null);
+
+  const canGenerate = inputText.trim().length > 0;
+  const hasGeneratedResults = generatedText !== null;
+  const hasUnappliedChanges =
+    generatedText !== null && inputText !== generatedText;
 
   const categoryCounts = useMemo(() => getCategoryCounts(), []);
   const activeCategoryMeta = useMemo(
@@ -50,11 +69,14 @@ export function FancyTextGenerator() {
   );
 
   const renderedItems: RenderedStyleItem[] = useMemo(() => {
+    if (generatedText === null) {
+      return [];
+    }
     return filteredStyles.map((style) => ({
       style,
-      output: isPreviewMode ? style.example : style.transform(deferredInput),
+      output: style.transform(generatedText),
     }));
-  }, [filteredStyles, deferredInput, isPreviewMode]);
+  }, [filteredStyles, generatedText]);
 
   const copyAllPayload = useMemo(() => {
     return renderedItems
@@ -62,15 +84,20 @@ export function FancyTextGenerator() {
       .join("\n\n");
   }, [renderedItems]);
 
-  const copyAllLabel =
+  const copyAllScopeLabel =
     activeCategory === "all"
-      ? `Copy All (${renderedItems.length})`
-      : `Copy ${activeCategoryMeta?.label ?? "Category"} (${renderedItems.length})`;
+      ? `Copy All — copies all ${renderedItems.length} styles`
+      : `Copy All — copies ${renderedItems.length} ${activeCategoryMeta?.label ?? activeCategory} styles`;
 
-  const copyAllDescription =
-    activeCategory === "all"
-      ? `Copies all ${renderedItems.length} generated styles${isPreviewMode ? " (sample previews)" : ""}`
-      : `Copies the ${renderedItems.length} styles in ${activeCategoryMeta?.label ?? activeCategory}${isPreviewMode ? " (sample previews)" : ""}`;
+  function scrollToElement(element: HTMLElement | null) {
+    if (!element) {
+      return;
+    }
+    element.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
+  }
 
   function handleInputChange(nextRaw: string) {
     const limited = enforceInputLimit(nextRaw, MAX_INPUT_LENGTH);
@@ -79,99 +106,164 @@ export function FancyTextGenerator() {
     setWasTruncated(limited.wasTruncated);
   }
 
+  function handleGenerate(trigger: "button" | "enter") {
+    if (inputText.trim().length === 0) {
+      return;
+    }
+
+    setGeneratedText(inputText);
+    setShowAllStyles(false);
+
+    // PRD v1.3 Section 15 — Fire privacy-safe event (NEVER includes user text)
+    trackAnalyticsEvent("generate_clicked", {
+      trigger,
+      input_length_bucket: getInputLengthBucket(charCount),
+    });
+
+    // Smoothly scroll to results after React paints the section
+    requestAnimationFrame(() => {
+      scrollToElement(resultsSectionRef.current);
+    });
+  }
+
   function handleClear() {
     setInputText("");
     setCharCount(0);
     setWasTruncated(false);
+    setGeneratedText(null);
+    setActiveCategory("all");
+    setShowAllStyles(false);
   }
 
-  function handleUseExample() {
-    const sample =
-      BRAND_CONFIG.sampleTexts[exampleIndex % BRAND_CONFIG.sampleTexts.length] ??
-      "Create stylish text!";
-    setExampleIndex((prev) => (prev + 1) % BRAND_CONFIG.sampleTexts.length);
-    handleInputChange(sample);
+  function handleEditClick() {
+    scrollToElement(inputSectionRef.current);
+    inputRef.current?.focus();
   }
+
+  function handleSelectCategory(categoryId: StyleCategoryId) {
+    setActiveCategory(categoryId);
+    trackAnalyticsEvent("category_selected", { category: categoryId });
+  }
+
+  function handleStyleCopied(styleItem: TextStyle) {
+    trackAnalyticsEvent("style_copied", {
+      style_id: styleItem.id,
+      category: styleItem.category,
+    });
+  }
+
+  function handleCopyAllResult(ok: boolean) {
+    if (ok) {
+      trackAnalyticsEvent("copy_all_used", {
+        category: activeCategory,
+        style_count: renderedItems.length,
+      });
+    }
+  }
+
+  // Single-line compact display preview of the generated input in sticky bar
+  const compactGeneratedPreview = generatedText
+    ? generatedText.replace(/\s+/g, " ").trim()
+    : "";
 
   return (
-    <div
-      id="generator"
-      className="grid items-start gap-6 lg:grid-cols-[minmax(320px,410px)_minmax(0,1fr)] lg:gap-8"
-    >
-      {/* Left column: Sticky input studio on desktop */}
-      <div className="lg:sticky lg:top-22">
+    <div id="generator" className="w-full space-y-8">
+      <div ref={inputSectionRef} className="scroll-mt-24">
         <GeneratorInput
+          inputRef={inputRef}
           value={inputText}
           characterCount={charCount}
           wasTruncated={wasTruncated}
+          canGenerate={canGenerate}
+          hasGeneratedResults={hasGeneratedResults}
+          hasUnappliedChanges={hasUnappliedChanges}
           onChange={handleInputChange}
+          onGenerate={handleGenerate}
           onClear={handleClear}
-          onUseExample={handleUseExample}
         />
       </div>
 
-      {/* Right column: Category filter tabs + Copy All + Style Cards */}
-      <section
-        aria-label="Generated fancy text styles"
-        className="min-w-0 space-y-5"
-      >
-        <div className="rounded-2xl border border-border-subtle bg-bg-secondary/75 p-4 sm:p-5">
-          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <h2 className="font-heading text-lg font-bold text-text-main">
-                {activeCategoryMeta?.label ?? "All Styles"}
-              </h2>
-              <p
-                data-testid="copy-all-scope-hint"
-                className="mt-0.5 text-xs text-text-secondary"
+      {/* Results section — ONLY mounted after the user clicks Generate */}
+      {generatedText !== null ? (
+        <section
+          ref={resultsSectionRef}
+          aria-label="Generated fancy text styles"
+          data-testid="results-section"
+          className="scroll-mt-20 space-y-5"
+        >
+          {/* Sticky compact bar: shortened input text + Edit + Copy All */}
+          <div
+            data-testid="sticky-results-bar"
+            className="sticky top-16 z-30 flex items-center justify-between gap-3 border-b border-border-subtle/80 bg-bg-main/95 py-3 backdrop-blur-sm"
+          >
+            <div className="flex min-w-0 items-center gap-2">
+              <span
+                data-testid="generated-text-preview"
+                title={compactGeneratedPreview}
+                className="min-w-0 truncate text-sm font-medium text-text-main"
               >
-                {copyAllDescription}.
-              </p>
+                {compactGeneratedPreview}
+              </span>
+              <button
+                type="button"
+                onClick={handleEditClick}
+                data-testid="edit-input-button"
+                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-lg px-2.5 text-xs font-medium text-text-secondary transition-colors hover:text-brand-primary-soft sm:text-sm"
+              >
+                Edit
+              </button>
             </div>
 
             <CopyButton
               text={copyAllPayload}
-              label={copyAllLabel}
-              copiedLabel="All Copied"
-              ariaLabel={copyAllDescription}
-              variant="secondary"
-              size="md"
+              label="Copy All"
+              copiedLabel="Copied ✓"
+              ariaLabel={copyAllScopeLabel}
+              variant="outline"
+              size="sm"
+              onCopied={handleCopyAllResult}
               testId="copy-all-button"
             />
           </div>
 
+          {/* Horizontal scrollable category tabs */}
           <CategoryTabs
             activeCategory={activeCategory}
             counts={categoryCounts}
-            onSelectCategory={setActiveCategory}
+            onSelectCategory={handleSelectCategory}
           />
-        </div>
 
-        {isPreviewMode ? (
-          <div
-            data-testid="empty-preview-banner"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-primary/30 bg-brand-primary/10 px-4 py-3 text-xs text-slate-200 sm:text-sm"
+          {/* Clean vertical list: 15 most popular first + Show all styles (N) */}
+          <StyleList
+            items={renderedItems}
+            labelledById={`category-tab-${activeCategory}`}
+            showAll={showAllStyles}
+            canExpand={activeCategory === "all"}
+            totalStylesCount={TEXT_STYLES.length}
+            onShowAll={() => setShowAllStyles(true)}
+            onStyleCopied={handleStyleCopied}
+          />
+
+          {/* PRD v1.3 Section 5.3 — Compact muted one-line accessibility notice under results */}
+          <p
+            data-testid="accessibility-warning"
+            className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-xs leading-relaxed text-text-secondary"
           >
             <span>
-              Showing live sample previews below. Type your own text on the left
-              to transform every style instantly.
+              Fancy Unicode text may not be accessible to screen readers. For
+              important information, use normal readable text.
             </span>
-            <button
-              type="button"
-              onClick={handleUseExample}
-              className="shrink-0 cursor-pointer rounded-lg border border-brand-primary/60 bg-bg-card px-3 py-1.5 text-xs font-medium text-text-main transition-colors hover:bg-brand-primary-strong hover:text-white"
-            >
-              Try Sample Text
-            </button>
-          </div>
-        ) : null}
-
-        <StyleGrid
-          key={activeCategory}
-          items={renderedItems}
-          isPreviewMode={isPreviewMode}
-        />
-      </section>
+            <CopyButton
+              text={generatedText}
+              label="Copy plain text"
+              copiedLabel="Plain text copied ✓"
+              ariaLabel="Copy plain text to clipboard"
+              variant="link"
+              testId="copy-plain-text-button"
+            />
+          </p>
+        </section>
+      ) : null}
     </div>
   );
 }

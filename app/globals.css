@@ -4,11 +4,11 @@
   --bg-main: #0b1020;
   --bg-secondary: #111a30;
   --bg-card: #151f38;
-  --bg-card-hover: #1b2847;
+  --bg-card-hover: #192542;
+  /* Single accent color (#8B5CF6) with high-contrast strong fill (#7C3AED) & readable tint (#C4B5FD) */
   --brand-primary: #8b5cf6;
   --brand-primary-strong: #7c3aed;
-  --accent-blue: #38bdf8;
-  --accent-pink: #ec4899;
+  --brand-primary-soft: #c4b5fd;
   --text-main: #f8fafc;
   --text-secondary: #94a3b8;
   --border-subtle: #26334f;
@@ -22,8 +22,7 @@
   --color-bg-card-hover: var(--bg-card-hover);
   --color-brand-primary: var(--brand-primary);
   --color-brand-primary-strong: var(--brand-primary-strong);
-  --color-accent-blue: var(--accent-blue);
-  --color-accent-pink: var(--accent-pink);
+  --color-brand-primary-soft: var(--brand-primary-soft);
   --color-text-main: var(--text-main);
   --color-text-secondary: var(--text-secondary);
   --color-border-subtle: var(--border-subtle);
@@ -42,21 +41,11 @@ html {
   color-scheme: dark;
   background-color: var(--bg-main);
   color: var(--text-main);
-  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   background-color: var(--bg-main);
-  background-image: radial-gradient(
-      900px circle at 15% -10%,
-      rgba(139, 92, 246, 0.14),
-      transparent 60%
-    ),
-    radial-gradient(
-      700px circle at 85% 0%,
-      rgba(56, 189, 248, 0.08),
-      transparent 55%
-    );
   color: var(--text-main);
   font-family: var(--font-sans);
   min-height: 100vh;
@@ -78,9 +67,9 @@ h4 {
   overflow-wrap: anywhere;
 }
 
-/* Accessible visible keyboard focus ring across all interactive elements */
+/* Accessible visible keyboard focus ring using single accent color */
 :focus-visible {
-  outline: 2px solid var(--accent-blue);
+  outline: 2px solid var(--brand-primary);
   outline-offset: 2px;
 }
 
@@ -91,7 +80,7 @@ h4 {
 }
 
 .tabs-scroll::-webkit-scrollbar {
-  height: 6px;
+  height: 5px;
 }
 
 .tabs-scroll::-webkit-scrollbar-track {
@@ -105,10 +94,6 @@ h4 {
 
 /* Respect OS reduced motion preferences (PRD Section 17) */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

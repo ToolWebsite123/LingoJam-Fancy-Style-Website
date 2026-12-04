@@ -246,14 +246,29 @@ export function toSansSerif(input: string): string {
   return applyCharMap(clampInput(input), SANS_SERIF_MAP);
 }
 
+const HAS_ASCII_PRINTABLE = /[\x21-\x7E]/;
+const HAS_ARABIC_SCRIPT = /\p{Script=Arabic}/u;
+
 export function toFullwidth(input: string): string {
-  return applyCharMap(clampInput(input), FULLWIDTH_MAP);
+  const safe = clampInput(input);
+  if (!safe) {
+    return "";
+  }
+  // Preserve pure non-Latin strings (e.g. Urdu/Arabic) verbatim without altering spaces
+  if (!HAS_ASCII_PRINTABLE.test(safe)) {
+    return safe;
+  }
+  return applyCharMap(safe, FULLWIDTH_MAP);
 }
 
 export function toVaporwave(input: string): string {
   const safe = clampInput(input);
   if (!safe) {
     return "";
+  }
+  // Never split connected Arabic/Urdu script letters apart
+  if (HAS_ARABIC_SCRIPT.test(safe) && !HAS_ASCII_PRINTABLE.test(safe)) {
+    return safe;
   }
 
   // Aesthetic wide spacing between fullwidth glyphs while keeping line breaks intact
@@ -272,6 +287,10 @@ export function toAestheticSpaced(input: string): string {
   const safe = clampInput(input);
   if (!safe) {
     return "";
+  }
+  // Never split connected Arabic/Urdu script letters apart
+  if (HAS_ARABIC_SCRIPT.test(safe) && !HAS_ASCII_PRINTABLE.test(safe)) {
+    return safe;
   }
 
   const lines = safe.split("\n");

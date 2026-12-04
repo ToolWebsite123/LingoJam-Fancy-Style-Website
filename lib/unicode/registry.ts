@@ -36,6 +36,9 @@ import type { StyleCategoryId, TextStyle } from "@/types/style";
 
 const EXAMPLE_INPUT = "Fancy Text";
 
+/** Number of most popular styles shown first before "Show all styles (N)" */
+export const INITIAL_POPULAR_DISPLAY_COUNT = 15;
+
 function createStyle(
   config: Omit<TextStyle, "example"> & { exampleInput?: string },
 ): TextStyle {
@@ -47,14 +50,16 @@ function createStyle(
 }
 
 /**
- * SINGLE CENTRAL STYLE REGISTRY (PRD Section 4.1, 4.2 & 12.4)
+ * SINGLE CENTRAL STYLE REGISTRY (PRD v1.3 Sections 3.2, 4.1, 4.2 & 12.4)
  *
- * Every Unicode style across the homepage generator, category tabs,
- * dedicated tool pages, and future Phase 3 search/favorites comes from here.
- * Transformation logic is never duplicated in page components.
+ * The first 15 entries are the 15 most popular styles (tagged "popular"), so the
+ * default "All" list surfaces the top 15 styles first followed by
+ * "Show all styles (N)" revealing the rest.
  */
 export const TEXT_STYLES: readonly TextStyle[] = [
-  // --- Bold Styles ---
+  // =========================================================================
+  // TOP 15 MOST POPULAR STYLES (shown first in "All" and in "Popular" tab)
+  // =========================================================================
   createStyle({
     id: "bold",
     name: "Bold",
@@ -63,7 +68,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     slug: "/bold-font-generator",
     description: "Classic heavyweight Mathematical Bold serif Unicode letters and digits.",
     compatibilityNotes:
-      "Works on most modern devices for English letters and numbers. Appearance varies by OS font fallback.",
+      "Works on most modern devices for Latin letters and digits 0-9. Appearance varies by OS font fallback.",
     transform: toBold,
   }),
   createStyle({
@@ -78,41 +83,6 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     transform: toBoldSans,
   }),
   createStyle({
-    id: "bold-italic",
-    name: "Bold Italic",
-    category: "bold",
-    categories: ["italic", "popular"],
-    slug: "/italic-font-generator",
-    description: "Expressive slanted serif bold Unicode letters for emphasis.",
-    compatibilityNotes:
-      "Supports Latin A-Z and a-z. Numbers, punctuation, and emoji stay unchanged.",
-    transform: toBoldItalic,
-  }),
-  createStyle({
-    id: "sans-bold-italic",
-    name: "Sans Bold Italic",
-    category: "bold",
-    categories: ["italic"],
-    slug: "/bold-font-generator",
-    description: "Dynamic sans-serif bold italic letters with crisp modern geometry.",
-    compatibilityNotes:
-      "Supports Latin A-Z and a-z. Unsupported characters are preserved as typed.",
-    transform: toSansBoldItalic,
-  }),
-  createStyle({
-    id: "bold-fraktur",
-    name: "Bold Gothic (Fraktur)",
-    category: "gothic",
-    categories: ["bold", "popular"],
-    slug: "/gothic-font-generator",
-    description: "Heavy blackletter Fraktur Unicode characters with dramatic strokes.",
-    compatibilityNotes:
-      "Supports Latin A-Z and a-z. May display differently across older Android or gaming clients.",
-    transform: toBoldFraktur,
-  }),
-
-  // --- Italic Styles ---
-  createStyle({
     id: "italic",
     name: "Italic",
     category: "italic",
@@ -124,23 +94,21 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     transform: toItalic,
   }),
   createStyle({
-    id: "sans-italic",
-    name: "Sans Italic",
-    category: "italic",
-    categories: ["aesthetic"],
+    id: "bold-italic",
+    name: "Bold Italic",
+    category: "bold",
+    categories: ["italic", "popular"],
     slug: "/italic-font-generator",
-    description: "Minimal slanted sans-serif Unicode typography for clean captions.",
+    description: "Expressive slanted serif bold Unicode letters for emphasis.",
     compatibilityNotes:
-      "Supports Latin A-Z and a-z. Preserves numbers, whitespace, punctuation, and emoji.",
-    transform: toSansItalic,
+      "Supports Latin A-Z and a-z. Numbers, punctuation, and emoji stay unchanged.",
+    transform: toBoldItalic,
   }),
-
-  // --- Cursive Styles ---
   createStyle({
     id: "script",
     name: "Cursive Script",
     category: "cursive",
-    categories: ["popular", "aesthetic"],
+    categories: ["popular"],
     slug: "/cursive-font-generator",
     description: "Delicate calligraphy script Unicode letters using standard Letterlike code points.",
     compatibilityNotes:
@@ -151,27 +119,13 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "bold-script",
     name: "Bold Cursive",
     category: "cursive",
-    categories: ["popular", "aesthetic"],
+    categories: ["popular"],
     slug: "/cursive-font-generator",
     description: "Thick flowing handwriting-style Unicode script for stand-out bios.",
     compatibilityNotes:
       "Supports Latin A-Z and a-z with contiguous Mathematical Bold Script glyphs.",
     transform: toBoldScript,
   }),
-  createStyle({
-    id: "cursive-sparkle",
-    name: "Aesthetic Cursive",
-    category: "cursive",
-    categories: ["aesthetic", "decorative"],
-    slug: "/cursive-font-generator",
-    description: "Flowing cursive script framed with subtle sparkle accents.",
-    compatibilityNotes:
-      "Latin letters convert to script; non-Latin text and emoji remain preserved inside the frame.",
-    transform: toCursiveAesthetic,
-    supportsNonLatinDecoration: true,
-  }),
-
-  // --- Gothic Styles ---
   createStyle({
     id: "gothic",
     name: "Gothic (Fraktur)",
@@ -184,23 +138,32 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     transform: toFraktur,
   }),
   createStyle({
+    id: "bold-fraktur",
+    name: "Bold Gothic",
+    category: "gothic",
+    categories: ["bold", "popular"],
+    slug: "/gothic-font-generator",
+    description: "Heavy blackletter Fraktur Unicode characters with dramatic strokes.",
+    compatibilityNotes:
+      "Supports Latin A-Z and a-z. May display differently across older Android or gaming clients.",
+    transform: toBoldFraktur,
+  }),
+  createStyle({
     id: "double-struck",
     name: "Double-Struck",
     category: "gothic",
-    categories: ["popular", "aesthetic"],
+    categories: ["popular"],
     slug: "/gothic-font-generator",
     description: "Outlined blackboard-bold Unicode characters for letters and digits.",
     compatibilityNotes:
       "Supports Latin A-Z, a-z, and digits 0-9 using standard Unicode Double-Struck mappings.",
     transform: toDoubleStruck,
   }),
-
-  // --- Bubble & Enclosed Styles ---
   createStyle({
     id: "bubble",
     name: "Bubble",
     category: "bubble",
-    categories: ["popular", "aesthetic"],
+    categories: ["popular"],
     slug: "/bubble-text-generator",
     description: "Open circular enclosed Unicode letters and numbers.",
     compatibilityNotes:
@@ -217,6 +180,88 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     compatibilityNotes:
       "Unicode defines uppercase negative circles only; lowercase letters map to uppercase circles.",
     transform: toNegativeCircle,
+  }),
+  createStyle({
+    id: "small-caps",
+    name: "Small Caps",
+    category: "small-text",
+    categories: ["popular"],
+    slug: "/small-caps-generator",
+    description: "Crisp miniature uppercase Unicode letterforms for refined headings and bios.",
+    compatibilityNotes:
+      "Converts lowercase a-z into small capitals while preserving uppercase letters and numbers.",
+    transform: toSmallCaps,
+  }),
+  createStyle({
+    id: "monospace",
+    name: "Monospace",
+    category: "special",
+    categories: ["popular"],
+    slug: "/monospace-font-generator",
+    description: "Clean fixed-width typewriter Unicode letters and digits.",
+    compatibilityNotes:
+      "Supports Latin A-Z, a-z, and digits 0-9 with consistent character widths.",
+    transform: toMonospace,
+  }),
+  createStyle({
+    id: "vaporwave",
+    name: "Vaporwave",
+    category: "special",
+    categories: ["popular"],
+    slug: "/vaporwave-text-generator",
+    description: "Retro wide-spaced fullwidth aesthetic typography.",
+    compatibilityNotes:
+      "Transforms printable ASCII characters to fullwidth forms with balanced letter spacing.",
+    transform: toVaporwave,
+  }),
+  createStyle({
+    id: "symbol-wings",
+    name: "Royal Wings",
+    category: "symbols",
+    categories: ["popular"],
+    slug: "/fancy-symbols",
+    description: "Ornate Javanese wing brackets popular in stylish profiles and gaming tags.",
+    compatibilityNotes:
+      "Preserves your exact text (including Urdu and Arabic). Bracket rendering varies on older devices.",
+    transform: (input: string) => wrapWithDecoration(input, "꧁ ", " ꧂"),
+    supportsNonLatinDecoration: true,
+  }),
+
+  // =========================================================================
+  // ADDITIONAL STYLES (revealed by "Show all styles (N)" or category tabs)
+  // =========================================================================
+  createStyle({
+    id: "sans-bold-italic",
+    name: "Sans Bold Italic",
+    category: "bold",
+    categories: ["italic"],
+    slug: "/bold-font-generator",
+    description: "Dynamic sans-serif bold italic letters with crisp modern geometry.",
+    compatibilityNotes:
+      "Supports Latin A-Z and a-z. Unsupported characters are preserved as typed.",
+    transform: toSansBoldItalic,
+  }),
+  createStyle({
+    id: "sans-italic",
+    name: "Sans Italic",
+    category: "italic",
+    slug: "/italic-font-generator",
+    description: "Minimal slanted sans-serif Unicode typography for clean captions.",
+    compatibilityNotes:
+      "Supports Latin A-Z and a-z. Preserves numbers, whitespace, punctuation, and emoji.",
+    transform: toSansItalic,
+  }),
+  createStyle({
+    id: "cursive-sparkle",
+    name: "Sparkle Cursive",
+    category: "cursive",
+    categories: ["decorative"],
+    slug: "/cursive-font-generator",
+    description: "Flowing cursive script framed with subtle sparkle accents.",
+    compatibilityNotes:
+      "Latin letters convert to script; non-Latin text and emoji remain preserved inside the frame.",
+    transform: toCursiveAesthetic,
+    supportsNonLatinDecoration: true,
   }),
   createStyle({
     id: "parenthesized",
@@ -248,24 +293,10 @@ export const TEXT_STYLES: readonly TextStyle[] = [
       "Some mobile apps may display certain letters (like A, B, O, P) with emoji styling.",
     transform: toNegativeSquared,
   }),
-
-  // --- Small Text Styles ---
-  createStyle({
-    id: "small-caps",
-    name: "Small Caps",
-    category: "small-text",
-    categories: ["popular", "aesthetic"],
-    slug: "/small-caps-generator",
-    description: "Crisp miniature uppercase Unicode letterforms for refined headings and bios.",
-    compatibilityNotes:
-      "Converts lowercase a-z into small capitals while preserving uppercase letters and numbers.",
-    transform: toSmallCaps,
-  }),
   createStyle({
     id: "superscript",
     name: "Superscript",
     category: "small-text",
-    categories: ["popular"],
     slug: "/small-text-generator",
     description: "Raised miniature Unicode letters, numbers, and basic math signs.",
     compatibilityNotes:
@@ -286,54 +317,36 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "tiny-text",
     name: "Tiny Text",
     category: "small-text",
-    categories: ["aesthetic"],
     slug: "/small-text-generator",
     description: "Compact miniature text pairing small caps with raised lowercase glyphs.",
     compatibilityNotes:
       "Designed for compact profile tags; readability depends on screen size and OS font.",
     transform: toTinyText,
   }),
-
-  // --- Monospace & Clean Sans Styles ---
   createStyle({
-    id: "monospace",
-    name: "Monospace",
-    category: "monospace",
-    categories: ["popular", "special", "aesthetic"],
-    slug: "/monospace-font-generator",
-    description: "Clean fixed-width typewriter Unicode letters and digits.",
+    id: "aesthetic-spaced",
+    name: "Spaced Small Caps",
+    category: "small-text",
+    categories: ["special"],
+    description: "Airy letter-spaced small capitals crafted for minimalist bios.",
     compatibilityNotes:
-      "Supports Latin A-Z, a-z, and digits 0-9 with consistent character widths.",
-    transform: toMonospace,
+      "Adds spaces between Latin characters without splitting emoji or connected Urdu/Arabic words.",
+    transform: toAestheticSpaced,
+    supportsNonLatinDecoration: true,
   }),
   createStyle({
     id: "clean-sans",
     name: "Clean Sans",
-    category: "aesthetic",
-    categories: ["monospace"],
+    category: "special",
     description: "Minimal Mathematical Sans-Serif Unicode alphabet for subtle profile styling.",
     compatibilityNotes:
       "Supports Latin A-Z, a-z, and digits 0-9 cleanly across modern browsers.",
     transform: toSansSerif,
   }),
-
-  // --- Special & Aesthetic Styles ---
-  createStyle({
-    id: "vaporwave",
-    name: "Vaporwave",
-    category: "special",
-    categories: ["aesthetic", "popular"],
-    slug: "/vaporwave-text-generator",
-    description: "Retro wide-spaced fullwidth aesthetic typography.",
-    compatibilityNotes:
-      "Transforms printable ASCII characters to fullwidth forms with balanced letter spacing.",
-    transform: toVaporwave,
-  }),
   createStyle({
     id: "fullwidth",
     name: "Fullwidth",
     category: "special",
-    categories: ["aesthetic"],
     slug: "/vaporwave-text-generator",
     description: "East-Asian fullwidth Latin characters, digits, and punctuation.",
     compatibilityNotes:
@@ -341,21 +354,9 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     transform: toFullwidth,
   }),
   createStyle({
-    id: "aesthetic-spaced",
-    name: "Aesthetic Spaced",
-    category: "aesthetic",
-    categories: ["small-text"],
-    description: "Airy letter-spaced small capitals crafted for minimalist bios.",
-    compatibilityNotes:
-      "Adds spaces between grapheme clusters without splitting emoji or non-Latin characters.",
-    transform: toAestheticSpaced,
-    supportsNonLatinDecoration: true,
-  }),
-  createStyle({
     id: "upside-down",
     name: "Upside Down",
     category: "special",
-    categories: ["popular"],
     slug: "/upside-down-text",
     description: "Flips letters upside down and reverses grapheme order cleanly.",
     compatibilityNotes:
@@ -378,18 +379,14 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     category: "special",
     slug: "/text-reverser",
     description: "Reverses character order cleanly while keeping multi-code-point emoji intact.",
-    compatibilityNotes:
-      "Works across scripts using grapheme-cluster reversal.",
+    compatibilityNotes: "Works across scripts using grapheme-cluster reversal.",
     transform: toReversedText,
     supportsNonLatinDecoration: true,
   }),
-
-  // --- Glitch / Zalgo Styles (strictly capped at <= 10 combining marks/char) ---
   createStyle({
     id: "zalgo",
     name: "Zalgo",
-    category: "glitch",
-    categories: ["special"],
+    category: "special",
     slug: "/zalgo-text-generator",
     description: "Spooky stacked combining-mark effect capped safely at 6 marks per character.",
     compatibilityNotes:
@@ -400,8 +397,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
   createStyle({
     id: "glitch-text",
     name: "Glitch Text",
-    category: "glitch",
-    categories: ["special"],
+    category: "special",
     slug: "/glitch-text-generator",
     description: "Controlled distorted overlay marks capped safely for readable glitch flair.",
     compatibilityNotes:
@@ -415,7 +411,6 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "star-decorated",
     name: "Star Decorated",
     category: "decorative",
-    categories: ["popular"],
     slug: "/decorated-text-generator",
     description: "Frames your text in classic twin shooting-star flourishes.",
     compatibilityNotes:
@@ -427,7 +422,6 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "heart-decorated",
     name: "Heart Decorated",
     category: "decorative",
-    categories: ["aesthetic"],
     slug: "/decorated-text-generator",
     description: "Soft heart border decoration for affectionate bios and names.",
     compatibilityNotes:
@@ -450,7 +444,6 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "flower-decorated",
     name: "Flower Decorated",
     category: "decorative",
-    categories: ["aesthetic"],
     slug: "/decorated-text-generator",
     description: "Floral sparkle garland framing any phrase or name.",
     compatibilityNotes:
@@ -464,8 +457,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     category: "decorative",
     slug: "/decorated-text-generator",
     description: "Directional arrow framing for callouts, links, and section headers.",
-    compatibilityNotes:
-      "Preserves original text across all scripts.",
+    compatibilityNotes: "Preserves original text across all scripts.",
     transform: (input: string) => wrapWithDecoration(input, "➤ ", " ◄"),
     supportsNonLatinDecoration: true,
   }),
@@ -483,22 +475,9 @@ export const TEXT_STYLES: readonly TextStyle[] = [
 
   // --- Symbol Styles (PRD Section 4.2 exact templates — safe for Urdu/Arabic/all scripts) ---
   createStyle({
-    id: "symbol-wings",
-    name: "Royal Wings",
-    category: "symbols",
-    categories: ["popular"],
-    slug: "/fancy-symbols",
-    description: "Ornate Javanese wing brackets popular in stylish profiles and gaming tags.",
-    compatibilityNotes:
-      "Preserves your exact text (including Urdu/Arabic). Bracket rendering varies on older devices.",
-    transform: (input: string) => wrapWithDecoration(input, "꧁ ", " ꧂"),
-    supportsNonLatinDecoration: true,
-  }),
-  createStyle({
     id: "symbol-corner-brackets",
     name: "Corner Brackets",
     category: "symbols",
-    categories: ["aesthetic"],
     slug: "/fancy-symbols",
     description: "Minimal Japanese white corner brackets around your text.",
     compatibilityNotes:
@@ -521,7 +500,6 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "symbol-hearts",
     name: "Outline Hearts",
     category: "symbols",
-    categories: ["aesthetic"],
     slug: "/fancy-symbols",
     description: "Delicate outline hearts framing your text.",
     compatibilityNotes:
@@ -555,7 +533,6 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "symbol-crown",
     name: "Gaming Crown",
     category: "symbols",
-    categories: ["popular"],
     slug: "/fancy-symbols",
     description: "Distinctive crown-like Unicode emblem for standout handles.",
     compatibilityNotes:
@@ -569,8 +546,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     category: "symbols",
     slug: "/fancy-symbols",
     description: "Playful ×͜× kaomoji-style prefix paired with your original text.",
-    compatibilityNotes:
-      "Preserves original text across all languages.",
+    compatibilityNotes: "Preserves original text across all languages.",
     transform: (input: string) => wrapWithDecoration(input, "×͜× ", ""),
     supportsNonLatinDecoration: true,
   }),
@@ -616,12 +592,9 @@ export function getCategoryCounts(): Record<StyleCategoryId, number> {
     gothic: 0,
     bubble: 0,
     "small-text": 0,
-    aesthetic: 0,
     decorative: 0,
-    glitch: 0,
-    symbols: 0,
-    monospace: 0,
     special: 0,
+    symbols: 0,
   };
 
   for (const style of TEXT_STYLES) {

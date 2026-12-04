@@ -15,3 +15,4 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: buildCanonicalUrl("/sitemap.xml"),
   };
 }
+

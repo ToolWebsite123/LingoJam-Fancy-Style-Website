@@ -12,8 +12,8 @@ interface CategoryTabsProps {
 }
 
 /**
- * PRD Section 3.5 — Accessible, horizontally scrollable Category Tabs
- * with live counts derived strictly from the central Style Registry.
+ * PRD v1.3 Section 3.5 — Single horizontal scrollable row of category tabs.
+ * Neutral inactive state with single-accent active pill and >= 44px mobile tap targets.
  */
 export function CategoryTabs({
   activeCategory,
@@ -53,7 +53,7 @@ export function CategoryTabs({
       <div
         role="tablist"
         aria-label="Fancy text style categories"
-        className="tabs-scroll flex items-center gap-2 overflow-x-auto pb-2"
+        className="tabs-scroll flex items-center gap-1.5 overflow-x-auto pb-2"
       >
         {STYLE_CATEGORIES.map((category, index) => {
           const isSelected = category.id === activeCategory;
@@ -72,19 +72,19 @@ export function CategoryTabs({
               onClick={() => onSelectCategory(category.id)}
               onKeyDown={(event) => handleKeyDown(event, index)}
               className={cn(
-                "inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:text-sm",
+                "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:text-sm",
                 isSelected
-                  ? "border-brand-primary bg-brand-primary-strong text-white shadow-sm shadow-brand-primary/25"
-                  : "border-border-subtle bg-bg-secondary text-text-secondary hover:border-border-strong hover:bg-bg-card hover:text-text-main",
+                  ? "border-brand-primary bg-brand-primary-strong text-white"
+                  : "border-transparent bg-transparent text-text-secondary hover:border-border-subtle hover:bg-bg-secondary hover:text-text-main",
               )}
             >
               <span>{category.label}</span>
               <span
                 className={cn(
-                  "rounded-full px-1.5 py-0.5 text-[11px] tabular-nums",
+                  "rounded-md px-1.5 py-0.5 text-[11px] tabular-nums",
                   isSelected
-                    ? "bg-white/20 text-white"
-                    : "bg-bg-main/80 text-text-secondary",
+                    ? "bg-bg-main/55 text-white"
+                    : "text-text-secondary/80",
                 )}
               >
                 {count}

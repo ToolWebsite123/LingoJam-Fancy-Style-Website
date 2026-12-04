@@ -101,3 +101,4 @@ export async function readTextFromClipboard(): Promise<PasteResult> {
     };
   }
 }
+
