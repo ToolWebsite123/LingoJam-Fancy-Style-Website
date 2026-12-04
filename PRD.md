@@ -9,8 +9,8 @@
 **Deployment:** Cloudflare Workers  
 **Primary Audience:** USA, UK, India, Pakistan and Global  
 **Business Model:** Free tools + Google AdSense + future monetization  
-**Document Version:** 1.2  
-**Previous Version:** 1.1  
+**Document Version:** 1.3  
+**Previous Version:** 1.2  
 **Project Status:** New project — development from zero
 
 ---
@@ -214,50 +214,57 @@ Primary tool interface must appear immediately below the heading.
 
 ## 3.2 Main Generator Interface
 
-Desktop layout:
+Layout:
 
-Create a two-column interface with a modern original design.
+Use a single centered column (maximum width around 760px on desktop) with generous whitespace, fewer borders, and minimal nested containers.
 
-LEFT COLUMN:
-- Large text input.
-- Character counter.
-- Clear button.
-- Paste button.
-- Example text button.
+TOP OF PAGE & INPUT AREA:
+- Clear H1 and one short supporting line (no decorative badge above the heading).
+- Large text input area with a short hint below/near it: `"Type your text and press Generate."`
+- Character counter (`0 / 1,000`).
+- Paste and Clear as small secondary text buttons.
+- Large primary `"Generate"` button below the input (disabled while input is empty or whitespace-only; also triggered by pressing Enter, while Shift+Enter inserts a new line).
 
-RIGHT COLUMN (MVP):
-- Generated styles.
-- Category filtering.
-- Individual copy buttons.
-- Copy All.
+RESULTS SECTION (MVP — shown ONLY after the user clicks Generate):
+- Sticky compact bar at the top of the results showing the current generated input text (shortened if long), an `"Edit"` button that scrolls back to the input, and `Copy All`.
+- Single horizontal scrollable row of category tabs (`All`, `Popular`, `Bold`, `Italic`, `Cursive`, `Gothic`, `Bubble`, `Small`, `Decorative`, `Special`, `Symbols`).
+- Clean vertical LIST layout (one row per style, not large cards):
+  - Small muted style name on the left or top.
+  - LARGE generated fancy text as the clear primary visual focus.
+  - One small neutral (outline/ghost) copy icon button on the right, using accent color only on hover, focus, and `"Copied"` state.
+  - Whole row clickable to copy; briefly highlights and displays `"Copied ✓"` feedback on copy.
+  - Optional compact info `(i)` icon tooltip per style showing compatibility notes (no category chips, no script badges, no paragraph descriptions, and no `"SAMPLE"` labels in the homepage list).
+- Show the 15 most popular styles first, followed by a `"Show all styles (N)"` button that reveals the remaining styles (`N` derived directly from the real style registry).
+- Accessibility warning rendered as one compact line of muted text below the results with a `"Copy plain text"` action link (not a large warning box).
 
-RIGHT COLUMN (added in Phase 3):
+RESULTS SECTION (added in Phase 3):
 - Favorite buttons.
 - Search styles.
 
 Do not show favorite buttons or a style search field in the MVP. They must appear only when they are fully working in Phase 3.
 
-The generator should visually emphasize generated results.
-
-Use a clean grid or card layout rather than copying the reference's exact two-column scrolling textarea design.
+Visual rules:
+- One accent color only; remove heavy gradients and glow effects.
+- Mobile: full-width input and full-width Generate button, single-column results list, tap targets at least 44px, and zero horizontal overflow.
 
 ## 3.3 Generator Interaction
 
-When the user types:
+Initial load:
+1. Do NOT display generated style rows on initial load.
+2. Show the input area, `"Type your text and press Generate."` hint, character counter (`0 / 1,000`), small secondary Paste/Clear actions, and the primary `"Generate"` button (disabled while empty or whitespace-only).
 
-1. Capture the input.
-2. Run Unicode transformations.
-3. Generate supported styles.
-4. Update the result cards instantly.
-5. Preserve the original input.
-6. Allow individual copying.
-7. Update the character count.
+When the user types and generates:
+1. Capture the input and update the live character counter (enforcing the 1,000-character limit).
+2. Pressing **Generate** or **Enter** (Shift+Enter inserts a newline) runs the Unicode transformations locally in the browser and fires the privacy-safe `generate_clicked` event (never sending user text).
+3. Display the results list and smoothly scroll to the results section.
+4. If the user edits the text after generating, display a subtle notice `"Text changed — press Generate to update"` while preserving the previous results until Generate is pressed again.
+5. Clicking **Clear** removes both the input text and generated results, returning cleanly to the empty start state.
+6. Clicking a style row or its copy icon copies that style, highlights the row briefly, displays `"Copied ✓"`, and announces the copy to screen readers.
+7. Clicking **Edit** in the sticky results bar scrolls smoothly back to the input and focuses it.
 
 No page reload.
 
 No unnecessary server requests.
-
-Use debouncing only where it provides a real performance benefit. Normal Unicode transformations should feel immediate.
 
 ## 3.4 Input Limits
 
@@ -285,41 +292,35 @@ When the input is long and many styles are available:
 
 ## 3.5 Style Categories
 
-Create category tabs:
+Create category tabs in one horizontal scrollable row:
 
-- All Styles
+- All
 - Popular
 - Bold
 - Italic
 - Cursive
 - Gothic
 - Bubble
-- Small Text
-- Aesthetic
+- Small
 - Decorative
-- Glitch
-- Symbols
-- Monospace
 - Special
+- Symbols
+
+(Special includes monospace, vaporwave, fullwidth, glitch/zalgo, upside down, mirror and reversed styles so every registered style remains discoverable without overcrowding the tab strip.)
 
 Show the number of available styles only after the actual style registry has been implemented.
 
 ## 3.6 Homepage Sections
 
-After the generator (each section is shown only when the pages it links to are live; for example, the Gaming Name Generators and Popular Text Translators sections are added when those tools launch):
+Below the generator (always visible, for SEO, rendered as clean, readable typographic text sections rather than grids of identical cards):
 
-1. Popular Font Styles.
-2. Explore Text Categories.
-3. Instagram Fonts.
-4. Discord Fonts.
-5. Gaming Name Generators.
-6. Popular Text Translators.
-7. How to Use the Generator.
-8. What Is Unicode Fancy Text?
-9. Compatibility Information.
-10. Frequently Asked Questions.
-11. Related Tools.
-12. Footer.
+1. How to Use the Generator.
+2. What Is Unicode Fancy Text?
+3. Compatibility Information.
+4. Frequently Asked Questions.
+5. Footer.
+
+Additional cross-link sections (such as Popular Font Styles, Instagram Fonts, Discord Fonts, Gaming Name Generators, Popular Text Translators and Related Tools) must be shown ONLY after the dedicated pages they link to are live. Do not show sections that link to pages that are not live yet.
 
 ---
 
@@ -1491,6 +1492,7 @@ Track these events:
 
 | Event | Description |
 |---|---|
+| generate_clicked | User clicked Generate (or pressed Enter) to generate fancy text styles (never includes user text) |
 | style_copied | User copied an individual generated style |
 | copy_all_used | User used Copy All |
 | favorite_added | User favorited a style (from Phase 3, when favorites are delivered) |
@@ -1512,7 +1514,7 @@ These events should either:
 - Be removed from the initial analytics implementation; or
 - Be triggered no more than once per session if they are genuinely required.
 
-Prefer the five actual interaction events defined in Section 15.1.
+Prefer the six explicit interaction events defined in Section 15.1.
 
 Do not create noisy or misleading analytics.
 
@@ -1567,23 +1569,24 @@ Use Playwright to test real user interactions.
 
 Required E2E scenarios:
 
-- User opens homepage.
-- User enters text.
-- Generated results appear.
-- User copies an individual style.
-- Copied feedback appears.
-- User uses Copy All.
+- User opens homepage and sees the clean empty state with no style rows displayed yet.
+- Generate button is disabled when input is empty or whitespace-only.
+- User enters text and clicks Generate (or presses Enter; Shift+Enter inserts a newline).
+- Generated results appear only after Generate is triggered.
+- Editing text after generating displays the `"Text changed — press Generate to update"` notice while keeping previous results until Generate is pressed again.
+- Show all styles (`"Show all styles (N)"`) reveals remaining styles beyond the initial 15 popular styles.
+- User copies an individual style (via copy icon button or clicking the row) and sees `"Copied ✓"` feedback.
+- User uses Copy All and Edit button in the sticky results bar.
 - User adds a favorite (Phase 3, when favorites are delivered).
 - User removes a favorite (Phase 3, when favorites are delivered).
 - User uses header search and style search (Phase 3, when search is delivered).
-- Accessibility warning is visible and plain-text copy works.
-- User selects a category.
-- Category filtering works.
+- Accessibility warning line is visible under results and plain-text copy works.
+- User selects a category and category filtering works.
 - User opens a dedicated tool page.
 - User uses the mobile navigation.
-- Generator works on mobile viewport.
-- Input limit is enforced.
-- Clear button works.
+- Generator works cleanly on mobile viewport with >= 44px tap targets and zero horizontal overflow.
+- Input limit (1,000 characters) is enforced.
+- Clear button removes both the text and generated results, returning to the empty start state.
 
 Test the major flows on desktop and mobile viewports.
 
@@ -2094,8 +2097,9 @@ Criteria marked [MVP] must pass before the MVP launch (Phase 2). Criteria marked
 
 ## 23.1 Functionality
 
-- [ ] [MVP] User can type text.
-- [ ] [MVP] Styles generate automatically while typing.
+- [ ] [MVP] User can type text and Generate stays disabled when input is empty or whitespace-only.
+- [ ] [MVP] Results remain hidden on initial load and generate cleanly on clicking Generate or pressing Enter (with Shift+Enter inserting a newline).
+- [ ] [MVP] Editing input after generating displays `"Text changed — press Generate to update"` while keeping existing results until Generate is pressed again.
 - [ ] [MVP] Transformations produce correct outputs (verified by unit tests).
 - [ ] [MVP] Unsupported characters are preserved.
 - [ ] [MVP] Emoji and surrogate pairs do not get corrupted.
@@ -2397,4 +2401,28 @@ This section documents all changes made from PRD Version 1.1 to Version 1.2.
 - Updated Steps G, I, J, L and M, and added Step N, so the workflow matches the phases in Section 19.
 - Added AI Development Instructions 39 and 40.
 
-**END OF PRD VERSION 1.2**
+---
+
+# 26. CHANGELOG v1.3
+
+This section documents the homepage redesign and Generate-on-click behavior updates made from PRD Version 1.2 to Version 1.3.
+
+## 26.1 Generate-on-Click Interaction
+- Replaced instant typing generation with explicit Generate-on-click (plus Enter key trigger; Shift+Enter inserts a newline).
+- Initial page load shows only the clean input area with `"Type your text and press Generate."` and no pre-rendered style rows.
+- Added `"Text changed — press Generate to update"` stale-input notice while preserving existing results until regenerated.
+- Updated Clear button to reset both the input text and generated results back to the empty start state.
+
+## 26.2 Centered Single-Column Layout & Clean Row List
+- Replaced the two-column card grid with a focused centered single-column layout (`~760px` max width on desktop), single accent color, and no glow/heavy gradient effects.
+- Removed the hero badge above H1 and replaced big style cards with a clean one-row-per-style list featuring prominent generated text, muted style name, neutral ghost copy icon (accent on hover/focus/copied), full-row click-to-copy with `"Copied ✓"` feedback, and compact `(i)` compatibility tooltip.
+- Added a sticky compact results bar showing shortened input text, an `"Edit"` scroll-back button, and `Copy All`.
+- Limited initial visible results to the 15 most popular styles followed by `"Show all styles (N)"` derived from the real style registry.
+- Simplified the accessibility notice into one compact muted line under the results with a `"Copy plain text"` action link.
+- Simplified below-the-fold SEO sections (How to Use, What Is Unicode Fancy Text?, Compatibility, FAQ) into readable typographic sections without card grids or links to unlive pages.
+
+## 26.3 Analytics & Testing Alignment
+- Added `generate_clicked` to Section 15.1 Required Events (strictly privacy-safe — never sends user text).
+- Updated Section 16.2 E2E test scenarios and Section 23.1 Acceptance Criteria for the Generate-on-click flow.
+
+**END OF PRD VERSION 1.3**
