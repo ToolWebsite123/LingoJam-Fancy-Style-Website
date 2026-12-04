@@ -3,6 +3,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import {
   getLiveToolsBySection,
+  IS_BLOG_LIVE,
   LIVE_STATIC_PAGES,
 } from "@/lib/constants/tools";
 
@@ -83,6 +84,16 @@ export function Footer() {
               Information &amp; Legal
             </h2>
             <ul className="mt-3.5 space-y-2.5 text-sm">
+              {IS_BLOG_LIVE ? (
+                <li>
+                  <Link
+                    href="/blog"
+                    className="text-text-secondary transition-colors hover:text-brand-primary"
+                  >
+                    Blog &amp; Guides
+                  </Link>
+                </li>
+              ) : null}
               {LIVE_STATIC_PAGES.map((page) => (
                 <li key={page.url}>
                   <Link

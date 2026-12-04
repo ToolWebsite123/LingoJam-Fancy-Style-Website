@@ -81,6 +81,68 @@ const OG_PAGES = [
     title: "DISCORD FONTS",
     subtitle: "STYLISH NICKNAMES BIOS AND CHANNELS",
   },
+  // Phase 3 — Core Enhancement Style Tools
+  {
+    filename: "small-caps-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  FONT STYLES`,
+    title: "SMALL CAPS GENERATOR",
+    subtitle: "CRISP UNICODE SMALL CAPITALS",
+  },
+  {
+    filename: "zalgo-text-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  SPECIAL STYLES`,
+    title: "ZALGO TEXT GENERATOR",
+    subtitle: "SAFE CREEPY COMBINING MARK TEXT",
+  },
+  {
+    filename: "glitch-text-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  SPECIAL STYLES`,
+    title: "GLITCH TEXT GENERATOR",
+    subtitle: "CYBERPUNK DISTORTED UNICODE TEXT",
+  },
+  {
+    filename: "vaporwave-text-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  SPECIAL STYLES`,
+    title: "VAPORWAVE GENERATOR",
+    subtitle: "WIDE AESTHETIC FULLWIDTH TEXT",
+  },
+  {
+    filename: "monospace-font-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  FONT STYLES`,
+    title: "MONOSPACE GENERATOR",
+    subtitle: "FIXED WIDTH TYPEWRITER UNICODE",
+  },
+  {
+    filename: "mirror-text-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  TEXT STYLES`,
+    title: "MIRROR TEXT GENERATOR",
+    subtitle: "HORIZONTALLY REFLECTED UNICODE",
+  },
+  {
+    filename: "decorated-text-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  TEXT STYLES`,
+    title: "DECORATED TEXT",
+    subtitle: "STARS HEARTS CROWNS AND FRAMES",
+  },
+  // Phase 3 — Blog Guides
+  {
+    filename: "blog-best-instagram-bio-fonts.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  BLOG GUIDE`,
+    title: "INSTAGRAM BIO FONTS",
+    subtitle: "CLEAN UNICODE FOR IOS AND ANDROID",
+  },
+  {
+    filename: "blog-how-unicode-fancy-text-works.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  BLOG GUIDE`,
+    title: "HOW UNICODE WORKS",
+    subtitle: "MATHEMATICAL SYMBOLS AND GLYPHS",
+  },
+  {
+    filename: "blog-why-fancy-text-shows-as-boxes.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  BLOG GUIDE`,
+    title: "WHY BOXES APPEAR",
+    subtitle: "HOW TO FIX UNICODE TOFU GLYPHS",
+  },
 ];
 
 // Clean 5x7 uppercase bitmap font for sharp, readable OG preview cards

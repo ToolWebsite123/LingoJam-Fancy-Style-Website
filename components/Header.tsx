@@ -18,6 +18,7 @@ import { BRAND_CONFIG } from "@/lib/config/brand";
 import {
   getLiveNavigationItems,
   getLiveToolsBySection,
+  IS_BLOG_LIVE,
 } from "@/lib/constants/tools";
 import {
   getPreferencesSnapshot,
@@ -185,6 +186,17 @@ export function Header() {
                     Home
                   </Link>
                 </li>
+                {IS_BLOG_LIVE ? (
+                  <li>
+                    <Link
+                      href="/blog"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex min-h-11 items-center rounded-xl px-3 text-base font-semibold text-text-main transition-colors hover:bg-bg-card-hover"
+                    >
+                      Blog &amp; Guides
+                    </Link>
+                  </li>
+                ) : null}
               </ul>
 
               {liveFontTools.length > 0 ? (

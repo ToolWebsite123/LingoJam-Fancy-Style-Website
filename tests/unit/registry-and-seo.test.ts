@@ -2,11 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import sitemap from "@/app/sitemap";
+import { getAllBlogPosts } from "@/content/blog/posts";
 import {
-  getMvpToolConfig,
-  MVP_TOOL_PAGES,
-  MVP_TOOL_SLUGS,
-} from "@/content/tools/mvp-tools";
+  ALL_STYLE_TOOL_PAGES,
+  ALL_STYLE_TOOL_SLUGS,
+  getStyleToolConfig,
+} from "@/content/tools";
 import {
   getInputLengthBucket,
   sanitizeAnalyticsParams,
@@ -31,7 +32,7 @@ import {
   buildWebApplicationSchema,
   buildWebSiteSchema,
 } from "@/lib/seo/schema";
-import { buildMvpToolMetadata } from "@/lib/seo/tool-metadata";
+import { buildToolMetadata } from "@/lib/seo/tool-metadata";
 import { getStyleById } from "@/lib/unicode/registry";
 import { copyTextToClipboard, readTextFromClipboard } from "@/lib/utils/clipboard";
 import {
@@ -92,7 +93,7 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
     expect(urls.has("/fancy-text-generator")).toBe(false);
   });
 
-  it("exposes all 11 live Phase 2 MVP routes and hides unbuilt Phase 3-5 sections", () => {
+  it("exposes all 18 live Phase 2 + Phase 3 routes & Blog while hiding unbuilt Phase 4-5 sections", () => {
     const liveTools = getLiveTools();
     expect(liveTools.map((t) => t.url)).toEqual([
       "/",
@@ -106,11 +107,18 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
       "/fancy-symbols",
       "/instagram-fonts",
       "/discord-fonts",
+      "/small-caps-generator",
+      "/zalgo-text-generator",
+      "/glitch-text-generator",
+      "/vaporwave-text-generator",
+      "/monospace-font-generator",
+      "/mirror-text-generator",
+      "/decorated-text-generator",
     ]);
 
-    // Phase 3, 4, and 5 tools must remain inactive in Phase 2
-    const unbuiltTools = MASTER_TOOL_REGISTRY.filter((t) => t.phase > 2);
-    expect(unbuiltTools.length).toBe(25);
+    // Phase 4 and Phase 5 tools must remain inactive until their phases ship
+    const unbuiltTools = MASTER_TOOL_REGISTRY.filter((t) => t.phase > 3);
+    expect(unbuiltTools.length).toBe(18);
     expect(unbuiltTools.every((t) => !t.isLive)).toBe(true);
 
     const liveNav = getLiveNavigationItems();
@@ -119,34 +127,34 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
       "Font Generator",
       "Text Styles",
       "Social Media",
+      "Blog",
     ]);
-    // Later-phase sections must remain hidden until their pages are live
+    // Unbuilt Phase 4-5 sections must remain hidden until their pages are live
     const labels = liveNav.map((n) => n.label);
     expect(labels).not.toContain("Gaming Names");
     expect(labels).not.toContain("Text Translators");
-    expect(labels).not.toContain("Blog");
-    expect(IS_BLOG_LIVE).toBe(false);
+    expect(IS_BLOG_LIVE).toBe(true);
   });
 });
 
-describe("Phase 2 Dedicated MVP Tool Configurations & Assets (PRD Section 10.8 & 11.2)", () => {
-  it("validates all 10 MVP tool pages against Master Tool Registry, TEXT_STYLES, unique SEO fields, and on-disk OG PNGs", () => {
-    expect(MVP_TOOL_SLUGS).toHaveLength(10);
+describe("Phase 2 + Phase 3 Dedicated Tool Configurations, Blog & Assets (PRD Section 10.7, 10.8 & 11.2)", () => {
+  it("validates all 17 live style/platform tool pages against Master Tool Registry, TEXT_STYLES, unique SEO fields, and on-disk OG PNGs", () => {
+    expect(ALL_STYLE_TOOL_SLUGS).toHaveLength(17);
 
     const seoTitles = new Set<string>();
     const seoDescriptions = new Set<string>();
     const h1s = new Set<string>();
 
-    for (const slug of MVP_TOOL_SLUGS) {
-      const config = getMvpToolConfig(slug);
-      expect(config).toBe(MVP_TOOL_PAGES[slug]);
+    for (const slug of ALL_STYLE_TOOL_SLUGS) {
+      const config = getStyleToolConfig(slug);
+      expect(config).toBe(ALL_STYLE_TOOL_PAGES[slug]);
       expect(config.url).toBe(`/${slug}`);
 
       // Registered & live in Master Tool Registry
       const registryEntry = getToolByUrl(config.url);
       expect(registryEntry).toBeDefined();
       expect(registryEntry?.isLive).toBe(true);
-      expect(registryEntry?.phase).toBe(2);
+      expect([2, 3]).toContain(registryEntry?.phase);
 
       // Unique titles, descriptions, and H1s
       seoTitles.add(config.seoTitle);
@@ -160,7 +168,7 @@ describe("Phase 2 Dedicated MVP Tool Configurations & Assets (PRD Section 10.8 &
         expect(style, `Missing style "${styleId}" in ${slug}`).toBeDefined();
       }
 
-      // Every related tool link points to a distinct LIVE MVP route
+      // Every related tool link points to a distinct LIVE route
       expect(config.relatedToolUrls.length).toBeGreaterThanOrEqual(4);
       for (const relatedUrl of config.relatedToolUrls) {
         expect(relatedUrl).not.toBe(config.url);
@@ -187,31 +195,62 @@ describe("Phase 2 Dedicated MVP Tool Configurations & Assets (PRD Section 10.8 &
       ).toBe(true);
 
       // Metadata helper uses canonical path & dedicated OG image
-      const metadata = buildMvpToolMetadata(slug);
+      const metadata = buildToolMetadata(slug);
       expect(metadata.title).toBe(config.seoTitle);
       expect(metadata.alternates?.canonical).toBe(buildCanonicalUrl(config.url));
     }
 
-    expect(seoTitles.size).toBe(10);
-    expect(seoDescriptions.size).toBe(10);
-    expect(h1s.size).toBe(10);
+    expect(seoTitles.size).toBe(17);
+    expect(seoDescriptions.size).toBe(17);
+    expect(h1s.size).toBe(17);
   });
 
-  it("generates an accurate sitemap containing only live MVP tools and static pages (no /blog or Phase 3-5 URLs)", () => {
+  it("validates the first 3 published Phase 3 blog articles, their OG PNGs, and related live tool links", () => {
+    const posts = getAllBlogPosts();
+    expect(posts).toHaveLength(3);
+
+    for (const post of posts) {
+      expect(post.title.length).toBeGreaterThan(20);
+      expect(post.description.length).toBeGreaterThan(50);
+      expect(post.sections.length).toBeGreaterThanOrEqual(3);
+      expect(post.ogImage).toBeTruthy();
+
+      if (post.ogImage) {
+        const ogDiskPath = path.join(process.cwd(), "public", post.ogImage);
+        expect(fs.existsSync(ogDiskPath), `Missing blog OG: ${ogDiskPath}`).toBe(
+          true,
+        );
+      }
+
+      for (const toolUrl of post.relatedToolUrls) {
+        expect(getToolByUrl(toolUrl)?.isLive).toBe(true);
+      }
+    }
+  });
+
+  it("generates an accurate sitemap containing live Phase 2 + Phase 3 tools, static pages, and published blog posts (no Phase 4-5 URLs)", () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
+    const posts = getAllBlogPosts();
 
-    expect(entries).toHaveLength(getLiveTools().length + LIVE_STATIC_PAGES.length);
+    expect(entries).toHaveLength(
+      getLiveTools().length + LIVE_STATIC_PAGES.length + 1 + posts.length,
+    );
     expect(urls).toContain(buildCanonicalUrl("/"));
     expect(urls).toContain(buildCanonicalUrl("/cursive-font-generator"));
+    expect(urls).toContain(buildCanonicalUrl("/small-caps-generator"));
+    expect(urls).toContain(buildCanonicalUrl("/zalgo-text-generator"));
+    expect(urls).toContain(buildCanonicalUrl("/decorated-text-generator"));
     expect(urls).toContain(buildCanonicalUrl("/instagram-fonts"));
     expect(urls).toContain(buildCanonicalUrl("/discord-fonts"));
+    expect(urls).toContain(buildCanonicalUrl("/blog"));
+    expect(urls).toContain(buildCanonicalUrl("/blog/best-instagram-bio-fonts"));
+    expect(urls).toContain(buildCanonicalUrl("/blog/how-unicode-fancy-text-works"));
+    expect(urls).toContain(buildCanonicalUrl("/blog/why-fancy-text-shows-as-boxes"));
     expect(urls).toContain(buildCanonicalUrl("/privacy-policy"));
     expect(urls).toContain(buildCanonicalUrl("/accessibility"));
 
-    expect(urls).not.toContain(buildCanonicalUrl("/blog"));
     expect(urls).not.toContain(buildCanonicalUrl("/fancy-text-generator"));
-    expect(urls).not.toContain(buildCanonicalUrl("/small-caps-generator"));
     expect(urls).not.toContain(buildCanonicalUrl("/free-fire-stylish-name"));
     expect(urls).not.toContain(buildCanonicalUrl("/morse-code-translator"));
   });

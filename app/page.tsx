@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { FAQSection } from "@/components/FAQSection";
 import { JsonLd } from "@/components/JsonLd";
+import { getAllBlogPosts } from "@/content/blog/posts";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getLiveToolsBySection } from "@/lib/constants/tools";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -75,6 +76,7 @@ export default function HomePage() {
     ...getLiveToolsBySection("text-styles"),
   ];
   const liveSocialTools = getLiveToolsBySection("social-media");
+  const liveGuides = getAllBlogPosts();
 
   return (
     <div className="w-full">
@@ -216,6 +218,37 @@ export default function HomePage() {
                           </span>
                           <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
                             {tool.shortDescription}
+                          </span>
+                        </div>
+                        <ArrowRight
+                          className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {liveGuides.length > 0 ? (
+              <div className="space-y-2">
+                <h3 className="text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
+                  Unicode Guides &amp; Tips
+                </h3>
+                <ul className="divide-y divide-border-subtle border-y border-border-subtle">
+                  {liveGuides.map((post) => (
+                    <li key={post.slug}>
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
+                      >
+                        <div className="min-w-0">
+                          <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
+                            {post.title}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
+                            {post.readingTimeMinutes} min read
                           </span>
                         </div>
                         <ArrowRight

@@ -12,10 +12,10 @@ export type MvpToolSlug =
   | "instagram-fonts"
   | "discord-fonts";
 
-export interface ToolPageConfig {
-  slug: MvpToolSlug;
+export interface ToolPageConfig<TSlug extends string = MvpToolSlug> {
+  slug: TSlug;
   /** Canonical root-level URL matching Master Tool Registry */
-  url: `/${MvpToolSlug}`;
+  url: `/${TSlug}`;
   /** Breadcrumb & short navigation label */
   shortTitle: string;
   /** Parent section label shown in metadata/context */
@@ -28,7 +28,7 @@ export interface ToolPageConfig {
   /** Ordered IDs from TEXT_STYLES featured on this dedicated tool page */
   styleIds: readonly string[];
   /** Dedicated Open Graph image path under /public/og/ */
-  ogImage: `/og/${MvpToolSlug}.png`;
+  ogImage: `/og/${TSlug}.png`;
   /** Short phrases transformed live from TEXT_STYLES for the Examples section */
   examplePhrases: readonly string[];
   howItWorks: readonly string[];
@@ -37,7 +37,7 @@ export interface ToolPageConfig {
   compatibility: readonly string[];
   limitations: readonly string[];
   faqs: readonly FaqEntry[];
-  /** 4–5 contextual internal links (strictly live MVP tool URLs + "/") */
+  /** 4–5 contextual internal links (strictly live tool URLs + "/") */
   relatedToolUrls: readonly string[];
 }
 

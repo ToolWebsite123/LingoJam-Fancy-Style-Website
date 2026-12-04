@@ -485,11 +485,13 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     expect(sitemapXml).toContain("/discord-fonts");
     expect(sitemapXml).toContain("/privacy-policy");
     expect(sitemapXml).toContain("/accessibility");
-    expect(sitemapXml).not.toContain("/small-caps-generator");
+    expect(sitemapXml).toContain("/small-caps-generator");
+    expect(sitemapXml).toContain("/zalgo-text-generator");
+    expect(sitemapXml).toContain("/blog");
+    expect(sitemapXml).toContain("/blog/best-instagram-bio-fonts");
     expect(sitemapXml).not.toContain("/free-fire-stylish-name");
     expect(sitemapXml).not.toContain("/morse-code-translator");
     expect(sitemapXml).not.toContain("/fancy-text-generator");
-    expect(sitemapXml).not.toContain("/blog");
 
     expect((await request.get("/favicon.ico")).status()).toBe(200);
     expect((await request.get("/manifest.webmanifest")).status()).toBe(200);

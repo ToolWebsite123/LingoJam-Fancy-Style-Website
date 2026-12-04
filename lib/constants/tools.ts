@@ -138,7 +138,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     shortDescription: "Style Discord nicknames, server channels, and profile bios with Unicode.",
   },
 
-  // Phase 3 — Post-Launch Core Enhancements
+  // Phase 3 — Post-Launch Core Enhancements (Live)
   {
     id: "small-caps-generator",
     name: "Small Caps Generator",
@@ -146,7 +146,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Font Styles",
     primaryKeyword: "small caps generator",
     phase: 3,
-    isLive: false,
+    isLive: true,
     navSection: "font-generator",
     shortDescription: "Convert lowercase text into crisp small capital Unicode letters.",
   },
@@ -157,7 +157,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Special Styles",
     primaryKeyword: "zalgo text generator",
     phase: 3,
-    isLive: false,
+    isLive: true,
     navSection: "text-styles",
     shortDescription: "Create spooky stacked combining-mark text with safe mark limits.",
   },
@@ -168,7 +168,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Special Styles",
     primaryKeyword: "glitch text generator",
     phase: 3,
-    isLive: false,
+    isLive: true,
     navSection: "text-styles",
     shortDescription: "Generate distorted glitch effects using controlled Unicode marks.",
   },
@@ -179,7 +179,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Special Styles",
     primaryKeyword: "vaporwave text generator",
     phase: 3,
-    isLive: false,
+    isLive: true,
     navSection: "text-styles",
     shortDescription: "Transform text into wide aesthetic fullwidth vaporwave spacing.",
   },
@@ -190,7 +190,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Font Styles",
     primaryKeyword: "monospace font generator",
     phase: 3,
-    isLive: false,
+    isLive: true,
     navSection: "font-generator",
     shortDescription: "Turn normal text into clean fixed-width typewriter Unicode glyphs.",
   },
@@ -201,7 +201,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Text Styles",
     primaryKeyword: "mirror text generator",
     phase: 3,
-    isLive: false,
+    isLive: true,
     navSection: "text-styles",
     shortDescription: "Create horizontally mirrored Unicode text approximations.",
   },
@@ -212,7 +212,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     category: "Text Styles",
     primaryKeyword: "decorated text generator",
     phase: 3,
-    isLive: false,
+    isLive: true,
     navSection: "text-styles",
     shortDescription: "Add stars, hearts, crowns, brackets, and floral borders around text.",
   },
@@ -451,8 +451,8 @@ const NAVIGATION_ORDER: readonly NavigationSectionId[] = [
   "blog",
 ];
 
-/** Set true in Phase 3 when the first published blog article goes live (PRD Section 10.7). */
-export const IS_BLOG_LIVE = false;
+/** Live in Phase 3 now that the first 3 Unicode guides are published (PRD Section 10.7). */
+export const IS_BLOG_LIVE = true;
 
 export interface StaticPageEntry {
   label: string;

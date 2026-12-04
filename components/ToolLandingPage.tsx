@@ -4,7 +4,10 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { FAQSection } from "@/components/FAQSection";
 import { JsonLd } from "@/components/JsonLd";
-import { getMvpToolConfig, type MvpToolSlug } from "@/content/tools/mvp-tools";
+import {
+  getStyleToolConfig,
+  type LiveStyleToolSlug,
+} from "@/content/tools";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getToolByUrl } from "@/lib/constants/tools";
 import {
@@ -14,16 +17,16 @@ import {
 import { getStyleById } from "@/lib/unicode/registry";
 
 interface ToolLandingPageProps {
-  slug: MvpToolSlug;
+  slug: LiveStyleToolSlug;
 }
 
 /**
- * PRD v1.6 Section 11.2 — Reusable Dedicated Tool Landing Page Template.
- * Compact accent hero band, instant live tool workspace above the fold, and
+ * PRD Section 11.2 — Reusable Dedicated Tool Landing Page Template.
+ * Compact accent hero band, live tool workspace above the fold, and
  * calm ~680px editorial SEO sections below.
  */
 export function ToolLandingPage({ slug }: ToolLandingPageProps) {
-  const config = getMvpToolConfig(slug);
+  const config = getStyleToolConfig(slug);
 
   const primaryStyles = config.styleIds
     .slice(0, 3)

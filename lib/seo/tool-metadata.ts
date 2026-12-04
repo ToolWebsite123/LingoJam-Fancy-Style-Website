@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import { getMvpToolConfig, type MvpToolSlug } from "@/content/tools/mvp-tools";
+import {
+  getStyleToolConfig,
+  type LiveStyleToolSlug,
+} from "@/content/tools";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 /**
- * Generates consistent unique Metadata API objects for every MVP tool page.
+ * Generates consistent unique Metadata API objects for every dedicated style/platform tool page.
  */
-export function buildMvpToolMetadata(slug: MvpToolSlug): Metadata {
-  const config = getMvpToolConfig(slug);
+export function buildToolMetadata(slug: LiveStyleToolSlug): Metadata {
+  const config = getStyleToolConfig(slug);
   return buildPageMetadata({
     title: config.seoTitle,
     description: config.seoDescription,
@@ -14,4 +17,7 @@ export function buildMvpToolMetadata(slug: MvpToolSlug): Metadata {
     ogImage: config.ogImage,
   });
 }
+
+/** Backwards-compatible alias used by Phase 2 MVP tool routes */
+export const buildMvpToolMetadata = buildToolMetadata;
 

@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-const MVP_TOOL_ROUTES = [
+const LIVE_TOOL_ROUTES = [
+  // Phase 2 MVP
   "/cursive-font-generator",
   "/bold-font-generator",
   "/italic-font-generator",
@@ -11,6 +12,20 @@ const MVP_TOOL_ROUTES = [
   "/fancy-symbols",
   "/instagram-fonts",
   "/discord-fonts",
+  // Phase 3 Core Enhancements
+  "/small-caps-generator",
+  "/zalgo-text-generator",
+  "/glitch-text-generator",
+  "/vaporwave-text-generator",
+  "/monospace-font-generator",
+  "/mirror-text-generator",
+  "/decorated-text-generator",
+] as const;
+
+const PHASE3_BLOG_ROUTES = [
+  "/blog/best-instagram-bio-fonts",
+  "/blog/how-unicode-fancy-text-works",
+  "/blog/why-fancy-text-shows-as-boxes",
 ] as const;
 
 const LEGAL_AND_STATIC_ROUTES = [
@@ -23,13 +38,19 @@ const LEGAL_AND_STATIC_ROUTES = [
   "/accessibility",
 ] as const;
 
-test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold", () => {
-  test("all 10 MVP tool pages, 10 dedicated OG PNGs, and 7 legal/static pages return 200 with unique titles and single H1", async ({
+test.describe("Phase 2 + Phase 3 Live Tool Pages, Legal Pages, Navigation & Published Blog", () => {
+  test("all 17 dedicated tool pages, 17 tool OG PNGs, 3 published blog guides, and 7 legal/static pages return 200 with unique titles and single H1", async ({
     request,
   }) => {
     const seenTitles = new Set<string>();
+    const allRoutes = [
+      ...LIVE_TOOL_ROUTES,
+      ...PHASE3_BLOG_ROUTES,
+      "/blog",
+      ...LEGAL_AND_STATIC_ROUTES,
+    ];
 
-    for (const route of [...MVP_TOOL_ROUTES, ...LEGAL_AND_STATIC_ROUTES]) {
+    for (const route of allRoutes) {
       const res = await request.get(route);
       expect(res.status(), `Route ${route} should return 200`).toBe(200);
 
@@ -52,25 +73,33 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
       expect(canonicalMatches[0]).toContain(route);
     }
 
-    expect(seenTitles.size).toBe(
-      MVP_TOOL_ROUTES.length + LEGAL_AND_STATIC_ROUTES.length,
-    );
+    expect(seenTitles.size).toBe(allRoutes.length);
 
-    // Every MVP tool page has its own dedicated Open Graph PNG
-    for (const route of MVP_TOOL_ROUTES) {
+    // Every live tool page has its own dedicated Open Graph PNG
+    for (const route of LIVE_TOOL_ROUTES) {
       const slug = route.slice(1);
       const ogRes = await request.get(`/og/${slug}.png`);
       expect(ogRes.status(), `OG image for ${slug} should return 200`).toBe(200);
       expect(ogRes.headers()["content-type"]).toContain("image/png");
     }
 
-    // Blog index stays noindex while empty in Phase 2; unknown slug returns 404
+    // Blog index is now indexable (no noindex) & blog OG PNGs exist; unknown slug returns 404
     const blogIndexRes = await request.get("/blog");
     expect(blogIndexRes.status()).toBe(200);
     const blogHtml = await blogIndexRes.text();
-    expect(blogHtml).toMatch(/<meta name="robots" content="noindex/i);
+    expect(blogHtml).not.toMatch(/<meta name="robots" content="noindex/i);
+    expect(blogHtml).toContain("/blog/best-instagram-bio-fonts");
 
-    const blogMissingRes = await request.get("/blog/nonexistent-phase-2-post");
+    for (const blogRoute of PHASE3_BLOG_ROUTES) {
+      const slug = blogRoute.replace("/blog/", "");
+      const ogRes = await request.get(`/og/blog-${slug}.png`);
+      expect(ogRes.status(), `Blog OG image for ${slug} should return 200`).toBe(
+        200,
+      );
+      expect(ogRes.headers()["content-type"]).toContain("image/png");
+    }
+
+    const blogMissingRes = await request.get("/blog/nonexistent-phase-3-post");
     expect(blogMissingRes.status()).toBe(404);
   });
 
@@ -186,6 +215,41 @@ test.describe("Phase 2 MVP Tool Pages, Legal Pages, Navigation & Blog Scaffold",
       navigator.clipboard.readText(),
     );
     expect(copiedEmail).toContain("@");
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflow).toBe(false);
+  });
+
+  test("Phase 3 style page /zalgo-text-generator and published /blog article work end-to-end with Article JSON-LD", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+
+    await page.goto("/zalgo-text-generator");
+    await expect(page.locator("h1")).toContainText("Zalgo Text Generator");
+    await expect(page.getByTestId("empty-input-state")).toBeVisible();
+
+    await page.getByTestId("generator-input").fill("Spooky");
+    await expect(page.getByTestId("style-output-zalgo")).toBeVisible();
+    await page.getByTestId("copy-style-zalgo").click();
+    await expect(page.getByTestId("copy-toast")).toContainText("Copied ✓");
+
+    // Visit /blog listing and open published guide
+    await page.goto("/blog");
+    await expect(page.locator("h1")).toContainText("Unicode Guides");
+    await page.locator('main a[href="/blog/how-unicode-fancy-text-works"]').click();
+    await expect(page).toHaveURL(/\/blog\/how-unicode-fancy-text-works$/);
+    await expect(page.locator("h1")).toContainText("How Unicode Fancy Text Works");
+
+    const jsonLdTypes = (
+      await page
+        .locator('script[type="application/ld+json"]')
+        .allTextContents()
+    ).map((raw) => JSON.parse(raw)["@type"]);
+    expect(jsonLdTypes).toEqual(expect.arrayContaining(["Article"]));
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
