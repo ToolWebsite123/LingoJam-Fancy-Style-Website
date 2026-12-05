@@ -78,10 +78,11 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
       await expect(page.getByTestId("nav-menu-social-media")).toHaveCount(0);
     }
 
-    // Empty input hides generated results & category pills and shows clean empty state
+    // Empty input hides generated results & category navigation and shows clean empty state
     await expect(page.getByTestId("sticky-input-bar")).toBeVisible();
     await expect(page.getByTestId("empty-input-state")).toBeVisible();
-    await expect(page.getByTestId("category-tabs")).toHaveCount(0);
+    await expect(page.getByTestId("category-sidebar")).toHaveCount(0);
+    await expect(page.getByTestId("category-tabs-mobile")).toHaveCount(0);
     await expect(page.getByTestId("results-section")).toHaveCount(0);
     await expect(page.getByTestId("top-nicknames-box")).toHaveCount(0);
     await expect(page.getByTestId("copy-all-button")).toBeDisabled();
@@ -120,22 +121,39 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     expect(failedRequests).toEqual([]);
   });
 
-  test("generates styles instantly on type, shows pill categories & preserves input across tabs, filters via search, copies with toast, and clears back to empty state", async ({
+  test("generates styles instantly on type, shows desktop category sidebar / mobile scrollable pills, preserves input across categories, filters via search, copies with toast, and clears back to empty state", async ({
     page,
     context,
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/");
 
+    const isDesktop = (page.viewportSize()?.width ?? 0) >= 1024;
+    const catTestId = (id: string) =>
+      isDesktop ? `sidebar-category-${id}` : `mobile-category-${id}`;
+
     // Starts empty with results & categories hidden
     await expect(page.getByTestId("empty-input-state")).toBeVisible();
-    await expect(page.getByTestId("category-tabs")).toHaveCount(0);
+    await expect(page.getByTestId("category-sidebar")).toHaveCount(0);
+    await expect(page.getByTestId("category-tabs-mobile")).toHaveCount(0);
 
-    // Live typing immediately reveals category pills, Top Nicknames, toolbar & 12-card grid
+    // Live typing immediately reveals desktop category sidebar (or mobile scrollable pills), Top Nicknames, toolbar & 12-card grid
     const input = page.getByTestId("generator-input");
     await input.fill("Lingo 2026 🔥");
     await expect(page.getByTestId("empty-input-state")).toHaveCount(0);
-    await expect(page.getByTestId("category-tabs")).toBeVisible();
+    if (isDesktop) {
+      await expect(page.getByTestId("category-sidebar")).toBeVisible();
+      await expect(page.getByTestId("category-tabs-mobile")).toBeHidden();
+    } else {
+      await expect(page.getByTestId("category-tabs-mobile")).toBeVisible();
+      await expect(page.getByTestId("category-sidebar")).toBeHidden();
+      // Mobile/tablet category strip is genuinely horizontally scrollable without page overflow
+      const mobileStripScrollable = await page
+        .getByTestId("category-tabs-mobile")
+        .locator("> div")
+        .evaluate((el) => el.scrollWidth > el.clientWidth);
+      expect(mobileStripScrollable).toBe(true);
+    }
     await expect(page.getByTestId("style-grid")).toBeVisible();
     await expect(page.getByTestId("active-category-count")).toHaveText("45");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(12);
@@ -187,8 +205,8 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
       .click();
     await expect(page.getByRole("tooltip")).toBeVisible();
 
-    // Pill category tabs above toolbar filter styles cleanly & preserve user input
-    await page.getByTestId("category-tab-bold").click();
+    // Category navigation (Desktop Sidebar / Mobile Scrollable Pills) filters cleanly & preserves user input
+    await page.getByTestId(catTestId("bold")).click();
     await expect(input).toHaveValue("Lingo 2026 🔥");
     await expect(page.getByTestId("active-category-heading")).toHaveText(
       "Bold Styles",
@@ -196,29 +214,29 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     await expect(page.getByTestId("active-category-count")).toHaveText("5");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(5);
 
-    await page.getByTestId("category-tab-zalgo").click();
+    await page.getByTestId(catTestId("zalgo")).click();
     await expect(input).toHaveValue("Lingo 2026 🔥");
     await expect(page.getByTestId("active-category-heading")).toHaveText(
       "Zalgo Styles",
     );
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(1);
 
-    // Phase A additional category pills (Double Struck, Monospace, Vaporwave) preserve input & filter
-    await page.getByTestId("category-tab-monospace").click();
+    // Phase A additional categories (Monospace, Vaporwave) preserve input & filter
+    await page.getByTestId(catTestId("monospace")).click();
     await expect(input).toHaveValue("Lingo 2026 🔥");
     await expect(page.getByTestId("active-category-heading")).toHaveText(
       "Monospace Styles",
     );
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(1);
 
-    await page.getByTestId("category-tab-vaporwave").click();
+    await page.getByTestId(catTestId("vaporwave")).click();
     await expect(input).toHaveValue("Lingo 2026 🔥");
     await expect(page.getByTestId("active-category-heading")).toHaveText(
       "Vaporwave Styles",
     );
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(2);
 
-    await page.getByTestId("category-tab-all").click();
+    await page.getByTestId(catTestId("all")).click();
     await expect(page.getByTestId("active-category-count")).toHaveText("45");
 
     // Inline Style Search filters across all styles cleanly (including category keywords)
@@ -243,8 +261,8 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     await page.getByTestId("header-search-close").click();
     await expect(page.getByTestId("header-search-modal")).toHaveCount(0);
 
-    // Switch to Bold category tab and verify Copy All copies active filtered styles
-    await page.getByTestId("category-tab-bold").click();
+    // Switch to Bold category and verify Copy All copies active filtered styles
+    await page.getByTestId(catTestId("bold")).click();
     await page.getByTestId("copy-all-button").click();
     await expect(page.getByTestId("copy-all-button")).toHaveAttribute(
       "data-copy-state",
@@ -267,7 +285,8 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     await expect(input).toHaveValue("");
     await expect(page.getByTestId("character-count")).toHaveText("0 / 1,000");
     await expect(page.getByTestId("empty-input-state")).toBeVisible();
-    await expect(page.getByTestId("category-tabs")).toHaveCount(0);
+    await expect(page.getByTestId("category-sidebar")).toHaveCount(0);
+    await expect(page.getByTestId("category-tabs-mobile")).toHaveCount(0);
     await expect(page.getByTestId("results-section")).toHaveCount(0);
 
     // Clicking Recent History chip re-applies saved phrase and reveals results immediately
@@ -462,10 +481,12 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     await page.keyboard.press("Escape");
     await expect(mobileNav).toHaveCount(0);
 
-    // Type text so cards & category pills appear, then verify >= 44px tap targets
+    // Type text so cards & mobile scrollable category pills appear, then verify >= 44px tap targets
     await page.getByTestId("generator-input").fill("Hello");
-    await expect(page.getByTestId("category-tab-bold")).toBeVisible();
-    const catTabBox = await page.getByTestId("category-tab-bold").boundingBox();
+    await expect(page.getByTestId("mobile-category-bold")).toBeVisible();
+    const catTabBox = await page
+      .getByTestId("mobile-category-bold")
+      .boundingBox();
     expect(catTabBox && catTabBox.height >= 44).toBe(true);
 
     const copyBtnBox = await page.getByTestId("copy-style-bold").boundingBox();

@@ -8,18 +8,20 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { Heart, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { BackToTopButton } from "@/components/BackToTopButton";
+import {
+  DesktopCategorySidebar,
+  MobileCategoryStrip,
+  type GeneratorCategoryFilterId,
+} from "@/components/CategorySidebar";
 import { CopyButton } from "@/components/CopyButton";
 import { ResultsToolbar } from "@/components/ResultsToolbar";
 import { StickyInputBar } from "@/components/StickyInputBar";
 import { StyleList } from "@/components/StyleList";
 import { TopNicknamesBox } from "@/components/TopNicknamesBox";
 import { trackAnalyticsEvent } from "@/lib/analytics/events";
-import {
-  GENERATOR_CATEGORY_TABS,
-  STYLE_CATEGORIES,
-} from "@/lib/constants/categories";
+import { STYLE_CATEGORIES } from "@/lib/constants/categories";
 import { enforceInputLimit, MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
 import {
   getCategoryCounts,
@@ -27,7 +29,6 @@ import {
   getStylesByCategory,
   TEXT_STYLES,
 } from "@/lib/unicode/registry";
-import { cn } from "@/lib/utils/cn";
 import {
   clampPreviewFontSize,
   clearRecentInputs,
@@ -42,9 +43,9 @@ import {
   subscribePreferences,
   type GeneratorViewMode,
 } from "@/lib/utils/preferences";
-import type { StyleCategoryId, TextStyle } from "@/types/style";
+import type { TextStyle } from "@/types/style";
 
-type ActiveCategoryId = StyleCategoryId | "favorites";
+type ActiveCategoryId = GeneratorCategoryFilterId;
 
 interface FancyTextGeneratorProps {
   /** Optional curated list of style IDs from TEXT_STYLES for dedicated tool pages */
@@ -333,8 +334,6 @@ export function FancyTextGenerator({
   );
 
   const isFullCatalog = !curatedStyles;
-  const showFavoritesPill =
-    favoriteIds.length > 0 || activeCategory === "favorites";
 
   return (
     <div id="generator" ref={setHydratedRef} className="w-full">
@@ -397,93 +396,34 @@ export function FancyTextGenerator({
               />
             ) : null}
 
-            {/* Pill-Shaped Category Navigation above the toolbar & style grid */}
+            {/* Mobile/Tablet Horizontally Scrollable Category Pills (< 1024px) */}
             {isFullCatalog ? (
-              <nav
-                aria-label="Font style categories"
-                data-testid="category-tabs"
-                className="min-w-0"
-              >
-                <div className="tabs-scroll-hidden flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
-                  {GENERATOR_CATEGORY_TABS.map((cat) => {
-                    const isSelected = activeCategory === cat.id;
-                    const count = categoryCounts[cat.id] ?? 0;
-                    return (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        onClick={() => handleSelectCategory(cat.id)}
-                        aria-pressed={isSelected}
-                        data-testid={`category-tab-${cat.id}`}
-                        className={cn(
-                          "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-all sm:text-sm",
-                          isSelected
-                            ? "bg-brand-primary text-white shadow-[0_6px_16px_-6px_rgba(109,74,255,0.55)]"
-                            : "border border-[#0F0F14]/[0.09] bg-white text-text-main hover:border-brand-primary/45 hover:bg-[#F3F1FF] hover:text-brand-primary",
-                        )}
-                      >
-                        <span>{cat.label}</span>
-                        <span
-                          data-testid={`category-count-${cat.id}`}
-                          className={cn(
-                            "rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums",
-                            isSelected
-                              ? "bg-black/20 text-white"
-                              : "bg-bg-subtle text-text-secondary",
-                          )}
-                        >
-                          {count}
-                        </span>
-                      </button>
-                    );
-                  })}
-
-                  {showFavoritesPill ? (
-                    <button
-                      type="button"
-                      onClick={() => handleSelectCategory("favorites")}
-                      aria-pressed={activeCategory === "favorites"}
-                      data-testid="category-tab-favorites"
-                      className={cn(
-                        "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-all sm:text-sm",
-                        activeCategory === "favorites"
-                          ? "bg-brand-primary text-white shadow-[0_6px_16px_-6px_rgba(109,74,255,0.55)]"
-                          : "border border-[#0F0F14]/[0.09] bg-white text-text-main hover:border-brand-primary/45 hover:bg-[#F3F1FF] hover:text-brand-primary",
-                      )}
-                    >
-                      <Heart
-                        className={cn(
-                          "h-3.5 w-3.5 shrink-0",
-                          activeCategory === "favorites"
-                            ? "fill-current text-white"
-                            : "fill-brand-primary text-brand-primary",
-                        )}
-                        aria-hidden="true"
-                      />
-                      <span>Favorites</span>
-                      <span
-                        data-testid="category-count-favorites"
-                        className={cn(
-                          "rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums",
-                          activeCategory === "favorites"
-                            ? "bg-black/20 text-white"
-                            : "bg-bg-subtle text-text-secondary",
-                        )}
-                      >
-                        {favoriteIds.length}
-                      </span>
-                    </button>
-                  ) : null}
-                </div>
-              </nav>
+              <MobileCategoryStrip
+                activeCategory={activeCategory}
+                categoryCounts={categoryCounts}
+                favoriteCount={favoriteIds.length}
+                onSelectCategory={handleSelectCategory}
+              />
             ) : null}
 
-            {/* Full-Width Style Results Grid / List */}
-            <div id="results-anchor" className="w-full scroll-mt-36">
+            {/* Main Two-Column Desktop Workspace (Sticky Left Category Sidebar + Responsive Card Grid) */}
+            <div
+              id="results-anchor"
+              className="flex w-full scroll-mt-36 items-start gap-6"
+            >
+              {isFullCatalog ? (
+                <DesktopCategorySidebar
+                  activeCategory={activeCategory}
+                  categoryCounts={categoryCounts}
+                  favoriteCount={favoriteIds.length}
+                  onSelectCategory={handleSelectCategory}
+                />
+              ) : null}
+
               <section
                 aria-label="Generated fancy text styles"
                 data-testid="results-section"
-                className="min-w-0 space-y-4"
+                className="min-w-0 flex-1 space-y-4"
               >
                 <ResultsToolbar
                   title={activeHeading}
@@ -513,6 +453,7 @@ export function FancyTextGenerator({
                     activeCategory === "favorites" &&
                     styleQuery.trim().length === 0
                   }
+                  hasSidebar={isFullCatalog}
                   onToggleFavorite={handleToggleFavorite}
                   onStyleCopied={handleStyleCopied}
                   onBrowseAllClick={

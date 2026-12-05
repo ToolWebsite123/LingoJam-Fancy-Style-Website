@@ -19,6 +19,8 @@ interface StyleListProps {
   fontSize: number;
   favoriteSet: ReadonlySet<string>;
   isFavoritesFilter?: boolean;
+  /** True when rendered beside the desktop category sidebar (uses 3-col desktop grid) */
+  hasSidebar?: boolean;
   onToggleFavorite: (styleId: string) => void;
   onStyleCopied?: (styleItem: TextStyle) => void;
   onBrowseAllClick?: () => void;
@@ -39,6 +41,7 @@ export function StyleList({
   fontSize,
   favoriteSet,
   isFavoritesFilter = false,
+  hasSidebar = false,
   onToggleFavorite,
   onStyleCopied,
   onBrowseAllClick,
@@ -112,7 +115,11 @@ export function StyleList({
       ) : (
         <div
           data-testid="style-grid"
-          className="grid grid-cols-1 items-stretch gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4"
+          className={
+            hasSidebar
+              ? "grid grid-cols-1 items-stretch gap-4 min-[520px]:grid-cols-2 lg:grid-cols-3"
+              : "grid grid-cols-1 items-stretch gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4"
+          }
         >
           {visibleItems.map(({ style, output }, index) => (
             <StyleCard
