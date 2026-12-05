@@ -352,7 +352,7 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     await page.getByTestId("converter-input").fill("not-binary");
     await expect(page.getByTestId("converter-error")).toBeVisible();
 
-    // Homepage Custom Style Builder & PNG Image Export Studio
+    // Homepage Phase C Custom Style Builder (Borders, Decoration Presets, Prefix/Suffix/Symbols, Reset & Copy)
     await page.goto("/");
     await expect(page.getByTestId("custom-style-builder")).toBeVisible();
     await page.getByTestId("custom-builder-input").fill("Nova");
@@ -360,18 +360,37 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     await expect(page.getByTestId("custom-builder-output")).toHaveText(
       "꧁ 𝐍𝐨𝐯𝐚 ꧂",
     );
-    await page.getByTestId("custom-builder-copy").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      "꧁ 𝐍𝐨𝐯𝐚 ꧂",
+    await page.getByTestId("builder-border-corner").click();
+    await expect(page.getByTestId("custom-builder-output")).toHaveText(
+      "『𝐍𝐨𝐯𝐚』",
     );
+    await page.getByTestId("builder-preset-pro-gaming").click();
+    await expect(page.getByTestId("custom-builder-output")).toContainText("亗");
+    await expect(page.getByTestId("custom-builder-output")).toContainText("⚡");
+    await page.getByTestId("custom-builder-copy").click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+      "꧁",
+    );
+    await page.getByTestId("custom-builder-reset").click();
+    await expect(page.getByTestId("custom-builder-input")).toHaveValue("Player");
 
+    // Homepage Phase D PNG Image Export (Solid color, Transparent, Font size, Alignment, Download PNG)
     await expect(page.getByTestId("png-export-tool")).toBeVisible();
     await page.getByTestId("png-text-input").fill("LingoJam");
+    await page.getByTestId("png-style-select").selectOption("bold");
+    await page.getByTestId("png-bg-solid").click();
+    await expect(page.getByTestId("png-bg-color")).toBeVisible();
+    await page.getByTestId("png-font-size").fill("68");
+    await page.getByTestId("png-align-select").selectOption("left");
     await page.getByTestId("png-bg-transparent").click();
     const canvasDataUrl = await page
       .getByTestId("png-export-canvas")
       .evaluate((el) => (el as HTMLCanvasElement).toDataURL("image/png"));
     expect(canvasDataUrl.startsWith("data:image/png;base64,")).toBe(true);
+    await page.getByTestId("download-png-button").click();
+    await expect(page.getByTestId("download-png-button")).toContainText(
+      "Downloaded ✓",
+    );
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,

@@ -109,6 +109,7 @@ export const STYLE_CATEGORIES: readonly StyleCategoryMeta[] = [
 
 /**
  * Curated pill-tab category IDs displayed above the generator style grid.
+ * Exposes all Phase A Unicode style families directly in 1 click.
  */
 export const GENERATOR_CATEGORY_TAB_IDS = [
   "all",
@@ -119,10 +120,15 @@ export const GENERATOR_CATEGORY_TAB_IDS = [
   "gothic",
   "bubble",
   "small-text",
-  "decorative",
-  "symbols",
+  "superscript",
+  "subscript",
+  "double-struck",
+  "monospace",
+  "vaporwave",
   "glitch",
   "zalgo",
+  "decorative",
+  "symbols",
 ] as const;
 
 export const GENERATOR_CATEGORY_TABS: readonly StyleCategoryMeta[] =

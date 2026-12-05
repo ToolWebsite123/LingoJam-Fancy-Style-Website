@@ -233,6 +233,7 @@ export function PngExportTool() {
             id="png-style-select"
             value={styleId}
             onChange={(e) => setStyleId(e.target.value)}
+            data-testid="png-style-select"
             className="min-h-11 w-full rounded-xl border border-border-subtle bg-[#FAFAF7] px-3 text-sm text-text-main"
           >
             {PNG_STYLE_IDS.map((id) => {
@@ -282,6 +283,7 @@ export function PngExportTool() {
               type="color"
               value={textColor}
               onChange={(e) => setTextColor(e.target.value)}
+              data-testid="png-text-color"
               className="h-9 w-11 cursor-pointer rounded-lg border border-border-subtle bg-white p-0.5"
             />
           </label>
@@ -293,6 +295,7 @@ export function PngExportTool() {
                 type="color"
                 value={bgColor}
                 onChange={(e) => setBgColor(e.target.value)}
+                data-testid="png-bg-color"
                 className="h-9 w-11 cursor-pointer rounded-lg border border-border-subtle bg-white p-0.5"
               />
             </label>
@@ -327,6 +330,7 @@ export function PngExportTool() {
             max={96}
             value={fontSize}
             onChange={(e) => setFontSize(Number(e.target.value))}
+            data-testid="png-font-size"
             className="w-full cursor-pointer accent-[#6D4AFF]"
           />
         </div>
@@ -362,6 +366,7 @@ export function PngExportTool() {
               id="png-align-select"
               value={align}
               onChange={(e) => setAlign(e.target.value as TextAlignMode)}
+              data-testid="png-align-select"
               className="min-h-9 w-full rounded-xl border border-border-subtle bg-[#FAFAF7] px-2 text-xs text-text-main"
             >
               <option value="left">Left</option>

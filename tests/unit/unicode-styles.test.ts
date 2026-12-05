@@ -135,7 +135,7 @@ describe("Central Style Registry — Exhaustive Style Coverage", () => {
       expect(getStylesByCategory(cat.id).length).toBe(counts[cat.id]);
     }
 
-    // Verify all 12 pill-tab categories exist with real non-empty style counts
+    // Verify all 17 pill-tab categories exist with real non-empty style counts
     expect(GENERATOR_CATEGORY_TABS.map((c) => c.id)).toEqual([
       "all",
       "popular",
@@ -145,10 +145,15 @@ describe("Central Style Registry — Exhaustive Style Coverage", () => {
       "gothic",
       "bubble",
       "small-text",
-      "decorative",
-      "symbols",
+      "superscript",
+      "subscript",
+      "double-struck",
+      "monospace",
+      "vaporwave",
       "glitch",
       "zalgo",
+      "decorative",
+      "symbols",
     ]);
     for (const tab of GENERATOR_CATEGORY_TABS) {
       expect(counts[tab.id]).toBeGreaterThan(0);

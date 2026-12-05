@@ -1,100 +1,75 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, Sparkles } from "lucide-react";
 import { CopyButton } from "@/components/CopyButton";
+import {
+  BUILDER_BASE_STYLE_IDS,
+  BUILDER_BORDERS,
+  BUILDER_DECORATION_PRESETS,
+  BUILDER_PREFIXES,
+  BUILDER_SUFFIXES,
+  BUILDER_SYMBOLS,
+  composeCustomStyledText,
+  type BuilderDecorationPreset,
+} from "@/lib/generators/custom-builder";
 import { TEXT_STYLES } from "@/lib/unicode/registry";
 import { cn } from "@/lib/utils/cn";
 
-const BUILDER_PREFIXES = [
-  "",
-  "꧁ ",
-  "★ ",
-  "✧ ",
-  "『",
-  "【",
-  "♔ ",
-  "♡ ",
-  "✿ ",
-  "༺ ",
-  "亗 ",
-] as const;
-
-const BUILDER_SUFFIXES = [
-  "",
-  " ꧂",
-  " ★",
-  " ✧",
-  "』",
-  "】",
-  " ♔",
-  " ♡",
-  " ✿",
-  " ༻",
-  " 亗",
-] as const;
-
-const BUILDER_SYMBOLS = [
-  "✦",
-  "★",
-  "♡",
-  "⚡",
-  "♛",
-  "✿",
-  "❖",
-  "•",
-] as const;
-
-const BUILDER_BASE_STYLE_IDS = [
-  "plain",
-  "bold",
-  "bold-sans",
-  "bold-script",
-  "gothic",
-  "small-caps",
-  "bubble",
-  "monospace",
-] as const;
-
 /**
- * PRD Section 8 — Custom Style Builder.
- * Lets users combine custom prefixes, suffixes, multiple symbol accents, and
- * Unicode alphabets without mutating the original input text.
+ * PRD Section 8 (Phase C) — Complete Custom Style Builder.
+ * Combines borders, prefixes, suffixes, multiple symbol accents (up to 3),
+ * one-click decoration combinations, and Unicode alphabets without ever
+ * mutating the user's original input text.
  */
 export function CustomStyleBuilder() {
   const [baseText, setBaseText] = useState<string>("Player");
   const [baseStyleId, setBaseStyleId] = useState<string>("plain");
-  const [prefix, setPrefix] = useState<string>("꧁ ");
-  const [suffix, setSuffix] = useState<string>(" ꧂");
+  const [borderId, setBorderId] = useState<string>("wings");
+  const [prefix, setPrefix] = useState<string>("");
+  const [suffix, setSuffix] = useState<string>("");
   const [selectedSymbols, setSelectedSymbols] = useState<string[]>([]);
+  const [activePresetId, setActivePresetId] = useState<string | null>(null);
 
-  const styledCore = useMemo(() => {
-    if (baseText.trim().length === 0) return "";
-    if (baseStyleId === "plain") return baseText;
-    const found = TEXT_STYLES.find((s) => s.id === baseStyleId);
-    return found ? found.transform(baseText) : baseText;
-  }, [baseText, baseStyleId]);
-
-  const combinedOutput = useMemo(() => {
-    if (styledCore.length === 0) return "";
-    const symWrap = selectedSymbols.join("");
-    const leftSym = symWrap ? `${symWrap} ` : "";
-    const rightSym = symWrap ? ` ${symWrap}` : "";
-    return `${prefix}${leftSym}${styledCore}${rightSym}${suffix}`;
-  }, [prefix, suffix, selectedSymbols, styledCore]);
+  const combinedOutput = useMemo(
+    () =>
+      composeCustomStyledText({
+        baseText,
+        baseStyleId,
+        borderId,
+        prefix,
+        suffix,
+        selectedSymbols,
+      }),
+    [baseText, baseStyleId, borderId, prefix, suffix, selectedSymbols],
+  );
 
   function toggleSymbol(sym: string) {
+    setActivePresetId(null);
     setSelectedSymbols((prev) =>
-      prev.includes(sym) ? prev.filter((s) => s !== sym) : [...prev, sym].slice(0, 3),
+      prev.includes(sym)
+        ? prev.filter((s) => s !== sym)
+        : [...prev, sym].slice(0, 3),
     );
+  }
+
+  function applyPreset(preset: BuilderDecorationPreset) {
+    setActivePresetId(preset.id);
+    setBaseStyleId(preset.baseStyleId);
+    setBorderId(preset.borderId);
+    setPrefix(preset.prefix);
+    setSuffix(preset.suffix);
+    setSelectedSymbols([...preset.symbols]);
   }
 
   function handleReset() {
     setBaseText("Player");
     setBaseStyleId("plain");
-    setPrefix("꧁ ");
-    setSuffix(" ꧂");
+    setBorderId("wings");
+    setPrefix("");
+    setSuffix("");
     setSelectedSymbols([]);
+    setActivePresetId(null);
   }
 
   return (
@@ -112,13 +87,14 @@ export function CustomStyleBuilder() {
             Custom Style Builder
           </h2>
           <p className="text-xs leading-relaxed text-text-secondary sm:text-sm">
-            Combine your own prefix, suffix, accent symbols (up to 3), and
-            Unicode alphabet live — your original input stays intact.
+            Combine borders, prefixes, suffixes, accent symbols (up to 3), and
+            Unicode alphabets live — your original input stays intact.
           </p>
         </div>
         <button
           type="button"
           onClick={handleReset}
+          data-testid="custom-builder-reset"
           className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-border-subtle bg-white px-3 text-xs font-semibold text-text-secondary hover:border-brand-primary hover:text-brand-primary"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -173,7 +149,10 @@ export function CustomStyleBuilder() {
           <select
             id="custom-builder-style"
             value={baseStyleId}
-            onChange={(e) => setBaseStyleId(e.target.value)}
+            onChange={(e) => {
+              setActivePresetId(null);
+              setBaseStyleId(e.target.value);
+            }}
             data-testid="custom-builder-style"
             className="min-h-11 w-full rounded-xl border border-border-subtle bg-[#FAFAF7] px-3 text-sm text-text-main"
           >
@@ -189,6 +168,60 @@ export function CustomStyleBuilder() {
         </div>
       </div>
 
+      {/* Quick Decoration Combinations */}
+      <div className="space-y-1.5">
+        <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary">
+          <Sparkles className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+          <span>Decoration combinations</span>
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          {BUILDER_DECORATION_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => applyPreset(preset)}
+              data-testid={`builder-preset-${preset.id}`}
+              className={cn(
+                "min-h-9 cursor-pointer rounded-full border px-3 text-xs font-semibold transition-colors",
+                activePresetId === preset.id
+                  ? "border-brand-primary bg-brand-primary text-white"
+                  : "border-border-subtle bg-[#FAFAF7] text-text-main hover:border-brand-primary/50 hover:bg-[#F3F1FF] hover:text-brand-primary",
+              )}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Border Selection */}
+      <div className="space-y-1.5">
+        <p className="text-xs font-semibold text-text-secondary">
+          Border frame
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          {BUILDER_BORDERS.map((border) => (
+            <button
+              key={border.id}
+              type="button"
+              onClick={() => {
+                setActivePresetId(null);
+                setBorderId(border.id);
+              }}
+              data-testid={`builder-border-${border.id}`}
+              className={cn(
+                "min-h-9 cursor-pointer rounded-lg border px-2.5 text-xs font-medium transition-colors",
+                borderId === border.id
+                  ? "border-brand-primary bg-brand-primary text-white"
+                  : "border-border-subtle bg-[#FAFAF7] text-text-main hover:border-brand-primary/50",
+              )}
+            >
+              {border.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Prefix & Suffix Pickers */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
@@ -198,7 +231,10 @@ export function CustomStyleBuilder() {
               <button
                 key={p || "none-p"}
                 type="button"
-                onClick={() => setPrefix(p)}
+                onClick={() => {
+                  setActivePresetId(null);
+                  setPrefix(p);
+                }}
                 data-testid={`builder-prefix-${p.trim() || "none"}`}
                 className={cn(
                   "min-h-9 min-w-9 cursor-pointer rounded-lg border px-2.5 text-xs font-medium transition-colors",
@@ -220,7 +256,10 @@ export function CustomStyleBuilder() {
               <button
                 key={s || "none-s"}
                 type="button"
-                onClick={() => setSuffix(s)}
+                onClick={() => {
+                  setActivePresetId(null);
+                  setSuffix(s);
+                }}
                 data-testid={`builder-suffix-${s.trim() || "none"}`}
                 className={cn(
                   "min-h-9 min-w-9 cursor-pointer rounded-lg border px-2.5 text-xs font-medium transition-colors",
@@ -249,6 +288,7 @@ export function CustomStyleBuilder() {
                 key={sym}
                 type="button"
                 aria-pressed={active}
+                data-testid={`builder-symbol-${sym}`}
                 onClick={() => toggleSymbol(sym)}
                 className={cn(
                   "min-h-10 min-w-10 cursor-pointer rounded-xl border px-3 text-sm transition-colors",
@@ -266,4 +306,3 @@ export function CustomStyleBuilder() {
     </section>
   );
 }
-

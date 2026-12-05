@@ -203,6 +203,21 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     );
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(1);
 
+    // Phase A additional category pills (Double Struck, Monospace, Vaporwave) preserve input & filter
+    await page.getByTestId("category-tab-monospace").click();
+    await expect(input).toHaveValue("Lingo 2026 🔥");
+    await expect(page.getByTestId("active-category-heading")).toHaveText(
+      "Monospace Styles",
+    );
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(1);
+
+    await page.getByTestId("category-tab-vaporwave").click();
+    await expect(input).toHaveValue("Lingo 2026 🔥");
+    await expect(page.getByTestId("active-category-heading")).toHaveText(
+      "Vaporwave Styles",
+    );
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(2);
+
     await page.getByTestId("category-tab-all").click();
     await expect(page.getByTestId("active-category-count")).toHaveText("45");
 
