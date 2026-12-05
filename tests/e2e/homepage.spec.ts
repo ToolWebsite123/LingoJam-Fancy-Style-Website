@@ -45,16 +45,37 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     if (heroBox && viewport && viewport.width >= 1024) {
       expect(heroBox.height).toBeLessThanOrEqual(160);
 
-      // Desktop nav links stay strictly on ONE line (never wrap to 2 lines)
-      const navLinks = page.locator(
-        'header nav[aria-label="Primary navigation"] a',
+      // Desktop nav items stay strictly on ONE line (never wrap to 2 lines)
+      const navItems = page.locator(
+        'header nav[aria-label="Primary navigation"] [data-nav-item="true"]',
       );
-      const linkCount = await navLinks.count();
-      expect(linkCount).toBeGreaterThanOrEqual(4);
-      for (let i = 0; i < linkCount; i += 1) {
-        const box = await navLinks.nth(i).boundingBox();
+      const itemCount = await navItems.count();
+      expect(itemCount).toBe(7);
+      for (let i = 0; i < itemCount; i += 1) {
+        const box = await navItems.nth(i).boundingBox();
         expect(box && box.height <= 44).toBe(true);
       }
+
+      // Category dropdowns open related pages directly underneath in the navbar
+      await page.getByTestId("nav-dropdown-font-generator").click();
+      await expect(page.getByTestId("nav-menu-font-generator")).toBeVisible();
+      await expect(page.getByTestId("nav-menu-font-generator")).toContainText(
+        "Cursive Font Generator",
+      );
+      await expect(page.getByTestId("nav-menu-font-generator")).toContainText(
+        "Bold Font Generator",
+      );
+
+      await page.getByTestId("nav-dropdown-social-media").click();
+      await expect(page.getByTestId("nav-menu-social-media")).toBeVisible();
+      await expect(page.getByTestId("nav-menu-social-media")).toContainText(
+        "Instagram Fonts",
+      );
+      await expect(page.getByTestId("nav-menu-social-media")).toContainText(
+        "TikTok Fonts",
+      );
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("nav-menu-social-media")).toHaveCount(0);
     }
 
     // Empty input hides generated results & category pills and shows clean empty state
@@ -350,15 +371,15 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
           page.getByRole("button", { name: /open navigation menu/i }),
         ).toBeVisible();
       } else {
-        const navLinks = page.locator(
-          'header nav[aria-label="Primary navigation"] a',
+        const navItems = page.locator(
+          'header nav[aria-label="Primary navigation"] [data-nav-item="true"]',
         );
-        const count = await navLinks.count();
+        const count = await navItems.count();
         for (let i = 0; i < count; i += 1) {
-          const box = await navLinks.nth(i).boundingBox();
+          const box = await navItems.nth(i).boundingBox();
           expect(
             box && box.height <= 44,
-            `Header nav link wrapped at ${width}px`,
+            `Header nav item wrapped at ${width}px`,
           ).toBe(true);
         }
       }

@@ -14,7 +14,7 @@ import {
 } from "@/lib/utils/consent";
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
-const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
+const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim();
 const FORCE_BANNER =
   process.env.NEXT_PUBLIC_ENABLE_CONSENT_BANNER === "true" ||
   Boolean(GA_MEASUREMENT_ID) ||

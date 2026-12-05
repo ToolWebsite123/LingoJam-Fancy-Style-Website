@@ -47,7 +47,7 @@ export function AdSlot({
   );
 
   const adClient =
-    clientOverride ?? process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() ?? "";
+    clientOverride ?? process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() ?? "";
 
   if (!adClient || consent?.adStorage !== "granted") {
     return null;
