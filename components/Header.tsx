@@ -1,15 +1,40 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ComponentType,
+} from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, Heart, Menu, Search, X } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  ChevronDown,
+  ChevronRight,
+  Gamepad2,
+  Heart,
+  Home,
+  Info,
+  LayoutGrid,
+  Mail,
+  Menu,
+  RefreshCw,
+  Search,
+  Share2,
+  Sparkles,
+  Wand2,
+  X,
+} from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
-  getLiveNavigationItems,
   getLiveToolsBySection,
+  getToolByUrl,
   IS_BLOG_LIVE,
 } from "@/lib/constants/tools";
 import { cn } from "@/lib/utils/cn";
@@ -19,7 +44,7 @@ import {
   notifySelectFavorites,
   subscribePreferences,
 } from "@/lib/utils/preferences";
-import type { NavigationSectionId, ToolRegistryEntry } from "@/types/generator";
+import type { ToolRegistryEntry } from "@/types/generator";
 
 const HeaderSearchModal = dynamic(
   () =>
@@ -29,34 +54,33 @@ const HeaderSearchModal = dynamic(
   { ssr: false },
 );
 
+interface ToolMenuGroup {
+  id: string;
+  label: string;
+  subtitle: string;
+  icon: ComponentType<{ className?: string }>;
+  tools: ToolRegistryEntry[];
+}
+
 /**
- * PRD v1.7+ Section 2.5 — Single-Line 64px Frosted Glass Header with Related-Pages Dropdown Menus.
- *
- * - Left: Original LingoJam logo.
- * - Center (>= 1024px): Single-line navigation; each tool category opens a clean
- *   dropdown menu underneath displaying all of its live related pages.
- * - Right: Theme toggle, Search (local tools + styles), Favorites (with live count),
- *   and responsive mobile drawer (< 1024px) with expandable category menus.
+ * Clean, balanced 3-zone sticky Header for LingoJam.online.
+ * - Left: LingoJam brand wordmark.
+ * - Center (>= 1024px): Home, Tools (interactive 2-pane tabbed mega-menu), Blog, About, Contact.
+ * - Right: Compact Search pill (Ctrl K), subtle Favorites & Theme icon controls, single Explore Tools CTA, Mobile Drawer (< 1024px).
  */
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [hoveredDropdown, setHoveredDropdown] =
-    useState<NavigationSectionId | null>(null);
-  const [pinnedDropdown, setPinnedDropdown] =
-    useState<NavigationSectionId | null>(null);
-  const [mobileOpenSection, setMobileOpenSection] =
-    useState<NavigationSectionId | null>("font-generator");
-
-  const openDropdown = pinnedDropdown ?? hoveredDropdown;
-
-  function closeAllDropdowns() {
-    setPinnedDropdown(null);
-    setHoveredDropdown(null);
-  }
+  const [toolsMenuOpen, setToolsMenuOpen] = useState(false);
+  const [activeToolGroupId, setActiveToolGroupId] =
+    useState<string>("fancy-text");
+  const [mobileOpenGroup, setMobileOpenGroup] = useState<string | null>(
+    "fancy-text",
+  );
 
   const mobileMenuId = useId();
-  const navRef = useRef<HTMLElement | null>(null);
+  const toolsMenuId = useId();
+  const headerRef = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -67,75 +91,108 @@ export function Header() {
   );
   const favoriteCount = preferences.favoriteIds.length;
 
-  const liveNavItems = getLiveNavigationItems();
-  const toolsBySection: Partial<Record<NavigationSectionId, ToolRegistryEntry[]>> =
-    {
-      "font-generator": getLiveToolsBySection("font-generator"),
-      "text-styles": getLiveToolsBySection("text-styles"),
-      "social-media": getLiveToolsBySection("social-media"),
-      "gaming-names": getLiveToolsBySection("gaming-names"),
-      "text-translators": getLiveToolsBySection("text-translators"),
-    };
+  const studioToolIds = new Set([
+    "custom-style-builder",
+    "social-bio-previewer",
+  ]);
+  const studioTools = [
+    getToolByUrl("/custom-style-builder"),
+    getToolByUrl("/social-bio-previewer"),
+  ].filter(
+    (tool): tool is ToolRegistryEntry => Boolean(tool && tool.isLive),
+  );
 
-  const mobileSections: {
-    id: NavigationSectionId;
-    label: string;
-    tools: ToolRegistryEntry[];
-  }[] = (
-    [
-      {
-        id: "font-generator",
-        label: "Font Generator",
-        tools: toolsBySection["font-generator"] ?? [],
-      },
-      {
-        id: "text-styles",
-        label: "Text Styles",
-        tools: toolsBySection["text-styles"] ?? [],
-      },
-      {
-        id: "social-media",
-        label: "Social Media",
-        tools: toolsBySection["social-media"] ?? [],
-      },
-      {
-        id: "gaming-names",
-        label: "Gaming Names",
-        tools: toolsBySection["gaming-names"] ?? [],
-      },
-      {
-        id: "text-translators",
-        label: "Text Translators",
-        tools: toolsBySection["text-translators"] ?? [],
-      },
-    ] satisfies {
-      id: NavigationSectionId;
-      label: string;
-      tools: ToolRegistryEntry[];
-    }[]
-  ).filter((sec) => sec.tools.length > 0);
+  const fontTools = getLiveToolsBySection("font-generator");
+  const textTools = getLiveToolsBySection("text-styles").filter(
+    (tool) => !studioToolIds.has(tool.id),
+  );
+  const socialTools = getLiveToolsBySection("social-media").filter(
+    (tool) => !studioToolIds.has(tool.id),
+  );
+  const gamingTools = getLiveToolsBySection("gaming-names");
+  const translatorTools = getLiveToolsBySection("text-translators");
+
+  const toolGroups: ToolMenuGroup[] = [
+    {
+      id: "fancy-text",
+      label: "Fancy Text Tools",
+      subtitle: "Stylish Unicode alphabets, bold, cursive & gothic fonts",
+      icon: Sparkles,
+      tools: fontTools,
+    },
+    {
+      id: "design-studio",
+      label: "Design Studio",
+      subtitle: "Custom border/symbol builder & live social bio previewer",
+      icon: Wand2,
+      tools: studioTools,
+    },
+    {
+      id: "social-media",
+      label: "Social Media Tools",
+      subtitle: "Bio & post fonts built for Instagram, TikTok, Discord & X",
+      icon: Share2,
+      tools: socialTools,
+    },
+    {
+      id: "gaming-text",
+      label: "Gaming Text Tools",
+      subtitle: "Stylish player names, clan tags & decorated handles",
+      icon: Gamepad2,
+      tools: gamingTools,
+    },
+    {
+      id: "text-converters",
+      label: "Text Converters",
+      subtitle: "Morse, Binary, Reverser, Repeater & Unicode utilities",
+      icon: RefreshCw,
+      tools: translatorTools,
+    },
+    {
+      id: "more-tools",
+      label: "More Text Styles",
+      subtitle: "Zalgo, Glitch, Vaporwave, Mirror, Symbols & frames",
+      icon: LayoutGrid,
+      tools: textTools,
+    },
+  ].filter((group) => group.tools.length > 0);
+
+  const totalToolsCount = toolGroups.reduce(
+    (sum, group) => sum + group.tools.length,
+    0,
+  );
+
+  const currentToolGroup = toolGroups.find((group) =>
+    group.tools.some((tool) => tool.url === pathname),
+  );
+  const isAnyToolActive = Boolean(currentToolGroup);
+  const isBlogActive = pathname === "/blog" || pathname.startsWith("/blog/");
+
+  const selectedToolGroup =
+    toolGroups.find((group) => group.id === activeToolGroupId) ?? toolGroups[0];
 
   // Close menus on Escape, outside click, or Ctrl/Cmd+K shortcut
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        if (openDropdown) closeAllDropdowns();
+        if (toolsMenuOpen) setToolsMenuOpen(false);
         if (mobileMenuOpen) setMobileMenuOpen(false);
       }
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        closeAllDropdowns();
+        setToolsMenuOpen(false);
+        setMobileMenuOpen(false);
         setSearchOpen((prev) => !prev);
       }
     };
 
     const handlePointerDown = (event: MouseEvent) => {
       if (
-        openDropdown &&
-        navRef.current &&
-        !navRef.current.contains(event.target as Node)
+        toolsMenuOpen &&
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
       ) {
-        closeAllDropdowns();
+        setToolsMenuOpen(false);
       }
     };
 
@@ -145,228 +202,223 @@ export function Header() {
       window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handlePointerDown);
     };
-  }, [mobileMenuOpen, openDropdown]);
+  }, [mobileMenuOpen, toolsMenuOpen]);
+
+  function handleToggleToolsMenu() {
+    setToolsMenuOpen((prev) => {
+      if (!prev && currentToolGroup) {
+        setActiveToolGroupId(currentToolGroup.id);
+      }
+      return !prev;
+    });
+  }
+
+  function handleOpenSearch() {
+    setMobileMenuOpen(false);
+    setToolsMenuOpen(false);
+    setSearchOpen(true);
+  }
 
   function handleFavoritesClick() {
     setMobileMenuOpen(false);
-    closeAllDropdowns();
-    if (pathname === "/") {
+    setToolsMenuOpen(false);
+    if (pathname === "/fancy-text-generator") {
       notifySelectFavorites();
       const results = document.getElementById("results-anchor");
       results?.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
-      router.push("/?view=favorites#results-anchor");
+      router.push("/fancy-text-generator?view=favorites#results-anchor");
     }
   }
 
+  const desktopNavLinkBase =
+    "inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-2 text-sm whitespace-nowrap transition-colors xl:px-3.5";
+
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border-subtle/80 bg-[#FAFAF7]/88 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-1.5 px-2.5 sm:gap-2.5 sm:px-5 xl:gap-3 xl:px-6">
-          <Link
-            href="/"
-            onClick={() => {
-              closeAllDropdowns();
-              setMobileMenuOpen(false);
-            }}
-            className="shrink-0 rounded-lg transition-opacity hover:opacity-85"
-          >
-            <BrandLogo />
-            <span className="sr-only"> — Home</span>
-          </Link>
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-40 border-b border-border-subtle bg-white/95 backdrop-blur-md"
+      >
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-2 px-3 min-[380px]:gap-3 min-[380px]:px-4 sm:px-6 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-4">
+          {/* Left Zone: Brand */}
+          <div className="flex shrink-0 items-center justify-self-start">
+            <Link
+              href="/"
+              onClick={() => {
+                setToolsMenuOpen(false);
+                setMobileMenuOpen(false);
+              }}
+              className="inline-flex shrink-0 items-center rounded-lg transition-opacity hover:opacity-85"
+            >
+              <BrandLogo />
+              <span className="sr-only"> — Home</span>
+            </Link>
+          </div>
 
-          {/* Center single-line live navigation with category dropdowns (>= 1024px) */}
+          {/* Center Zone: Clean Single-Line Primary Navigation (>= 1024px) */}
           <nav
-            ref={navRef}
             aria-label="Primary navigation"
-            className="hidden items-center gap-0.5 lg:flex xl:gap-1"
+            className="hidden items-center gap-0.5 justify-self-center lg:flex xl:gap-1"
           >
-            {liveNavItems.map((item) => {
-              const sectionTools = toolsBySection[item.id];
-              const hasDropdown =
-                sectionTools !== undefined && sectionTools.length > 0;
+            <Link
+              href="/"
+              data-nav-item="true"
+              data-testid="nav-link-home"
+              aria-current={pathname === "/" ? "page" : undefined}
+              onClick={() => setToolsMenuOpen(false)}
+              className={cn(
+                desktopNavLinkBase,
+                pathname === "/"
+                  ? "bg-bg-subtle font-semibold text-brand-primary"
+                  : "font-medium text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
+              )}
+            >
+              Home
+            </Link>
 
-              if (!hasDropdown) {
-                const isDirectActive =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname === item.href ||
-                      pathname.startsWith(`${item.href}/`);
-
-                return (
-                  <Link
-                    key={item.id}
-                    href={item.href}
-                    data-nav-item="true"
-                    data-testid={`nav-link-${item.id}`}
-                    onClick={() => closeAllDropdowns()}
-                    className={cn(
-                      "shrink-0 rounded-lg px-1.5 py-2 text-[12px] font-medium whitespace-nowrap transition-colors xl:px-2.5 xl:text-sm",
-                      isDirectActive
-                        ? "bg-[#F3F1FF] font-semibold text-brand-primary"
-                        : "text-text-secondary hover:bg-bg-subtle/80 hover:text-text-main",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              }
-
-              const isOpen = openDropdown === item.id;
-              const isSectionActive = sectionTools.some(
-                (tool) => tool.url === pathname,
-              );
-              const alignRight =
-                item.id === "gaming-names" || item.id === "text-translators";
-
-              return (
-                <div
-                  key={item.id}
-                  className="relative"
-                  onMouseEnter={() => {
-                    if (pinnedDropdown && pinnedDropdown !== item.id) {
-                      setPinnedDropdown(null);
-                    }
-                    setHoveredDropdown(item.id);
-                  }}
-                  onMouseLeave={() =>
-                    setHoveredDropdown((prev) =>
-                      prev === item.id ? null : prev,
-                    )
-                  }
-                >
-                  <button
-                    type="button"
-                    data-nav-item="true"
-                    data-testid={`nav-dropdown-${item.id}`}
-                    aria-expanded={isOpen}
-                    aria-haspopup="true"
-                    onClick={() => {
-                      if (pinnedDropdown === item.id) {
-                        closeAllDropdowns();
-                      } else {
-                        setPinnedDropdown(item.id);
-                        setHoveredDropdown(null);
-                      }
-                    }}
-                    className={cn(
-                      "inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-lg px-1.5 py-2 text-[12px] font-medium whitespace-nowrap transition-colors xl:gap-1 xl:px-2.5 xl:text-sm",
-                      isOpen || isSectionActive
-                        ? "bg-[#F3F1FF] font-semibold text-brand-primary"
-                        : "text-text-secondary hover:bg-bg-subtle/80 hover:text-text-main",
-                    )}
-                  >
-                    <span>{item.label}</span>
-                    <ChevronDown
-                      className={cn(
-                        "h-3 w-3 shrink-0 transition-transform duration-150 xl:h-3.5 xl:w-3.5",
-                        isOpen && "rotate-180",
-                      )}
-                      aria-hidden="true"
-                    />
-                  </button>
-
-                  {isOpen ? (
-                    <div
-                      data-testid={`nav-menu-${item.id}`}
-                      className={cn(
-                        "absolute top-full z-50 w-[500px] pt-2",
-                        alignRight ? "right-0" : "left-0",
-                      )}
-                    >
-                      <div className="results-list-surface rounded-2xl border border-[#0F0F14]/[0.1] bg-white p-3">
-                        <div className="mb-2 flex items-center justify-between border-b border-border-subtle px-2.5 pb-2">
-                          <span className="text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
-                            {item.label}
-                          </span>
-                          <span className="rounded-full bg-bg-subtle px-2 py-0.5 text-[11px] font-semibold text-text-secondary tabular-nums">
-                            {sectionTools.length} tools
-                          </span>
-                        </div>
-                        <ul className="grid grid-cols-2 gap-1">
-                          {sectionTools.map((tool) => {
-                            const isCurrent = pathname === tool.url;
-                            return (
-                              <li key={tool.id}>
-                                <Link
-                                  href={tool.url}
-                                  onClick={() => closeAllDropdowns()}
-                                  className={cn(
-                                    "group block rounded-xl px-2.5 py-2 transition-colors",
-                                    isCurrent
-                                      ? "bg-[#F3F1FF] text-brand-primary"
-                                      : "hover:bg-[#F3F1FF]",
-                                  )}
-                                >
-                                  <span
-                                    className={cn(
-                                      "block text-[13px] font-semibold leading-snug transition-colors",
-                                      isCurrent
-                                        ? "text-brand-primary"
-                                        : "text-text-main group-hover:text-brand-primary",
-                                    )}
-                                  >
-                                    {tool.name}
-                                  </span>
-                                  <span className="mt-0.5 block truncate text-[11px] text-text-secondary">
-                                    {tool.shortDescription}
-                                  </span>
-                                </Link>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
-          </nav>
-
-          {/* Right action icons: Theme, Search, Favorites, and Mobile Menu (< 1024px) */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
-            <ThemeToggle />
             <button
               type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                closeAllDropdowns();
-                setSearchOpen(true);
-              }}
+              data-nav-item="true"
+              data-testid="nav-dropdown-all-tools"
+              aria-expanded={toolsMenuOpen}
+              aria-haspopup="true"
+              aria-controls={toolsMenuId}
+              onClick={handleToggleToolsMenu}
+              className={cn(
+                desktopNavLinkBase,
+                "cursor-pointer",
+                toolsMenuOpen || isAnyToolActive
+                  ? "bg-bg-subtle font-semibold text-brand-primary"
+                  : "font-medium text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
+              )}
+            >
+              <span>Tools</span>
+              <ChevronDown
+                className={cn(
+                  "h-3.5 w-3.5 shrink-0 transition-transform duration-150",
+                  toolsMenuOpen && "rotate-180",
+                )}
+                aria-hidden="true"
+              />
+            </button>
+
+            {IS_BLOG_LIVE ? (
+              <Link
+                href="/blog"
+                data-nav-item="true"
+                data-testid="nav-link-blog"
+                aria-current={isBlogActive ? "page" : undefined}
+                onClick={() => setToolsMenuOpen(false)}
+                className={cn(
+                  desktopNavLinkBase,
+                  isBlogActive
+                    ? "bg-bg-subtle font-semibold text-brand-primary"
+                    : "font-medium text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
+                )}
+              >
+                Blog
+              </Link>
+            ) : null}
+
+            <Link
+              href="/about"
+              data-nav-item="true"
+              data-testid="nav-link-about"
+              aria-current={pathname === "/about" ? "page" : undefined}
+              onClick={() => setToolsMenuOpen(false)}
+              className={cn(
+                desktopNavLinkBase,
+                pathname === "/about"
+                  ? "bg-bg-subtle font-semibold text-brand-primary"
+                  : "font-medium text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
+              )}
+            >
+              About
+            </Link>
+
+            <Link
+              href="/contact"
+              data-nav-item="true"
+              data-testid="nav-link-contact"
+              aria-current={pathname === "/contact" ? "page" : undefined}
+              onClick={() => setToolsMenuOpen(false)}
+              className={cn(
+                desktopNavLinkBase,
+                pathname === "/contact"
+                  ? "bg-bg-subtle font-semibold text-brand-primary"
+                  : "font-medium text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
+              )}
+            >
+              Contact
+            </Link>
+          </nav>
+
+          {/* Right Zone: Search Pill, Subtle Utility Icons, Single Primary CTA & Mobile Trigger */}
+          <div className="flex shrink-0 items-center gap-1 justify-self-end sm:gap-1.5">
+            <button
+              type="button"
+              onClick={handleOpenSearch}
               aria-label="Search tools and styles"
               data-testid="header-search-button"
-              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border-subtle bg-white/85 text-text-main transition-colors hover:border-brand-primary/50 hover:bg-[#F3F1FF] hover:text-brand-primary"
+              className="group inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary min-[380px]:h-11 min-[380px]:w-11 sm:h-9 sm:w-auto sm:gap-2 sm:border sm:border-border-subtle sm:bg-bg-subtle/45 sm:px-3 sm:hover:border-brand-primary/35 sm:hover:bg-bg-subtle"
             >
-              <Search className="h-[18px] w-[18px]" aria-hidden="true" />
+              <Search
+                className="h-[18px] w-[18px] shrink-0 sm:h-4 sm:w-4"
+                aria-hidden="true"
+              />
+              <span className="hidden text-xs font-medium text-text-secondary transition-colors group-hover:text-brand-primary sm:inline">
+                Search
+              </span>
+              <kbd className="hidden rounded-md border border-border-subtle bg-bg-card px-1.5 py-0.5 font-sans text-[10px] font-semibold tracking-tight text-text-secondary xl:inline-flex">
+                Ctrl K
+              </kbd>
             </button>
+
+            <span
+              aria-hidden="true"
+              className="mx-0.5 hidden h-5 w-px bg-border-subtle lg:block"
+            />
 
             <button
               type="button"
               onClick={handleFavoritesClick}
               aria-label={`View favorite styles (${favoriteCount} saved)`}
               data-testid="header-favorites-button"
-              className="relative inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border-subtle bg-white/85 text-text-main transition-colors hover:border-brand-primary/50 hover:bg-[#F3F1FF] hover:text-brand-primary"
+              className="relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary min-[380px]:h-11 min-[380px]:w-11 lg:h-9 lg:w-9"
             >
               <Heart
-                className={`h-[18px] w-[18px] ${
-                  favoriteCount > 0 ? "fill-brand-primary text-brand-primary" : ""
-                }`}
+                className={cn(
+                  "h-[18px] w-[18px]",
+                  favoriteCount > 0 && "fill-brand-primary text-brand-primary",
+                )}
                 aria-hidden="true"
               />
               {favoriteCount > 0 ? (
                 <span
                   data-testid="header-favorites-badge"
-                  className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-[10px] font-bold text-white tabular-nums"
+                  className="absolute top-0.5 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#800F3A] px-1 text-[10px] leading-none font-bold text-white tabular-nums"
                 >
                   {favoriteCount}
                 </span>
               ) : null}
             </button>
 
+            <ThemeToggle />
+
+            <Link
+              href="/#popular-tools"
+              data-testid="header-explore-tools"
+              onClick={() => setToolsMenuOpen(false)}
+              className="ml-1 hidden h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#800F3A] px-4 text-sm font-semibold whitespace-nowrap text-white shadow-[0_8px_18px_-10px_rgba(128,15,58,0.55)] transition-colors hover:bg-[#52001F] lg:inline-flex"
+            >
+              <span>Explore Tools</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </Link>
+
             <button
               type="button"
-              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border-subtle bg-white/85 text-text-main transition-colors hover:border-border-strong hover:bg-white lg:hidden"
+              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border-subtle bg-bg-card text-text-main transition-colors hover:bg-bg-subtle hover:text-brand-primary min-[380px]:h-11 min-[380px]:w-11 lg:hidden"
               aria-label={
                 mobileMenuOpen
                   ? "Close navigation menu"
@@ -385,92 +437,373 @@ export function Header() {
           </div>
         </div>
 
-        {/* Responsive navigation drawer below 1024px with expandable category menus */}
+        {/* Desktop Interactive 2-Pane Tabbed Mega-Menu (>= 1024px) */}
+        {toolsMenuOpen && selectedToolGroup ? (
+          <div
+            id={toolsMenuId}
+            data-testid="nav-menu-all-tools"
+            className="absolute inset-x-0 top-full z-50 hidden lg:block"
+          >
+            <div className="mx-auto max-w-[1200px] px-6 pt-2.5">
+              <div className="mega-menu-enter mx-auto max-w-[880px] overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[0_24px_56px_-18px_rgba(36,18,29,0.22)]">
+                <div className="grid grid-cols-[232px_minmax(0,1fr)]">
+                  {/* Left Category Switcher Rail */}
+                  <div
+                    role="tablist"
+                    aria-label="Tool categories"
+                    aria-orientation="vertical"
+                    className="border-r border-border-subtle bg-[#FFF8FB] p-3"
+                  >
+                    <p className="px-2.5 pb-2 text-[11px] font-bold tracking-[0.08em] text-text-secondary uppercase">
+                      Categories
+                    </p>
+                    <div className="space-y-1">
+                      {toolGroups.map((group) => {
+                        const GroupIcon = group.icon;
+                        const isSelected = selectedToolGroup.id === group.id;
+                        const containsCurrent = group.tools.some(
+                          (tool) => tool.url === pathname,
+                        );
+                        return (
+                          <button
+                            key={group.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isSelected}
+                            data-testid={`nav-tools-tab-${group.id}`}
+                            onClick={() => setActiveToolGroupId(group.id)}
+                            onMouseEnter={() => setActiveToolGroupId(group.id)}
+                            onFocus={() => setActiveToolGroupId(group.id)}
+                            className={cn(
+                              "flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2.5 text-left text-[13px] transition-all",
+                              isSelected
+                                ? "bg-bg-card font-semibold text-brand-primary shadow-xs ring-1 ring-border-subtle"
+                                : "font-medium text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
+                            )}
+                          >
+                            <span className="flex min-w-0 items-center gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors",
+                                  isSelected
+                                    ? "bg-bg-subtle text-brand-primary"
+                                    : "bg-bg-card text-text-secondary",
+                                )}
+                              >
+                                <GroupIcon className="h-3.5 w-3.5" />
+                              </span>
+                              <span className="truncate">{group.label}</span>
+                            </span>
+                            <span
+                              className={cn(
+                                "shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums",
+                                isSelected || containsCurrent
+                                  ? "bg-bg-subtle text-brand-primary"
+                                  : "text-text-secondary",
+                              )}
+                            >
+                              {group.tools.length}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Right Active Category Tools Grid */}
+                  <div
+                    role="tabpanel"
+                    aria-label={selectedToolGroup.label}
+                    className="flex flex-col justify-between bg-bg-card"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-5 py-3.5">
+                        <div className="min-w-0">
+                          <p className="font-heading text-sm font-bold text-text-main">
+                            {selectedToolGroup.label}
+                          </p>
+                          <p className="truncate text-xs text-text-secondary">
+                            {selectedToolGroup.subtitle}
+                          </p>
+                        </div>
+                        <Link
+                          href="/#explore-categories"
+                          onClick={() => setToolsMenuOpen(false)}
+                          className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-brand-primary transition-opacity hover:opacity-80"
+                        >
+                          <span>All categories</span>
+                          <ChevronRight
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </div>
+
+                      <ul className="grid grid-cols-2 gap-1.5 p-4">
+                        {selectedToolGroup.tools.map((tool) => {
+                          const isCurrent = pathname === tool.url;
+                          return (
+                            <li key={tool.id}>
+                              <Link
+                                href={tool.url}
+                                onClick={() => setToolsMenuOpen(false)}
+                                className={cn(
+                                  "group flex items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 transition-colors",
+                                  isCurrent
+                                    ? "bg-bg-subtle ring-1 ring-brand-primary/20"
+                                    : "hover:bg-bg-subtle/75",
+                                )}
+                              >
+                                <span className="min-w-0">
+                                  <span
+                                    className={cn(
+                                      "flex items-center gap-1.5 truncate text-[13px] leading-snug font-semibold",
+                                      isCurrent
+                                        ? "text-brand-primary"
+                                        : "text-text-main group-hover:text-brand-primary",
+                                    )}
+                                  >
+                                    <span className="truncate">
+                                      {tool.name}
+                                    </span>
+                                  </span>
+                                  <span className="mt-0.5 block truncate text-[11.5px] text-text-secondary">
+                                    {tool.shortDescription}
+                                  </span>
+                                </span>
+                                <ChevronRight
+                                  className={cn(
+                                    "h-3.5 w-3.5 shrink-0 transition-transform duration-150",
+                                    isCurrent
+                                      ? "text-brand-primary"
+                                      : "text-text-secondary/60 group-hover:translate-x-0.5 group-hover:text-brand-primary",
+                                  )}
+                                  aria-hidden="true"
+                                />
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+
+                    {/* Mega-Menu Quick Footer Bar */}
+                    <div className="flex items-center justify-between gap-3 border-t border-border-subtle bg-[#FFF8FB] px-5 py-3">
+                      <Link
+                        href="/fancy-text-generator"
+                        onClick={() => setToolsMenuOpen(false)}
+                        className="group inline-flex items-center gap-2 text-xs font-semibold text-brand-primary"
+                      >
+                        <Sparkles
+                          className="h-3.5 w-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>All-in-One Fancy Text Studio (90+ styles)</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={handleOpenSearch}
+                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-2.5 py-1 text-[11px] font-medium text-text-secondary transition-colors hover:border-brand-primary/35 hover:text-brand-primary"
+                      >
+                        <Search className="h-3 w-3" aria-hidden="true" />
+                        <span>Search {totalToolsCount} tools</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : null}
+
+        {/* Responsive Navigation Drawer below 1024px */}
         {mobileMenuOpen ? (
           <nav
             id={mobileMenuId}
             aria-label="Mobile navigation"
-            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border-subtle bg-[#FAFAF7]/95 px-4 py-4 backdrop-blur-md lg:hidden"
+            className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border-subtle bg-bg-card px-4 py-4 shadow-xl lg:hidden"
           >
-            <div className="mx-auto max-w-[1280px] space-y-2">
-              <div className="grid grid-cols-2 gap-2 pb-2">
-                <Link
-                  href="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center justify-center rounded-xl border border-border-subtle bg-white px-3 text-sm font-semibold text-text-main transition-colors hover:border-brand-primary hover:text-brand-primary"
+              <div className="mx-auto max-w-[1200px] space-y-4">
+                {/* Mobile Quick Search Bar */}
+                <button
+                  type="button"
+                  onClick={handleOpenSearch}
+                  className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl border border-border-subtle bg-bg-subtle/45 px-3.5 text-left text-sm text-text-secondary transition-colors hover:border-brand-primary/35 hover:text-brand-primary"
                 >
-                  Home
-                </Link>
-                {IS_BLOG_LIVE ? (
+                  <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Search {totalToolsCount}+ tools &amp; styles...</span>
+                </button>
+
+                {/* Primary Pages 2x2 Grid */}
+                <div className="grid grid-cols-2 gap-2">
                   <Link
-                    href="/blog"
+                    href="/"
+                    aria-current={pathname === "/" ? "page" : undefined}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex min-h-11 items-center justify-center rounded-xl border border-border-subtle bg-white px-3 text-sm font-semibold text-text-main transition-colors hover:border-brand-primary hover:text-brand-primary"
+                    className={cn(
+                      "flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition-colors",
+                      pathname === "/"
+                        ? "border-brand-primary/30 bg-bg-subtle text-brand-primary"
+                        : "border-border-subtle bg-bg-card text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
+                    )}
                   >
-                    Blog &amp; Guides
+                    <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Home</span>
                   </Link>
-                ) : null}
-              </div>
 
-              {mobileSections.map((section) => {
-                const expanded = mobileOpenSection === section.id;
-                return (
-                  <div
-                    key={section.id}
-                    className="overflow-hidden rounded-xl border border-border-subtle bg-white"
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={expanded}
-                      onClick={() =>
-                        setMobileOpenSection((prev) =>
-                          prev === section.id ? null : section.id,
-                        )
-                      }
-                      className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 px-3.5 text-left text-sm font-semibold text-text-main transition-colors hover:bg-[#F3F1FF]"
+                  {IS_BLOG_LIVE ? (
+                    <Link
+                      href="/blog"
+                      aria-current={isBlogActive ? "page" : undefined}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={cn(
+                        "flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition-colors",
+                        isBlogActive
+                          ? "border-brand-primary/30 bg-bg-subtle text-brand-primary"
+                          : "border-border-subtle bg-bg-card text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
+                      )}
                     >
-                      <span>{section.label}</span>
-                      <span className="inline-flex items-center gap-2">
-                        <span className="rounded-full bg-bg-subtle px-2 py-0.5 text-[11px] font-semibold text-text-secondary tabular-nums">
-                          {section.tools.length}
-                        </span>
-                        <ChevronDown
-                          className={cn(
-                            "h-4 w-4 text-text-secondary transition-transform duration-150",
-                            expanded && "rotate-180 text-brand-primary",
-                          )}
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </button>
+                      <BookOpen
+                        className="h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>Blog</span>
+                    </Link>
+                  ) : null}
 
-                    {expanded ? (
-                      <ul className="divide-y divide-border-subtle border-t border-border-subtle">
-                        {section.tools.map((tool) => (
-                          <li key={tool.id}>
-                            <Link
-                              href={tool.url}
-                              onClick={() => setMobileMenuOpen(false)}
-                              className={cn(
-                                "flex min-h-11 items-center px-4 text-sm font-medium transition-colors hover:bg-[#F3F1FF] hover:text-brand-primary",
-                                pathname === tool.url
-                                  ? "bg-[#F3F1FF] font-semibold text-brand-primary"
-                                  : "text-text-main",
-                              )}
+                  <Link
+                    href="/about"
+                    aria-current={pathname === "/about" ? "page" : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={cn(
+                      "flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition-colors",
+                      pathname === "/about"
+                        ? "border-brand-primary/30 bg-bg-subtle text-brand-primary"
+                        : "border-border-subtle bg-bg-card text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
+                    )}
+                  >
+                    <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>About</span>
+                  </Link>
+
+                  <Link
+                    href="/contact"
+                    aria-current={pathname === "/contact" ? "page" : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={cn(
+                      "flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition-colors",
+                      pathname === "/contact"
+                        ? "border-brand-primary/30 bg-bg-subtle text-brand-primary"
+                        : "border-border-subtle bg-bg-card text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
+                    )}
+                  >
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Contact</span>
+                  </Link>
+                </div>
+
+                {/* Categorized Tools Accordions */}
+                <div className="space-y-2">
+                  <p className="px-1 text-[11px] font-bold tracking-[0.08em] text-text-secondary uppercase">
+                    Tool Categories
+                  </p>
+                  {toolGroups.map((group) => {
+                    const GroupIcon = group.icon;
+                    const expanded = mobileOpenGroup === group.id;
+                    return (
+                      <div
+                        key={group.id}
+                        className="overflow-hidden rounded-xl border border-border-subtle bg-bg-card"
+                      >
+                        <button
+                          type="button"
+                          aria-expanded={expanded}
+                          onClick={() =>
+                            setMobileOpenGroup((prev) =>
+                              prev === group.id ? null : group.id,
+                            )
+                          }
+                          className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 px-3.5 text-left text-sm font-semibold text-text-main transition-colors hover:bg-bg-subtle/70"
+                        >
+                          <span className="flex min-w-0 items-center gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-bg-subtle text-brand-primary"
                             >
-                              {tool.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                );
-              })}
-            </div>
-          </nav>
+                              <GroupIcon className="h-3.5 w-3.5" />
+                            </span>
+                            <span className="truncate">{group.label}</span>
+                          </span>
+                          <span className="inline-flex shrink-0 items-center gap-2">
+                            <span className="rounded-full bg-bg-subtle px-2 py-0.5 text-[11px] font-semibold text-brand-primary tabular-nums">
+                              {group.tools.length}
+                            </span>
+                            <ChevronDown
+                              className={cn(
+                                "h-4 w-4 text-text-secondary transition-transform duration-150",
+                                expanded && "rotate-180 text-brand-primary",
+                              )}
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </button>
+
+                        {expanded ? (
+                          <ul className="divide-y divide-border-subtle border-t border-border-subtle">
+                            {group.tools.map((tool) => (
+                              <li key={tool.id}>
+                                <Link
+                                  href={tool.url}
+                                  onClick={() => setMobileMenuOpen(false)}
+                                  className={cn(
+                                    "flex min-h-11 items-center justify-between gap-2 px-4 text-sm font-medium transition-colors hover:bg-bg-subtle/70 hover:text-brand-primary",
+                                    pathname === tool.url
+                                      ? "bg-bg-subtle font-semibold text-brand-primary"
+                                      : "text-text-main",
+                                  )}
+                                >
+                                  <span>{tool.name}</span>
+                                  <ChevronRight
+                                    className="h-3.5 w-3.5 shrink-0 text-text-secondary"
+                                    aria-hidden="true"
+                                  />
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Single Primary CTA */}
+                <Link
+                  href="/#popular-tools"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-[#800F3A] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#52001F]"
+                >
+                  <span>Explore Tools</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </nav>
         ) : null}
       </header>
+
+      {mobileMenuOpen ? (
+        <div
+          aria-hidden="true"
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 top-16 z-30 bg-[#24121D]/25 backdrop-blur-[2px] lg:hidden"
+        />
+      ) : null}
 
       {searchOpen ? (
         <HeaderSearchModal

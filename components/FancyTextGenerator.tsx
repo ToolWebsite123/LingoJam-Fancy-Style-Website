@@ -8,33 +8,61 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { Sparkles } from "lucide-react";
+import {
+  Clock,
+  Heart,
+  Layers,
+  Shuffle,
+  SlidersHorizontal,
+  Sparkles,
+  Wand2,
+  X,
+} from "lucide-react";
 import { BackToTopButton } from "@/components/BackToTopButton";
 import {
-  DesktopCategorySidebar,
-  MobileCategoryStrip,
-  type GeneratorCategoryFilterId,
-} from "@/components/CategorySidebar";
+  CompareStylesTray,
+  MAX_COMPARE_STYLES,
+} from "@/components/CompareStylesTray";
 import { CopyButton } from "@/components/CopyButton";
-import { ResultsToolbar } from "@/components/ResultsToolbar";
+import {
+  ResultsToolbar,
+  type StyleSortOption,
+} from "@/components/ResultsToolbar";
+import { ShareStyleMenu } from "@/components/ShareStyleMenu";
 import { StickyInputBar } from "@/components/StickyInputBar";
-import { StyleList } from "@/components/StyleList";
-import { TopNicknamesBox } from "@/components/TopNicknamesBox";
+import {
+  FULL_CATALOG_LAZY_RENDER_COUNT,
+  INITIAL_LAZY_RENDER_COUNT,
+  StyleList,
+} from "@/components/StyleList";
+import { SymbolsPickerPanel } from "@/components/SymbolsPickerPanel";
+import { TextToolsPanel } from "@/components/TextToolsPanel";
+import { WordStyleMixerPanel } from "@/components/WordStyleMixerPanel";
 import { trackAnalyticsEvent } from "@/lib/analytics/events";
-import { STYLE_CATEGORIES } from "@/lib/constants/categories";
+import {
+  GENERATED_STYLES_FILTER_PILLS,
+  getStyleCategoryLabel,
+} from "@/lib/constants/categories";
 import { enforceInputLimit, MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
 import {
   getCategoryCounts,
   getStyleById,
-  getStylesByCategory,
+  styleMatchesCategory,
   TEXT_STYLES,
 } from "@/lib/unicode/registry";
 import {
+  applyTextCaseTransform,
+  type TextCaseTransformMode,
+} from "@/lib/unicode/utilities";
+import { cn } from "@/lib/utils/cn";
+import {
   clampPreviewFontSize,
   clearRecentInputs,
+  clearRecentlyCopiedStyles,
   getPreferencesSnapshot,
   getServerPreferencesSnapshot,
   recordRecentInput,
+  recordRecentlyCopiedStyle,
   saveFavoriteStyleIds,
   savePreviewFontSize,
   saveViewMode,
@@ -43,15 +71,34 @@ import {
   subscribePreferences,
   type GeneratorViewMode,
 } from "@/lib/utils/preferences";
-import type { TextStyle } from "@/types/style";
+import {
+  applyQuickDecorator,
+  downloadStylesTextFile,
+  QUICK_DECORATORS,
+} from "@/lib/utils/share";
+import type { StyleCategoryId, TextStyle } from "@/types/style";
 
-type ActiveCategoryId = GeneratorCategoryFilterId;
+type CategoryFilterId = StyleCategoryId | "favorites" | "recent";
+
+const QUICK_SAMPLE_PROMPTS = [
+  { label: "LingoJam", value: "LingoJam" },
+  { label: "Aesthetic ✨", value: "Aesthetic ✨" },
+  { label: "Pro Gamer", value: "Pro Gamer" },
+  { label: "Hello World 2026", value: "Hello World 2026" },
+] as const;
+
+const EMPTY_STATE_SPECIMENS = [
+  { label: "Bold Serif", preview: "𝐁𝐨𝐥𝐝", sample: "LingoJam" },
+  { label: "Cursive", preview: "𝒞𝓊𝓇𝓈𝒾𝓋ℯ", sample: "Aesthetic ✨" },
+  { label: "Gothic", preview: "𝔊𝔬𝔱𝔥𝔦𝔠", sample: "Pro Gamer" },
+  { label: "Bubble", preview: "Ⓑⓤⓑⓑⓛⓔ", sample: "Hello World 2026" },
+  { label: "Small Text", preview: "Sᴍᴀʟʟ Cᴀᴘs", sample: "LingoJam" },
+  { label: "Symbols", preview: "꧁ 𝓦𝓲𝓷𝓰𝓼 ꧂", sample: "Pro Gamer" },
+] as const;
 
 interface FancyTextGeneratorProps {
   /** Optional curated list of style IDs from TEXT_STYLES for dedicated tool pages */
   styleIds?: readonly string[];
-  /** Show the 5-item "Top Nicknames" shuffle box (true on homepage) */
-  showTopNicknames?: boolean;
   /** Optional custom placeholder for dedicated tool pages */
   inputPlaceholder?: string;
   /** Heading title for dedicated tool pages in the toolbar */
@@ -61,28 +108,35 @@ interface FancyTextGeneratorProps {
 }
 
 /**
- * PRD v1.9 — LingoJam.online Polished Generator Studio.
+ * LingoJam.online Fancy Text Generator Studio.
  *
- * - Empty input hides category pills and results, showing a clean empty-state prompt.
- * - Typing generates styles instantly in a responsive 4-column desktop card grid
- *   (2 cols tablet, 1–2 cols mobile) with pill-shaped category navigation above the toolbar.
- * - Switching categories preserves user input cleanly.
- * - Sticky live input bar with Clear (×), 0/1,000 counter, lazy Copy All, and Recent History.
- * - Toolbar with category title, matching count, style search, Aa font-size slider, Grid/List toggle.
- * - Lazy rendering (12 cards initially + Show all), React.memo cards, and SSR-safe localStorage.
+ * - Cohesive Maroon / Soft Pink / White generated styles experience.
+ * - Full catalog offers curated category filters, Recently Copied filter,
+ *   instant search by style name & category, real-data sorting (Popular / A–Z),
+ *   Aa font-size slider, Grid (3/2/1) & List view toggle, and progressive Load More.
+ * - Typing transforms every visible style instantaneously in the browser.
  */
 export function FancyTextGenerator({
   styleIds,
-  showTopNicknames = true,
-  inputPlaceholder = "Type or paste your text here…",
+  inputPlaceholder = "Type any name, word, or sentence…",
   curatedTitle = "Curated Styles",
   toolPath = "/",
 }: FancyTextGeneratorProps) {
   const [inputText, setInputText] = useState<string>("");
   const [charCount, setCharCount] = useState<number>(0);
   const [wasTruncated, setWasTruncated] = useState<boolean>(false);
-  const [activeCategory, setActiveCategory] = useState<ActiveCategoryId>("all");
+  const [activeCategory, setActiveCategory] = useState<CategoryFilterId>("all");
   const [styleQuery, setStyleQuery] = useState<string>("");
+  const [sortMode, setSortMode] = useState<StyleSortOption>("popular");
+  const [decoratorId, setDecoratorId] = useState<string>("none");
+  const [spotlightStyleId, setSpotlightStyleId] = useState<string | null>(null);
+  const [spotlightSource, setSpotlightSource] = useState<"surprise" | "shared">(
+    "surprise",
+  );
+  const [activeToolPanel, setActiveToolPanel] = useState<
+    "symbols" | "text-tools" | "mixer" | null
+  >(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [toastKey, setToastKey] = useState<number>(0);
 
@@ -91,7 +145,8 @@ export function FancyTextGenerator({
     getPreferencesSnapshot,
     getServerPreferencesSnapshot,
   );
-  const { favoriteIds, recentInputs, fontSize, viewMode } = preferences;
+  const { favoriteIds, recentlyCopiedIds, recentInputs, fontSize, viewMode } =
+    preferences;
 
   const setHydratedRef = useCallback((node: HTMLDivElement | null) => {
     node?.setAttribute("data-hydrated", "true");
@@ -105,10 +160,51 @@ export function FancyTextGenerator({
     trackAnalyticsEvent("tool_opened", { tool_url: toolPath });
   }, [toolPath]);
 
-  // Listen to Header Favorites icon & Header Search style selection events
+  // Listen to Header Favorites icon, Header Search style selection, and cross-page URL params
   useEffect(() => {
     if (typeof window === "undefined") {
       return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const viewParam = params.get("view");
+    const queryParam = params.get("q");
+    const textParam = params.get("text");
+    const styleParam = params.get("style");
+    const decorParam = params.get("decor");
+    let frameId: number | null = null;
+    if (
+      viewParam === "favorites" ||
+      (queryParam && queryParam.trim().length > 0) ||
+      (textParam && textParam.trim().length > 0) ||
+      (styleParam && styleParam.trim().length > 0) ||
+      (decorParam && decorParam.trim().length > 0)
+    ) {
+      frameId = requestAnimationFrame(() => {
+        if (textParam && textParam.trim().length > 0) {
+          const limited = enforceInputLimit(textParam, MAX_INPUT_LENGTH);
+          setInputText(limited.value);
+          setCharCount(limited.length);
+          setWasTruncated(limited.wasTruncated);
+        }
+        if (
+          decorParam &&
+          QUICK_DECORATORS.some((preset) => preset.id === decorParam)
+        ) {
+          setDecoratorId(decorParam);
+        }
+        if (styleParam && getStyleById(styleParam)) {
+          setSpotlightStyleId(styleParam);
+          setSpotlightSource("shared");
+        }
+        if (viewParam === "favorites") {
+          setActiveCategory("favorites");
+          setStyleQuery("");
+        } else if (queryParam && queryParam.trim().length > 0) {
+          setActiveCategory("all");
+          setStyleQuery(queryParam.trim());
+        }
+      });
     }
 
     const handleSelectFavorites = () => {
@@ -128,6 +224,9 @@ export function FancyTextGenerator({
     window.addEventListener(SELECT_STYLE_SEARCH_EVENT, handleSelectStyleSearch);
 
     return () => {
+      if (frameId !== null) {
+        cancelAnimationFrame(frameId);
+      }
       window.removeEventListener(SELECT_FAVORITES_EVENT, handleSelectFavorites);
       window.removeEventListener(
         SELECT_STYLE_SEARCH_EVENT,
@@ -173,37 +272,77 @@ export function FancyTextGenerator({
     return resolved;
   }, [styleIds]);
 
+  const recentlyCopiedStyles = useMemo(() => {
+    const resolved: TextStyle[] = [];
+    for (const id of recentlyCopiedIds) {
+      const found = getStyleById(id);
+      if (found) {
+        resolved.push(found);
+      }
+    }
+    return resolved;
+  }, [recentlyCopiedIds]);
+
   const filteredStyles = useMemo(() => {
     let base: readonly TextStyle[];
     if (curatedStyles) {
       base = curatedStyles;
     } else if (activeCategory === "favorites") {
       base = TEXT_STYLES.filter((style) => favoriteSet.has(style.id));
+    } else if (activeCategory === "recent") {
+      base = recentlyCopiedStyles;
+    } else if (activeCategory === "all") {
+      base = TEXT_STYLES;
     } else {
-      base = getStylesByCategory(activeCategory);
+      base = TEXT_STYLES.filter((style) =>
+        styleMatchesCategory(style, activeCategory),
+      );
     }
 
     const q = styleQuery.trim().toLowerCase();
-    if (q.length === 0) {
-      return base;
+    const matched =
+      q.length === 0
+        ? base
+        : base.filter((style) => {
+            const primaryLabel = getStyleCategoryLabel(style.category);
+            const extraIds = style.categories?.join(" ") ?? "";
+            const extraLabels =
+              style.categories
+                ?.map((catId) => getStyleCategoryLabel(catId))
+                .join(" ") ?? "";
+            const keywords = style.keywords?.join(" ") ?? "";
+            return `${style.name} ${style.id} ${style.category} ${primaryLabel} ${extraIds} ${extraLabels} ${keywords} ${style.description}`
+              .toLowerCase()
+              .includes(q);
+          });
+
+    if (sortMode === "az") {
+      return [...matched].sort((a, b) =>
+        a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
+      );
     }
 
-    return base.filter((style) => {
-      const extra = style.categories?.join(" ") ?? "";
-      return `${style.name} ${style.id} ${style.category} ${extra} ${style.description}`
-        .toLowerCase()
-        .includes(q);
-    });
-  }, [curatedStyles, activeCategory, favoriteSet, styleQuery]);
+    return matched;
+  }, [
+    curatedStyles,
+    activeCategory,
+    favoriteSet,
+    recentlyCopiedStyles,
+    styleQuery,
+    sortMode,
+  ]);
 
   const getCopyAllPayload = useCallback(() => {
     if (!hasInput) {
       return "";
     }
     return filteredStyles
-      .map((style) => `${style.name}:\n${style.transform(inputText)}`)
+      .map(
+        (style) =>
+          `${style.name}:\n${applyQuickDecorator(style.transform(inputText), decoratorId)}`,
+      )
       .join("\n\n");
-  }, [filteredStyles, hasInput, inputText]);
+  }, [filteredStyles, hasInput, inputText, decoratorId]);
 
   const activeHeading = useMemo(() => {
     if (curatedStyles) {
@@ -215,11 +354,18 @@ export function FancyTextGenerator({
     if (activeCategory === "favorites") {
       return "Favorite Styles";
     }
-    if (activeCategory === "all") {
-      return "All Styles";
+    if (activeCategory === "recent") {
+      return "Recently Copied";
     }
-    const found = STYLE_CATEGORIES.find((cat) => cat.id === activeCategory);
-    return found ? `${found.label} Styles` : "All Styles";
+    if (activeCategory !== "all") {
+      const matched = GENERATED_STYLES_FILTER_PILLS.find(
+        (pill) => pill.id === activeCategory,
+      );
+      if (matched) {
+        return matched.label;
+      }
+    }
+    return "Fancy Text Styles";
   }, [curatedStyles, curatedTitle, activeCategory, styleQuery]);
 
   const copyAllAriaLabel = `Copy All — copies ${filteredStyles.length} ${activeHeading.toLowerCase()}`;
@@ -251,12 +397,6 @@ export function FancyTextGenerator({
     setWasTruncated(false);
   }, []);
 
-  const handleSelectCategory = useCallback((categoryId: ActiveCategoryId) => {
-    setActiveCategory(categoryId);
-    setStyleQuery("");
-    trackAnalyticsEvent("category_selected", { category: categoryId });
-  }, []);
-
   const handleToggleFavorite = useCallback((styleId: string) => {
     const current = getPreferencesSnapshot().favoriteIds;
     const exists = current.includes(styleId);
@@ -279,6 +419,7 @@ export function FancyTextGenerator({
 
   const handleStyleCopied = useCallback(
     (styleItem: TextStyle) => {
+      recordRecentlyCopiedStyle(styleItem.id);
       if (inputText.trim().length > 0) {
         recordRecentInput(inputText);
       }
@@ -287,16 +428,6 @@ export function FancyTextGenerator({
         style_id: styleItem.id,
         category: styleItem.category,
       });
-    },
-    [inputText, showCopyToast],
-  );
-
-  const handleNicknameCopied = useCallback(
-    (message?: string) => {
-      if (inputText.trim().length > 0) {
-        recordRecentInput(inputText);
-      }
-      showCopyToast(message ?? "Copied ✓");
     },
     [inputText, showCopyToast],
   );
@@ -333,11 +464,128 @@ export function FancyTextGenerator({
     [showCopyToast],
   );
 
+  const handleShuffleStyle = useCallback(() => {
+    if (filteredStyles.length === 0) {
+      return;
+    }
+    const candidates =
+      filteredStyles.length > 1
+        ? filteredStyles.filter((item) => item.id !== spotlightStyleId)
+        : filteredStyles;
+    const randomIndex = Math.floor(Math.random() * candidates.length);
+    const picked = candidates[randomIndex] ?? filteredStyles[0];
+    if (picked) {
+      setSpotlightStyleId(picked.id);
+      setSpotlightSource("surprise");
+    }
+  }, [filteredStyles, spotlightStyleId]);
+
+  const handleExportTxt = useCallback(() => {
+    const payload = getCopyAllPayload();
+    if (!payload) {
+      return;
+    }
+    const ok = downloadStylesTextFile("lingojam-fancy-styles.txt", payload);
+    if (ok) {
+      showCopyToast("Downloaded .txt ✓");
+    }
+  }, [getCopyAllPayload, showCopyToast]);
+
+  const handleToggleCompare = useCallback(
+    (styleId: string) => {
+      setCompareIds((prev) => {
+        if (prev.includes(styleId)) {
+          return prev.filter((id) => id !== styleId);
+        }
+        if (prev.length >= MAX_COMPARE_STYLES) {
+          return [...prev.slice(1), styleId];
+        }
+        return [...prev, styleId];
+      });
+    },
+    [],
+  );
+
+  const handleInsertSymbol = useCallback(
+    (symbol: string) => {
+      const separator =
+        inputText.length > 0 && !inputText.endsWith(" ") ? " " : "";
+      handleInputChange(`${inputText}${separator}${symbol}`);
+      inputRef.current?.focus();
+    },
+    [inputText, handleInputChange],
+  );
+
+  const handleTransformInput = useCallback(
+    (mode: TextCaseTransformMode) => {
+      const transformed = applyTextCaseTransform(inputText, mode);
+      handleInputChange(transformed);
+      showCopyToast(
+        mode === "clean-fancy" ? "Converted to plain text ✓" : "Text updated ✓",
+      );
+      inputRef.current?.focus();
+    },
+    [inputText, handleInputChange, showCopyToast],
+  );
+
+  const compareSet = useMemo(() => new Set(compareIds), [compareIds]);
+  const comparedStyles = useMemo(() => {
+    const resolved: TextStyle[] = [];
+    for (const id of compareIds) {
+      const found = getStyleById(id);
+      if (found) {
+        resolved.push(found);
+      }
+    }
+    return resolved;
+  }, [compareIds]);
+
+  const spotlightStyle = useMemo(
+    () => (spotlightStyleId ? getStyleById(spotlightStyleId) ?? null : null),
+    [spotlightStyleId],
+  );
+
+  const spotlightOutput = useMemo(() => {
+    if (!spotlightStyle || !hasInput) {
+      return "";
+    }
+    return applyQuickDecorator(
+      spotlightStyle.transform(inputText),
+      decoratorId,
+    );
+  }, [spotlightStyle, hasInput, inputText, decoratorId]);
+
   const isFullCatalog = !curatedStyles;
+
+  const quickCategoryPills = useMemo(
+    () =>
+      GENERATED_STYLES_FILTER_PILLS.map((pill) => {
+        const count =
+          pill.id === "favorites"
+            ? favoriteIds.length
+            : pill.id === "recent"
+              ? recentlyCopiedStyles.length
+              : (categoryCounts[pill.id] ?? 0);
+        return {
+          ...pill,
+          count,
+        };
+      }),
+    [categoryCounts, favoriteIds.length, recentlyCopiedStyles.length],
+  );
+
+  const emptyStateKind =
+    styleQuery.trim().length > 0
+      ? "search"
+      : activeCategory === "favorites"
+        ? "favorites"
+        : activeCategory === "recent"
+          ? "recent"
+          : "search";
 
   return (
     <div id="generator" ref={setHydratedRef} className="w-full">
-      {/* Sticky Live Input Bar with Clear (×), 0/1,000 Counter, Copy All & Recent History */}
+      {/* Sticky Live Input Bar (untouched input design) */}
       <StickyInputBar
         inputRef={inputRef}
         value={inputText}
@@ -356,138 +604,455 @@ export function FancyTextGenerator({
         onCopyAllResult={handleCopyAllResult}
       />
 
-      {/* Main Full-Width Tool Workspace */}
-      <div className="mx-auto max-w-[1280px] space-y-5 px-3 pt-5 pb-10 sm:px-6 sm:pt-6 sm:pb-14">
+      {/* Generated Styles Workspace */}
+      <div className="mx-auto max-w-[1200px] space-y-5 px-4 pt-6 pb-12 sm:px-6 sm:pt-7 sm:pb-14">
         {!hasInput ? (
-          /* Clean Empty-State Prompt (categories & results stay hidden until user types) */
+          /* Editorial Maroon/Blush Studio Empty-State Showcase */
           <section
             aria-label="Start generating fancy text"
             data-testid="empty-input-state"
-            className="results-list-surface mx-auto flex max-w-2xl flex-col items-center justify-center rounded-2xl border border-[#0F0F14]/[0.08] bg-white px-6 py-12 text-center sm:px-10 sm:py-16"
+            className="results-list-surface relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-border-subtle bg-bg-card px-5 py-9 text-center sm:px-10 sm:py-11"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F3F1FF] text-brand-primary">
-              <Sparkles className="h-6 w-6" aria-hidden="true" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#52001F] via-[#800F3A] to-[#D94678]"
+            />
+
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-bg-subtle text-brand-primary">
+              <Sparkles className="h-5 w-5" aria-hidden="true" />
             </div>
 
-            <h2 className="mt-4 font-heading text-lg font-bold tracking-tight text-text-main sm:text-xl">
-              Type or paste your text above to generate fancy styles
+            <h2 className="font-display mt-4 text-xl font-bold tracking-[-0.015em] text-text-main sm:text-[26px]">
+              Type above to unlock{" "}
+              <span className="text-brand-primary">
+                {curatedStyles
+                  ? `${curatedStyles.length} ${curatedTitle.toLowerCase()} styles`
+                  : `${TEXT_STYLES.length} fancy text styles`}
+              </span>
             </h2>
 
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-text-secondary">
-              Enter a name, bio line, or caption and watch{" "}
-              {curatedStyles
-                ? `${curatedStyles.length} curated Unicode styles`
-                : `${TEXT_STYLES.length} Unicode font styles`}{" "}
-              appear instantly as you type.
+            <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-text-secondary">
+              Every style transforms instantaneously in your browser as you
+              type, ready for one-click copy and saved favorites.
             </p>
 
-            <p className="mt-5 text-xs font-medium text-text-secondary">
-              100% private in your browser · Up to 1,000 characters · One-click
-              copy
+            {/* Interactive Unicode Specimen Showcase Cards */}
+            <div className="mx-auto mt-6 grid max-w-2xl grid-cols-2 gap-2.5 sm:grid-cols-3">
+              {EMPTY_STATE_SPECIMENS.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => handleSelectRecent(item.sample)}
+                  className="group flex cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border border-border-subtle bg-[#FFF8FB] px-3 py-3.5 transition-colors duration-150 hover:border-brand-primary/40 hover:bg-bg-subtle"
+                >
+                  <span className="font-unicode-preview text-base font-medium text-text-main transition-colors group-hover:text-brand-primary sm:text-lg">
+                    {item.preview}
+                  </span>
+                  <span className="text-[11px] font-medium text-text-secondary">
+                    {item.label}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* Interactive 1-click quick-try sample phrase buttons */}
+            <div className="mt-7 space-y-2.5">
+              <p className="text-[11px] font-bold tracking-[0.08em] text-text-secondary uppercase">
+                Or try a sample phrase
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {QUICK_SAMPLE_PROMPTS.map((sample) => (
+                  <button
+                    key={sample.value}
+                    type="button"
+                    data-testid={`quick-sample-${sample.value.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                    onClick={() => handleSelectRecent(sample.value)}
+                    className="inline-flex min-h-10 cursor-pointer items-center rounded-full border border-border-subtle bg-bg-subtle/80 px-4 py-1.5 text-xs font-semibold text-brand-primary transition-colors hover:border-[#800F3A] hover:bg-[#800F3A] hover:text-white sm:text-sm"
+                  >
+                    {sample.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-6 text-xs font-medium text-text-secondary">
+              100% private in your browser · Up to 1,000 characters · Zero
+              sign-up required
             </p>
           </section>
         ) : (
-          <>
-            {/* Top Nicknames 5-item shuffle showcase box */}
-            {showTopNicknames ? (
-              <TopNicknamesBox
-                previewText={inputText}
-                onCopied={handleNicknameCopied}
-              />
-            ) : null}
-
-            {/* Mobile/Tablet Horizontally Scrollable Category Pills (< 1024px) */}
+          <section
+            id="results-anchor"
+            aria-label="Generated fancy text styles"
+            data-testid="results-section"
+            className="min-w-0 scroll-mt-36 space-y-4"
+          >
+            {/* Clean Category Filter Strip (All, Popular, Favorites, Recently Copied + Curated Families) */}
             {isFullCatalog ? (
-              <MobileCategoryStrip
-                activeCategory={activeCategory}
-                categoryCounts={categoryCounts}
-                favoriteCount={favoriteIds.length}
-                onSelectCategory={handleSelectCategory}
+              <div
+                role="tablist"
+                aria-label="Filter fancy text styles by category"
+                data-testid="generator-category-strip"
+                className="tabs-scroll-hidden flex items-center gap-1.5 overflow-x-auto pb-1"
+              >
+                {quickCategoryPills.map((pill) => {
+                  const isActive = activeCategory === pill.id;
+                  const isFav = pill.id === "favorites";
+                  const isRecent = pill.id === "recent";
+                  return (
+                    <button
+                      key={pill.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      data-testid={`category-pill-${pill.id}`}
+                      onClick={() => setActiveCategory(pill.id)}
+                      className={cn(
+                        "inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors",
+                        isActive
+                          ? "border-[#800F3A] bg-[#800F3A] text-white"
+                          : "border-border-subtle bg-bg-card text-text-main hover:border-brand-primary/40 hover:bg-bg-subtle hover:text-brand-primary",
+                      )}
+                    >
+                      {isFav ? (
+                        <Heart
+                          className={cn(
+                            "h-3.5 w-3.5 shrink-0",
+                            isActive ? "fill-white" : "text-brand-primary",
+                          )}
+                          aria-hidden="true"
+                        />
+                      ) : isRecent ? (
+                        <Clock
+                          className={cn(
+                            "h-3.5 w-3.5 shrink-0",
+                            isActive ? "text-white" : "text-brand-primary",
+                          )}
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                      <span>{pill.label}</span>
+                      <span
+                        className={cn(
+                          "rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold tabular-nums",
+                          isActive
+                            ? "bg-white/20 text-white"
+                            : "bg-bg-subtle text-brand-primary",
+                        )}
+                      >
+                        {pill.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+
+            {/* Compact Utility Tools + Quick Decorate Wrapper Strip */}
+            {isFullCatalog ? (
+              <div
+                data-testid="quick-decorate-strip"
+                className="tabs-scroll-hidden flex items-center gap-1.5 overflow-x-auto pb-0.5"
+              >
+                <button
+                  type="button"
+                  aria-expanded={activeToolPanel === "symbols"}
+                  data-testid="toggle-symbols-picker"
+                  onClick={() =>
+                    setActiveToolPanel((prev) =>
+                      prev === "symbols" ? null : "symbols",
+                    )
+                  }
+                  className={cn(
+                    "inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold whitespace-nowrap transition-colors",
+                    activeToolPanel === "symbols"
+                      ? "border-[#800F3A] bg-[#800F3A] text-white"
+                      : "border-border-subtle bg-[#FFF8FB] text-brand-primary hover:border-brand-primary/50 hover:bg-bg-subtle",
+                  )}
+                >
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Symbols</span>
+                </button>
+
+                <button
+                  type="button"
+                  aria-expanded={activeToolPanel === "text-tools"}
+                  data-testid="toggle-text-tools"
+                  onClick={() =>
+                    setActiveToolPanel((prev) =>
+                      prev === "text-tools" ? null : "text-tools",
+                    )
+                  }
+                  className={cn(
+                    "inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold whitespace-nowrap transition-colors",
+                    activeToolPanel === "text-tools"
+                      ? "border-[#800F3A] bg-[#800F3A] text-white"
+                      : "border-border-subtle bg-[#FFF8FB] text-brand-primary hover:border-brand-primary/50 hover:bg-bg-subtle",
+                  )}
+                >
+                  <SlidersHorizontal
+                    className="h-3.5 w-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>Text Tools</span>
+                </button>
+
+                <button
+                  type="button"
+                  aria-expanded={activeToolPanel === "mixer"}
+                  data-testid="toggle-word-mixer"
+                  onClick={() =>
+                    setActiveToolPanel((prev) =>
+                      prev === "mixer" ? null : "mixer",
+                    )
+                  }
+                  className={cn(
+                    "inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold whitespace-nowrap transition-colors",
+                    activeToolPanel === "mixer"
+                      ? "border-[#800F3A] bg-[#800F3A] text-white"
+                      : "border-border-subtle bg-[#FFF8FB] text-brand-primary hover:border-brand-primary/50 hover:bg-bg-subtle",
+                  )}
+                >
+                  <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Mix Words</span>
+                </button>
+
+                <span
+                  aria-hidden="true"
+                  className="mx-1 h-4 w-px shrink-0 bg-border-subtle"
+                />
+
+                <div
+                  role="radiogroup"
+                  aria-label="Wrap styles with quick symbols"
+                  className="inline-flex shrink-0 items-center gap-1.5"
+                >
+                  <span className="inline-flex shrink-0 items-center gap-1 pr-0.5 text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
+                    <Wand2
+                      className="h-3.5 w-3.5 text-brand-primary"
+                      aria-hidden="true"
+                    />
+                    <span>Decorate:</span>
+                  </span>
+                  {QUICK_DECORATORS.map((preset) => {
+                    const isSelected = decoratorId === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        data-testid={`decorate-pill-${preset.id}`}
+                        onClick={() => setDecoratorId(preset.id)}
+                        className={cn(
+                          "inline-flex min-h-8 shrink-0 cursor-pointer items-center rounded-full border px-3 text-xs font-medium whitespace-nowrap transition-colors",
+                          isSelected
+                            ? "border-brand-primary bg-bg-subtle font-semibold text-brand-primary"
+                            : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/40 hover:bg-bg-subtle/60 hover:text-brand-primary",
+                        )}
+                      >
+                        {preset.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+
+            {/* Active Optional Utility Panel (Symbols / Text Tools & Cleaner / Word Mixer) */}
+            {activeToolPanel === "symbols" ? (
+              <SymbolsPickerPanel
+                onInsertSymbol={handleInsertSymbol}
+                onFeedback={showCopyToast}
+                onClose={() => setActiveToolPanel(null)}
+              />
+            ) : activeToolPanel === "text-tools" ? (
+              <TextToolsPanel
+                liveText={inputText}
+                onTransformInput={handleTransformInput}
+                onClose={() => setActiveToolPanel(null)}
+              />
+            ) : activeToolPanel === "mixer" ? (
+              <WordStyleMixerPanel
+                liveText={inputText}
+                decoratorId={decoratorId}
+                onCopied={() => showCopyToast("Mixed text copied ✓")}
+                onClose={() => setActiveToolPanel(null)}
               />
             ) : null}
 
-            {/* Main Two-Column Desktop Workspace (Sticky Left Category Sidebar + Responsive Card Grid) */}
-            <div
-              id="results-anchor"
-              className="flex w-full scroll-mt-36 items-start gap-6"
-            >
-              {isFullCatalog ? (
-                <DesktopCategorySidebar
-                  activeCategory={activeCategory}
-                  categoryCounts={categoryCounts}
-                  favoriteCount={favoriteIds.length}
-                  onSelectCategory={handleSelectCategory}
-                />
-              ) : null}
+            <ResultsToolbar
+              title={activeHeading}
+              count={filteredStyles.length}
+              styleQuery={styleQuery}
+              sortMode={sortMode}
+              showStyleSearch={isFullCatalog}
+              showSort={true}
+              showBackToAll={isFullCatalog && activeCategory !== "all"}
+              onBackToAll={() => {
+                setActiveCategory("all");
+                setStyleQuery("");
+              }}
+              showClearRecentCopied={
+                isFullCatalog &&
+                activeCategory === "recent" &&
+                recentlyCopiedStyles.length > 0
+              }
+              onClearRecentCopied={clearRecentlyCopiedStyles}
+              onShuffleStyle={handleShuffleStyle}
+              onExportTxt={handleExportTxt}
+              fontSize={fontSize}
+              viewMode={viewMode}
+              onStyleQueryChange={setStyleQuery}
+              onSortModeChange={setSortMode}
+              onFontSizeChange={handleFontSizeChange}
+              onViewModeChange={handleViewModeChange}
+            />
 
-              <section
-                aria-label="Generated fancy text styles"
-                data-testid="results-section"
-                className="min-w-0 flex-1 space-y-4"
+            {/* Optional Surprise Pick / Shared Style Spotlight Card */}
+            {spotlightStyle && spotlightOutput ? (
+              <div
+                data-testid="surprise-pick-card"
+                className="flex flex-col gap-3 rounded-2xl border border-brand-primary/35 bg-[#FFF8FB] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
               >
-                <ResultsToolbar
-                  title={activeHeading}
-                  count={filteredStyles.length}
-                  styleQuery={styleQuery}
-                  showStyleSearch={isFullCatalog}
-                  showBackToAll={isFullCatalog && activeCategory === "favorites"}
-                  onBackToAll={() => {
-                    setActiveCategory("all");
-                    setStyleQuery("");
-                  }}
-                  fontSize={fontSize}
-                  viewMode={viewMode}
-                  onStyleQueryChange={setStyleQuery}
-                  onFontSizeChange={handleFontSizeChange}
-                  onViewModeChange={handleViewModeChange}
-                />
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-bg-subtle px-2.5 py-0.5 text-[11px] font-bold text-brand-primary">
+                      <Sparkles className="h-3 w-3" aria-hidden="true" />
+                      <span>
+                        {spotlightSource === "shared"
+                          ? "Shared Style"
+                          : "Surprise Pick"}
+                      </span>
+                    </span>
+                    <span
+                      data-testid="surprise-pick-name"
+                      className="font-heading text-xs font-bold text-text-main"
+                    >
+                      {spotlightStyle.name}
+                    </span>
+                  </div>
+                  <p
+                    data-testid="surprise-pick-output"
+                    style={{ fontSize: `${Math.max(fontSize, 20)}px` }}
+                    className="font-unicode-preview break-words leading-snug font-medium text-text-main"
+                  >
+                    {spotlightOutput}
+                  </p>
+                </div>
 
-                <StyleList
-                  key={`${curatedStyles ? toolPath : activeCategory}-${styleQuery}`}
-                  styles={filteredStyles}
-                  liveText={inputText}
-                  viewMode={viewMode}
-                  fontSize={fontSize}
-                  favoriteSet={favoriteSet}
-                  isFavoritesFilter={
-                    activeCategory === "favorites" &&
-                    styleQuery.trim().length === 0
-                  }
-                  hasSidebar={isFullCatalog}
-                  onToggleFavorite={handleToggleFavorite}
-                  onStyleCopied={handleStyleCopied}
-                  onBrowseAllClick={
-                    activeCategory !== "all" || styleQuery.trim().length > 0
-                      ? () => {
-                          setActiveCategory("all");
-                          setStyleQuery("");
-                        }
-                      : undefined
-                  }
-                />
-
-                {/* PRD Section 5.3 — Compact muted one-line accessibility notice under results */}
-                <p
-                  data-testid="accessibility-warning"
-                  className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 pt-2 text-center text-xs leading-relaxed text-text-secondary"
-                >
-                  <span>
-                    Fancy Unicode text may not be accessible to screen readers.
-                    For important information, use normal readable text.
-                  </span>
+                <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                   <CopyButton
-                    text={inputText}
-                    label="Copy plain text"
-                    copiedLabel="Plain text copied ✓"
-                    ariaLabel="Copy plain text to clipboard"
-                    variant="link"
-                    onCopied={handleCopyPlainResult}
-                    testId="copy-plain-text-button"
+                    text={spotlightOutput}
+                    label="Copy"
+                    copiedLabel="Copied!"
+                    ariaLabel={`Copy ${spotlightStyle.name}`}
+                    variant="primary"
+                    size="sm"
+                    onCopied={(ok) => {
+                      if (ok) {
+                        handleStyleCopied(spotlightStyle);
+                      }
+                    }}
+                    testId="surprise-pick-copy"
+                    className="rounded-xl font-semibold"
                   />
-                </p>
-              </section>
-            </div>
-          </>
+                  <ShareStyleMenu
+                    styleId={spotlightStyle.id}
+                    testIdPrefix="spotlight-"
+                    styleName={spotlightStyle.name}
+                    styledOutput={spotlightOutput}
+                    rawInput={inputText}
+                    toolPath={toolPath}
+                    decoratorId={decoratorId}
+                    onShareFeedback={showCopyToast}
+                  />
+                  <button
+                    type="button"
+                    onClick={handleShuffleStyle}
+                    aria-label="Pick another random style"
+                    data-testid="surprise-pick-another"
+                    className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+                  >
+                    <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Another</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSpotlightStyleId(null)}
+                    aria-label="Dismiss spotlight style"
+                    data-testid="surprise-pick-close"
+                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            ) : null}
+
+            {/* Side-by-Side Style Comparison Tray (appears only when 1–3 styles are pinned) */}
+            <CompareStylesTray
+              styles={comparedStyles}
+              liveText={inputText}
+              toolPath={toolPath}
+              decoratorId={decoratorId}
+              fontSize={fontSize}
+              onRemove={handleToggleCompare}
+              onClearAll={() => setCompareIds([])}
+              onStyleCopied={handleStyleCopied}
+              onShareFeedback={showCopyToast}
+            />
+
+            <StyleList
+              key={`${curatedStyles ? toolPath : activeCategory}-${styleQuery}-${sortMode}`}
+              styles={filteredStyles}
+              liveText={inputText}
+              toolPath={toolPath}
+              decoratorId={decoratorId}
+              viewMode={viewMode}
+              fontSize={fontSize}
+              favoriteSet={favoriteSet}
+              compareSet={compareSet}
+              emptyStateKind={emptyStateKind}
+              initialVisibleCount={
+                isFullCatalog
+                  ? FULL_CATALOG_LAZY_RENDER_COUNT
+                  : INITIAL_LAZY_RENDER_COUNT
+              }
+              onToggleFavorite={handleToggleFavorite}
+              onToggleCompare={handleToggleCompare}
+              onStyleCopied={handleStyleCopied}
+              onShareFeedback={showCopyToast}
+              onBrowseAllClick={
+                activeCategory !== "all" || styleQuery.trim().length > 0
+                  ? () => {
+                      setActiveCategory("all");
+                      setStyleQuery("");
+                    }
+                  : undefined
+              }
+            />
+
+            {/* Compact muted one-line accessibility notice under results */}
+            <p
+              data-testid="accessibility-warning"
+              className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 pt-2 text-center text-xs leading-relaxed text-text-secondary"
+            >
+              <span>
+                Fancy Unicode text may not be accessible to screen readers. For
+                important information, use normal readable text.
+              </span>
+              <CopyButton
+                text={inputText}
+                label="Copy plain text"
+                copiedLabel="Plain text copied ✓"
+                ariaLabel="Copy plain text to clipboard"
+                variant="link"
+                onCopied={handleCopyPlainResult}
+                testId="copy-plain-text-button"
+              />
+            </p>
+          </section>
         )}
       </div>
 
@@ -498,11 +1063,11 @@ export function FancyTextGenerator({
           role="status"
           aria-live="polite"
           data-testid="copy-toast"
-          className="copy-toast-enter pointer-events-none fixed bottom-6 left-1/2 z-50 inline-flex items-center gap-2 rounded-full bg-[#0F0F14] px-4 py-2.5 text-sm font-medium text-white shadow-lg"
+          className="copy-toast-enter pointer-events-none fixed bottom-6 left-1/2 z-50 inline-flex items-center gap-2 rounded-full bg-[#52001F] px-4 py-2.5 text-sm font-medium text-white shadow-lg"
         >
           <span
             aria-hidden="true"
-            className="h-2 w-2 rounded-full bg-brand-primary"
+            className="h-2 w-2 rounded-full bg-[#F294B4]"
           />
           <span>{toastMessage}</span>
         </div>

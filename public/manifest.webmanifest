@@ -4,8 +4,8 @@
   "description": "Transform ordinary text into beautiful Unicode fonts and stylish copy-paste text instantly in your browser.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAFAF7",
-  "theme_color": "#6D4AFF",
+  "background_color": "#FFFFFF",
+  "theme_color": "#800F3A",
   "icons": [
     {
       "src": "/icons/icon-192.png",

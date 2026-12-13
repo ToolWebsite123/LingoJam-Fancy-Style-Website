@@ -14,18 +14,30 @@ import type {
  * 5. Never set isLive to true until the route is fully implemented and tested in its phase.
  */
 export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
-  // Phase 2 (MVP Launch) — Homepage is built and live from Phase 1 Foundation
+  // Phase 2 (MVP Launch) — Clean Homepage Hub + Dedicated Full Fancy Text Generator
   {
     id: "main-fancy-text-generator",
-    name: "Main Fancy Text Generator",
+    name: "LingoJam Home",
     url: "/",
     category: "Main Generator",
-    primaryKeyword: "fancy text generator",
+    primaryKeyword: "creative text tools",
     phase: 2,
     isLive: true,
     navSection: "home",
     shortDescription:
-      "Transform normal text into stylish Unicode fonts instantly in your browser.",
+      "Discover simple tools to transform, customize, and enhance your text effortlessly.",
+  },
+  {
+    id: "fancy-text-generator",
+    name: "Fancy Text Generator",
+    url: "/fancy-text-generator",
+    category: "Font Styles",
+    primaryKeyword: "fancy text generator",
+    phase: 2,
+    isLive: true,
+    navSection: "font-generator",
+    shortDescription:
+      "Transform normal text into 90+ stylish Unicode fonts instantly in your browser.",
   },
   {
     id: "cursive-font-generator",
@@ -418,6 +430,30 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     isLive: true,
     navSection: "text-translators",
     shortDescription: "Repeat text cleanly with customizable separators and safe caps.",
+  },
+  {
+    id: "custom-style-builder",
+    name: "Custom Style Builder",
+    url: "/custom-style-builder",
+    category: "Text Styles",
+    primaryKeyword: "custom fancy text builder",
+    phase: 5,
+    isLive: true,
+    navSection: "text-styles",
+    shortDescription:
+      "Combine borders, prefixes, suffixes, accent symbols, and Unicode alphabets live.",
+  },
+  {
+    id: "social-bio-previewer",
+    name: "Live Social Bio Previewer",
+    url: "/social-bio-previewer",
+    category: "Social Media",
+    primaryKeyword: "social bio previewer",
+    phase: 5,
+    isLive: true,
+    navSection: "social-media",
+    shortDescription:
+      "Preview fancy Unicode text on Instagram Bio, TikTok Profile, and Gaming ID layouts.",
   },
 ];
 

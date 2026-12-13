@@ -1,5 +1,5 @@
 /**
- * PRD v1.7 Section 3.5 — Supported generator style categories.
+ * Supported generator style categories (11 registry categories + dynamic "favorites" view = 12 total).
  * "all" represents the "All Styles" view; every concrete style belongs to
  * one primary category and may also appear in additional categories
  * without duplicating canonical tool URLs (PRD Section 10.8 Rule 4).
@@ -7,24 +7,15 @@
 export type StyleCategoryId =
   | "all"
   | "popular"
-  | "bold"
-  | "italic"
-  | "cursive"
-  | "script"
-  | "gothic"
-  | "blackletter"
-  | "bubble"
+  | "bold-italic"
+  | "cursive-script"
+  | "gothic-medieval"
+  | "bubble-circle"
   | "small-text"
-  | "superscript"
-  | "subscript"
-  | "double-struck"
-  | "monospace"
-  | "vaporwave"
-  | "glitch"
-  | "zalgo"
-  | "special"
+  | "aesthetic"
   | "decorative"
-  | "symbols";
+  | "symbols-borders"
+  | "glitch-zalgo";
 
 export type ConcreteStyleCategoryId = Exclude<StyleCategoryId, "all">;
 
@@ -45,6 +36,8 @@ export interface TextStyle {
   category: ConcreteStyleCategoryId;
   /** Additional filter tabs where this style may also appear (never creates duplicate URLs) */
   categories?: ConcreteStyleCategoryId[];
+  /** Search synonym keywords (e.g. "sans bold", "fraktur", "blackletter", "circled") */
+  keywords?: readonly string[];
   /** Canonical dedicated landing page slug from the Master Tool Registry, if applicable */
   slug?: string;
   description: string;

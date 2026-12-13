@@ -10,29 +10,23 @@ import {
 } from "@/lib/generators/custom-builder";
 import { getStylesByCategory } from "@/lib/unicode/registry";
 
-describe("Phase A — All 17 Horizontal Pill Category Tabs", () => {
-  it("exposes all required Phase A style families with non-empty style collections", () => {
-    expect(GENERATOR_CATEGORY_TAB_IDS).toHaveLength(17);
-    expect(GENERATOR_CATEGORY_TABS).toHaveLength(17);
+describe("Organized 12-Category Navigation (11 Registry Categories + Dynamic Favorites)", () => {
+  it("exposes all required organized style families with rich non-empty style collections", () => {
+    expect(GENERATOR_CATEGORY_TAB_IDS).toHaveLength(11);
+    expect(GENERATOR_CATEGORY_TABS).toHaveLength(11);
 
     const requiredIds = [
       "all",
       "popular",
-      "bold",
-      "italic",
-      "cursive",
-      "gothic",
-      "bubble",
+      "bold-italic",
+      "cursive-script",
+      "gothic-medieval",
+      "bubble-circle",
       "small-text",
-      "superscript",
-      "subscript",
-      "double-struck",
-      "monospace",
-      "vaporwave",
-      "glitch",
-      "zalgo",
+      "aesthetic",
       "decorative",
-      "symbols",
+      "symbols-borders",
+      "glitch-zalgo",
     ] as const;
 
     for (const id of requiredIds) {
@@ -40,8 +34,8 @@ describe("Phase A — All 17 Horizontal Pill Category Tabs", () => {
       const matches = getStylesByCategory(id);
       expect(
         matches.length,
-        `Category tab "${id}" should resolve to >= 1 Unicode style`,
-      ).toBeGreaterThan(0);
+        `Category tab "${id}" should resolve to >= 6 Unicode styles`,
+      ).toBeGreaterThanOrEqual(6);
     }
   });
 });

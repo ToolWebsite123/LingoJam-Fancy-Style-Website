@@ -1,7 +1,7 @@
 "use client";
 
 import type { KeyboardEvent, RefObject } from "react";
-import { Clock, Search, X } from "lucide-react";
+import { Clock, PenLine, X } from "lucide-react";
 import { CopyButton } from "@/components/CopyButton";
 import { MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
 
@@ -24,18 +24,17 @@ interface StickyInputBarProps {
 }
 
 /**
- * PRD v1.7 Section 3.2 — Sticky Live Input Bar directly beneath the hero & header.
- * - Large search-style input ("Type or paste your text here…"), Clear (×), live 0/1,000 counter.
- * - "Copy All" button on the right.
+ * Sticky Live Input Bar for LingoJam.online tools.
+ * - Clean white frosted surface matching the Maroon / Soft Pink / White brand system.
+ * - Elevated studio text input, Clear (×), live 0/1,000 counter, and Copy All button.
  * - Compact Recent History chips below (shown only when saved entries exist in localStorage).
- * - Zero horizontal overflow from 320px to 1920px.
  */
 export function StickyInputBar({
   inputRef,
   value,
   characterCount,
   wasTruncated,
-  placeholder = "Type or paste your text here…",
+  placeholder = "Type any name, word, or sentence…",
   getCopyAllPayload,
   copyAllDisabled,
   copyAllAriaLabel,
@@ -58,20 +57,22 @@ export function StickyInputBar({
   return (
     <div
       data-testid="sticky-input-bar"
-      className="sticky top-16 z-30 border-b border-border-subtle/85 bg-[#FAFAF7]"
+      className="sticky top-16 z-30 border-y border-border-subtle bg-white/95 backdrop-blur-md"
     >
-      <div className="mx-auto max-w-[1280px] px-3 py-2.5 sm:px-6 sm:py-3">
+      <div className="mx-auto max-w-[1200px] px-3 py-3 sm:px-6 sm:py-3.5">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          {/* Elevated white live input container */}
-          <div className="command-bar-surface relative flex min-w-0 flex-1 items-center rounded-2xl border border-[#0F0F14]/[0.1] bg-white transition-colors focus-within:border-[#0F0F14]/[0.24]">
+          {/* Elevated studio live input container */}
+          <div className="command-bar-surface relative flex min-w-0 flex-1 items-center rounded-2xl border border-border-strong bg-bg-card transition-all duration-150 hover:border-brand-primary/50 focus-within:border-brand-primary focus-within:ring-4 focus-within:ring-brand-primary/12">
             <label htmlFor="fancy-text-input" className="sr-only">
-              Type or paste your text here
+              Type any name, word, or sentence
             </label>
 
-            <Search
-              className="ml-3 h-4 w-4 shrink-0 text-text-secondary sm:ml-4 sm:h-[18px] sm:w-[18px]"
+            <span
               aria-hidden="true"
-            />
+              className="ml-2.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#52001F] to-[#800F3A] text-white shadow-2xs min-[480px]:flex sm:ml-3"
+            >
+              <PenLine className="h-4 w-4" />
+            </span>
 
             <input
               ref={inputRef}
@@ -84,7 +85,7 @@ export function StickyInputBar({
               placeholder={placeholder}
               spellCheck={false}
               autoComplete="off"
-              className="min-h-12 min-w-0 flex-1 bg-transparent py-2.5 pr-1 pl-2 text-base text-text-main placeholder:text-text-secondary/65 focus:outline-none focus-visible:outline-none sm:pr-2 sm:pl-3 sm:text-[17px]"
+              className="min-h-[52px] min-w-0 flex-1 bg-transparent py-2.5 pr-1 pl-3 text-base font-medium text-text-main placeholder:font-normal placeholder:text-text-secondary/65 focus:outline-none focus-visible:outline-none sm:min-h-[56px] sm:pr-2 sm:pl-3.5 sm:text-lg"
             />
 
             {/* Inline Clear (×) button inside input */}
@@ -97,17 +98,19 @@ export function StickyInputBar({
                 }}
                 aria-label="Clear text"
                 data-testid="clear-button"
-                className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text-main"
+                className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             ) : null}
 
-            {/* Live character counter inside input */}
+            {/* Live character counter pill inside input */}
             <span
               data-testid="character-count"
-              className={`shrink-0 pr-2.5 text-[11px] font-medium whitespace-nowrap tabular-nums sm:pr-4 sm:text-xs ${
-                isAtLimit ? "text-brand-primary" : "text-text-secondary"
+              className={`mr-2.5 shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums sm:mr-3 sm:text-xs ${
+                isAtLimit
+                  ? "bg-bg-subtle text-brand-primary ring-1 ring-brand-primary/25"
+                  : "bg-bg-subtle/80 text-text-secondary"
               }`}
             >
               {characterCount.toLocaleString("en-US")} /{" "}
@@ -126,7 +129,7 @@ export function StickyInputBar({
             size="md"
             onCopied={onCopyAllResult}
             testId="copy-all-button"
-            className="px-2.5 text-xs sm:px-4 sm:text-sm"
+            className="min-h-[52px] rounded-2xl border-border-strong bg-bg-card px-3.5 text-xs font-semibold text-text-main hover:border-brand-primary hover:bg-bg-subtle hover:text-brand-primary sm:min-h-[56px] sm:px-5 sm:text-sm"
           />
         </div>
 
@@ -134,10 +137,10 @@ export function StickyInputBar({
         {recentInputs.length > 0 ? (
           <div
             data-testid="recent-history-bar"
-            className="mt-2 flex min-w-0 items-center gap-1.5 overflow-x-auto pb-0.5 tabs-scroll-hidden"
+            className="tabs-scroll-hidden mt-2.5 flex min-w-0 items-center gap-1.5 overflow-x-auto pb-0.5"
           >
             <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold tracking-wide text-text-secondary uppercase">
-              <Clock className="h-3 w-3" aria-hidden="true" />
+              <Clock className="h-3 w-3 text-brand-primary" aria-hidden="true" />
               <span>Recent:</span>
             </span>
 
@@ -147,7 +150,7 @@ export function StickyInputBar({
                 type="button"
                 onClick={() => onSelectRecent(entry)}
                 data-testid={`recent-history-item-${idx}`}
-                className="inline-flex min-h-8 max-w-[160px] shrink-0 cursor-pointer items-center truncate rounded-full border border-border-subtle bg-white px-2.5 py-1 text-xs font-medium text-text-main transition-colors hover:border-brand-primary/50 hover:bg-[#F3F1FF] hover:text-brand-primary"
+                className="inline-flex min-h-8 max-w-[160px] shrink-0 cursor-pointer items-center truncate rounded-full border border-border-subtle bg-bg-card px-3 py-1 text-xs font-medium text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
               >
                 <span className="truncate">{entry}</span>
               </button>

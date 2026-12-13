@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { AdSlot } from "@/components/AdSlot";
-import { FancyTextGenerator } from "@/components/FancyTextGenerator";
-import { FAQSection } from "@/components/FAQSection";
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  ArrowUpDown,
+  Copy,
+  ShieldCheck,
+  Smartphone,
+  Zap,
+} from "lucide-react";
+import {
+  HomeCategoriesSection,
+  type HomeCategoryGroup,
+} from "@/components/HomeCategoriesSection";
+import { HomeFaqSection } from "@/components/HomeFaqSection";
+import { HomeHeroIllustration } from "@/components/HomeHeroIllustration";
+import { HomeHeroTypewriter } from "@/components/HomeHeroTypewriter";
+import { HomeHeroWatchDemo } from "@/components/HomeHeroWatchDemo";
+import { HomeToolCard } from "@/components/HomeToolCard";
 import { JsonLd } from "@/components/JsonLd";
-
-const CustomStyleBuilder = dynamic(() =>
-  import("@/components/CustomStyleBuilder").then(
-    (mod) => mod.CustomStyleBuilder,
-  ),
-);
-
-const PngExportTool = dynamic(() =>
-  import("@/components/PngExportTool").then((mod) => mod.PngExportTool),
-);
-import { getAllBlogPosts } from "@/content/blog/posts";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getLiveToolsBySection } from "@/lib/constants/tools";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -26,9 +28,9 @@ import {
   type FaqEntry,
 } from "@/lib/seo/schema";
 
-const HOMEPAGE_TITLE = `Fancy Text Generator – Make Your Text Stand Out | ${BRAND_CONFIG.name}`;
+const HOMEPAGE_TITLE = `${BRAND_CONFIG.name} – Make Your Text More Creative`;
 const HOMEPAGE_DESCRIPTION =
-  "Transform ordinary text into beautiful Unicode fonts and stylish copy-paste text for Instagram, TikTok, Discord, gaming, and more — live in your browser.";
+  "Discover simple tools to transform, customize, and enhance your text effortlessly. Explore fancy text generators, bold & cursive fonts, social media tools, and converters.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: HOMEPAGE_TITLE,
@@ -36,395 +38,410 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/",
 });
 
-const HOMEPAGE_FAQS: readonly FaqEntry[] = [
+const POPULAR_TOOLS = [
   {
-    question: "Are these real downloadable fonts or Unicode characters?",
-    answer:
-      "They are standard Unicode characters — not downloadable font files. Because social media apps and games accept Unicode characters in text fields, these stylized letters keep their look when you copy and paste them into bios, captions, chats, and display names.",
+    id: "fancy-text",
+    href: "/fancy-text-generator",
+    title: "Fancy Text Generator",
+    description: "Create stylish text",
+    icon: (
+      <span className="font-display text-xl leading-none font-bold">Aa</span>
+    ),
   },
   {
-    question: "Where does my text go when I type?",
-    answer:
-      "Nowhere. Every transformation runs live inside your web browser with zero server calls, so your text is never transmitted to or stored on a backend server. Favorites and recent inputs stay locally inside your browser.",
+    id: "bold-text",
+    href: "/bold-font-generator",
+    title: "Bold Text Generator",
+    description: "Make your text bold",
+    icon: (
+      <span className="font-display text-2xl leading-none font-extrabold">
+        B
+      </span>
+    ),
   },
   {
-    question: "Why do some fancy letters show up as boxes on certain devices?",
-    answer:
-      "Each operating system, browser, and app includes its own built-in Unicode font coverage. If a device does not include a glyph for a particular Unicode character, it shows a fallback box. Always preview pasted text inside your target app.",
+    id: "cursive-text",
+    href: "/cursive-font-generator",
+    title: "Cursive Text Generator",
+    description: "Add elegance to text",
+    icon: (
+      <span className="font-display text-xl leading-none font-semibold italic">
+        Aa
+      </span>
+    ),
   },
   {
-    question: "Does fancy bold or cursive text work for Urdu or Arabic letters?",
-    answer:
-      "Unicode mathematical bold, cursive, and gothic alphabets exist only for Latin (English) letters. When you enter Urdu or Arabic text, our generator keeps your original letters intact and lets you frame them cleanly with Decorative and Symbols styles.",
+    id: "small-text",
+    href: "/small-text-generator",
+    title: "Small Text Generator",
+    description: "Tiny text styles",
+    icon: (
+      <span className="font-heading text-2xl leading-none font-extrabold">
+        a
+      </span>
+    ),
   },
   {
-    question: "Is fancy Unicode text accessible to screen readers?",
-    answer:
-      "Many screen readers skip or awkwardly announce stylized mathematical Unicode characters. Use fancy text for short decorative highlights, and use normal plain text for important information, links, and announcements.",
-  },
-];
-
-const HOW_TO_USE_STEPS = [
-  {
-    numeral: "01",
-    title: "Type Your Text",
-    body: "Enter or paste any name, bio line, or caption up to 1,000 characters — every Unicode style updates live.",
+    id: "reverse-text",
+    href: "/text-reverser",
+    title: "Reverse Text Generator",
+    description: "Flip your text",
+    icon: <ArrowLeftRight className="h-5 w-5" />,
   },
   {
-    numeral: "02",
-    title: "Browse Fancy Fonts",
-    body: "Switch category pills, search styles, adjust preview size with Aa, or save ♡ Favorites.",
-  },
-  {
-    numeral: "03",
-    title: "Copy and Paste Anywhere",
-    body: "Click any card or Copy button to copy immediately, then paste straight into Instagram, TikTok, Discord, or games.",
+    id: "upside-down-text",
+    href: "/upside-down-text",
+    title: "Upside Down Text",
+    description: "Turn text upside down",
+    icon: <ArrowUpDown className="h-5 w-5" />,
   },
 ] as const;
 
+const WHY_CHOOSE_BENEFITS = [
+  {
+    title: "Instant Results",
+    description: "Live output as you type",
+    icon: Zap,
+  },
+  {
+    title: "100% Free Forever",
+    description: "No fees or hidden limits",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Works Everywhere",
+    description: "Social apps, chats & mobile",
+    icon: Smartphone,
+  },
+  {
+    title: "Copy with One Click",
+    description: "Paste anywhere immediately",
+    icon: Copy,
+  },
+] as const;
+
+const HOMEPAGE_FAQS: readonly FaqEntry[] = [
+  {
+    question: "Is Lingojam free to use?",
+    answer:
+      "Yes. Every text generator, converter, and creative tool on LingoJam is 100% free to use with no subscription, paywall, or usage limits.",
+  },
+  {
+    question: "Can I use these tools on mobile?",
+    answer:
+      "Absolutely. All LingoJam tools are responsive and touch-friendly, so you can style, copy, and paste text smoothly on iPhone, Android, tablets, and desktop browsers.",
+  },
+  {
+    question: "Do I need to create an account?",
+    answer:
+      "No account or sign-up is required. Simply open any tool, enter your text, and copy your styled result with one click.",
+  },
+  {
+    question: "Are the tools safe and secure?",
+    answer:
+      "Yes. All Unicode transformations and text conversions run directly inside your web browser—your entered text is never sent to or stored on an external server.",
+  },
+];
+
 export default function HomePage() {
-  const liveStyleTools = [
-    ...getLiveToolsBySection("font-generator"),
-    ...getLiveToolsBySection("text-styles"),
+  const fontTools = getLiveToolsBySection("font-generator");
+  const textTools = getLiveToolsBySection("text-styles");
+  const socialTools = getLiveToolsBySection("social-media");
+  const gamingTools = getLiveToolsBySection("gaming-names");
+  const translatorTools = getLiveToolsBySection("text-translators");
+
+  const exploreCategories: HomeCategoryGroup[] = [
+    {
+      id: "fancy-text-tools",
+      label: "Fancy Text Tools",
+      iconKey: "star",
+      tools: fontTools.map((t) => ({
+        name: t.name,
+        href: t.url,
+        description: t.shortDescription,
+      })),
+    },
+    {
+      id: "social-media-tools",
+      label: "Social Media Tools",
+      iconKey: "share",
+      tools: socialTools.map((t) => ({
+        name: t.name,
+        href: t.url,
+        description: t.shortDescription,
+      })),
+    },
+    {
+      id: "gaming-text-tools",
+      label: "Gaming Text Tools",
+      iconKey: "gamepad",
+      tools: gamingTools.map((t) => ({
+        name: t.name,
+        href: t.url,
+        description: t.shortDescription,
+      })),
+    },
+    {
+      id: "text-converter-tools",
+      label: "Text Converter Tools",
+      iconKey: "refresh",
+      tools: translatorTools.map((t) => ({
+        name: t.name,
+        href: t.url,
+        description: t.shortDescription,
+      })),
+    },
+    {
+      id: "more-tools",
+      label: "More Tools",
+      iconKey: "grid",
+      tools: [
+        ...textTools.map((t) => ({
+          name: t.name,
+          href: t.url,
+          description: t.shortDescription,
+        })),
+        {
+          name: "Unicode Guides & Blog",
+          href: "/blog",
+          description: "Tips on Unicode fonts, bios, and compatibility.",
+        },
+      ],
+    },
   ];
-  const liveSocialTools = getLiveToolsBySection("social-media");
-  const liveGamingTools = getLiveToolsBySection("gaming-names");
-  const liveTranslatorTools = getLiveToolsBySection("text-translators");
-  const liveGuides = getAllBlogPosts();
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-bg-main">
       <JsonLd
         data={buildWebApplicationSchema({
-          name: `${BRAND_CONFIG.name} Fancy Text Generator`,
+          name: `${BRAND_CONFIG.name} — Creative Text Tools`,
           description: HOMEPAGE_DESCRIPTION,
           path: "/",
         })}
       />
       <JsonLd data={buildFaqSchema(HOMEPAGE_FAQS)} />
 
-      {/* Compact Purple-Indigo Gradient Hero Section (tool immediately visible above fold) */}
+      {/* 1. Spacious White Minimal Hero Section (No generator input box or font previews) */}
       <section
         aria-labelledby="hero-heading"
-        data-testid="hero-band"
-        className="hero-accent-band w-full text-white"
+        data-testid="home-hero"
+        className="relative overflow-hidden bg-bg-main"
       >
-        <div className="mx-auto max-w-[1280px] px-4 py-5 text-center sm:px-6 sm:py-6">
-          <h1
-            id="hero-heading"
-            className="font-heading text-[26px] leading-[1.12] font-extrabold tracking-[-0.025em] text-white sm:text-[36px] lg:text-[40px]"
-          >
-            Fancy Text Generator – Make Your Text Stand Out
-          </h1>
+        {/* Very subtle bottom-left pastel blush wave accent fading smoothly into white */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 720 140"
+          fill="none"
+          preserveAspectRatio="none"
+          className="hero-ambient-wave pointer-events-none absolute bottom-0 left-0 h-16 w-[55%] max-w-[600px] sm:h-24"
+        >
+          <defs>
+            <linearGradient id="heroWaveFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#FCEAF1" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#FCEAF1" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 24C118 76 238 40 388 86C504 122 612 134 720 140H0V24Z"
+            fill="url(#heroWaveFade)"
+          />
+        </svg>
 
-          <p className="mx-auto mt-1.5 max-w-2xl text-xs leading-relaxed text-white sm:text-sm">
-            Transform ordinary text into beautiful Unicode fonts and stylish
-            copy-paste text for Instagram, TikTok, Discord, gaming, and more.
-          </p>
+        <div className="relative mx-auto grid max-w-[1200px] items-center gap-8 px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20 lg:grid-cols-[0.94fr_1.06fr] lg:gap-8 lg:pt-12 lg:pb-18">
+          <div className="max-w-xl space-y-5 sm:space-y-6">
+            {/* Soft-pink pill badge */}
+            <div>
+              <span
+                data-testid="hero-badge"
+                className="inline-flex items-center gap-2 rounded-full bg-[#FCEAF1] px-4 py-1.5 text-xs font-semibold tracking-[0.01em] text-[#52001F] sm:text-[13px]"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  className="h-3.5 w-3.5 shrink-0 text-[#800F3A]"
+                >
+                  <path
+                    d="M8.5 2L10 7L15 8.5L10 10L8.5 15L7 10L2 8.5L7 7L8.5 2Z"
+                    fill="currentColor"
+                  />
+                  <path
+                    d="M15.5 11.5L16.3 14.2L19 15L16.3 15.8L15.5 18.5L14.7 15.8L12 15L14.7 14.2L15.5 11.5Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span>Creative Text Tools Hub</span>
+              </span>
+            </div>
+
+            <h1
+              id="hero-heading"
+              className="font-display text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-[#24121D] min-[380px]:text-[35px] sm:text-[48px] lg:text-[54px]"
+            >
+              <span className="block">Make Your Text</span>
+              <HomeHeroTypewriter />
+            </h1>
+
+            <p className="max-w-[440px] pt-1 text-base leading-relaxed text-[#70616A] sm:text-[17px]">
+              Discover simple tools to transform, customize and enhance your
+              text effortlessly.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1 sm:gap-5">
+              <Link
+                href="#popular-tools"
+                data-testid="hero-explore-all-tools"
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#800F3A] px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_24px_-12px_rgba(128,15,58,0.5)] transition-colors hover:bg-[#52001F] sm:text-[15px]"
+              >
+                <span>Explore All Tools</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+
+              <HomeHeroWatchDemo />
+            </div>
+          </div>
+
+          <HomeHeroIllustration />
         </div>
       </section>
 
-      {/* Live Tool-First Workspace */}
-      <FancyTextGenerator toolPath="/" />
-
-      {/* Reserved Manual Ad Slot (renders nothing pre-AdSense; fixed height when enabled) */}
-      <div className="px-3 sm:px-6">
-        <AdSlot placement="after-tool" />
-      </div>
-
-      {/* Phase 5 Creative Studio: Custom Style Builder & Client-Side PNG Export */}
-      <div className="editorial-section-perf mx-auto max-w-[1280px] space-y-6 px-3 pb-12 sm:px-6">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <CustomStyleBuilder />
-          <PngExportTool />
-        </div>
-      </div>
-
-      {/* Below-the-Tool Editorial Content Sections (~680px max width) */}
-      <div className="editorial-section-perf mx-auto max-w-[680px] space-y-20 border-t border-border-subtle/80 px-4 pt-16 pb-16 sm:px-6 sm:pb-24">
-        {/* How to Use — 3 clean horizontal steps */}
+      <div className="mx-auto max-w-[1200px] space-y-20 px-4 pb-8 sm:px-6 sm:space-y-24">
+        {/* 2. Popular Tools (6 clean cards) */}
         <section
-          id="how-to-use"
-          aria-labelledby="how-to-use-heading"
-          className="scroll-mt-36 space-y-8"
+          id="popular-tools"
+          aria-labelledby="popular-tools-heading"
+          data-testid="popular-tools-section"
+          className="scroll-mt-24 space-y-8"
         >
-          <h2
-            id="how-to-use-heading"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-          >
-            How to Use
-          </h2>
+          <div className="space-y-2 text-center">
+            <div className="flex items-center justify-center gap-4">
+              <span
+                aria-hidden="true"
+                className="hidden h-px w-14 bg-[#DFC0CE] sm:block"
+              />
+              <h2
+                id="popular-tools-heading"
+                className="font-display text-2xl font-bold tracking-[-0.015em] text-[#24121D] sm:text-[30px]"
+              >
+                Popular <span className="text-[#800F3A]">Tools</span>
+              </h2>
+              <span
+                aria-hidden="true"
+                className="hidden h-px w-14 bg-[#DFC0CE] sm:block"
+              />
+            </div>
+            <p className="text-sm text-[#70616A] sm:text-[15px]">
+              Your favorite text tools, all in one place
+            </p>
+          </div>
 
-          <ol className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-7">
-            {HOW_TO_USE_STEPS.map((step) => (
-              <li key={step.numeral} className="space-y-2.5">
-                <span
-                  aria-hidden="true"
-                  className="font-heading block text-4xl font-extrabold tracking-tight text-brand-primary"
-                >
-                  {step.numeral}
-                </span>
-                <h3 className="font-heading text-base font-semibold tracking-tight text-text-main">
-                  {step.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-text-secondary">
-                  {step.body}
-                </p>
-              </li>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {POPULAR_TOOLS.map((tool) => (
+              <HomeToolCard
+                key={tool.id}
+                href={tool.href}
+                title={tool.title}
+                description={tool.description}
+                icon={tool.icon}
+                testId={`popular-tool-${tool.id}`}
+              />
             ))}
-          </ol>
+          </div>
         </section>
 
-        {/* Live Dedicated Style & Social Tools (strictly live Phase 2 routes) */}
-        {liveStyleTools.length > 0 || liveSocialTools.length > 0 ? (
-          <section
-            id="explore-tools"
-            aria-labelledby="explore-tools-heading"
-            className="scroll-mt-36 space-y-7"
-          >
-            <div className="space-y-2">
+        {/* 3. Explore Categories (5 clean category cards) */}
+        <section
+          id="explore-categories"
+          aria-labelledby="explore-categories-heading"
+          data-testid="explore-categories-section"
+          className="scroll-mt-24 space-y-8"
+        >
+          <div className="space-y-2 text-center">
+            <div className="flex items-center justify-center gap-4">
+              <span
+                aria-hidden="true"
+                className="hidden h-px w-14 bg-[#DFC0CE] sm:block"
+              />
               <h2
-                id="explore-tools-heading"
-                className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
+                id="explore-categories-heading"
+                className="font-display text-2xl font-bold tracking-[-0.015em] text-[#24121D] sm:text-[30px]"
               >
-                Dedicated Font &amp; Social Media Tools
+                Explore <span className="text-[#800F3A]">Categories</span>
               </h2>
-              <p className="text-sm leading-[1.7] text-text-secondary sm:text-base">
-                Open a focused generator for specific Unicode styles or
-                platforms, complete with live examples and compatibility
-                guidance.
+              <span
+                aria-hidden="true"
+                className="hidden h-px w-14 bg-[#DFC0CE] sm:block"
+              />
+            </div>
+            <p className="text-sm text-[#70616A] sm:text-[15px]">
+              Find the perfect tool for your creative needs
+            </p>
+          </div>
+
+          <HomeCategoriesSection categories={exploreCategories} />
+        </section>
+
+        {/* 4. Why Choose LingoJam? (4 benefits) */}
+        <section
+          id="why-choose"
+          aria-labelledby="why-choose-heading"
+          data-testid="why-choose-section"
+          className="scroll-mt-24 rounded-3xl border border-[#F1DCE5] bg-white px-6 py-10 sm:px-8 sm:py-12"
+        >
+          <div className="grid items-center gap-10 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-8">
+            <div className="space-y-4">
+              <h2
+                id="why-choose-heading"
+                className="font-display text-3xl leading-[1.15] font-bold tracking-[-0.02em] text-[#24121D]"
+              >
+                Why Choose
+                <br />
+                <span className="text-[#800F3A]">LingoJam?</span>
+              </h2>
+              <p className="text-sm text-[#70616A]">
+                Simple. Fast. Free. Always.
               </p>
+              <Link
+                href="/about"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#800F3A] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#52001F]"
+              >
+                <span>Learn More</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
 
-            {liveSocialTools.length > 0 ? (
-              <div className="space-y-2">
-                <h3 className="text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
-                  Social Media Fonts
-                </h3>
-                <ul className="divide-y divide-border-subtle border-y border-border-subtle">
-                  {liveSocialTools.map((tool) => (
-                    <li key={tool.id}>
-                      <Link
-                        href={tool.url}
-                        className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
-                      >
-                        <div className="min-w-0">
-                          <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
-                            {tool.name}
-                          </span>
-                          <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
-                            {tool.shortDescription}
-                          </span>
-                        </div>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            {liveStyleTools.length > 0 ? (
-              <div className="space-y-2">
-                <h3 className="text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
-                  Popular Font &amp; Text Styles
-                </h3>
-                <ul className="divide-y divide-border-subtle border-y border-border-subtle">
-                  {liveStyleTools.map((tool) => (
-                    <li key={tool.id}>
-                      <Link
-                        href={tool.url}
-                        className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
-                      >
-                        <div className="min-w-0">
-                          <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
-                            {tool.name}
-                          </span>
-                          <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
-                            {tool.shortDescription}
-                          </span>
-                        </div>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            {liveGamingTools.length > 0 ? (
-              <div className="space-y-2">
-                <h3 className="text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
-                  Gaming Name Generators
-                </h3>
-                <ul className="divide-y divide-border-subtle border-y border-border-subtle">
-                  {liveGamingTools.map((tool) => (
-                    <li key={tool.id}>
-                      <Link
-                        href={tool.url}
-                        className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
-                      >
-                        <div className="min-w-0">
-                          <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
-                            {tool.name}
-                          </span>
-                          <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
-                            {tool.shortDescription}
-                          </span>
-                        </div>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            {liveTranslatorTools.length > 0 ? (
-              <div className="space-y-2">
-                <h3 className="text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
-                  Text Translators &amp; Converters
-                </h3>
-                <ul className="divide-y divide-border-subtle border-y border-border-subtle">
-                  {liveTranslatorTools.map((tool) => (
-                    <li key={tool.id}>
-                      <Link
-                        href={tool.url}
-                        className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
-                      >
-                        <div className="min-w-0">
-                          <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
-                            {tool.name}
-                          </span>
-                          <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
-                            {tool.shortDescription}
-                          </span>
-                        </div>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            {liveGuides.length > 0 ? (
-              <div className="space-y-2">
-                <h3 className="text-[11px] font-semibold tracking-[0.08em] text-text-secondary uppercase">
-                  Unicode Guides &amp; Tips
-                </h3>
-                <ul className="divide-y divide-border-subtle border-y border-border-subtle">
-                  {liveGuides.map((post) => (
-                    <li key={post.slug}>
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
-                      >
-                        <div className="min-w-0">
-                          <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
-                            {post.title}
-                          </span>
-                          <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
-                            {post.readingTimeMinutes} min read
-                          </span>
-                        </div>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-
-        <section
-          id="what-is-unicode"
-          aria-labelledby="what-is-unicode-heading"
-          className="scroll-mt-36 space-y-4"
-        >
-          <h2
-            id="what-is-unicode-heading"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-          >
-            What Is Unicode Fancy Text?
-          </h2>
-          <p className="text-sm leading-[1.75] text-text-secondary sm:text-base">
-            Fancy text generators do not install downloadable font files on your
-            device. Instead, they map ordinary Latin letters and digits to
-            specialized characters already defined in the international{" "}
-            <strong className="font-semibold text-text-main">Unicode</strong>{" "}
-            standard — including Mathematical Alphanumeric Symbols, Enclosed
-            Alphanumerics, Small Capitals, and Fullwidth glyphs.
-          </p>
-          <p className="text-sm leading-[1.75] text-text-secondary sm:text-base">
-            Because those glyphs are plain Unicode text characters, they survive
-            copying and pasting into apps that normally restrict custom fonts.
-            Our transformation engine processes text at Unicode grapheme
-            boundaries so emoji, surrogate pairs, whitespace, and punctuation
-            stay intact.
-          </p>
+            <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#F1DCE5]">
+              {WHY_CHOOSE_BENEFITS.map((benefit) => {
+                const Icon = benefit.icon;
+                return (
+                  <div
+                    key={benefit.title}
+                    className="flex flex-col items-center space-y-2.5 text-center lg:px-5"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FCEAF1] text-[#800F3A]"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-heading text-sm font-bold text-[#24121D]">
+                      {benefit.title}
+                    </h3>
+                    <p className="max-w-[160px] text-xs leading-relaxed text-[#70616A]">
+                      {benefit.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </section>
 
-        <section
-          id="compatibility"
-          aria-labelledby="compatibility-heading"
-          className="scroll-mt-36 space-y-4"
-        >
-          <h2
-            id="compatibility-heading"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-          >
-            Compatibility Information
-          </h2>
-          <p className="text-sm leading-[1.75] text-text-secondary sm:text-base">
-            No Unicode style renders identically everywhere. Appearance depends
-            on the viewer&apos;s operating system, installed system fonts,
-            application rendering engine, and Unicode version.
-          </p>
-          <ul className="list-disc space-y-3 pl-5 text-sm leading-[1.7] text-text-secondary sm:text-base">
-            <li>
-              <strong className="font-semibold text-text-main">
-                Latin letters &amp; digits:
-              </strong>{" "}
-              Bold, Italic, Cursive, Gothic, Bubble, and Monospace styles
-              convert English A–Z / a–z letters cleanly, while preserving
-              unsupported symbols.
-            </li>
-            <li>
-              <strong className="font-semibold text-text-main">
-                Urdu, Arabic &amp; non-Latin scripts:
-              </strong>{" "}
-              Original letters are always preserved untouched. Use Decorative
-              and Symbols styles to frame non-Latin text without altering it.
-            </li>
-            <li>
-              <strong className="font-semibold text-text-main">
-                Screen-reader accessibility:
-              </strong>{" "}
-              Stylized mathematical characters can be skipped or misread by
-              assistive tools. Use normal plain text (or the Copy plain text
-              link below your results) for important details.
-            </li>
-          </ul>
-        </section>
-
-        <FAQSection items={HOMEPAGE_FAQS} />
+        {/* 5. Frequently Asked Questions (4 questions) */}
+        <HomeFaqSection items={HOMEPAGE_FAQS} />
       </div>
     </div>
   );

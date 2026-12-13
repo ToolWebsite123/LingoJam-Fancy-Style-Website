@@ -49,7 +49,7 @@ export function searchLocalCatalog(rawQuery: string): LocalSearchResults {
         title: style.name,
         example: style.example,
         category: style.category,
-        href: "/",
+        href: "/fancy-text-generator",
       })),
     };
   }
@@ -72,8 +72,9 @@ export function searchLocalCatalog(rawQuery: string): LocalSearchResults {
 
   const styles: SearchStyleResult[] = TEXT_STYLES.filter((style) => {
     const extraCats = style.categories?.join(" ") ?? "";
+    const keywords = style.keywords?.join(" ") ?? "";
     const haystack =
-      `${style.name} ${style.id} ${style.category} ${extraCats} ${style.description}`.toLowerCase();
+      `${style.name} ${style.id} ${style.category} ${extraCats} ${keywords} ${style.description}`.toLowerCase();
     return haystack.includes(query);
   })
     .slice(0, 12)
@@ -83,7 +84,7 @@ export function searchLocalCatalog(rawQuery: string): LocalSearchResults {
       title: style.name,
       example: style.example,
       category: style.category,
-      href: "/",
+      href: "/fancy-text-generator",
     }));
 
   return { tools, styles };

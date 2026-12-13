@@ -5,12 +5,14 @@ export type GeneratorViewMode = "grid" | "list";
 
 export interface UserPreferencesSnapshot {
   favoriteIds: readonly string[];
+  recentlyCopiedIds: readonly string[];
   recentInputs: readonly string[];
   fontSize: number;
   viewMode: GeneratorViewMode;
 }
 
 export const FAVORITES_STORAGE_KEY = "lingojam-favorites";
+export const RECENTLY_COPIED_STORAGE_KEY = "lingojam-recently-copied";
 export const RECENT_HISTORY_STORAGE_KEY = "lingojam-recent-history";
 export const FONT_SIZE_STORAGE_KEY = "lingojam-font-size";
 export const VIEW_MODE_STORAGE_KEY = "lingojam-view-mode";
@@ -19,11 +21,13 @@ export const MIN_PREVIEW_FONT_SIZE = 14;
 export const MAX_PREVIEW_FONT_SIZE = 28;
 export const DEFAULT_PREVIEW_FONT_SIZE = 18;
 export const DEFAULT_VIEW_MODE: GeneratorViewMode = "grid";
+export const MAX_RECENTLY_COPIED_STYLES = 20;
 export const MAX_RECENT_HISTORY_ITEMS = 6;
 const MAX_RECENT_ENTRY_CHARS = 120;
 
 const SERVER_PREFERENCES_SNAPSHOT: UserPreferencesSnapshot = Object.freeze({
   favoriteIds: Object.freeze([]),
+  recentlyCopiedIds: Object.freeze([]),
   recentInputs: Object.freeze([]),
   fontSize: DEFAULT_PREVIEW_FONT_SIZE,
   viewMode: DEFAULT_VIEW_MODE,
@@ -90,6 +94,75 @@ export function saveFavoriteStyleIds(ids: readonly string[]): boolean {
   };
   notifyListeners();
   return ok;
+}
+
+/**
+ * Safely reads recently copied style IDs from localStorage (latest first, deduplicated,
+ * validated against the central style registry, surviving blocked storage cleanly).
+ */
+export function loadRecentlyCopiedStyleIds(): string[] {
+  const raw = safeGetStorageItem(RECENTLY_COPIED_STORAGE_KEY);
+  if (!raw) {
+    return [];
+  }
+
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+    const valid: string[] = [];
+    const seen = new Set<string>();
+    for (const item of parsed) {
+      if (
+        typeof item === "string" &&
+        !seen.has(item) &&
+        getStyleById(item) !== undefined
+      ) {
+        seen.add(item);
+        valid.push(item);
+        if (valid.length >= MAX_RECENTLY_COPIED_STYLES) {
+          break;
+        }
+      }
+    }
+    return valid;
+  } catch {
+    return [];
+  }
+}
+
+export function saveRecentlyCopiedStyleIds(ids: readonly string[]): boolean {
+  const trimmed = ids.slice(0, MAX_RECENTLY_COPIED_STYLES);
+  const ok = safeSetStorageItem(
+    RECENTLY_COPIED_STORAGE_KEY,
+    JSON.stringify(trimmed),
+  );
+  const current = getPreferencesSnapshot();
+  cachedClientSnapshot = {
+    ...current,
+    recentlyCopiedIds: [...trimmed],
+  };
+  notifyListeners();
+  return ok;
+}
+
+export function recordRecentlyCopiedStyle(styleId: string): boolean {
+  if (getStyleById(styleId) === undefined) {
+    return false;
+  }
+
+  const current = getPreferencesSnapshot().recentlyCopiedIds;
+  const deduped = [
+    styleId,
+    ...current.filter((id) => id !== styleId),
+  ].slice(0, MAX_RECENTLY_COPIED_STYLES);
+
+  return saveRecentlyCopiedStyleIds(deduped);
+}
+
+export function clearRecentlyCopiedStyles(): boolean {
+  return saveRecentlyCopiedStyleIds([]);
 }
 
 /**
@@ -215,6 +288,7 @@ export function getPreferencesSnapshot(): UserPreferencesSnapshot {
 
   if (cachedClientSnapshot === null) {
     const favoriteIds = loadFavoriteStyleIds();
+    const recentlyCopiedIds = loadRecentlyCopiedStyleIds();
     const recentInputs = loadRecentInputs();
     const fontSize = loadPreviewFontSize();
     const viewMode = loadViewMode();
@@ -223,6 +297,7 @@ export function getPreferencesSnapshot(): UserPreferencesSnapshot {
     // so React 19 useSyncExternalStore never triggers a synchronous hydration re-render.
     if (
       favoriteIds.length === 0 &&
+      recentlyCopiedIds.length === 0 &&
       recentInputs.length === 0 &&
       fontSize === DEFAULT_PREVIEW_FONT_SIZE &&
       viewMode === DEFAULT_VIEW_MODE
@@ -231,6 +306,7 @@ export function getPreferencesSnapshot(): UserPreferencesSnapshot {
     } else {
       cachedClientSnapshot = {
         favoriteIds,
+        recentlyCopiedIds,
         recentInputs,
         fontSize,
         viewMode,
@@ -253,6 +329,7 @@ export function subscribePreferences(listener: () => void): () => void {
   const handleStorage = (event: StorageEvent) => {
     if (
       event.key === FAVORITES_STORAGE_KEY ||
+      event.key === RECENTLY_COPIED_STORAGE_KEY ||
       event.key === RECENT_HISTORY_STORAGE_KEY ||
       event.key === FONT_SIZE_STORAGE_KEY ||
       event.key === VIEW_MODE_STORAGE_KEY ||
@@ -260,8 +337,9 @@ export function subscribePreferences(listener: () => void): () => void {
     ) {
       cachedClientSnapshot = {
         favoriteIds: loadFavoriteStyleIds(),
-        recentInputs: loadRecentInputs(),
+        recentlyCopiedIds: loadRecentlyCopiedStyleIds(),
         fontSize: loadPreviewFontSize(),
+        recentInputs: loadRecentInputs(),
         viewMode: loadViewMode(),
       };
       notifyListeners();

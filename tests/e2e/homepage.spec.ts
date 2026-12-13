@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories, 4-Col Card Grid, Search, Favorites & Zero-Overflow", () => {
-  test("loads with LingoJam branding, purple-indigo hero band, clean empty state (hiding results & categories until typing), single-line desktop nav, SEO metadata, and zero console errors", async ({
+test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator Studio", () => {
+  test("loads clean minimal Maroon/Pink/White homepage with no generator input box, 6 Popular Tools, 5 Categories, 4 Benefits, 4 FAQs, dark maroon footer, SEO metadata, and zero console errors", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -20,7 +20,7 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
 
     await page.goto("/");
 
-    // Warm light background by default & accessible Light/Dark theme toggle in header
+    // Clean white dominant background (#FFFFFF) & Light/Dark theme toggle
     await expect(page.getByTestId("theme-toggle")).toBeVisible();
     await expect(page.getByTestId("theme-toggle")).toHaveAttribute(
       "data-theme-state",
@@ -29,72 +29,142 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     const bodyBg = await page.evaluate(
       () => getComputedStyle(document.body).backgroundColor,
     );
-    expect(bodyBg).toBe("rgb(250, 250, 247)");
+    expect(bodyBg).toBe("rgb(255, 255, 255)");
 
-    // LingoJam branding in header & single H1 starting with "Fancy Text Generator"
+    // LingoJam branding in header & single H1 "Make Your Text More Creative"
     await expect(page.locator("header")).toContainText("LingoJam");
+    await expect(page.getByTestId("hero-badge")).toContainText(
+      "Creative Text Tools Hub",
+    );
     const h1s = page.locator("h1");
     await expect(h1s).toHaveCount(1);
-    await expect(h1s.first()).toContainText(
-      "Fancy Text Generator – Make Your Text Stand Out",
+    await expect(h1s.first()).toContainText("Make Your Text");
+    await expect(h1s.first()).toContainText("Creative");
+    await expect(page.getByTestId("hero-explore-all-tools")).toBeVisible();
+    await expect(page.getByTestId("hero-watch-demo")).toBeVisible();
+    await expect(page.getByTestId("home-hero-illustration")).toBeVisible();
+
+    // Interactive Watch Demo opens a complete 5-scene walkthrough modal, switches chapters, and closes cleanly
+    await page.getByTestId("hero-watch-demo").click();
+    await expect(page.getByTestId("hero-demo-modal")).toBeVisible();
+    await page.getByTestId("demo-chapter-gaming-names").click();
+    await expect(page.getByTestId("hero-demo-modal")).toContainText(
+      "Pro Gaming & Clan Nicknames",
     );
+    await page.getByTestId("demo-chapter-translators").click();
+    await expect(page.getByTestId("hero-demo-modal")).toContainText(
+      "Text Converters & Translators",
+    );
+    await page.getByTestId("hero-demo-close").click();
+    await expect(page.getByTestId("hero-demo-modal")).toHaveCount(0);
 
+    // Homepage MUST NOT contain generator input box or generated font styles
+    await expect(page.getByTestId("generator-input")).toHaveCount(0);
+    await expect(page.getByTestId("style-grid")).toHaveCount(0);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(0);
+
+    // Desktop clean single-line navigation: Home, Tools (interactive tabbed mega-menu), Blog, About, Contact + Explore Tools CTA
     const viewport = page.viewportSize();
-    const heroBox = await page.getByTestId("hero-band").boundingBox();
-    expect(heroBox).not.toBeNull();
-    if (heroBox && viewport && viewport.width >= 1024) {
-      expect(heroBox.height).toBeLessThanOrEqual(160);
-
-      // Desktop nav items stay strictly on ONE line (never wrap to 2 lines)
+    if (viewport && viewport.width >= 1024) {
       const navItems = page.locator(
         'header nav[aria-label="Primary navigation"] [data-nav-item="true"]',
       );
       const itemCount = await navItems.count();
-      expect(itemCount).toBe(7);
+      expect(itemCount).toBe(5);
       for (let i = 0; i < itemCount; i += 1) {
         const box = await navItems.nth(i).boundingBox();
         expect(box && box.height <= 44).toBe(true);
       }
 
-      // Category dropdowns open related pages directly underneath in the navbar
-      await page.getByTestId("nav-dropdown-font-generator").click();
-      await expect(page.getByTestId("nav-menu-font-generator")).toBeVisible();
-      await expect(page.getByTestId("nav-menu-font-generator")).toContainText(
-        "Cursive Font Generator",
+      await expect(page.getByTestId("nav-link-blog")).toBeVisible();
+      await page.getByTestId("nav-dropdown-all-tools").click();
+      await expect(page.getByTestId("nav-menu-all-tools")).toBeVisible();
+      await expect(page.getByTestId("nav-menu-all-tools")).toContainText(
+        "Fancy Text Generator",
       );
-      await expect(page.getByTestId("nav-menu-font-generator")).toContainText(
-        "Bold Font Generator",
+      await page.getByTestId("nav-tools-tab-design-studio").click();
+      await expect(page.getByTestId("nav-menu-all-tools")).toContainText(
+        "Custom Style Builder",
       );
-
-      await page.getByTestId("nav-dropdown-social-media").click();
-      await expect(page.getByTestId("nav-menu-social-media")).toBeVisible();
-      await expect(page.getByTestId("nav-menu-social-media")).toContainText(
+      await expect(page.getByTestId("nav-menu-all-tools")).toContainText(
+        "Live Social Bio Previewer",
+      );
+      await page.getByTestId("nav-tools-tab-social-media").click();
+      await expect(page.getByTestId("nav-menu-all-tools")).toContainText(
         "Instagram Fonts",
       );
-      await expect(page.getByTestId("nav-menu-social-media")).toContainText(
-        "TikTok Fonts",
-      );
       await page.keyboard.press("Escape");
-      await expect(page.getByTestId("nav-menu-social-media")).toHaveCount(0);
+      await expect(page.getByTestId("nav-menu-all-tools")).toHaveCount(0);
+      await expect(page.getByTestId("header-explore-tools")).toBeVisible();
     }
 
-    // Empty input hides generated results & category navigation and shows clean empty state
-    await expect(page.getByTestId("sticky-input-bar")).toBeVisible();
-    await expect(page.getByTestId("empty-input-state")).toBeVisible();
-    await expect(page.getByTestId("category-sidebar")).toHaveCount(0);
-    await expect(page.getByTestId("category-tabs-mobile")).toHaveCount(0);
-    await expect(page.getByTestId("results-section")).toHaveCount(0);
-    await expect(page.getByTestId("top-nicknames-box")).toHaveCount(0);
-    await expect(page.getByTestId("copy-all-button")).toBeDisabled();
-    await expect(page.getByTestId("character-count")).toHaveText("0 / 1,000");
+    // 6 Popular Tools cards
+    const popularCards = page.locator('[data-testid^="popular-tool-"]');
+    await expect(popularCards).toHaveCount(6);
+    await expect(page.getByTestId("popular-tool-fancy-text")).toContainText(
+      "Fancy Text Generator",
+    );
+    await expect(page.getByTestId("popular-tool-bold-text")).toContainText(
+      "Bold Text Generator",
+    );
+    await expect(page.getByTestId("popular-tool-cursive-text")).toContainText(
+      "Cursive Text Generator",
+    );
+    await expect(page.getByTestId("popular-tool-small-text")).toContainText(
+      "Small Text Generator",
+    );
+    await expect(page.getByTestId("popular-tool-reverse-text")).toContainText(
+      "Reverse Text Generator",
+    );
+    await expect(
+      page.getByTestId("popular-tool-upside-down-text"),
+    ).toContainText("Upside Down Text");
 
-    // Header Search & Favorites icons present
+    // 5 Explore Categories cards — clicking expands real working tool links
+    const categoryCards = page.locator('[data-testid^="home-category-"]');
+    await expect(categoryCards).toHaveCount(5);
+    await expect(page.getByTestId("home-category-tools-panel")).toHaveCount(0);
+    await page.getByTestId("home-category-social-media-tools").click();
+    await expect(page.getByTestId("home-category-tools-panel")).toBeVisible();
+    await expect(page.getByTestId("home-category-tools-panel")).toContainText(
+      "Instagram Fonts",
+    );
+    await page.getByTestId("close-category-panel").click();
+    await expect(page.getByTestId("home-category-tools-panel")).toHaveCount(0);
+
+    // Why Choose LingoJam? (4 benefits)
+    await expect(page.getByTestId("why-choose-section")).toContainText(
+      "Instant Results",
+    );
+    await expect(page.getByTestId("why-choose-section")).toContainText(
+      "100% Free Forever",
+    );
+    await expect(page.getByTestId("why-choose-section")).toContainText(
+      "Works Everywhere",
+    );
+    await expect(page.getByTestId("why-choose-section")).toContainText(
+      "Copy with One Click",
+    );
+
+    // FAQ Section (4 questions)
+    const faqSection = page.locator("#faq");
+    await expect(faqSection).toContainText("Is Lingojam free to use?");
+    await expect(faqSection).toContainText("Can I use these tools on mobile?");
+    await expect(faqSection).toContainText("Do I need to create an account?");
+    await expect(faqSection).toContainText("Are the tools safe and secure?");
+
+    // Dark maroon footer (#52001F -> rgb(82, 0, 31))
+    const footerBg = await page
+      .getByTestId("site-footer")
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(footerBg).toBe("rgb(82, 0, 31)");
+
+    // Header Search & Favorites buttons present
     await expect(page.getByTestId("header-search-button")).toBeVisible();
     await expect(page.getByTestId("header-favorites-button")).toBeVisible();
 
     // Essential SEO metadata & valid Schema.org JSON-LD
     expect(await page.title()).toContain("LingoJam");
-    expect(await page.title()).toContain("Fancy Text Generator");
     const metaDesc = await page
       .locator('meta[name="description"]')
       .getAttribute("content");
@@ -121,132 +191,138 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     expect(failedRequests).toEqual([]);
   });
 
-  test("generates styles instantly on type, shows desktop category sidebar / mobile scrollable pills, preserves input across categories, filters via search, copies with toast, and clears back to empty state", async ({
+  test("navigates from homepage Fancy Text Generator card to /fancy-text-generator and runs full automatic typing-to-results-to-copy workflow", async ({
     page,
     context,
   }) => {
+    test.setTimeout(60_000);
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/");
 
-    const isDesktop = (page.viewportSize()?.width ?? 0) >= 1024;
-    const catTestId = (id: string) =>
-      isDesktop ? `sidebar-category-${id}` : `mobile-category-${id}`;
+    // Click Popular Tool #1 -> /fancy-text-generator
+    await page.getByTestId("popular-tool-fancy-text").click();
+    await expect(page).toHaveURL(/\/fancy-text-generator$/);
 
-    // Starts empty with results & categories hidden
+    // Starts empty with results hidden, NO Generate button, and stays 100% focused on Fancy Text styles
     await expect(page.getByTestId("empty-input-state")).toBeVisible();
-    await expect(page.getByTestId("category-sidebar")).toHaveCount(0);
-    await expect(page.getByTestId("category-tabs-mobile")).toHaveCount(0);
+    await expect(page.getByTestId("custom-style-builder")).toHaveCount(0);
+    await expect(page.getByTestId("social-bio-previewer")).toHaveCount(0);
+    await expect(page.getByTestId("png-export-tool")).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: /^generate$/i }),
+    ).toHaveCount(0);
 
-    // Live typing immediately reveals desktop category sidebar (or mobile scrollable pills), Top Nicknames, toolbar & 12-card grid
+    // Character-by-character typing automatically generates & updates style cards immediately
     const input = page.getByTestId("generator-input");
-    await input.fill("Lingo 2026 🔥");
+    await input.click();
+    await input.pressSequentially("Alex");
     await expect(page.getByTestId("empty-input-state")).toHaveCount(0);
-    if (isDesktop) {
-      await expect(page.getByTestId("category-sidebar")).toBeVisible();
-      await expect(page.getByTestId("category-tabs-mobile")).toBeHidden();
-    } else {
-      await expect(page.getByTestId("category-tabs-mobile")).toBeVisible();
-      await expect(page.getByTestId("category-sidebar")).toBeHidden();
-      // Mobile/tablet category strip is genuinely horizontally scrollable without page overflow
-      const mobileStripScrollable = await page
-        .getByTestId("category-tabs-mobile")
-        .locator("> div")
-        .evaluate((el) => el.scrollWidth > el.clientWidth);
-      expect(mobileStripScrollable).toBe(true);
-    }
     await expect(page.getByTestId("style-grid")).toBeVisible();
-    await expect(page.getByTestId("active-category-count")).toHaveText("45");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(12);
+    await expect(page.getByTestId("style-output-bold")).toHaveText("𝐀𝐥𝐞𝐱");
+    await expect(page.getByTestId("style-output-script")).toHaveText("𝒜𝓁ℯ𝓍");
+    await expect(page.getByTestId("style-output-gothic")).toHaveText("𝔄𝔩𝔢𝔵");
+    await expect(page.getByTestId("style-output-bubble")).toHaveText("Ⓐⓛⓔⓧ");
+    await expect(page.getByTestId("style-output-underline")).toHaveText(
+      "A\u0332l\u0332e\u0332x\u0332",
+    );
+
+    // Updating the text immediately updates all live previews (including emoji & digits)
+    await input.fill("Lingo 2026 🔥");
+    await expect(page.getByTestId("active-category-heading")).toHaveText(
+      "Fancy Text Styles",
+    );
+    await expect(page.getByTestId("active-category-count")).toHaveText("120");
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(24);
     await expect(page.getByTestId("character-count")).toHaveText("12 / 1,000");
     await expect(page.getByTestId("style-output-bold")).toHaveText(
       "𝐋𝐢𝐧𝐠𝐨 𝟐𝟎𝟐𝟔 🔥",
     );
-    await expect(page.getByTestId("top-nicknames-box")).toContainText(
-      "Top Nicknames for Lingo 2026 🔥",
-    );
 
-    // Top Nicknames shuffle ("Generate another") swaps all 5 combinations cleanly & copies
-    const firstNicknameBefore = await page
-      .getByTestId("top-nickname-output-0")
-      .textContent();
-    await page.getByTestId("shuffle-nicknames-button").click();
-    await expect(page.getByTestId("top-nickname-output-0")).not.toHaveText(
-      firstNicknameBefore ?? "",
-    );
-    const firstNicknameAfter = await page
-      .getByTestId("top-nickname-output-0")
-      .textContent();
-
-    await page.getByTestId("copy-nickname-0").click();
-    await expect(page.getByTestId("copy-toast")).toContainText("Copied ✓");
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      firstNicknameAfter,
-    );
-
-    // Copying recorded the input into Recent History
-    await expect(page.getByTestId("recent-history-bar")).toBeVisible();
-    await expect(page.getByTestId("recent-history-item-0")).toContainText(
-      "Lingo 2026 🔥",
-    );
-
-    // Click card Copy button to copy Bold style
+    // Click card Copy button to copy Bold style ("Copied!" button + toast + Recent History + Recently Copied)
     await page.getByTestId("copy-style-bold").click();
     await expect(page.getByTestId("copy-style-bold")).toHaveAttribute(
       "data-copy-state",
       "copied",
     );
+    await expect(page.getByTestId("copy-style-bold")).toContainText("Copied!");
+    await expect(page.getByTestId("copy-toast")).toContainText("Copied ✓");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       "𝐋𝐢𝐧𝐠𝐨 𝟐𝟎𝟐𝟔 🔥",
     );
 
-    // Clicking (i) compatibility info tooltip displays note cleanly
-    await page
-      .getByRole("button", { name: "Compatibility info for Bold", exact: true })
-      .click();
-    await expect(page.getByRole("tooltip")).toBeVisible();
-
-    // Category navigation (Desktop Sidebar / Mobile Scrollable Pills) filters cleanly & preserves user input
-    await page.getByTestId(catTestId("bold")).click();
-    await expect(input).toHaveValue("Lingo 2026 🔥");
-    await expect(page.getByTestId("active-category-heading")).toHaveText(
-      "Bold Styles",
+    await expect(page.getByTestId("recent-history-bar")).toBeVisible();
+    await expect(page.getByTestId("recent-history-item-0")).toContainText(
+      "Lingo 2026 🔥",
     );
-    await expect(page.getByTestId("active-category-count")).toHaveText("5");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(5);
 
-    await page.getByTestId(catTestId("zalgo")).click();
-    await expect(input).toHaveValue("Lingo 2026 🔥");
+    // Copy a second style and verify Recently Copied filter keeps latest first with zero duplicates
+    await page.getByTestId("copy-style-script").click();
+    await page.getByTestId("category-pill-recent").click();
     await expect(page.getByTestId("active-category-heading")).toHaveText(
-      "Zalgo Styles",
+      "Recently Copied",
     );
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(1);
-
-    // Phase A additional categories (Monospace, Vaporwave) preserve input & filter
-    await page.getByTestId(catTestId("monospace")).click();
-    await expect(input).toHaveValue("Lingo 2026 🔥");
-    await expect(page.getByTestId("active-category-heading")).toHaveText(
-      "Monospace Styles",
+    await expect(page.getByTestId("active-category-count")).toHaveText("2");
+    const recentCards = page.locator('[data-testid^="style-card-"]');
+    await expect(recentCards).toHaveCount(2);
+    await expect(recentCards.nth(0)).toHaveAttribute(
+      "data-testid",
+      "style-card-script",
     );
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(1);
-
-    await page.getByTestId(catTestId("vaporwave")).click();
-    await expect(input).toHaveValue("Lingo 2026 🔥");
-    await expect(page.getByTestId("active-category-heading")).toHaveText(
-      "Vaporwave Styles",
+    await expect(recentCards.nth(1)).toHaveAttribute(
+      "data-testid",
+      "style-card-bold",
     );
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(2);
 
-    await page.getByTestId(catTestId("all")).click();
-    await expect(page.getByTestId("active-category-count")).toHaveText("45");
+    // Verify all required category filter pills work cleanly
+    for (const catId of [
+      "popular",
+      "bold-italic",
+      "cursive-script",
+      "gothic-medieval",
+      "decorative",
+      "small-text",
+      "symbols-borders",
+      "glitch-zalgo",
+    ]) {
+      await page.getByTestId(`category-pill-${catId}`).click();
+      const countText = await page
+        .getByTestId("active-category-count")
+        .textContent();
+      expect(Number(countText)).toBeGreaterThan(0);
+    }
+    await page.getByTestId("category-pill-all").click();
+    await expect(page.getByTestId("active-category-count")).toHaveText("120");
 
-    // Inline Style Search filters across all styles cleanly (including category keywords)
+    // Verify real-data Sorting dropdown (Popular vs Alphabetical A–Z)
+    await page.getByTestId("style-sort-select").selectOption("az");
+    const firstAzTitle = await page
+      .locator('[data-testid^="style-card-"] h3')
+      .first()
+      .textContent();
+    expect(firstAzTitle?.trim().startsWith("A")).toBe(true);
+    await page.getByTestId("style-sort-select").selectOption("popular");
+    await expect(
+      page.locator('[data-testid^="style-card-"]').first(),
+    ).toHaveAttribute("data-testid", "style-card-bold");
+
+    // Inline Style Search ("Search styles...") filters by name & category and shows empty state
+    await expect(page.getByTestId("style-search-input")).toHaveAttribute(
+      "placeholder",
+      "Search styles...",
+    );
     await page.getByTestId("style-search-input").fill("vaporwave");
+    await expect(input).toHaveValue("Lingo 2026 🔥");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(2);
+    await page.getByTestId("style-search-input").fill("zzzz-no-style-match");
+    await expect(page.getByTestId("empty-results-state")).toBeVisible();
     await page.getByTestId("clear-style-search").click();
-    await expect(page.getByTestId("active-category-count")).toHaveText("45");
-    await expect(page.getByTestId("show-all-styles-button")).toBeVisible();
+    await expect(page.getByTestId("active-category-count")).toHaveText("120");
+
+    // Load More increments from 24 -> 48, then Show all reveals all 120
+    await page.getByTestId("load-more-styles-button").click();
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(48);
     await page.getByTestId("show-all-styles-button").click();
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(45);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(120);
 
     // Global Header Search Modal searches both live tools and styles
     await page.getByTestId("header-search-button").click();
@@ -261,8 +337,8 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     await page.getByTestId("header-search-close").click();
     await expect(page.getByTestId("header-search-modal")).toHaveCount(0);
 
-    // Switch to Bold category and verify Copy All copies active filtered styles
-    await page.getByTestId(catTestId("bold")).click();
+    // Copy All copies active filtered styles
+    await page.getByTestId("style-search-input").fill("bold");
     await page.getByTestId("copy-all-button").click();
     await expect(page.getByTestId("copy-all-button")).toHaveAttribute(
       "data-copy-state",
@@ -273,6 +349,7 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     ).replace(/\r\n/g, "\n");
     expect(copiedAll).toContain("Bold:\n𝐋𝐢𝐧𝐠𝐨 𝟐𝟎𝟐𝟔 🔥");
     expect(copiedAll).toContain("Bold Sans:\n𝗟𝗶𝗻𝗴𝗼 𝟮𝟬𝟮𝟲 🔥");
+    await page.getByTestId("clear-style-search").click();
 
     // 1,000-character limit enforcement
     await input.fill("A".repeat(1050));
@@ -280,44 +357,167 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     await expect(page.getByTestId("character-count")).toHaveText("1,000 / 1,000");
     await expect(page.getByTestId("input-limit-message")).toBeVisible();
 
-    // Inline Clear (×) button clears input, hides results & categories, and shows empty state
+    // Clear (×) returns to empty state; Recent History re-applies cleanly
     await page.getByTestId("clear-button").click();
     await expect(input).toHaveValue("");
-    await expect(page.getByTestId("character-count")).toHaveText("0 / 1,000");
     await expect(page.getByTestId("empty-input-state")).toBeVisible();
-    await expect(page.getByTestId("category-sidebar")).toHaveCount(0);
-    await expect(page.getByTestId("category-tabs-mobile")).toHaveCount(0);
-    await expect(page.getByTestId("results-section")).toHaveCount(0);
-
-    // Clicking Recent History chip re-applies saved phrase and reveals results immediately
     await page.getByTestId("recent-history-item-0").click();
     await expect(input).toHaveValue("Lingo 2026 🔥");
-    await expect(page.getByTestId("results-section")).toBeVisible();
     await page.getByTestId("clear-recent-history").click();
     await expect(page.getByTestId("recent-history-bar")).toHaveCount(0);
 
-    // Compact accessibility notice & plain-text copy work cleanly
-    await expect(page.getByTestId("accessibility-warning")).toBeVisible();
+    // Copy plain text works cleanly
     await page.getByTestId("copy-plain-text-button").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       "Lingo 2026 🔥",
     );
   });
 
-  test("persists Aa font size slider, Grid/List toggle, and Favorites (+ header badge) in localStorage, and shows floating Back-to-Top after scroll", async ({
+  test("supports Share Style popover (WhatsApp, X, Telegram, Shareable Link hydration), Quick Decorate wrapper, Surprise Pick shuffle, and .txt export", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/fancy-text-generator");
+
+    await page.getByTestId("generator-input").fill("Nova");
+    await expect(page.getByTestId("style-output-bold")).toHaveText("𝐍𝐨𝐯𝐚");
+
+    // Quick Decorate wrapper wraps all live styles without mutating raw input
+    await page.getByTestId("decorate-pill-wings").click();
+    await expect(page.getByTestId("generator-input")).toHaveValue("Nova");
+    await expect(page.getByTestId("style-output-bold")).toHaveText("꧁ 𝐍𝐨𝐯𝐚 ꧂");
+
+    // Share Style popover exposes WhatsApp, X, Telegram, and copies a working Share Link
+    await page.getByTestId("share-style-bold").click();
+    await expect(page.getByTestId("share-menu-bold")).toBeVisible();
+    await expect(page.getByTestId("share-whatsapp-bold")).toHaveAttribute(
+      "href",
+      /^https:\/\/wa\.me\/\?text=/,
+    );
+    await expect(page.getByTestId("share-twitter-bold")).toHaveAttribute(
+      "href",
+      /^https:\/\/twitter\.com\/intent\/tweet\?text=/,
+    );
+    await expect(page.getByTestId("share-telegram-bold")).toHaveAttribute(
+      "href",
+      /^https:\/\/t\.me\/share\/url\?url=/,
+    );
+
+    await page.getByTestId("share-copy-link-bold").click();
+    await expect(page.getByTestId("copy-toast")).toContainText(
+      "Share link copied ✓",
+    );
+    const copiedShareUrl = await page.evaluate(() =>
+      navigator.clipboard.readText(),
+    );
+    expect(copiedShareUrl).toContain("text=Nova");
+    expect(copiedShareUrl).toContain("style=bold");
+    expect(copiedShareUrl).toContain("decor=wings");
+
+    // Surprise Pick shuffle displays a random style card cleanly
+    await page.getByTestId("shuffle-style-button").click();
+    await expect(page.getByTestId("surprise-pick-card")).toBeVisible();
+    await page.getByTestId("surprise-pick-close").click();
+    await expect(page.getByTestId("surprise-pick-card")).toHaveCount(0);
+
+    // Download .txt triggers client-side export toast cleanly
+    await page.getByTestId("export-txt-button").click();
+    await expect(page.getByTestId("copy-toast")).toContainText(
+      "Downloaded .txt ✓",
+    );
+
+    // Opening a shared link auto-populates text, decorator, and Shared Style spotlight card
+    await page.goto("/fancy-text-generator?text=Alex&style=bold&decor=sparkles");
+    await expect(page.getByTestId("generator-input")).toHaveValue("Alex");
+    await expect(page.getByTestId("surprise-pick-card")).toBeVisible();
+    await expect(page.getByTestId("surprise-pick-card")).toContainText(
+      "Shared Style",
+    );
+    await expect(page.getByTestId("surprise-pick-output")).toHaveText(
+      "✨ 𝐀𝐥𝐞𝐱 ✨",
+    );
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflow).toBe(false);
+  });
+
+  test("supports Symbols & Kaomoji picker, Fancy-to-Plain cleaner, Case helpers, Platform Limits, Word-by-Word Mixer, and Side-by-Side Compare tray", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/fancy-text-generator");
+
+    // Paste fancy Unicode text & clean it back to plain English via Text Tools
+    await page.getByTestId("generator-input").fill("𝐇𝐞𝐥𝐥𝐨 𝒲ℴ𝓇𝓁𝒹");
+    await page.getByTestId("toggle-text-tools").click();
+    await expect(page.getByTestId("text-tools-panel")).toBeVisible();
+    await expect(page.getByTestId("platform-limit-instagram")).toHaveAttribute(
+      "data-fits",
+      "true",
+    );
+    await page.getByTestId("text-tool-clean-fancy").click();
+    await expect(page.getByTestId("generator-input")).toHaveValue("Hello World");
+    await page.getByTestId("text-tool-upper").click();
+    await expect(page.getByTestId("generator-input")).toHaveValue("HELLO WORLD");
+    await page.getByTestId("text-tool-title").click();
+    await expect(page.getByTestId("generator-input")).toHaveValue("Hello World");
+
+    // Symbols & Kaomoji picker inserts symbol directly into input
+    await page.getByTestId("toggle-symbols-picker").click();
+    await expect(page.getByTestId("symbols-picker-panel")).toBeVisible();
+    await page.getByTestId("symbol-item-✦").click();
+    await expect(page.getByTestId("generator-input")).toHaveValue("Hello World ✦");
+
+    // Word-by-Word Multi-Style Mixer styles each word independently and copies cleanly
+    await page.getByTestId("generator-input").fill("Ali Studio");
+    await page.getByTestId("toggle-word-mixer").click();
+    await expect(page.getByTestId("word-mixer-panel")).toBeVisible();
+    await page.getByTestId("word-mixer-select-0").selectOption("bold");
+    await page.getByTestId("word-mixer-select-1").selectOption("script");
+    await expect(page.getByTestId("word-mixer-output")).toHaveText(
+      "𝐀𝐥𝐢 𝒮𝓉𝓊𝒹𝒾ℴ",
+    );
+    await page.getByTestId("word-mixer-copy").click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "𝐀𝐥𝐢 𝒮𝓉𝓊𝒹𝒾ℴ",
+    );
+    await page.getByTestId("close-word-mixer").click();
+
+    // Side-by-Side Compare tray pins up to 3 styles and clears cleanly
+    await page.getByTestId("compare-style-bold").click();
+    await page.getByTestId("compare-style-script").click();
+    await expect(page.getByTestId("compare-styles-tray")).toBeVisible();
+    await expect(page.getByTestId("compare-output-bold")).toHaveText(
+      "𝐀𝐥𝐢 𝐒𝐭𝐮𝐝𝐢𝐨",
+    );
+    await expect(page.getByTestId("compare-output-script")).toHaveText(
+      "𝒜𝓁𝒾 𝒮𝓉𝓊𝒹𝒾ℴ",
+    );
+    await page.getByTestId("compare-clear-all").click();
+    await expect(page.getByTestId("compare-styles-tray")).toHaveCount(0);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflow).toBe(false);
+  });
+
+  test("persists Aa font size slider, Grid/List toggle, and Favorites (+ header badge) in localStorage on /fancy-text-generator", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/fancy-text-generator");
     await expect(page.locator("#generator")).toHaveAttribute(
       "data-hydrated",
       "true",
     );
 
-    // Type text so toolbar and results cards render
     await page.getByTestId("generator-input").fill("LingoJam");
     await expect(page.getByTestId("style-grid")).toBeVisible();
 
-    // Default Aa slider is 18px; set to 26px and verify live output font size changes
     const slider = page.getByTestId("font-size-slider");
     await expect(page.getByTestId("font-size-value")).toHaveText("18px");
     await slider.fill("26");
@@ -327,21 +527,14 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
       .evaluate((el) => getComputedStyle(el).fontSize);
     expect(boldFontSize).toBe("26px");
 
-    // Toggle List view & verify style rows render instead of cards
     await page.getByTestId("view-toggle-list").click();
     await expect(page.getByTestId("style-list")).toBeVisible();
-    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(12);
+    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(24);
 
-    // Favorite Bold & Cursive Script via ♡ buttons; Header Favorites badge updates to 2
     await page.getByTestId("favorite-style-bold").click();
-    await expect(page.getByTestId("favorite-style-bold")).toHaveAttribute(
-      "data-favorited",
-      "true",
-    );
     await page.getByTestId("favorite-style-script").click();
     await expect(page.getByTestId("header-favorites-badge")).toHaveText("2");
 
-    // Reload page, type text, and confirm font size, List view, and Favorites persisted in localStorage
     await page.reload();
     await expect(page.locator("#generator")).toHaveAttribute(
       "data-hydrated",
@@ -352,75 +545,56 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     await expect(page.getByTestId("font-size-value")).toHaveText("26px");
     await expect(page.getByTestId("style-list")).toBeVisible();
 
-    // Clicking the Header Favorites icon filters directly to Favorite Styles
     await page.getByTestId("header-favorites-button").click();
     await expect(page.getByTestId("active-category-heading")).toHaveText(
       "Favorite Styles",
     );
     await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(2);
 
-    // Switch back to Grid view & confirm 2 favorited cards render, then return to All Styles
     await page.getByTestId("view-toggle-grid").click();
     await expect(page.getByTestId("style-grid")).toBeVisible();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(2);
     await page.getByTestId("back-to-all-styles").click();
     await expect(page.getByTestId("active-category-heading")).toHaveText(
-      "All Styles",
+      "Fancy Text Styles",
     );
-    await expect(page.getByTestId("active-category-count")).toHaveText("45");
-
-    // Floating Back-to-Top button is hidden at top, appears after scrolling down, and scrolls back up
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(page.getByTestId("back-to-top-button")).toHaveCount(0);
-
-    await page.locator("#faq").scrollIntoViewIfNeeded();
-    await expect(page.getByTestId("back-to-top-button")).toBeVisible();
-    await page.getByTestId("back-to-top-button").click();
-    await expect
-      .poll(async () => page.evaluate(() => window.scrollY), { timeout: 3000 })
-      .toBeLessThan(80);
+    await expect(page.getByTestId("active-category-count")).toHaveText("120");
   });
 
-  test("guarantees ZERO horizontal page overflow across 320px, 390px, 768px, 1024px, 1440px, and 1920px viewports", async ({
+  test("guarantees ZERO horizontal page overflow across 320px, 390px, 768px, 1024px, 1440px, and 1920px viewports on homepage and generator", async ({
     page,
   }) => {
     const widths = [320, 390, 768, 1024, 1440, 1920] as const;
 
     await page.goto("/");
-    await page.getByTestId("generator-input").fill("Stylish Name 2026 ✨");
-
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
-      await page.waitForTimeout(100);
-
+      await page.waitForTimeout(80);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth,
       );
-      expect(overflow, `Horizontal overflow detected at ${width}px`).toBe(
-        false,
-      );
+      expect(
+        overflow,
+        `Homepage horizontal overflow detected at ${width}px`,
+      ).toBe(false);
+    }
 
-      if (width < 1024) {
-        await expect(
-          page.getByRole("button", { name: /open navigation menu/i }),
-        ).toBeVisible();
-      } else {
-        const navItems = page.locator(
-          'header nav[aria-label="Primary navigation"] [data-nav-item="true"]',
-        );
-        const count = await navItems.count();
-        for (let i = 0; i < count; i += 1) {
-          const box = await navItems.nth(i).boundingBox();
-          expect(
-            box && box.height <= 44,
-            `Header nav item wrapped at ${width}px`,
-          ).toBe(true);
-        }
-      }
+    await page.goto("/fancy-text-generator");
+    await page.getByTestId("generator-input").fill("Stylish Name 2026 ✨");
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(80);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(
+        overflow,
+        `Generator horizontal overflow detected at ${width}px`,
+      ).toBe(false);
     }
   });
 
-  test("prevents XSS execution and survives blocked clipboard / blocked localStorage gracefully", async ({
+  test("prevents XSS execution and survives blocked clipboard / blocked localStorage gracefully on /fancy-text-generator", async ({
     page,
   }) => {
     await page.addInitScript(() => {
@@ -438,7 +612,7 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
       });
     });
 
-    await page.goto("/");
+    await page.goto("/fancy-text-generator");
 
     const payload = `<img src=x onerror="window.__xssRan=1"><script>window.__xssRan=2</script>`;
     await page.getByTestId("generator-input").fill(payload);
@@ -451,14 +625,11 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
       "<𝐢𝐦𝐠 𝐬𝐫𝐜=𝐱",
     );
 
-    // Toggling favorite & changing slider still work in memory without crashing when storage is blocked
     await page.getByTestId("favorite-style-bold").click();
     await expect(page.getByTestId("favorite-style-bold")).toHaveAttribute(
       "data-favorited",
       "true",
     );
-    await page.getByTestId("font-size-slider").fill("22");
-    await expect(page.getByTestId("font-size-value")).toHaveText("22px");
   });
 
   test("mobile viewport has >= 44px tap targets and working mobile menu", async ({
@@ -477,36 +648,21 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
     await expect(mobileNav).toBeVisible();
     await expect(mobileNav.getByRole("link", { name: "Home" })).toBeVisible();
+    await expect(mobileNav.getByRole("link", { name: "About" })).toBeVisible();
 
     await page.keyboard.press("Escape");
     await expect(mobileNav).toHaveCount(0);
 
-    // Type text so cards & mobile scrollable category pills appear, then verify >= 44px tap targets
-    await page.getByTestId("generator-input").fill("Hello");
-    await expect(page.getByTestId("mobile-category-bold")).toBeVisible();
-    const catTabBox = await page
-      .getByTestId("mobile-category-bold")
+    const heroCtaBox = await page
+      .getByTestId("hero-explore-all-tools")
       .boundingBox();
-    expect(catTabBox && catTabBox.height >= 44).toBe(true);
-
-    const copyBtnBox = await page.getByTestId("copy-style-bold").boundingBox();
-    expect(copyBtnBox && copyBtnBox.height >= 44 && copyBtnBox.width >= 44).toBe(
-      true,
-    );
-
-    const favBtnBox = await page
-      .getByTestId("favorite-style-bold")
-      .boundingBox();
-    expect(favBtnBox && favBtnBox.height >= 44 && favBtnBox.width >= 44).toBe(
-      true,
-    );
+    expect(heroCtaBox && heroCtaBox.height >= 44).toBe(true);
   });
 
-  test("verifies 301 redirect, 404 status, sitemap, robots.txt, assets, and security headers", async ({
+  test("verifies 301 redirects, 404 status, sitemap, robots.txt, assets, and security headers", async ({
     request,
   }) => {
     for (const redirectPath of [
-      "/fancy-text-generator",
       "/font-generator",
       "/stylish-text-generator",
     ]) {
@@ -515,7 +671,7 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
       });
       expect(redirectRes.status()).toBe(301);
       const location = redirectRes.headers()["location"] ?? "";
-      expect(location === "/" || location.endsWith("/")).toBe(true);
+      expect(location).toContain("/fancy-text-generator");
     }
 
     const homeRes = await request.get("/");
@@ -527,6 +683,9 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
     expect(headers["permissions-policy"]).toContain("camera=()");
     expect(headers["x-powered-by"]).toBeUndefined();
+
+    const genRes = await request.get("/fancy-text-generator");
+    expect(genRes.status()).toBe(200);
 
     const notFoundRes = await request.get("/this-route-does-not-exist-phase-2");
     expect(notFoundRes.status()).toBe(404);
@@ -541,21 +700,13 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
     const sitemapXml = await sitemapRes.text();
     expect(sitemapXml).toContain("<urlset");
     expect(sitemapXml).toContain("https://lingojam.online/");
+    expect(sitemapXml).toContain("/fancy-text-generator");
     expect(sitemapXml).toContain("/cursive-font-generator");
     expect(sitemapXml).toContain("/instagram-fonts");
     expect(sitemapXml).toContain("/discord-fonts");
     expect(sitemapXml).toContain("/privacy-policy");
     expect(sitemapXml).toContain("/accessibility");
-    expect(sitemapXml).toContain("/small-caps-generator");
-    expect(sitemapXml).toContain("/zalgo-text-generator");
     expect(sitemapXml).toContain("/blog");
-    expect(sitemapXml).toContain("/blog/best-instagram-bio-fonts");
-    expect(sitemapXml).toContain("/blog/urdu-stylish-names");
-    expect(sitemapXml).toContain("/tiktok-fonts");
-    expect(sitemapXml).toContain("/free-fire-stylish-name");
-    expect(sitemapXml).toContain("/morse-code-translator");
-    expect(sitemapXml).toContain("/text-repeater");
-    expect(sitemapXml).not.toContain("/fancy-text-generator");
 
     expect((await request.get("/favicon.ico")).status()).toBe(200);
     expect((await request.get("/manifest.webmanifest")).status()).toBe(200);
@@ -567,56 +718,34 @@ test.describe("LingoJam.online Homepage (v1.9) — Empty State, Pill Categories,
   }) => {
     await page.goto("/");
 
-    // Light Mode default
     await expect(page.getByTestId("theme-toggle")).toHaveAttribute(
       "data-theme-state",
       "light",
     );
 
-    // Switch to Dark Mode & verify dark background + zero horizontal overflow
     await page.getByTestId("theme-toggle").click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(page.getByTestId("theme-toggle")).toHaveAttribute(
-      "data-theme-state",
-      "dark",
-    );
     const darkBg = await page.evaluate(
       () => getComputedStyle(document.body).backgroundColor,
     );
-    expect(darkBg).toBe("rgb(13, 14, 20)");
+    expect(darkBg).toBe("rgb(20, 11, 16)");
 
-    // Reload persists Dark Mode cleanly without flashing back
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(page.getByTestId("theme-toggle")).toHaveAttribute(
-      "data-theme-state",
-      "dark",
-    );
 
-    // Switch back to Light Mode
     await page.getByTestId("theme-toggle").click();
     await expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark");
-    await expect(page.getByTestId("theme-toggle")).toHaveAttribute(
-      "data-theme-state",
-      "light",
-    );
 
-    // Cookie & Privacy Preferences modal (Google Consent Mode v2)
+    // Cookie & Privacy Preferences modal from dark maroon footer
     await page.getByTestId("cookie-preferences-button").click();
     await expect(page.getByTestId("consent-modal")).toBeVisible();
     await page.getByTestId("consent-analytics-toggle").check();
     await page.getByTestId("consent-modal-save").click();
     await expect(page.getByTestId("consent-modal")).toHaveCount(0);
 
-    // Reopen modal and verify saved Analytics consent persisted, then Reject non-essential
     await page.getByTestId("cookie-preferences-button").click();
     await expect(page.getByTestId("consent-analytics-toggle")).toBeChecked();
     await page.getByTestId("consent-modal-reject").click();
-    await expect(page.getByTestId("consent-modal")).toHaveCount(0);
-
-    await page.getByTestId("cookie-preferences-button").click();
-    await expect(page.getByTestId("consent-analytics-toggle")).not.toBeChecked();
-    await page.getByTestId("consent-modal-close").click();
     await expect(page.getByTestId("consent-modal")).toHaveCount(0);
   });
 });

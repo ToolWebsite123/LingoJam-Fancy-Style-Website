@@ -15,7 +15,7 @@ interface TopNicknamesBoxProps {
 }
 
 /**
- * PRD v1.6 Section 3.2 — "Top Nicknames for {Text}" showcase box.
+ * "Top Nicknames for {Text}" showcase box.
  * Displays 5 decorated combinations of the user's live text, each clickable with
  * a Copy button, plus a "Generate another" button that shuffles 5 fresh combos.
  */
@@ -65,14 +65,13 @@ export function TopNicknamesBox({
     <section
       aria-labelledby="top-nicknames-heading"
       data-testid="top-nicknames-box"
-      className="results-list-surface rounded-[18px] bg-white p-3.5 ring-1 ring-[#0F0F14]/[0.07] sm:p-4"
+      className="results-list-surface rounded-2xl border border-[#E6E4EE] bg-white p-3.5 sm:p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <Sparkles
-            className="h-4 w-4 shrink-0 text-brand-primary"
-            aria-hidden="true"
-          />
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F3F1FF] text-brand-primary">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
           <h2
             id="top-nicknames-heading"
             className="truncate font-heading text-sm font-bold tracking-tight text-text-main sm:text-[15px]"
@@ -85,7 +84,7 @@ export function TopNicknamesBox({
           type="button"
           onClick={() => setBatchIndex((prev) => prev + 1)}
           data-testid="shuffle-nicknames-button"
-          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-border-subtle bg-white px-3 py-1.5 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/60 hover:bg-[#F3F1FF] hover:text-brand-primary sm:px-3.5"
+          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-brand-primary/20 bg-[#F4F1FF] px-3.5 py-1.5 text-xs font-semibold text-[#4F37C8] transition-colors hover:border-brand-primary hover:bg-brand-primary hover:text-white"
         >
           <Shuffle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>Generate another</span>
@@ -103,10 +102,10 @@ export function TopNicknamesBox({
               data-copy-state={isCopied ? "copied" : "idle"}
               onClick={() => void handleCopyNickname(item)}
               className={cn(
-                "group flex min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-xl border px-3 py-1.5 transition-colors",
+                "group flex min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-xl border px-3 py-1.5 transition-all duration-150",
                 isCopied
-                  ? "border-brand-primary/50 bg-[#F3F1FF]"
-                  : "border-border-subtle/85 bg-[#FAFAF7]/80 hover:border-brand-primary/45 hover:bg-[#F3F1FF]",
+                  ? "border-brand-primary/55 bg-[#F3F1FF]"
+                  : "border-[#E6E4EE] bg-[#F8F7FC] hover:border-brand-primary/45 hover:bg-[#F3F1FF]",
               )}
             >
               <span
@@ -126,10 +125,10 @@ export function TopNicknamesBox({
                 aria-label={`Copy ${item.label} nickname`}
                 data-testid={`copy-nickname-${index}`}
                 className={cn(
-                  "inline-flex h-11 w-11 -mr-1.5 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors",
+                  "-mr-1.5 inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors",
                   isCopied
                     ? "text-brand-primary"
-                    : "text-text-secondary/75 group-hover:text-text-main hover:text-brand-primary",
+                    : "text-text-secondary/75 group-hover:text-brand-primary",
                 )}
               >
                 {isCopied ? (
@@ -145,4 +144,3 @@ export function TopNicknamesBox({
     </section>
   );
 }
-

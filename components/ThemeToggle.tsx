@@ -29,7 +29,7 @@ export function ThemeToggle() {
       aria-pressed={isDark}
       data-testid="theme-toggle"
       data-theme-state={theme}
-      className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border-subtle bg-white/85 text-text-main transition-colors hover:border-brand-primary/50 hover:bg-[#F3F1FF] hover:text-brand-primary"
+      className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary min-[380px]:h-11 min-[380px]:w-11 lg:h-9 lg:w-9"
     >
       {isDark ? (
         <Sun className="h-[18px] w-[18px]" aria-hidden="true" />

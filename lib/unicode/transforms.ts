@@ -12,24 +12,34 @@ import {
   BOLD_SCRIPT_MAP,
   BOLD_SERIF_MAP,
   BUBBLE_MAP,
+  CHEROKEE_FANCY_MAP,
+  CURRENCY_STYLE_MAP,
+  CURVY_SQUIGGLE_MAP,
   DOUBLE_STRUCK_MAP,
   FRAKTUR_MAP,
   FULLWIDTH_MAP,
+  GREEK_AESTHETIC_MAP,
   ITALIC_SERIF_MAP,
   MIRROR_MAP,
   MONOSPACE_MAP,
   NEGATIVE_CIRCLE_MAP,
   NEGATIVE_SQUARED_MAP,
   PARENTHESIZED_MAP,
+  REGIONAL_INDICATOR_MAP,
+  RUNIC_MAP,
   SANS_ITALIC_MAP,
   SANS_SERIF_MAP,
   SCRIPT_MAP,
   SMALL_CAPS_MAP,
+  SMALL_TEXT_MAP,
   SQUARED_MAP,
+  STROKED_LATIN_MAP,
   SUBSCRIPT_MAP,
   SUPERSCRIPT_MAP,
   TINY_TEXT_MAP,
   UPSIDE_DOWN_MAP,
+  ZEN_BRUSH_MAP,
+  type CharMap,
 } from "@/lib/unicode/maps";
 
 // Curated combining marks for Zalgo & Glitch effects
@@ -90,6 +100,24 @@ const GLITCH_MARKS = [
   "\u0338", // combining long solidus overlay
 ].filter((mark) => mark !== "\u034F");
 
+const COMBINING_ACCENT_UP = [
+  "\u030A", // combining ring above
+  "\u0306", // combining breve
+  "\u0303", // combining tilde
+  "\u0302", // combining circumflex
+  "\u0307", // combining dot above
+] as const;
+
+const COMBINING_ACCENT_DOWN = [
+  "\u0323", // combining dot below
+  "\u032D", // combining circumflex below
+  "\u032E", // combining breve below
+  "\u0325", // combining ring below
+  "\u0330", // combining tilde below
+] as const;
+
+const ASCII_ALNUM_REGEX = /^[A-Za-z0-9]$/;
+
 /**
  * Only attach combining marks to single-code-point printable non-whitespace
  * characters (avoiding whitespace, newlines, control chars, and multi-code-point emoji).
@@ -116,6 +144,63 @@ function canDecorateWithCombiningMarks(cluster: string): boolean {
   }
 
   return true;
+}
+
+/**
+ * Attaches a fixed sequence of combining marks (strictly capped <= 10/char)
+ * to printable non-whitespace characters while leaving emoji and spaces intact.
+ */
+export function applyCombiningMarks(input: string, marks: string): string {
+  const safe = clampInput(input);
+  if (!safe) {
+    return "";
+  }
+
+  const cappedMarks = Array.from(marks)
+    .slice(0, MAX_COMBINING_MARKS_PER_CHAR)
+    .join("");
+  if (!cappedMarks) {
+    return safe;
+  }
+
+  const clusters = splitGraphemes(safe);
+  let output = "";
+  for (const cluster of clusters) {
+    if (!canDecorateWithCombiningMarks(cluster)) {
+      output += cluster;
+      continue;
+    }
+    output += `${cluster}${cappedMarks}`;
+  }
+  return output;
+}
+
+/**
+ * Attaches a single Unicode combining enclosing shape (e.g. U+20DD circle,
+ * U+20DE square, U+20DF diamond) to Latin letters and digits only so spaces,
+ * punctuation, emoji, and connected Urdu/Arabic script stay intact.
+ */
+export function applyEnclosingMark(input: string, mark: string): string {
+  const safe = clampInput(input);
+  if (!safe) {
+    return "";
+  }
+
+  const singleMark = Array.from(mark)[0] ?? "";
+  if (!singleMark) {
+    return safe;
+  }
+
+  const clusters = splitGraphemes(safe);
+  let output = "";
+  for (const cluster of clusters) {
+    if (ASCII_ALNUM_REGEX.test(cluster)) {
+      output += `${cluster}${singleMark}`;
+    } else {
+      output += cluster;
+    }
+  }
+  return output;
 }
 
 function clampInput(input: string): string {
@@ -185,13 +270,120 @@ export function toCursiveAesthetic(input: string): string {
   return `✧ ${applyCharMap(safe, SCRIPT_MAP)} ✧`;
 }
 
-export function toHandwriting(input: string): string {
+export function toBoldUnderline(input: string): string {
+  return applyCombiningMarks(toBold(input), "\u0332");
+}
+
+export function toBoldStrike(input: string): string {
+  return applyCombiningMarks(toBoldSans(input), "\u0336");
+}
+
+export function toUnderlinedScript(input: string): string {
+  return applyCombiningMarks(toScript(input), "\u0332");
+}
+
+export function toUnderlinedGothic(input: string): string {
+  return applyCombiningMarks(toFraktur(input), "\u0332");
+}
+
+export function toNordicRunic(input: string): string {
+  return applyCharMap(clampInput(input), RUNIC_MAP);
+}
+
+export function toSmallText(input: string): string {
+  return applyCharMap(clampInput(input), SMALL_TEXT_MAP);
+}
+
+export function toStrokedLatin(input: string): string {
+  return applyCharMap(clampInput(input), STROKED_LATIN_MAP);
+}
+
+export function toCurrencyStyle(input: string): string {
+  return applyCharMap(clampInput(input), CURRENCY_STYLE_MAP);
+}
+
+/**
+ * Converts Latin letters to Regional Indicator Symbols (🇦..🇿) with safe
+ * single-space separation between adjacent indicators so consecutive letters
+ * never collapse into unintended country flag ligatures.
+ */
+export function toRegionalIndicator(input: string): string {
   const safe = clampInput(input);
   if (!safe) {
     return "";
   }
-  // Flowing spaced italic-script blend that remains readable across platforms
-  return applyCharMap(safe, BOLD_SCRIPT_MAP);
+
+  const clusters = splitGraphemes(safe);
+  let output = "";
+  let prevWasIndicator = false;
+
+  for (let i = 0; i < clusters.length; i += 1) {
+    const cluster = clusters[i] ?? "";
+    const mapped = REGIONAL_INDICATOR_MAP[cluster];
+
+    if (mapped !== undefined) {
+      if (prevWasIndicator) {
+        output += " ";
+      }
+      output += mapped;
+      prevWasIndicator = true;
+      continue;
+    }
+
+    if (cluster === " " && prevWasIndicator) {
+      const next = clusters[i + 1] ?? "";
+      if (REGIONAL_INDICATOR_MAP[next] !== undefined) {
+        output += "  ";
+        prevWasIndicator = false;
+        continue;
+      }
+    }
+
+    output += cluster;
+    prevWasIndicator = false;
+  }
+
+  return output;
+}
+
+export function toHaloCircled(input: string): string {
+  return applyEnclosingMark(input, "\u20DD");
+}
+
+export function toBoxedCombining(input: string): string {
+  return applyEnclosingMark(input, "\u20DE");
+}
+
+export function toDiamondEnclosed(input: string): string {
+  return applyEnclosingMark(input, "\u20DF");
+}
+
+export function toUnderline(input: string): string {
+  return applyCombiningMarks(input, "\u0332");
+}
+
+export function toDoubleUnderline(input: string): string {
+  return applyCombiningMarks(input, "\u0333");
+}
+
+export function toStrikethrough(input: string): string {
+  return applyCombiningMarks(input, "\u0336");
+}
+
+export function toSlashThrough(input: string): string {
+  return applyCombiningMarks(input, "\u0338");
+}
+
+export function toOverline(input: string): string {
+  return applyCombiningMarks(input, "\u0305");
+}
+
+export function toTopBottomLine(input: string): string {
+  return applyCombiningMarks(input, "\u0305\u0332");
+}
+
+export function toWavyStrike(input: string): string {
+  return applyCombiningMarks(input, "\u0334");
 }
 
 export function toFraktur(input: string): string {
@@ -283,7 +475,7 @@ export function toVaporwave(input: string): string {
     .join("\n");
 }
 
-export function toAestheticSpaced(input: string): string {
+function toSpacedWithOptionalMap(input: string, map?: CharMap): string {
   const safe = clampInput(input);
   if (!safe) {
     return "";
@@ -295,8 +487,34 @@ export function toAestheticSpaced(input: string): string {
 
   const lines = safe.split("\n");
   return lines
-    .map((line) => splitGraphemes(applyCharMap(line, SMALL_CAPS_MAP)).join(" "))
+    .map((line) =>
+      splitGraphemes(map ? applyCharMap(line, map) : line).join(" "),
+    )
     .join("\n");
+}
+
+export function toSpacedText(input: string): string {
+  return toSpacedWithOptionalMap(input);
+}
+
+export function toAestheticSpaced(input: string): string {
+  return toSpacedWithOptionalMap(input, SMALL_CAPS_MAP);
+}
+
+export function toSpacedItalic(input: string): string {
+  return toSpacedWithOptionalMap(input, ITALIC_SERIF_MAP);
+}
+
+export function toSpacedScript(input: string): string {
+  return toSpacedWithOptionalMap(input, SCRIPT_MAP);
+}
+
+export function toSpacedGothic(input: string): string {
+  return toSpacedWithOptionalMap(input, FRAKTUR_MAP);
+}
+
+export function toSpacedBubble(input: string): string {
+  return toSpacedWithOptionalMap(input, BUBBLE_MAP);
 }
 
 export function toReversedText(input: string): string {
@@ -428,4 +646,119 @@ export function toGlitch(
   }
 
   return output;
+}
+
+/**
+ * Deterministic rhythmic Combining Marks decoration (strictly 2 marks/char <= 10).
+ * Visually distinct from chaotic Zalgo and horizontal static Glitch.
+ */
+export function toCombiningMarks(input: string): string {
+  const safe = clampInput(input);
+  if (!safe) {
+    return "";
+  }
+
+  const clusters = splitGraphemes(safe);
+  let output = "";
+
+  for (let index = 0; index < clusters.length; index += 1) {
+    const cluster = clusters[index] ?? "";
+    if (!canDecorateWithCombiningMarks(cluster)) {
+      output += cluster;
+      continue;
+    }
+
+    const up = COMBINING_ACCENT_UP[index % COMBINING_ACCENT_UP.length] ?? "";
+    const down =
+      COMBINING_ACCENT_DOWN[index % COMBINING_ACCENT_DOWN.length] ?? "";
+    output += `${cluster}${up}${down}`;
+  }
+
+  return output;
+}
+
+export function toCyberGlitch(input: string): string {
+  return toGlitch(toBoldSans(input), 2);
+}
+
+export function toCursedGothic(input: string): string {
+  return toZalgo(toFraktur(input), 2);
+}
+
+export function toSpacedBold(input: string): string {
+  return toSpacedWithOptionalMap(input, BOLD_SERIF_MAP);
+}
+
+export function toSpacedBoldSans(input: string): string {
+  return toSpacedWithOptionalMap(input, BOLD_SANS_MAP);
+}
+
+export function toBoldSansUnderline(input: string): string {
+  return applyCombiningMarks(toBoldSans(input), "\u0332");
+}
+
+export function toSpacedBoldScript(input: string): string {
+  return toSpacedWithOptionalMap(input, BOLD_SCRIPT_MAP);
+}
+
+export function toSpacedDoubleStruck(input: string): string {
+  return toSpacedWithOptionalMap(input, DOUBLE_STRUCK_MAP);
+}
+
+export function toBoldGothicUnderline(input: string): string {
+  return applyCombiningMarks(toBoldFraktur(input), "\u0332");
+}
+
+export function toSpacedSquared(input: string): string {
+  return toSpacedWithOptionalMap(input, SQUARED_MAP);
+}
+
+export function toSpacedNegativeCircle(input: string): string {
+  return toSpacedWithOptionalMap(input, NEGATIVE_CIRCLE_MAP);
+}
+
+export function toKeycapBrackets(input: string): string {
+  const safe = clampInput(input);
+  if (!safe) {
+    return "";
+  }
+  return splitGraphemes(safe)
+    .map((cluster) => (/^[A-Za-z0-9]$/.test(cluster) ? `[${cluster}]` : cluster))
+    .join("");
+}
+
+export function toSmallTextUnderline(input: string): string {
+  return applyCombiningMarks(toSmallText(input), "\u0332");
+}
+
+export function toCherokeeFancy(input: string): string {
+  return applyCharMap(clampInput(input), CHEROKEE_FANCY_MAP);
+}
+
+export function toCurvySquiggle(input: string): string {
+  return applyCharMap(clampInput(input), CURVY_SQUIGGLE_MAP);
+}
+
+export function toGreekAesthetic(input: string): string {
+  return applyCharMap(clampInput(input), GREEK_AESTHETIC_MAP);
+}
+
+export function toZenBrush(input: string): string {
+  return applyCharMap(clampInput(input), ZEN_BRUSH_MAP);
+}
+
+export function toDottedLetters(input: string): string {
+  return applyCombiningMarks(input, "\u0307");
+}
+
+export function toSeagullUnderline(input: string): string {
+  return applyCombiningMarks(input, "\u033C");
+}
+
+export function toStaticWave(input: string): string {
+  return applyCombiningMarks(input, "\u0303\u0332");
+}
+
+export function toPhantomGlitch(input: string): string {
+  return toGlitch(toMonospace(input), 2);
 }

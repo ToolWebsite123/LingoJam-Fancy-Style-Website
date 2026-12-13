@@ -55,12 +55,14 @@ export function HeaderSearchModal({ open, onClose }: HeaderSearchModalProps) {
     setQuery("");
     onClose();
 
-    if (pathname === "/") {
+    if (pathname === "/fancy-text-generator") {
       notifySelectStyleSearch(styleName);
       const target = document.getElementById("style-results-panel");
       target?.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
-      router.push(`/?q=${encodeURIComponent(styleName)}#generator`);
+      router.push(
+        `/fancy-text-generator?q=${encodeURIComponent(styleName)}#generator`,
+      );
     }
   }
 
@@ -141,7 +143,7 @@ export function HeaderSearchModal({ open, onClose }: HeaderSearchModalProps) {
                             setQuery("");
                             onClose();
                           }}
-                          className="group flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2 transition-colors hover:bg-[#F3F1FF]"
+                          className="group flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2 transition-colors hover:bg-bg-subtle"
                         >
                           <div className="min-w-0">
                             <span className="block truncate text-sm font-semibold text-text-main group-hover:text-brand-primary">
@@ -175,7 +177,7 @@ export function HeaderSearchModal({ open, onClose }: HeaderSearchModalProps) {
                         <button
                           type="button"
                           onClick={() => handleSelectStyle(style.title)}
-                          className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-[#F3F1FF]"
+                          className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-bg-subtle"
                         >
                           <span className="flex min-w-0 items-center gap-2">
                             <Sparkles

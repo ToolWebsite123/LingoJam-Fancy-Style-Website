@@ -52,20 +52,15 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // PRD Section 10.2 & 23.3: Permanent 301 redirects for duplicate main-generator URLs
-      {
-        source: "/fancy-text-generator",
-        destination: "/",
-        statusCode: 301,
-      },
+      // Permanent 301 redirects for legacy alias URLs to canonical Fancy Text Generator
       {
         source: "/font-generator",
-        destination: "/",
+        destination: "/fancy-text-generator",
         statusCode: 301,
       },
       {
         source: "/stylish-text-generator",
-        destination: "/",
+        destination: "/fancy-text-generator",
         statusCode: 301,
       },
     ];

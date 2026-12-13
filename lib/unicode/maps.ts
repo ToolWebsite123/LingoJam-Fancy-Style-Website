@@ -289,6 +289,165 @@ export const SMALL_CAPS_MAP: CharMap = {
   z: "ᴢ",
 };
 
+/**
+ * Uniform Small Text map: converts BOTH uppercase A-Z and lowercase a-z
+ * into consistent miniature small-capital Unicode glyphs.
+ */
+export const SMALL_TEXT_MAP: CharMap = (() => {
+  const map: Record<string, string> = {};
+  for (const [lower, glyph] of Object.entries(SMALL_CAPS_MAP)) {
+    map[lower] = glyph;
+    map[lower.toUpperCase()] = glyph;
+  }
+  return map;
+})();
+
+/**
+ * Unicode Regional Indicator Symbols (U+1F1E6..U+1F1FF, 🇦..🇿).
+ * Paired with safe spacing in `toRegionalIndicator` so adjacent letters
+ * never collapse into unintended country flag ligatures.
+ */
+export const REGIONAL_INDICATOR_MAP: CharMap = buildCaseFoldedMap(0x1f1e6);
+
+/**
+ * Genuine BMP Latin Extended stroked / barred character alphabet.
+ */
+export const STROKED_LATIN_MAP: CharMap = {
+  A: "Ⱥ",
+  B: "Ƀ",
+  C: "Ȼ",
+  D: "Đ",
+  E: "Ɇ",
+  F: "Ƒ",
+  G: "Ǥ",
+  H: "Ħ",
+  I: "Ɨ",
+  J: "Ɉ",
+  K: "Ҟ",
+  L: "Ł",
+  M: "Ɱ",
+  N: "Ɲ",
+  O: "Ø",
+  P: "Ᵽ",
+  Q: "Ɋ",
+  R: "Ɍ",
+  S: "Ş",
+  T: "Ŧ",
+  U: "Ʉ",
+  V: "Ѵ",
+  W: "₩",
+  X: "Ӿ",
+  Y: "Ɏ",
+  Z: "Ƶ",
+  a: "ⱥ",
+  b: "ƀ",
+  c: "ȼ",
+  d: "đ",
+  e: "ɇ",
+  f: "ƒ",
+  g: "ǥ",
+  h: "ħ",
+  i: "ɨ",
+  j: "ɉ",
+  k: "ƙ",
+  l: "ł",
+  m: "ɱ",
+  n: "ɲ",
+  o: "ø",
+  p: "ƥ",
+  q: "ɋ",
+  r: "ɍ",
+  s: "ş",
+  t: "ŧ",
+  u: "ʉ",
+  v: "ʋ",
+  w: "ŵ",
+  x: "ẋ",
+  y: "ɏ",
+  z: "ƶ",
+};
+
+/**
+ * Genuine Unicode Currency & Stylized Symbol alphabet (case-folded).
+ */
+export const CURRENCY_STYLE_MAP: CharMap = (() => {
+  const base: Record<string, string> = {
+    A: "₳",
+    B: "฿",
+    C: "₵",
+    D: "Ð",
+    E: "€",
+    F: "₣",
+    G: "₲",
+    H: "Ⱨ",
+    I: "Ī",
+    J: "Ɉ",
+    K: "₭",
+    L: "£",
+    M: "₥",
+    N: "₦",
+    O: "Ø",
+    P: "₱",
+    Q: "Ǫ",
+    R: "Ɽ",
+    S: "₴",
+    T: "₮",
+    U: "Ʉ",
+    V: "Ѵ",
+    W: "₩",
+    X: "Ӿ",
+    Y: "¥",
+    Z: "Ⱬ",
+  };
+  const map: Record<string, string> = {};
+  for (const [upper, glyph] of Object.entries(base)) {
+    map[upper] = glyph;
+    map[upper.toLowerCase()] = glyph;
+  }
+  return map;
+})();
+
+/**
+ * Genuine BMP Unicode Runic block (U+16A0..U+16EA) visual medieval alphabet.
+ * Every Latin letter A-Z maps to a unique Runic code point.
+ */
+export const RUNIC_MAP: CharMap = (() => {
+  const base: Record<string, string> = {
+    A: "ᚨ",
+    B: "ᛒ",
+    C: "ᚲ",
+    D: "ᛞ",
+    E: "ᛖ",
+    F: "ᚠ",
+    G: "ᚷ",
+    H: "ᚺ",
+    I: "ᛁ",
+    J: "ᛃ",
+    K: "ᚳ",
+    L: "ᛚ",
+    M: "ᛗ",
+    N: "ᚾ",
+    O: "ᛟ",
+    P: "ᛈ",
+    Q: "ᛩ",
+    R: "ᚱ",
+    S: "ᛋ",
+    T: "ᛏ",
+    U: "ᚢ",
+    V: "ᚡ",
+    W: "ᚹ",
+    X: "ᛪ",
+    Y: "ᚣ",
+    Z: "ᛉ",
+  };
+  const map: Record<string, string> = {};
+  for (const [upper, glyph] of Object.entries(base)) {
+    map[upper] = glyph;
+    map[upper.toLowerCase()] = glyph;
+  }
+  return map;
+})();
+
 export const SUPERSCRIPT_MAP: CharMap = {
   A: "ᴬ",
   B: "ᴮ",
@@ -615,6 +774,197 @@ export const FULLWIDTH_MAP: CharMap = (() => {
   };
   for (let code = 0x21; code <= 0x7e; code += 1) {
     map[String.fromCharCode(code)] = String.fromCodePoint(code + 0xfee0);
+  }
+  return map;
+})();
+
+/**
+ * Cherokee & Syllabics ornate calligraphy lookalike alphabet (BMP, zero surrogates).
+ */
+export const CHEROKEE_FANCY_MAP: CharMap = {
+  A: "Ꭿ",
+  B: "Ᏸ",
+  C: "Ꮳ",
+  D: "Ꭰ",
+  E: "Ꭼ",
+  F: "Ꮀ",
+  G: "Ꮆ",
+  H: "Ꮋ",
+  I: "Ꭵ",
+  J: "Ꮰ",
+  K: "Ꮶ",
+  L: "Ꮮ",
+  M: "Ꮇ",
+  N: "Ꮑ",
+  O: "Ꮻ",
+  P: "Ꮲ",
+  Q: "Ꭴ",
+  R: "Ꭱ",
+  S: "Ꮥ",
+  T: "Ꮦ",
+  U: "Ꮜ",
+  V: "Ꮙ",
+  W: "Ꮤ",
+  X: "Ӿ",
+  Y: "Ꭹ",
+  Z: "Ꮓ",
+  a: "Ꭿ",
+  b: "Ᏸ",
+  c: "Ꮳ",
+  d: "Ꭰ",
+  e: "Ꮛ",
+  f: "Ꮀ",
+  g: "Ꮆ",
+  h: "Ꮒ",
+  i: "Ꭵ",
+  j: "Ꮰ",
+  k: "Ꮶ",
+  l: "Ꮮ",
+  m: "Ꮇ",
+  n: "Ꮑ",
+  o: "Ꮻ",
+  p: "Ꮲ",
+  q: "Ꭴ",
+  r: "Ꮢ",
+  s: "Ꮥ",
+  t: "Ꮦ",
+  u: "Ꮜ",
+  v: "Ꮙ",
+  w: "Ꮤ",
+  x: "Ӿ",
+  y: "Ꭹ",
+  z: "Ꮓ",
+};
+
+/**
+ * Curvy / Squiggle aesthetic Unicode lookalike alphabet (BMP, zero surrogates).
+ */
+export const CURVY_SQUIGGLE_MAP: CharMap = {
+  A: "ᗩ",
+  B: "ᗷ",
+  C: "ᑕ",
+  D: "ᗪ",
+  E: "ᗴ",
+  F: "ᖴ",
+  G: "ᘜ",
+  H: "ᕼ",
+  I: "I",
+  J: "ᒍ",
+  K: "K",
+  L: "ᒪ",
+  M: "ᗰ",
+  N: "ᑎ",
+  O: "O",
+  P: "ᑭ",
+  Q: "ᑫ",
+  R: "ᖇ",
+  S: "Տ",
+  T: "T",
+  U: "ᑌ",
+  V: "ᐯ",
+  W: "ᗯ",
+  X: "᙭",
+  Y: "Y",
+  Z: "ᘔ",
+  a: "α",
+  b: "в",
+  c: "ς",
+  d: "∂",
+  e: "є",
+  f: "ƒ",
+  g: "ɢ",
+  h: "н",
+  i: "ι",
+  j: "ʝ",
+  k: "к",
+  l: "ℓ",
+  m: "м",
+  n: "η",
+  o: "σ",
+  p: "ρ",
+  q: "զ",
+  r: "я",
+  s: "ѕ",
+  t: "т",
+  u: "υ",
+  v: "ν",
+  w: "ω",
+  x: "χ",
+  y: "у",
+  z: "z",
+};
+
+/**
+ * Greek-inspired aesthetic Unicode alphabet (BMP, zero surrogates).
+ */
+export const GREEK_AESTHETIC_MAP: CharMap = {
+  A: "Δ",
+  B: "Β",
+  C: "Ϲ",
+  D: "Đ",
+  E: "Σ",
+  F: "₣",
+  G: "Ǥ",
+  H: "Η",
+  I: "Ι",
+  J: "Ј",
+  K: "Κ",
+  L: "Ł",
+  M: "Μ",
+  N: "Ν",
+  O: "Θ",
+  P: "Ρ",
+  Q: "Ω",
+  R: "Я",
+  S: "Ѕ",
+  T: "Τ",
+  U: "Ʊ",
+  V: "Ѵ",
+  W: "Ψ",
+  X: "Χ",
+  Y: "Υ",
+  Z: "Ζ",
+  a: "α",
+  b: "β",
+  c: "ϲ",
+  d: "δ",
+  e: "ε",
+  f: "φ",
+  g: "γ",
+  h: "η",
+  i: "ι",
+  j: "ϳ",
+  k: "κ",
+  l: "λ",
+  m: "μ",
+  n: "ν",
+  o: "ο",
+  p: "π",
+  q: "θ",
+  r: "ρ",
+  s: "σ",
+  t: "τ",
+  u: "υ",
+  v: "ν",
+  w: "ω",
+  x: "χ",
+  y: "ψ",
+  z: "ζ",
+};
+
+/**
+ * Zen Brush CJK/Katakana-inspired stylized Unicode alphabet (case-folded A–Z).
+ */
+export const ZEN_BRUSH_MAP: CharMap = (() => {
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const glyphs = "卂乃匚ᗪ乇千Ꮆ卄丨ﾌҜㄥ爪几ㄖ卩Ɋ尺丂ㄒㄩᐯ山乂ㄚ乙";
+  const glyphList = Array.from(glyphs);
+  const map: Record<string, string> = {};
+  for (let i = 0; i < letters.length; i += 1) {
+    const upper = letters[i]!;
+    const glyph = glyphList[i]!;
+    map[upper] = glyph;
+    map[upper.toLowerCase()] = glyph;
   }
   return map;
 })();

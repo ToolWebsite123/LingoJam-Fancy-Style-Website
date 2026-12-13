@@ -1,134 +1,83 @@
-import type { StyleCategoryMeta } from "@/types/style";
+import type { ConcreteStyleCategoryId, StyleCategoryId, StyleCategoryMeta } from "@/types/style";
 
 /**
- * PRD v1.7 Section 3.5 — Complete registry-backed generator categories.
+ * Organized generator style categories (11 registry categories + dynamic Favorites = 12 total).
  * Counts are computed dynamically from the central TEXT_STYLES registry (never hardcoded).
  */
 export const STYLE_CATEGORIES: readonly StyleCategoryMeta[] = [
   {
     id: "all",
     label: "All Styles",
-    description: "All available Unicode text styles.",
+    description: "Browse the complete collection of Unicode text transformations.",
   },
   {
     id: "popular",
     label: "Popular",
-    description: "The 15 most widely used styles for bios, posts, and usernames.",
+    description: "The 20 most widely used styles for bios, posts, and usernames.",
   },
   {
-    id: "bold",
-    label: "Bold",
-    description: "Heavyweight serif, sans-serif, italic, and Fraktur bold styles.",
+    id: "bold-italic",
+    label: "Bold & Italic",
+    description: "Serif, sans-serif, bold italic, clean sans, and lined emphasis styles.",
   },
   {
-    id: "italic",
-    label: "Italic",
-    description: "Slanted serif, sans-serif, and bold italic Unicode text.",
+    id: "cursive-script",
+    label: "Cursive & Script",
+    description: "Flowing calligraphy script, bold cursive, swash, and sparkle script styles.",
   },
   {
-    id: "cursive",
-    label: "Cursive",
-    description: "Flowing handwriting-inspired Unicode letterforms.",
+    id: "gothic-medieval",
+    label: "Gothic & Medieval",
+    description: "Blackletter, Fraktur, Bold Gothic, Double-Struck, and Nordic Runic styles.",
   },
   {
-    id: "script",
-    label: "Script",
-    description: "Calligraphy Mathematical Script and sparkle script styles.",
-  },
-  {
-    id: "gothic",
-    label: "Gothic",
-    description: "Blackletter, Fraktur, and double-struck dramatic styles.",
-  },
-  {
-    id: "blackletter",
-    label: "Blackletter",
-    description: "Classic Old-English Fraktur and Bold Fraktur letterforms.",
-  },
-  {
-    id: "bubble",
-    label: "Bubble",
-    description: "Enclosed circular, parenthesized, and squared characters.",
+    id: "bubble-circle",
+    label: "Bubble & Circle",
+    description: "Circled, negative circled, parenthesized, squared, enclosed, and regional styles.",
   },
   {
     id: "small-text",
     label: "Small Text",
-    description: "Compact small caps, superscript, subscript, and tiny styles.",
+    description: "Small caps, uniform small text, tiny text, superscript, and subscript styles.",
   },
   {
-    id: "superscript",
-    label: "Superscript",
-    description: "Raised miniature Unicode letters, digits, and tiny text.",
-  },
-  {
-    id: "subscript",
-    label: "Subscript",
-    description: "Lowered Unicode subscript digits and letters.",
-  },
-  {
-    id: "double-struck",
-    label: "Double Struck",
-    description: "Outlined blackboard-bold Unicode characters for letters and digits.",
-  },
-  {
-    id: "monospace",
-    label: "Monospace",
-    description: "Fixed-width typewriter Unicode letters and digits.",
-  },
-  {
-    id: "vaporwave",
-    label: "Vaporwave",
-    description: "Wide-spaced aesthetic fullwidth retro typography.",
-  },
-  {
-    id: "glitch",
-    label: "Glitch",
-    description: "Distorted combining-mark glitch effects capped safely at <= 10 marks.",
-  },
-  {
-    id: "zalgo",
-    label: "Zalgo",
-    description: "Stacked creepy Zalgo combining marks capped safely at <= 10 marks.",
-  },
-  {
-    id: "special",
-    label: "Special",
-    description: "Upside down, mirror, reversed, clean sans, and specialty styles.",
+    id: "aesthetic",
+    label: "Aesthetic",
+    description: "Vaporwave, fullwidth, monospace, spaced, underline, strike, and specialty styles.",
   },
   {
     id: "decorative",
     label: "Decorative",
-    description: "Framed styles with stars, hearts, brackets, flowers, arrows, and crowns.",
+    description: "Hearts, stars, flowers, crowns, bows, line decorations, and expressive frames.",
   },
   {
-    id: "symbols",
-    label: "Symbols",
-    description: "Ornate gaming and aesthetic symbol wrappers that preserve non-Latin text.",
+    id: "symbols-borders",
+    label: "Symbols & Borders",
+    description: "Ornate wings, brackets, ribbons, and borders that preserve all languages.",
+  },
+  {
+    id: "glitch-zalgo",
+    label: "Glitch & Zalgo",
+    description: "Zalgo, glitch, combining marks, cursed gothic, and flipped distortion effects.",
   },
 ] as const;
 
 /**
- * Curated pill-tab category IDs displayed above the generator style grid.
- * Exposes all Phase A Unicode style families directly in 1 click.
+ * Ordered registry category IDs shown in the desktop sidebar and mobile/tablet strip.
+ * (The UI inserts the dynamic "Favorites" filter right after "Popular".)
  */
 export const GENERATOR_CATEGORY_TAB_IDS = [
   "all",
   "popular",
-  "bold",
-  "italic",
-  "cursive",
-  "gothic",
-  "bubble",
+  "bold-italic",
+  "cursive-script",
+  "gothic-medieval",
+  "bubble-circle",
   "small-text",
-  "superscript",
-  "subscript",
-  "double-struck",
-  "monospace",
-  "vaporwave",
-  "glitch",
-  "zalgo",
+  "aesthetic",
   "decorative",
-  "symbols",
+  "symbols-borders",
+  "glitch-zalgo",
 ] as const;
 
 export const GENERATOR_CATEGORY_TABS: readonly StyleCategoryMeta[] =
@@ -139,3 +88,47 @@ export const GENERATOR_CATEGORY_TABS: readonly StyleCategoryMeta[] =
     }
     return match;
   });
+
+/**
+ * Concise, user-friendly category labels displayed on style cards/rows
+ * and matched by the instant Style Search filter.
+ */
+export const STYLE_CATEGORY_BADGE_LABELS: Readonly<
+  Record<ConcreteStyleCategoryId, string>
+> = {
+  popular: "Popular",
+  "bold-italic": "Bold & Italic",
+  "cursive-script": "Cursive",
+  "gothic-medieval": "Gothic",
+  "bubble-circle": "Bubble",
+  "small-text": "Small Text",
+  aesthetic: "Aesthetic",
+  decorative: "Cute & Decorative",
+  "symbols-borders": "Symbols",
+  "glitch-zalgo": "Glitch & Zalgo",
+};
+
+export function getStyleCategoryLabel(category: ConcreteStyleCategoryId): string {
+  return STYLE_CATEGORY_BADGE_LABELS[category];
+}
+
+/**
+ * Curated top-level category filter pills for the Generated Styles section.
+ * Maps directly onto existing registry categories without duplicating any styles.
+ */
+export const GENERATED_STYLES_FILTER_PILLS: readonly {
+  id: StyleCategoryId | "favorites" | "recent";
+  label: string;
+}[] = [
+  { id: "all", label: "All Styles" },
+  { id: "popular", label: "Popular" },
+  { id: "favorites", label: "Favorites" },
+  { id: "recent", label: "Recently Copied" },
+  { id: "bold-italic", label: "Bold & Italic" },
+  { id: "cursive-script", label: "Cursive" },
+  { id: "gothic-medieval", label: "Gothic" },
+  { id: "decorative", label: "Cute & Decorative" },
+  { id: "small-text", label: "Small Text" },
+  { id: "symbols-borders", label: "Symbols" },
+  { id: "glitch-zalgo", label: "Glitch & Zalgo" },
+] as const;

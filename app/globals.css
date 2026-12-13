@@ -1,43 +1,43 @@
 @import "tailwindcss";
 
-/* PRD v1.7 Section 2.2 — LingoJam.online SaaS Light Theme Tokens (WCAG AA+) */
+/* LingoJam.online Clean Maroon, Soft Pink & White Theme Tokens (WCAG AA+) */
 :root {
-  --bg-main: #fafaf7;
+  --bg-main: #ffffff;
   --bg-secondary: #ffffff;
   --bg-card: #ffffff;
-  --bg-card-hover: #f3f1ff;
-  --bg-subtle: #f1efe9;
-  --brand-primary: #6d4aff;
-  --brand-primary-strong: #4f46e5;
-  --brand-primary-soft: #6d4aff;
-  --text-main: #0f0f14;
-  --text-secondary: #5b5b66;
-  --border-subtle: #e8e6df;
-  --border-strong: #d6d3c9;
-  --shadow-command: 0 2px 4px rgba(15, 15, 20, 0.05),
-    0 14px 32px -8px rgba(45, 34, 120, 0.16);
-  --shadow-list: 0 1px 2px rgba(15, 15, 20, 0.03),
-    0 8px 24px -10px rgba(15, 15, 20, 0.06);
+  --bg-card-hover: #fceaf1;
+  --bg-subtle: #fceaf1;
+  --brand-primary: #800f3a;
+  --brand-primary-strong: #52001f;
+  --brand-primary-soft: #9e1b4d;
+  --text-main: #24121d;
+  --text-secondary: #70616a;
+  --border-subtle: #f1dce5;
+  --border-strong: #dfc0ce;
+  --shadow-command: 0 2px 6px rgba(36, 18, 29, 0.04),
+    0 12px 28px -10px rgba(128, 15, 58, 0.12);
+  --shadow-list: 0 1px 2px rgba(36, 18, 29, 0.03),
+    0 8px 24px -12px rgba(128, 15, 58, 0.08);
   color-scheme: light;
 }
 
-/* PRD Phase 6 — LingoJam.online SaaS Dark Theme Tokens (WCAG AA+ contrast) */
+/* LingoJam.online Dark Burgundy Theme Tokens (WCAG AA+ contrast) */
 :root[data-theme="dark"] {
-  --bg-main: #0d0e14;
-  --bg-secondary: #141621;
-  --bg-card: #161824;
-  --bg-card-hover: #211e38;
-  --bg-subtle: #1d2030;
-  --brand-primary: #6d4aff;
-  --brand-primary-strong: #7c5cff;
-  --brand-primary-soft: #a78bfa;
-  --text-main: #f3f4f8;
-  --text-secondary: #a1a5b8;
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --shadow-command: 0 2px 6px rgba(0, 0, 0, 0.4),
+  --bg-main: #140b10;
+  --bg-secondary: #1c1017;
+  --bg-card: #21121a;
+  --bg-card-hover: #301925;
+  --bg-subtle: #2b1621;
+  --brand-primary: #d94678;
+  --brand-primary-strong: #e8628f;
+  --brand-primary-soft: #f294b4;
+  --text-main: #fdf5f8;
+  --text-secondary: #cbb5c0;
+  --border-subtle: rgba(241, 220, 229, 0.14);
+  --border-strong: rgba(241, 220, 229, 0.28);
+  --shadow-command: 0 2px 6px rgba(0, 0, 0, 0.42),
     0 16px 36px -8px rgba(0, 0, 0, 0.58);
-  --shadow-list: 0 1px 2px rgba(0, 0, 0, 0.3),
+  --shadow-list: 0 1px 2px rgba(0, 0, 0, 0.32),
     0 10px 24px -10px rgba(0, 0, 0, 0.48);
   color-scheme: dark;
 }
@@ -60,15 +60,17 @@
     BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-heading: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif,
     system-ui, -apple-system, sans-serif;
-  --font-unicode: "Cambria Math", "Segoe UI Symbol", "Segoe UI",
-    "Apple Symbols", "Noto Sans Math", "Noto Sans Symbols 2",
-    "Segoe UI Emoji", "Apple Color Emoji", ui-sans-serif, system-ui, sans-serif;
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype",
+    "Book Antiqua", Palatino, serif;
+  --font-unicode: "Cambria Math", "Segoe UI", "Apple Symbols", "Noto Sans Math",
+    "Noto Sans Symbols 2", "Segoe UI Emoji", "Apple Color Emoji",
+    "Noto Color Emoji", "Segoe UI Symbol", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   background-color: var(--bg-main);
   color: var(--text-main);
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -88,19 +90,23 @@ h4 {
   font-family: var(--font-heading);
 }
 
+.font-display {
+  font-family: var(--font-display);
+}
+
 .font-unicode-preview {
   font-family: var(--font-unicode);
   word-break: break-word;
   overflow-wrap: anywhere;
 }
 
-/* Purple-indigo SaaS gradient hero band (all stops >= 5.15:1 WCAG AA contrast with white) */
+/* Maroon-burgundy accent band for individual tool landing pages (all stops >= 9:1 contrast with white) */
 .hero-accent-band {
-  background: linear-gradient(115deg, #4338ca 0%, #5b38f5 50%, #6d4aff 100%);
+  background: linear-gradient(115deg, #52001f 0%, #6d0b31 50%, #800f3a 100%);
 }
 
 html[data-theme="dark"] .hero-accent-band {
-  background: linear-gradient(115deg, #312688 0%, #482cc7 50%, #5e3ce6 100%);
+  background: linear-gradient(115deg, #3c0419 0%, #52001f 50%, #6d0b31 100%);
 }
 
 /* Cohesive Dark Mode surface & WCAG AA+ contrast adaptation across all routes */
@@ -108,30 +114,39 @@ html[data-theme="dark"] .bg-white {
   background-color: var(--bg-card);
 }
 
+html[data-theme="dark"] .bg-white\/95,
+html[data-theme="dark"] .bg-white\/90,
 html[data-theme="dark"] .bg-white\/85,
 html[data-theme="dark"] .bg-white\/80 {
-  background-color: rgba(22, 24, 36, 0.88);
+  background-color: rgba(20, 11, 16, 0.92);
 }
 
 html[data-theme="dark"] .bg-white\/60 {
-  background-color: rgba(20, 22, 33, 0.82);
+  background-color: rgba(28, 16, 23, 0.85);
 }
 
-html[data-theme="dark"] .bg-\[\#FAFAF7\] {
-  background-color: var(--bg-main);
-}
-
+html[data-theme="dark"] .bg-\[\#FAFAF7\],
+html[data-theme="dark"] .bg-\[\#FAFAF7\]\/95,
 html[data-theme="dark"] .bg-\[\#FAFAF7\]\/88,
-html[data-theme="dark"] .bg-\[\#FAFAF7\]\/80 {
-  background-color: rgba(13, 14, 20, 0.88);
+html[data-theme="dark"] .bg-\[\#FAFAF7\]\/80,
+html[data-theme="dark"] .bg-\[\#F8F6F4\],
+html[data-theme="dark"] .bg-\[\#F8F6F4\]\/95,
+html[data-theme="dark"] .bg-\[\#F8F6F4\]\/80,
+html[data-theme="dark"] .bg-\[\#F8F6F4\]\/65 {
+  background-color: rgba(20, 11, 16, 0.95);
 }
 
-html[data-theme="dark"] .bg-\[\#FAFAF7\]\/95 {
-  background-color: rgba(13, 14, 20, 0.96);
-}
-
+html[data-theme="dark"] .bg-\[\#FCEAF1\],
+html[data-theme="dark"] .bg-\[\#FCEAF1\]\/70,
+html[data-theme="dark"] .bg-\[\#FCEAF1\]\/55,
+html[data-theme="dark"] .bg-\[\#FCEAF1\]\/50,
+html[data-theme="dark"] .bg-\[\#FCEAF1\]\/45,
+html[data-theme="dark"] .bg-\[\#FFF8FB\],
 html[data-theme="dark"] .bg-\[\#F3F1FF\],
 html[data-theme="dark"] .bg-\[\#F3F1FF\]\/70,
+html[data-theme="dark"] .bg-\[\#F3F1FF\]\/85,
+html[data-theme="dark"] .bg-\[\#F4F1FF\],
+html[data-theme="dark"] .bg-\[\#F8F7FC\],
 html[data-theme="dark"] .bg-\[\#FAF9FF\] {
   background-color: var(--bg-card-hover);
 }
@@ -141,10 +156,14 @@ html[data-theme="dark"] .focus\:bg-white:focus {
   background-color: var(--bg-card);
 }
 
+html[data-theme="dark"] .hover\:bg-\[\#FCEAF1\]:hover,
 html[data-theme="dark"] .hover\:bg-\[\#F3F1FF\]:hover {
   background-color: var(--bg-card-hover);
 }
 
+html[data-theme="dark"] .border-\[\#F1DCE5\],
+html[data-theme="dark"] .border-\[\#EADCE2\],
+html[data-theme="dark"] .border-\[\#E6E4EE\],
 html[data-theme="dark"] .border-\[\#0F0F14\]\/\[0\.08\],
 html[data-theme="dark"] .border-\[\#0F0F14\]\/\[0\.09\],
 html[data-theme="dark"] .border-\[\#0F0F14\]\/\[0\.1\] {
@@ -155,17 +174,28 @@ html[data-theme="dark"] .border-\[\#0F0F14\]\/\[0\.24\] {
   border-color: var(--border-strong);
 }
 
+html[data-theme="dark"] .text-\[\#24121D\] {
+  color: var(--text-main);
+}
+
+html[data-theme="dark"] .text-\[\#70616A\] {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .text-\[\#800F3A\],
+html[data-theme="dark"] .text-\[\#7A203A\],
+html[data-theme="dark"] .text-\[\#4F37C8\],
 html[data-theme="dark"] .text-brand-primary {
-  color: #a78bfa;
+  color: #f294b4;
 }
 
 html[data-theme="dark"] .hover\:text-brand-primary:hover,
 html[data-theme="dark"] .group:hover .group-hover\:text-brand-primary {
-  color: #c4b5fd;
+  color: #f9b8ce;
 }
 
 html[data-theme="dark"] .bg-\[\#0F0F14\] {
-  background-color: #232638;
+  background-color: #2e1824;
 }
 
 html[data-theme="dark"] .bg-emerald-50 {
@@ -214,10 +244,10 @@ html[data-theme="dark"] .text-slate-800 {
   box-shadow: var(--shadow-list);
 }
 
-/* Lazy layout/paint skipping for off-screen style cards/rows (reduces TBT & style/layout cost) */
+/* Lazy layout/paint skipping for off-screen style cards/rows */
 .style-card-perf {
   content-visibility: auto;
-  contain-intrinsic-size: auto 176px;
+  contain-intrinsic-size: auto 216px;
 }
 
 .style-row-perf {
@@ -236,6 +266,7 @@ html[data-theme="dark"] .text-slate-800 {
     opacity: 0;
     transform: translate(-50%, 8px);
   }
+
   to {
     opacity: 1;
     transform: translate(-50%, 0);
@@ -246,8 +277,23 @@ html[data-theme="dark"] .text-slate-800 {
   animation: toastEnter 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Accessible visible keyboard focus ring using single accent color
- * Wrapped in @layer base so Tailwind v4 utility overrides like focus-visible:outline-none work cleanly. */
+/* Smooth subtle entrance for header mega-menu */
+@keyframes megaMenuEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mega-menu-enter {
+  animation: megaMenuEnter 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Accessible visible keyboard focus ring using brand maroon */
 @layer base {
   :focus-visible {
     outline: 2px solid var(--brand-primary);
@@ -255,7 +301,7 @@ html[data-theme="dark"] .text-slate-800 {
   }
 }
 
-/* Hidden scrollbar for horizontal category strip (paired with fade edges on overflow) */
+/* Hidden scrollbar for horizontal strip */
 .tabs-scroll-hidden {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -265,12 +311,100 @@ html[data-theme="dark"] .text-slate-800 {
   display: none;
 }
 
-/* Respect OS reduced motion preferences (PRD Section 17) */
+/* Subtle thin independent scrollbar */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 15, 58, 0.24) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(128, 15, 58, 0.22);
+  border-radius: 9999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(128, 15, 58, 0.42);
+}
+
+/* Typewriter blinking caret for Hero highlighted word + static hero artwork blend */
+@keyframes hero-caret-blink {
+
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  50%,
+  95% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.hero-caret-blink {
+  animation: hero-caret-blink 0.9s steps(1, end) infinite;
+}
+
+.hero-illustration-img {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%,
+      #000 88%,
+      transparent 100%);
+  mask-image: radial-gradient(ellipse 96% 96% at 50% 50%,
+      #000 88%,
+      transparent 100%);
+}
+
+html[data-theme="dark"] .hero-illustration-stage {
+  background-color: #fbf4f7;
+  border-radius: 1.75rem;
+  border: 1px solid rgba(241, 220, 229, 0.24);
+  box-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.65);
+  padding: 0.5rem;
+  filter: brightness(0.95);
+}
+
+html[data-theme="dark"] .hero-illustration-img {
+  mix-blend-mode: normal;
+  -webkit-mask-image: none;
+  mask-image: none;
+  border-radius: 1.35rem;
+}
+
+html[data-theme="dark"] .hero-ambient-wave {
+  opacity: 0.08;
+}
+
+html[data-theme="dark"] [data-testid="home-hero"] .text-\[\#52001F\] {
+  color: #f9c6d8;
+}
+
+html[data-theme="dark"] .hero-caret-blink {
+  background-color: #f294b4;
+}
+
+/* Respect OS reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .copy-toast-enter {
+  .copy-toast-enter,
+  .mega-menu-enter {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
+  }
+
+  .hero-caret-blink {
+    display: none !important;
   }
 
   *,

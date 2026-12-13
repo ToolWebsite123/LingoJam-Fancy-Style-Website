@@ -34,10 +34,19 @@ import {
 } from "@/lib/seo/schema";
 import { buildToolMetadata } from "@/lib/seo/tool-metadata";
 import { getStyleById } from "@/lib/unicode/registry";
+import {
+  applyTextCaseTransform,
+  composeMixedStyleWords,
+  evaluatePlatformLimits,
+  normalizeFancyUnicodeToPlain,
+  splitInputIntoWords,
+  SYMBOL_PICKER_GROUPS,
+} from "@/lib/unicode/utilities";
 import { copyTextToClipboard, readTextFromClipboard } from "@/lib/utils/clipboard";
 import {
   clampPreviewFontSize,
   clearRecentInputs,
+  clearRecentlyCopiedStyles,
   DEFAULT_PREVIEW_FONT_SIZE,
   DEFAULT_VIEW_MODE,
   FAVORITES_STORAGE_KEY,
@@ -45,17 +54,29 @@ import {
   loadFavoriteStyleIds,
   loadPreviewFontSize,
   loadRecentInputs,
+  loadRecentlyCopiedStyleIds,
   loadViewMode,
   MAX_PREVIEW_FONT_SIZE,
   MAX_RECENT_HISTORY_ITEMS,
+  MAX_RECENTLY_COPIED_STYLES,
   MIN_PREVIEW_FONT_SIZE,
+  RECENTLY_COPIED_STORAGE_KEY,
   recordRecentInput,
+  recordRecentlyCopiedStyle,
   resetPreferencesCacheForTesting,
   saveFavoriteStyleIds,
   savePreviewFontSize,
   saveViewMode,
   VIEW_MODE_STORAGE_KEY,
 } from "@/lib/utils/preferences";
+import {
+  applyQuickDecorator,
+  buildShareStyleUrl,
+  buildTelegramShareUrl,
+  buildTwitterShareUrl,
+  buildWhatsAppShareUrl,
+  QUICK_DECORATORS,
+} from "@/lib/utils/share";
 import {
   isLocalStorageAvailable,
   safeGetStorageItem,
@@ -69,8 +90,8 @@ afterEach(() => {
 });
 
 describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
-  it("contains all 36 canonical tools with unique root-level URLs and unique IDs", () => {
-    expect(MASTER_TOOL_REGISTRY.length).toBe(36);
+  it("contains all 39 canonical live routes with unique root-level URLs and unique IDs", () => {
+    expect(MASTER_TOOL_REGISTRY.length).toBe(39);
 
     const urls = new Set<string>();
     const ids = new Set<string>();
@@ -89,13 +110,16 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
 
     expect(urls.size).toBe(MASTER_TOOL_REGISTRY.length);
     expect(ids.size).toBe(MASTER_TOOL_REGISTRY.length);
-    // /fancy-text-generator must NEVER be a published registry route (301 redirect only)
-    expect(urls.has("/fancy-text-generator")).toBe(false);
+    // /fancy-text-generator is now the canonical full generator route while / is the minimal hub
+    expect(urls.has("/fancy-text-generator")).toBe(true);
   });
 
-  it("exposes all 36 live Phase 2–5 routes, all 7 navigation items, and Blog", () => {
+  it("exposes all 39 live Phase 2–5 routes, all 7 navigation items, and Blog", () => {
     const liveTools = getLiveTools();
-    expect(liveTools).toHaveLength(36);
+    expect(liveTools).toHaveLength(39);
+    expect(liveTools.map((t) => t.url)).toContain("/fancy-text-generator");
+    expect(liveTools.map((t) => t.url)).toContain("/custom-style-builder");
+    expect(liveTools.map((t) => t.url)).toContain("/social-bio-previewer");
     expect(liveTools.map((t) => t.url)).toContain("/instagram-bio-fonts");
     expect(liveTools.map((t) => t.url)).toContain("/tiktok-fonts");
     expect(liveTools.map((t) => t.url)).toContain("/free-fire-stylish-name");
@@ -212,7 +236,7 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     }
   });
 
-  it("generates an accurate sitemap containing all 36 live tools, static pages, and published blog posts", () => {
+  it("generates an accurate sitemap containing all 37 live routes, static pages, and published blog posts", () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
     const posts = getAllBlogPosts();
@@ -221,6 +245,7 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
       getLiveTools().length + LIVE_STATIC_PAGES.length + 1 + posts.length,
     );
     expect(urls).toContain(buildCanonicalUrl("/"));
+    expect(urls).toContain(buildCanonicalUrl("/fancy-text-generator"));
     expect(urls).toContain(buildCanonicalUrl("/cursive-font-generator"));
     expect(urls).toContain(buildCanonicalUrl("/small-caps-generator"));
     expect(urls).toContain(buildCanonicalUrl("/tiktok-fonts"));
@@ -229,11 +254,11 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     expect(urls).toContain(buildCanonicalUrl("/morse-code-translator"));
     expect(urls).toContain(buildCanonicalUrl("/binary-text-converter"));
     expect(urls).toContain(buildCanonicalUrl("/text-repeater"));
+    expect(urls).toContain(buildCanonicalUrl("/custom-style-builder"));
+    expect(urls).toContain(buildCanonicalUrl("/social-bio-previewer"));
     expect(urls).toContain(buildCanonicalUrl("/blog"));
     expect(urls).toContain(buildCanonicalUrl("/blog/free-fire-stylish-name-guide"));
     expect(urls).toContain(buildCanonicalUrl("/privacy-policy"));
-
-    expect(urls).not.toContain(buildCanonicalUrl("/fancy-text-generator"));
   });
 });
 
@@ -466,6 +491,40 @@ describe("MVP User Preferences Persistence (PRD v1.6 — Favorites, Font Size & 
     clearRecentInputs();
     expect(loadRecentInputs()).toEqual([]);
   });
+
+  it("tracks Recently Copied style IDs latest-first without duplicates, validates IDs, and survives blocked storage", () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, val: string) => store.set(key, val),
+        removeItem: (key: string) => store.delete(key),
+      },
+    });
+
+    expect(loadRecentlyCopiedStyleIds()).toEqual([]);
+    expect(recordRecentlyCopiedStyle("nonexistent-id")).toBe(false);
+
+    expect(recordRecentlyCopiedStyle("bold")).toBe(true);
+    expect(recordRecentlyCopiedStyle("script")).toBe(true);
+    expect(recordRecentlyCopiedStyle("gothic")).toBe(true);
+    expect(loadRecentlyCopiedStyleIds()).toEqual(["gothic", "script", "bold"]);
+
+    // Re-copying moves style to front without duplicates
+    expect(recordRecentlyCopiedStyle("bold")).toBe(true);
+    expect(loadRecentlyCopiedStyleIds()).toEqual(["bold", "gothic", "script"]);
+
+    // Corrupted or unknown entries are filtered cleanly
+    store.set(
+      RECENTLY_COPIED_STORAGE_KEY,
+      '["bold", "unknown", 42, "bold", "bubble"]',
+    );
+    expect(loadRecentlyCopiedStyleIds()).toEqual(["bold", "bubble"]);
+    expect(MAX_RECENTLY_COPIED_STYLES).toBeGreaterThanOrEqual(10);
+
+    clearRecentlyCopiedStyles();
+    expect(loadRecentlyCopiedStyleIds()).toEqual([]);
+  });
 });
 
 describe("Local Client-Side Search Index & LingoJam Brand Config (PRD v1.7)", () => {
@@ -497,6 +556,70 @@ describe("Local Client-Side Search Index & LingoJam Brand Config (PRD v1.7)", ()
     const noMatch = searchLocalCatalog("zzzz-nonexistent-query");
     expect(noMatch.tools).toHaveLength(0);
     expect(noMatch.styles).toHaveLength(0);
+  });
+
+  it("builds safe Share URLs (WhatsApp, X, Telegram, direct share link) and applies Quick Decorators cleanly", () => {
+    const shareLink = buildShareStyleUrl({
+      origin: "https://lingojam.online",
+      toolPath: "/fancy-text-generator",
+      inputText: "Ali 2026",
+      styleId: "bold",
+      decoratorId: "wings",
+    });
+    expect(shareLink).toBe(
+      "https://lingojam.online/fancy-text-generator?text=Ali+2026&style=bold&decor=wings#results-anchor",
+    );
+
+    expect(buildWhatsAppShareUrl("𝐀𝐥𝐢")).toBe(
+      "https://wa.me/?text=%F0%9D%90%80%F0%9D%90%A5%F0%9D%90%A2",
+    );
+    expect(buildTwitterShareUrl("𝐀𝐥𝐢")).toContain(
+      "https://twitter.com/intent/tweet?text=",
+    );
+    expect(buildTelegramShareUrl("𝐀𝐥𝐢", shareLink)).toContain(
+      "https://t.me/share/url?url=",
+    );
+
+    expect(QUICK_DECORATORS.length).toBeGreaterThanOrEqual(6);
+    expect(applyQuickDecorator("𝐀𝐥𝐢", "none")).toBe("𝐀𝐥𝐢");
+    expect(applyQuickDecorator("𝐀𝐥𝐢", "wings")).toBe("꧁ 𝐀𝐥𝐢 ꧂");
+    expect(applyQuickDecorator("𝐀𝐥𝐢", "sparkles")).toBe("✨ 𝐀𝐥𝐢 ✨");
+    expect(applyQuickDecorator("", "wings")).toBe("");
+  });
+
+  it("normalizes fancy Unicode back to plain text, applies text case helpers, checks platform limits, and mixes word styles", () => {
+    // Fancy Unicode -> Normal Plain Text Cleaner
+    expect(normalizeFancyUnicodeToPlain("𝐇𝐞𝐥𝐥𝐨 𝒞𝓊𝓇𝓈𝒾𝓋ℯ 𝔊𝔬𝔱𝔥𝔦𝔠 2026 🔥")).toBe(
+      "Hello Cursive Gothic 2026 🔥",
+    );
+    expect(normalizeFancyUnicodeToPlain("H\u0332i\u0332 سلام")).toBe("Hi سلام");
+    expect(normalizeFancyUnicodeToPlain("Ⓗⓘ")).toBe("Hi");
+
+    // Case & cleanup helpers
+    expect(applyTextCaseTransform("hello world", "upper")).toBe("HELLO WORLD");
+    expect(applyTextCaseTransform("HELLO WORLD", "lower")).toBe("hello world");
+    expect(applyTextCaseTransform("hElLo wOrLd", "title")).toBe("Hello World");
+    expect(applyTextCaseTransform("hello", "alternating")).toBe("hElLo");
+    expect(applyTextCaseTransform("  hello   world  ", "trim")).toBe(
+      "hello world",
+    );
+    expect(applyTextCaseTransform("𝐇𝐞𝐥𝐥𝐨", "clean-fancy")).toBe("Hello");
+
+    // Platform character limits
+    const shortLimits = evaluatePlatformLimits("Ali Pro");
+    expect(shortLimits.every((item) => item.fits)).toBe(true);
+    const longLimits = evaluatePlatformLimits("A".repeat(90));
+    expect(longLimits.find((l) => l.id === "instagram")?.fits).toBe(true);
+    expect(longLimits.find((l) => l.id === "tiktok")?.fits).toBe(false);
+    expect(longLimits.find((l) => l.id === "gaming")?.fits).toBe(false);
+
+    // Symbols catalog & Word-by-Word Mixer
+    expect(SYMBOL_PICKER_GROUPS.length).toBeGreaterThanOrEqual(6);
+    const words = splitInputIntoWords("Ali Creator Studio");
+    expect(words).toEqual(["Ali", "Creator", "Studio"]);
+    expect(
+      composeMixedStyleWords(words, ["bold", "script", "plain"]),
+    ).toBe("𝐀𝐥𝐢 𝒞𝓇ℯ𝒶𝓉ℴ𝓇 Studio");
   });
 });
 

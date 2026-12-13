@@ -42,7 +42,7 @@ export function BackToTopButton() {
       onClick={handleScrollTop}
       aria-label="Back to top"
       data-testid="back-to-top-button"
-      className="fixed right-4 bottom-5 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-text-main shadow-md ring-1 ring-[#0F0F14]/[0.12] transition-colors hover:bg-[#F3F1FF] hover:text-brand-primary sm:right-6 sm:bottom-6"
+      className="fixed right-4 bottom-5 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border-subtle bg-bg-card text-text-main shadow-md transition-colors hover:border-brand-primary/40 hover:bg-bg-subtle hover:text-brand-primary sm:right-6 sm:bottom-6"
     >
       <ArrowUp className="h-5 w-5" aria-hidden="true" />
     </button>

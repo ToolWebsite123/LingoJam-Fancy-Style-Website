@@ -42,6 +42,11 @@ const LIVE_TOOL_ROUTES = [
   "/text-repeater",
 ] as const;
 
+const STUDIO_TOOL_ROUTES = [
+  "/custom-style-builder",
+  "/social-bio-previewer",
+] as const;
+
 const PUBLISHED_BLOG_ROUTES = [
   "/blog/best-instagram-bio-fonts",
   "/blog/how-unicode-fancy-text-works",
@@ -68,6 +73,7 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     const seenTitles = new Set<string>();
     const allRoutes = [
       ...LIVE_TOOL_ROUTES,
+      ...STUDIO_TOOL_ROUTES,
       ...PUBLISHED_BLOG_ROUTES,
       "/blog",
       ...LEGAL_AND_STATIC_ROUTES,
@@ -175,9 +181,9 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     await expect(page.getByTestId("empty-input-state")).toBeVisible();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(0);
 
-    // Typing updates live immediately (with Letterlike holes e -> ℯ and g -> ℊ preserved)
+    // Typing updates live immediately with ONLY Cursive & Script styles (7 related styles)
     await page.getByTestId("generator-input").fill("Dream Big");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(6);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(7);
     await expect(page.getByTestId("style-output-script")).toHaveText(
       "𝒟𝓇ℯ𝒶𝓂 ℬ𝒾ℊ",
     );
@@ -317,7 +323,7 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     expect(overflow).toBe(false);
   });
 
-  test("Phase 5 Converters (/morse-code-translator, /old-english-text-generator, /binary-text-converter) and Homepage Studio (Custom Style Builder & PNG Export) work end-to-end", async ({
+  test("Phase 5 Converters (/morse-code-translator, /old-english-text-generator, /binary-text-converter) work end-to-end", async ({
     page,
     context,
   }) => {
@@ -352,8 +358,21 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     await page.getByTestId("converter-input").fill("not-binary");
     await expect(page.getByTestId("converter-error")).toBeVisible();
 
-    // Homepage Phase C Custom Style Builder (Borders, Decoration Presets, Prefix/Suffix/Symbols, Reset & Copy)
-    await page.goto("/");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflow).toBe(false);
+  });
+
+  test("Dedicated Design Studio routes (/custom-style-builder & /social-bio-previewer) work end-to-end with line-break copy", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+
+    // Custom Style Builder dedicated route
+    await page.goto("/custom-style-builder");
+    await expect(page.locator("h1")).toContainText("Custom Style Builder");
     await expect(page.getByTestId("custom-style-builder")).toBeVisible();
     await page.getByTestId("custom-builder-input").fill("Nova");
     await page.getByTestId("custom-builder-style").selectOption("bold");
@@ -374,22 +393,42 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     await page.getByTestId("custom-builder-reset").click();
     await expect(page.getByTestId("custom-builder-input")).toHaveValue("Player");
 
-    // Homepage Phase D PNG Image Export (Solid color, Transparent, Font size, Alignment, Download PNG)
-    await expect(page.getByTestId("png-export-tool")).toBeVisible();
-    await page.getByTestId("png-text-input").fill("LingoJam");
-    await page.getByTestId("png-style-select").selectOption("bold");
-    await page.getByTestId("png-bg-solid").click();
-    await expect(page.getByTestId("png-bg-color")).toBeVisible();
-    await page.getByTestId("png-font-size").fill("68");
-    await page.getByTestId("png-align-select").selectOption("left");
-    await page.getByTestId("png-bg-transparent").click();
-    const canvasDataUrl = await page
-      .getByTestId("png-export-canvas")
-      .evaluate((el) => (el as HTMLCanvasElement).toDataURL("image/png"));
-    expect(canvasDataUrl.startsWith("data:image/png;base64,")).toBe(true);
-    await page.getByTestId("download-png-button").click();
-    await expect(page.getByTestId("download-png-button")).toContainText(
-      "Downloaded ✓",
+    // Live Social Bio & Profile Previewer dedicated route
+    await page.goto("/social-bio-previewer");
+    await expect(page.locator("h1")).toContainText("Profile Previewer");
+    await expect(page.getByTestId("png-export-tool")).toHaveCount(0);
+    await expect(page.getByTestId("social-bio-previewer")).toBeVisible();
+    await expect(page.getByTestId("social-preview-card-instagram")).toBeVisible();
+
+    await page.getByTestId("social-preview-name-input").fill("Nova Creator");
+    await page.getByTestId("social-preview-name-style").selectOption("bold");
+    await expect(page.getByTestId("social-preview-name-output")).toHaveText(
+      "𝐍𝐨𝐯𝐚 𝐂𝐫𝐞𝐚𝐭𝐨𝐫",
+    );
+
+    await page.getByTestId("social-preview-bio-style").selectOption("bold-sans");
+    await page
+      .getByTestId("social-preview-bio-input")
+      .fill("Line One\nLine Two");
+    await expect(page.getByTestId("social-preview-bio-output")).toHaveText(
+      "𝗟𝗶𝗻𝗲 𝗢𝗻𝗲\n𝗟𝗶𝗻𝗲 𝗧𝘄𝗼",
+    );
+
+    await page.getByTestId("social-preview-copy-bio").click();
+    await expect(page.getByTestId("social-preview-copy-bio")).toContainText(
+      "Bio Copied ✓",
+    );
+    const copiedBio = (
+      await page.evaluate(() => navigator.clipboard.readText())
+    ).replace(/\r\n/g, "\n");
+    expect(copiedBio).toBe("𝗟𝗶𝗻𝗲 𝗢𝗻𝗲\n𝗟𝗶𝗻𝗲 𝗧𝘄𝗼");
+
+    await page.getByTestId("social-preview-tab-tiktok").click();
+    await expect(page.getByTestId("social-preview-card-tiktok")).toBeVisible();
+    await page.getByTestId("social-preview-tab-gaming").click();
+    await expect(page.getByTestId("social-preview-card-gaming")).toBeVisible();
+    await expect(page.getByTestId("social-preview-name-output")).toHaveText(
+      "𝐍𝐨𝐯𝐚 𝐂𝐫𝐞𝐚𝐭𝐨𝐫",
     );
 
     const overflow = await page.evaluate(

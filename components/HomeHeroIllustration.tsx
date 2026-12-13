@@ -1,0 +1,27 @@
+import Image from "next/image";
+
+/**
+ * High-craft static editorial typography illustration for the right side of the
+ * LingoJam Hero section: floating white "Aa" card, maroon calligraphy feather
+ * quill, flowing curved ribbon line, floating icon tiles, and soft pink accents.
+ */
+export function HomeHeroIllustration() {
+  return (
+    <div
+      data-testid="home-hero-illustration"
+      className="relative mx-auto flex w-full max-w-[460px] items-center justify-center select-none sm:max-w-[540px] lg:max-w-[640px]"
+    >
+      <div className="hero-illustration-stage w-full">
+        <Image
+          src="/images/hero-creative-art.jpg"
+          alt="Floating white Aa typography card with maroon calligraphy feather quill, curved ribbon line, and creative text icons"
+          width={950}
+          height={730}
+          preload={true}
+          sizes="(max-width: 640px) 96vw, (max-width: 1024px) 540px, 640px"
+          className="hero-illustration-img h-auto w-full object-contain"
+        />
+      </div>
+    </div>
+  );
+}

@@ -1,6 +1,14 @@
 "use client";
 
-import { LayoutGrid, List, Search, X } from "lucide-react";
+import {
+  ArrowUpDown,
+  Download,
+  LayoutGrid,
+  List,
+  Search,
+  Shuffle,
+  X,
+} from "lucide-react";
 import {
   MAX_PREVIEW_FONT_SIZE,
   MIN_PREVIEW_FONT_SIZE,
@@ -8,55 +16,71 @@ import {
 } from "@/lib/utils/preferences";
 import { cn } from "@/lib/utils/cn";
 
+export type StyleSortOption = "popular" | "az";
+
 interface ResultsToolbarProps {
   title: string;
   count: number;
   styleQuery: string;
+  sortMode: StyleSortOption;
   showStyleSearch?: boolean;
+  showSort?: boolean;
   showBackToAll?: boolean;
   onBackToAll?: () => void;
+  showClearRecentCopied?: boolean;
+  onClearRecentCopied?: () => void;
+  onShuffleStyle?: () => void;
+  onExportTxt?: () => void;
   fontSize: number;
   viewMode: GeneratorViewMode;
   onStyleQueryChange: (nextQuery: string) => void;
+  onSortModeChange: (nextSort: StyleSortOption) => void;
   onFontSizeChange: (nextSize: number) => void;
   onViewModeChange: (nextMode: GeneratorViewMode) => void;
 }
 
 /**
- * PRD v1.8 Section 3.2 — Results Toolbar above the full-width style grid/list.
- * Displays active view title + live count, optional "All Styles" return button
- * when viewing Favorites, inline style search filter, "Aa" preview font-size
- * slider (14–28px), and Grid / List layout toggle.
+ * Clean Maroon / Soft Pink / White Results Toolbar above the Generated Styles list/grid.
+ * Includes active heading + total count, instant "Search styles..." filter,
+ * real-data Sorting dropdown (Popular / Alphabetical A–Z), Aa font-size slider,
+ * and persistent Grid / List view toggle.
  */
 export function ResultsToolbar({
   title,
   count,
   styleQuery,
+  sortMode,
   showStyleSearch = true,
+  showSort = true,
   showBackToAll = false,
   onBackToAll,
+  showClearRecentCopied = false,
+  onClearRecentCopied,
+  onShuffleStyle,
+  onExportTxt,
   fontSize,
   viewMode,
   onStyleQueryChange,
+  onSortModeChange,
   onFontSizeChange,
   onViewModeChange,
 }: ResultsToolbarProps) {
   return (
     <div
       data-testid="results-toolbar"
-      className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 ring-1 ring-[#0F0F14]/[0.07] sm:px-4"
+      className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-border-subtle bg-bg-card px-3.5 py-2.5 sm:px-4"
     >
-      {/* Active view title + count (+ quick return to All Styles from Favorites) */}
-      <div className="flex min-w-0 items-center gap-2">
+      {/* Left: Active view title + live count + contextual reset actions */}
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
         <h2
           data-testid="active-category-heading"
-          className="truncate font-heading text-sm font-bold text-text-main sm:text-base"
+          className="truncate font-heading text-sm font-bold tracking-tight text-text-main sm:text-base"
         >
           {title}
         </h2>
         <span
           data-testid="active-category-count"
-          className="shrink-0 rounded-full bg-bg-subtle px-2.5 py-0.5 text-xs font-semibold tabular-nums text-text-secondary"
+          className="shrink-0 rounded-full bg-bg-subtle px-2.5 py-0.5 text-xs font-bold tabular-nums text-brand-primary"
         >
           {count}
         </span>
@@ -65,23 +89,33 @@ export function ResultsToolbar({
             type="button"
             onClick={onBackToAll}
             data-testid="back-to-all-styles"
-            className="ml-1 inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-full border border-border-subtle bg-[#FAFAF7] px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary hover:bg-[#F3F1FF] hover:text-brand-primary"
+            className="inline-flex min-h-8 shrink-0 cursor-pointer items-center rounded-full border border-border-subtle bg-bg-subtle/50 px-3 text-xs font-semibold text-brand-primary transition-colors hover:border-[#800F3A] hover:bg-[#800F3A] hover:text-white"
           >
             Show all styles
           </button>
         ) : null}
+        {showClearRecentCopied && onClearRecentCopied ? (
+          <button
+            type="button"
+            onClick={onClearRecentCopied}
+            data-testid="clear-recently-copied"
+            className="inline-flex min-h-8 shrink-0 cursor-pointer items-center rounded-full border border-border-subtle bg-bg-card px-2.5 text-xs font-medium text-text-secondary transition-colors hover:border-brand-primary/40 hover:text-brand-primary"
+          >
+            Clear
+          </button>
+        ) : null}
       </div>
 
-      {/* Right controls: Style Search + Aa font size slider + Grid/List toggle */}
-      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+      {/* Right: Style Search + Compact Sorting + Aa slider + Grid/List toggle */}
+      <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto sm:gap-2.5">
         {showStyleSearch ? (
-          <div className="relative flex min-w-0 items-center rounded-xl border border-border-subtle bg-[#FAFAF7] transition-colors focus-within:border-border-strong focus-within:bg-white">
+          <div className="relative flex w-full min-w-0 items-center overflow-hidden rounded-xl border border-border-subtle bg-[#FFF8FB] transition-colors focus-within:border-brand-primary/50 focus-within:bg-bg-card sm:w-48">
             <Search
               className="ml-2.5 h-3.5 w-3.5 shrink-0 text-text-secondary"
               aria-hidden="true"
             />
             <label htmlFor="filter-styles-input" className="sr-only">
-              Filter styles by name
+              Search styles by name or category
             </label>
             <input
               id="filter-styles-input"
@@ -89,16 +123,16 @@ export function ResultsToolbar({
               data-testid="style-search-input"
               value={styleQuery}
               onChange={(event) => onStyleQueryChange(event.target.value)}
-              placeholder="Filter styles…"
-              className="min-h-11 w-32 bg-transparent px-2 text-xs text-text-main placeholder:text-text-secondary/65 focus:outline-none focus-visible:outline-none sm:w-40 sm:text-sm"
+              placeholder="Search styles..."
+              className="min-h-10 min-w-0 flex-1 bg-transparent px-2 text-xs text-text-main placeholder:text-text-secondary/65 focus:outline-none focus-visible:outline-none sm:text-sm"
             />
             {styleQuery.length > 0 ? (
               <button
                 type="button"
                 onClick={() => onStyleQueryChange("")}
-                aria-label="Clear style filter"
+                aria-label="Clear style search"
                 data-testid="clear-style-search"
-                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-secondary hover:text-text-main"
+                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-secondary hover:text-brand-primary"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -106,10 +140,35 @@ export function ResultsToolbar({
           </div>
         ) : null}
 
-        <div className="flex items-center gap-2">
+        {showSort ? (
+          <div className="relative flex shrink-0 items-center rounded-xl border border-border-subtle bg-[#FFF8FB] transition-colors focus-within:border-brand-primary/50 focus-within:bg-bg-card">
+            <ArrowUpDown
+              className="pointer-events-none ml-2.5 h-3.5 w-3.5 shrink-0 text-text-secondary"
+              aria-hidden="true"
+            />
+            <label htmlFor="style-sort-select" className="sr-only">
+              Sort styles
+            </label>
+            <select
+              id="style-sort-select"
+              value={sortMode}
+              onChange={(event) =>
+                onSortModeChange(event.target.value as StyleSortOption)
+              }
+              aria-label="Sort styles"
+              data-testid="style-sort-select"
+              className="min-h-10 cursor-pointer bg-transparent pr-2.5 pl-1.5 text-xs font-medium text-text-main focus:outline-none focus-visible:outline-none"
+            >
+              <option value="popular">Popular</option>
+              <option value="az">Alphabetical (A–Z)</option>
+            </select>
+          </div>
+        ) : null}
+
+        <div className="flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-border-subtle bg-[#FFF8FB] px-2.5">
           <label
             htmlFor="preview-font-size-slider"
-            className="text-xs font-semibold text-text-main select-none"
+            className="text-xs font-bold text-text-main select-none"
           >
             Aa
           </label>
@@ -123,20 +182,48 @@ export function ResultsToolbar({
             onChange={(event) => onFontSizeChange(Number(event.target.value))}
             aria-label="Preview font size"
             data-testid="font-size-slider"
-            className="h-2 w-20 cursor-pointer accent-[#6D4AFF] sm:w-24"
+            className="h-2 w-16 cursor-pointer accent-brand-primary sm:w-20"
           />
           <span
             data-testid="font-size-value"
-            className="w-8 text-right text-xs font-medium tabular-nums text-text-secondary"
+            className="w-8 text-right text-xs font-semibold tabular-nums text-text-secondary"
           >
             {fontSize}px
           </span>
         </div>
 
+        {onShuffleStyle ? (
+          <button
+            type="button"
+            onClick={onShuffleStyle}
+            disabled={count === 0}
+            aria-label="Surprise me with a random style"
+            title="Surprise me — random style"
+            data-testid="shuffle-style-button"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border-subtle bg-[#FFF8FB] text-text-secondary transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <Shuffle className="h-4 w-4" aria-hidden="true" />
+          </button>
+        ) : null}
+
+        {onExportTxt ? (
+          <button
+            type="button"
+            onClick={onExportTxt}
+            disabled={count === 0}
+            aria-label="Download visible styles as text file"
+            title="Download styles as .txt"
+            data-testid="export-txt-button"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border-subtle bg-[#FFF8FB] text-text-secondary transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+          </button>
+        ) : null}
+
         <div
           role="group"
           aria-label="Results view layout"
-          className="inline-flex items-center rounded-xl bg-bg-subtle p-0.5"
+          className="inline-flex shrink-0 items-center rounded-xl border border-border-subtle bg-bg-subtle/60 p-0.5"
         >
           <button
             type="button"
@@ -145,10 +232,10 @@ export function ResultsToolbar({
             aria-pressed={viewMode === "grid"}
             data-testid="view-toggle-grid"
             className={cn(
-              "inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[10px] transition-colors",
+              "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] transition-colors",
               viewMode === "grid"
-                ? "bg-brand-primary text-white shadow-2xs"
-                : "text-text-secondary hover:text-text-main",
+                ? "bg-[#800F3A] text-white"
+                : "text-text-secondary hover:text-brand-primary",
             )}
           >
             <LayoutGrid className="h-4 w-4" aria-hidden="true" />
@@ -160,10 +247,10 @@ export function ResultsToolbar({
             aria-pressed={viewMode === "list"}
             data-testid="view-toggle-list"
             className={cn(
-              "inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[10px] transition-colors",
+              "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] transition-colors",
               viewMode === "list"
-                ? "bg-brand-primary text-white shadow-2xs"
-                : "text-text-secondary hover:text-text-main",
+                ? "bg-[#800F3A] text-white"
+                : "text-text-secondary hover:text-brand-primary",
             )}
           >
             <List className="h-4 w-4" aria-hidden="true" />

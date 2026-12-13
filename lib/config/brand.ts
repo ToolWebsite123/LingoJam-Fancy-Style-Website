@@ -55,10 +55,10 @@ export const BRAND_CONFIG = {
   siteUrl: resolvedSiteUrl,
   /** Public contact email (displayed on /contact) */
   contactEmail: resolvedContactEmail,
-  /** PRD v1.7 core brand tokens */
-  themeColor: "#6D4AFF",
-  backgroundColor: "#FAFAF7",
-  accentColor: "#6D4AFF",
+  /** Core brand tokens (Maroon, Soft Pink & White identity) */
+  themeColor: "#800F3A",
+  backgroundColor: "#FFFFFF",
+  accentColor: "#800F3A",
   /** Logo mark settings */
   logo: {
     monogram: "LJ",

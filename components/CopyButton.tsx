@@ -12,8 +12,9 @@ interface CopyButtonProps {
   copiedLabel?: string;
   ariaLabel: string;
   disabled?: boolean;
-  variant?: "outline" | "ghost" | "link";
+  variant?: "outline" | "ghost" | "link" | "primary";
   size?: "sm" | "md";
+  fullWidth?: boolean;
   className?: string;
   onCopied?: (ok: boolean, errorMessage?: string) => void;
   testId?: string;
@@ -33,6 +34,7 @@ export function CopyButton({
   disabled = false,
   variant = "outline",
   size = "sm",
+  fullWidth = false,
   className,
   onCopied,
   testId,
@@ -89,13 +91,19 @@ export function CopyButton({
       ? status === "copied"
         ? "text-brand-primary underline underline-offset-4"
         : "text-text-secondary underline underline-offset-4 hover:text-brand-primary"
-      : status === "copied"
-        ? "border-brand-primary/40 bg-[#F3F1FF] text-brand-primary"
-        : status === "error"
-          ? "border-border-strong bg-white text-text-main"
-          : variant === "outline"
-            ? "border-border-subtle bg-white text-text-secondary hover:border-brand-primary/60 hover:bg-[#F3F1FF] hover:text-brand-primary"
-            : "border-transparent bg-transparent text-text-secondary hover:bg-bg-subtle hover:text-text-main";
+      : variant === "primary"
+        ? status === "copied"
+          ? "border-[#52001F] bg-[#52001F] text-white"
+          : status === "error"
+            ? "border-border-strong bg-bg-card text-text-main"
+            : "border-[#800F3A] bg-[#800F3A] text-white shadow-[0_10px_20px_-10px_rgba(128,15,58,0.55)] hover:border-[#52001F] hover:bg-[#52001F]"
+        : status === "copied"
+          ? "border-brand-primary/40 bg-bg-subtle text-brand-primary"
+          : status === "error"
+            ? "border-border-strong bg-bg-card text-text-main"
+            : variant === "outline"
+              ? "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/60 hover:bg-bg-subtle hover:text-brand-primary"
+              : "border-transparent bg-transparent text-text-secondary hover:bg-bg-subtle hover:text-text-main";
 
   const sizeClasses =
     variant === "link"
@@ -105,7 +113,7 @@ export function CopyButton({
         : "min-h-11 px-3.5 py-1.5 text-xs gap-1.5 rounded-xl border font-medium";
 
   return (
-    <span className="inline-flex items-center">
+    <span className={cn("inline-flex items-center", fullWidth && "w-full")}>
       <button
         type="button"
         onClick={handleCopy}
@@ -115,6 +123,7 @@ export function CopyButton({
         data-copy-state={status}
         className={cn(
           "inline-flex shrink-0 cursor-pointer items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-45",
+          fullWidth && "w-full",
           sizeClasses,
           variantClasses,
           className,

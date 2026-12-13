@@ -3,6 +3,7 @@ import {
   GENERATOR_CATEGORY_TABS,
   STYLE_CATEGORIES,
 } from "@/lib/constants/categories";
+import { searchLocalCatalog } from "@/lib/search";
 import {
   countUnicodeCharacters,
   enforceInputLimit,
@@ -12,6 +13,11 @@ import {
   splitGraphemes,
 } from "@/lib/unicode/limits";
 import {
+  getTopNicknamesBatch,
+  TOP_NICKNAMES_BATCH_COUNT,
+  TOP_NICKNAMES_BATCH_SIZE,
+} from "@/lib/unicode/nicknames";
+import {
   getCategoryCounts,
   getStyleById,
   getStylesByCategory,
@@ -19,11 +25,35 @@ import {
   TEXT_STYLES,
 } from "@/lib/unicode/registry";
 import {
-  getTopNicknamesBatch,
-  TOP_NICKNAMES_BATCH_COUNT,
-  TOP_NICKNAMES_BATCH_SIZE,
-} from "@/lib/unicode/nicknames";
-import { toGlitch, toZalgo } from "@/lib/unicode/transforms";
+  applyCombiningMarks,
+  toBoldGothicUnderline,
+  toBoldSansUnderline,
+  toBoldStrike,
+  toBoldUnderline,
+  toBoxedCombining,
+  toCombiningMarks,
+  toCursedGothic,
+  toCyberGlitch,
+  toDiamondEnclosed,
+  toDottedLetters,
+  toDoubleUnderline,
+  toGlitch,
+  toHaloCircled,
+  toOverline,
+  toPhantomGlitch,
+  toRegionalIndicator,
+  toSeagullUnderline,
+  toSlashThrough,
+  toSmallTextUnderline,
+  toStaticWave,
+  toStrikethrough,
+  toTopBottomLine,
+  toUnderline,
+  toUnderlinedGothic,
+  toUnderlinedScript,
+  toWavyStrike,
+  toZalgo,
+} from "@/lib/unicode/transforms";
 
 /**
  * Helper verifying a string contains no unpaired UTF-16 surrogates.
@@ -46,50 +76,99 @@ function hasLoneSurrogate(value: string): boolean {
 
 /**
  * Exact expected output snapshots for EVERY style in TEXT_STYLES.
- * Input combines uppercase (including Letterlike exception letters B, C, H, R, Z),
+ * Input combines uppercase (including Letterlike exception letters B, H, R, Z),
  * lowercase (including e, g, h, o), digits, punctuation, and emoji.
  */
 const CANONICAL_INPUT = "Hi BHRZ egho 019! 🔥";
 
 const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
+  // Top 20 Popular
   bold: "𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥",
   "bold-sans": "𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥",
-  "bold-italic": "𝑯𝒊 𝑩𝑯𝑹𝒁 𝒆𝒈𝒉𝒐 019! 🔥",
-  "sans-bold-italic": "𝙃𝙞 𝘽𝙃𝙍𝙕 𝙚𝙜𝙝𝙤 019! 🔥",
-  "bold-fraktur": "𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥",
   italic: "𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥",
-  "sans-italic": "𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥",
+  "bold-italic": "𝑯𝒊 𝑩𝑯𝑹𝒁 𝒆𝒈𝒉𝒐 019! 🔥",
   script: "ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥",
   "bold-script": "𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥",
-  "cursive-sparkle": "✧ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ✧",
   gothic: "ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥",
+  "bold-fraktur": "𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥",
   "double-struck": "ℍ𝕚 𝔹ℍℝℤ 𝕖𝕘𝕙𝕠 𝟘𝟙𝟡! 🔥",
   bubble: "Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥",
   "negative-circle": "🅗🅘 🅑🅗🅡🅩 🅔🅖🅗🅞 ⓿❶❾! 🔥",
-  parenthesized: "🄗⒤ 🄑🄗🄡🄩 ⒠⒢⒣⒪ 0⑴⑼! 🔥",
   squared: "🄷🄸 🄱🄷🅁🅉 🄴🄶🄷🄾 019! 🔥",
-  "negative-squared": "🅷🅸 🅱🅷🆁🆉 🅴🅶🅷🅾 019! 🔥",
   "small-caps": "Hɪ BHRZ ᴇɢʜᴏ 019! 🔥",
+  monospace: "𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
+  vaporwave: "Ｈ ｉ 　 Ｂ Ｈ Ｒ Ｚ 　 ｅ ｇ ｈ ｏ 　 ０ １ ９ ！ 　 🔥",
+  underline: toUnderline(CANONICAL_INPUT),
+  strikethrough: toStrikethrough(CANONICAL_INPUT),
+  "regional-indicator": "🇭 🇮  🇧 🇭 🇷 🇿  🇪 🇬 🇭 🇴 019! 🔥",
+  "symbol-wings": "꧁ Hi BHRZ egho 019! 🔥 ꧂",
+  zalgo: toZalgo(CANONICAL_INPUT, 6),
+
+  // Bold & Italic additions
+  "sans-bold-italic": "𝙃𝙞 𝘽𝙃𝙍𝙕 𝙚𝙜𝙝𝙤 019! 🔥",
+  "sans-italic": "𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥",
+  "cursive-sparkle": "✧ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ✧",
+  "negative-squared": "🅷🅸 🅱🅷🆁🆉 🅴🅶🅷🅾 019! 🔥",
+  "clean-sans": "𝖧𝗂 𝖡𝖧𝖱𝖹 𝖾𝗀𝗁𝗈 𝟢𝟣𝟫! 🔥",
+  "bold-underline": toBoldUnderline(CANONICAL_INPUT),
+  "bold-strike": toBoldStrike(CANONICAL_INPUT),
+  "italic-spaced": "𝐻 𝑖   𝐵 𝐻 𝑅 𝑍   𝑒 𝑔 ℎ 𝑜   0 1 9 !   🔥",
+
+  // Cursive & Script additions
+  "spaced-script": "ℋ 𝒾   ℬ ℋ ℛ 𝒵   ℯ ℊ 𝒽 ℴ   0 1 9 !   🔥",
+  "underlined-script": toUnderlinedScript(CANONICAL_INPUT),
+  "bold-script-hearts": "♡ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ♡",
+  "swash-cursive": "ღ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ღ",
+
+  // Gothic & Medieval additions
+  "gothic-spaced": "ℌ 𝔦   𝔅 ℌ ℜ ℨ   𝔢 𝔤 𝔥 𝔬   0 1 9 !   🔥",
+  "gothic-underline": toUnderlinedGothic(CANONICAL_INPUT),
+  "medieval-crest": "✠ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ✠",
+  "royal-blackletter": "♛ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ♛",
+  "nordic-runic": "ᚺᛁ ᛒᚺᚱᛉ ᛖᚷᚺᛟ 019! 🔥",
+
+  // Bubble & Circle additions
+  parenthesized: "🄗⒤ 🄑🄗🄡🄩 ⒠⒢⒣⒪ 0⑴⑼! 🔥",
+  "halo-circled": toHaloCircled(CANONICAL_INPUT),
+  "boxed-combining": toBoxedCombining(CANONICAL_INPUT),
+  "diamond-enclosed": toDiamondEnclosed(CANONICAL_INPUT),
+  "bubble-spaced": "Ⓗ ⓘ   Ⓑ Ⓗ Ⓡ Ⓩ   ⓔ ⓖ ⓗ ⓞ   ⓪ ① ⑨ !   🔥",
+
+  // Small Text additions
+  "small-text": "ʜɪ ʙʜʀᴢ ᴇɢʜᴏ 019! 🔥",
   superscript: "ᴴⁱ ᴮᴴᴿᶻ ᵉᵍʰᵒ ⁰¹⁹! 🔥",
   subscript: "Hᵢ BHRZ ₑgₕₒ ₀₁₉! 🔥",
   "tiny-text": "ʜⁱ ʙʜʀᴢ ᵉᵍʰᵒ ⁰¹⁹! 🔥",
-  monospace: "𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
-  "clean-sans": "𝖧𝗂 𝖡𝖧𝖱𝖹 𝖾𝗀𝗁𝗈 𝟢𝟣𝟫! 🔥",
-  vaporwave: "Ｈ ｉ 　 Ｂ Ｈ Ｒ Ｚ 　 ｅ ｇ ｈ ｏ 　 ０ １ ９ ！ 　 🔥",
-  fullwidth: "Ｈｉ　ＢＨＲＺ　ｅｇｈｏ　０１９！　🔥",
   "aesthetic-spaced": "H ɪ   B H R Z   ᴇ ɢ ʜ ᴏ   0 1 9 !   🔥",
+
+  // Aesthetic & Special Typography
+  fullwidth: "Ｈｉ　ＢＨＲＺ　ｅｇｈｏ　０１９！　🔥",
+  "spaced-text": "H i   B H R Z   e g h o   0 1 9 !   🔥",
+  "stroked-latin": "Ħɨ ɃĦɌƵ ɇǥħø 019! 🔥",
+  "currency-style": "ⱧĪ ฿ⱧⱤⱫ €₲ⱧØ 019! 🔥",
+  "double-underline": toDoubleUnderline(CANONICAL_INPUT),
+  "slash-through": toSlashThrough(CANONICAL_INPUT),
+  overline: toOverline(CANONICAL_INPUT),
+  "top-bottom-line": toTopBottomLine(CANONICAL_INPUT),
+  "wavy-strike": toWavyStrike(CANONICAL_INPUT),
   "upside-down": "🔥 ¡6Ɩ0 oɥƃǝ ZᴚH𐐒 ᴉH",
   "mirror-text": "🔥 !910 oʜǫɘ ƸЯHᙠ iH",
   "reversed-text": "🔥 !910 ohge ZRHB iH",
-  zalgo: toZalgo(CANONICAL_INPUT, 6),
-  "glitch-text": toGlitch(CANONICAL_INPUT, 3),
+
+  // Decorative
   "star-decorated": "★彡 Hi BHRZ egho 019! 🔥 彡★",
   "heart-decorated": "♥·♡ Hi BHRZ egho 019! 🔥 ♡·♥",
   "bracket-decorated": "【 Hi BHRZ egho 019! 🔥 】",
   "flower-decorated": "✿.｡.:* Hi BHRZ egho 019! 🔥 *:.｡.✿",
   "arrow-decorated": "➤ Hi BHRZ egho 019! 🔥 ◄",
   "crown-decorated": "♔ Hi BHRZ egho 019! 🔥 ♔",
-  "symbol-wings": "꧁ Hi BHRZ egho 019! 🔥 ꧂",
+  "aesthetic-bow": "୨୧ Hi BHRZ egho 019! 🔥 ୨୧",
+  "aesthetic-hearts": "♡₊˚ Hi BHRZ egho 019! 🔥 ˚₊♡",
+  "starlight-frame": "⋆｡°✩ Hi BHRZ egho 019! 🔥 ✩°｡⋆",
+  "blossom-frame": "❀˖° Hi BHRZ egho 019! 🔥 °˖❀",
+  "cloud-dream": "☁︎ ˚｡⋆ Hi BHRZ egho 019! 🔥 ⋆｡˚ ☁︎",
+
+  // Symbols & Borders
   "symbol-corner-brackets": "『Hi BHRZ egho 019! 🔥』",
   "symbol-stars": "★ Hi BHRZ egho 019! 🔥 ★",
   "symbol-hearts": "♡ Hi BHRZ egho 019! 🔥 ♡",
@@ -97,76 +176,140 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "symbol-blade": "༒ Hi BHRZ egho 019! 🔥 ༒",
   "symbol-crown": "亗 Hi BHRZ egho 019! 🔥 亗",
   "symbol-kaomoji": "×͜× Hi BHRZ egho 019! 🔥",
+  "chevron-brackets": "« Hi BHRZ egho 019! 🔥 »",
+  "tortoise-brackets": "〔 Hi BHRZ egho 019! 🔥 〕",
+  "border-classic": "══✿ Hi BHRZ egho 019! 🔥 ✿══",
+  "border-diamond": "◈ ━━ Hi BHRZ egho 019! 🔥 ━━ ◈",
+  "border-ribbon": "╭━ ⋅𖥔⋅ Hi BHRZ egho 019! 🔥 ⋅𖥔⋅ ━╮",
+  "border-sparkle": "✧･ﾟ: * Hi BHRZ egho 019! 🔥 *:･ﾟ✧",
+  "border-music": "♪♫•*¨* Hi BHRZ egho 019! 🔥 *¨*•♫♪",
+
+  // Glitch & Zalgo
+  "glitch-text": toGlitch(CANONICAL_INPUT, 3),
+  "combining-marks": toCombiningMarks(CANONICAL_INPUT),
+  "zalgo-mild": toZalgo(CANONICAL_INPUT, 3),
+  "zalgo-max": toZalgo(CANONICAL_INPUT, 10),
+  "cyber-glitch": toCyberGlitch(CANONICAL_INPUT),
+  "cursed-gothic": toCursedGothic(CANONICAL_INPUT),
+
+  // Expanded Fancy Text Collection (+30 genuine styles -> 120 total)
+  "bold-spaced": "𝐇 𝐢   𝐁 𝐇 𝐑 𝐙   𝐞 𝐠 𝐡 𝐨   𝟎 𝟏 𝟗 !   🔥",
+  "sans-bold-spaced": "𝗛 𝗶   𝗕 𝗛 𝗥 𝗭   𝗲 𝗴 𝗵 𝗼   𝟬 𝟭 𝟵 !   🔥",
+  "bold-sans-underline": toBoldSansUnderline(CANONICAL_INPUT),
+  "bold-italic-frame": "— 𝑯𝒊 𝑩𝑯𝑹𝒁 𝒆𝒈𝒉𝒐 019! 🔥 —",
+  "cherokee-fancy": "ᎻᎥ ᏰᎻᎡᏃ ᏋᎶᏂᏫ 019! 🔥",
+  "curvy-squiggle": "ᕼι ᗷᕼᖇᘔ єɢнσ 019! 🔥",
+  "bold-script-spaced": "𝓗 𝓲   𝓑 𝓗 𝓡 𝓩   𝓮 𝓰 𝓱 𝓸   0 1 9 !   🔥",
+  "cursive-ribbon": "୨୧ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ୨୧",
+  "double-struck-spaced": "ℍ 𝕚   𝔹 ℍ ℝ ℤ   𝕖 𝕘 𝕙 𝕠   𝟘 𝟙 𝟡 !   🔥",
+  "bold-gothic-underline": toBoldGothicUnderline(CANONICAL_INPUT),
+  "gothic-wings": "꧁ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ꧂",
+  "dark-scroll-gothic": "༺ ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥 ༻",
+  "squared-spaced": "🄷 🄸   🄱 🄷 🅁 🅉   🄴 🄶 🄷 🄾   0 1 9 !   🔥",
+  "negative-circle-spaced": "🅗 🅘   🅑 🅗 🅡 🅩   🅔 🅖 🅗 🅞   ⓿ ❶ ❾ !   🔥",
+  "keycap-brackets": "[H][i] [B][H][R][Z] [e][g][h][o] [0][1][9]! 🔥",
+  "small-caps-bold-frame": "· Hɪ BHRZ ᴇɢʜᴏ 019! 🔥 ·",
+  "small-text-underline": toSmallTextUnderline(CANONICAL_INPUT),
+  "tiny-sparkles": "✦ ʜⁱ ʙʜʀᴢ ᵉᵍʰᵒ ⁰¹⁹! 🔥 ✦",
+  "greek-aesthetic": "Ηι ΒΗЯΖ εγηο 019! 🔥",
+  "zen-brush": "卄丨 乃卄尺乙 乇Ꮆ卄ㄖ 019! 🔥",
+  "dotted-letters": toDottedLetters(CANONICAL_INPUT),
+  "zigzag-underline": toSeagullUnderline(CANONICAL_INPUT),
+  "butterfly-dream": "ʚĭɞ Hi BHRZ egho 019! 🔥 ɞĭʚ",
+  "angel-wings": "‧₊˚⋅♡ Hi BHRZ egho 019! 🔥 ♡⋅˚₊‧",
+  "cherry-ribbon": "ˏˋ°•*⁀➷ Hi BHRZ egho 019! 🔥 ➹⁀*•°ˊˎ",
+  "moon-stars": "☾⋆｡°✩ Hi BHRZ egho 019! 🔥 ✩°｡⋆☽",
+  "katana-frame": "メ 𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥 メ",
+  "royal-bracket-bold": "【 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 】",
+  "static-wave": toStaticWave(CANONICAL_INPUT),
+  "phantom-glitch": toPhantomGlitch(CANONICAL_INPUT),
 };
 
-describe("Central Style Registry — Exhaustive Style Coverage", () => {
+describe("Central Style Registry — Exhaustive 120-Style Coverage & Uniqueness", () => {
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
+    expect(TEXT_STYLES.length).toBe(120);
     expect(testedIds).toEqual(registeredIds);
   });
 
-  it("has unique style IDs, 20 non-empty categories, and the top 15 popular styles ordered first", () => {
+  it("contains ZERO duplicate styles under different names (every style produces unique output)", () => {
+    const sampleA = "Hello World 2026";
+    const sampleB = CANONICAL_INPUT;
+
+    const outputsA = TEXT_STYLES.map((style) => style.transform(sampleA));
+    const outputsB = TEXT_STYLES.map((style) => style.transform(sampleB));
+
+    expect(new Set(outputsA).size).toBe(TEXT_STYLES.length);
+    expect(new Set(outputsB).size).toBe(TEXT_STYLES.length);
+  });
+
+  it("has unique style IDs, 11 organized registry categories (+ Favorites = 12), accurate counts, and top 20 popular ordered first", () => {
     const uniqueIds = new Set(TEXT_STYLES.map((s) => s.id));
     expect(uniqueIds.size).toBe(TEXT_STYLES.length);
-    expect(STYLE_CATEGORIES).toHaveLength(20);
+    expect(STYLE_CATEGORIES).toHaveLength(11);
 
     const counts = getCategoryCounts();
     expect(counts.all).toBe(TEXT_STYLES.length);
     expect(counts.popular).toBe(INITIAL_POPULAR_DISPLAY_COUNT);
-    expect(counts.script).toBeGreaterThanOrEqual(2);
-    expect(counts.blackletter).toBeGreaterThanOrEqual(2);
-    expect(counts.superscript).toBeGreaterThanOrEqual(1);
-    expect(counts.subscript).toBeGreaterThanOrEqual(1);
-    expect(counts["double-struck"]).toBeGreaterThanOrEqual(1);
-    expect(counts.monospace).toBeGreaterThanOrEqual(1);
-    expect(counts.vaporwave).toBeGreaterThanOrEqual(2);
-    expect(counts.glitch).toBeGreaterThanOrEqual(2);
-    expect(counts.zalgo).toBeGreaterThanOrEqual(1);
-    expect(INITIAL_POPULAR_DISPLAY_COUNT).toBe(15);
+    expect(INITIAL_POPULAR_DISPLAY_COUNT).toBe(20);
 
-    // First 15 styles in registry must all be tagged popular so default "All" surfaces top 15 first
-    for (const topStyle of TEXT_STYLES.slice(0, INITIAL_POPULAR_DISPLAY_COUNT)) {
+    // First 20 styles in registry must all be tagged popular
+    for (const topStyle of TEXT_STYLES.slice(
+      0,
+      INITIAL_POPULAR_DISPLAY_COUNT,
+    )) {
       expect(topStyle.categories).toContain("popular");
     }
 
+    // Every organized category has rich non-empty membership (>= 6 styles)
     for (const cat of STYLE_CATEGORIES) {
-      expect(counts[cat.id]).toBeGreaterThan(0);
+      expect(counts[cat.id]).toBeGreaterThanOrEqual(6);
       expect(getStylesByCategory(cat.id).length).toBe(counts[cat.id]);
     }
 
-    // Verify all 17 pill-tab categories exist with real non-empty style counts
+    // Verify exact 11 registry category IDs exposed in the generator navigation
     expect(GENERATOR_CATEGORY_TABS.map((c) => c.id)).toEqual([
       "all",
       "popular",
-      "bold",
-      "italic",
-      "cursive",
-      "gothic",
-      "bubble",
+      "bold-italic",
+      "cursive-script",
+      "gothic-medieval",
+      "bubble-circle",
       "small-text",
-      "superscript",
-      "subscript",
-      "double-struck",
-      "monospace",
-      "vaporwave",
-      "glitch",
-      "zalgo",
+      "aesthetic",
       "decorative",
-      "symbols",
+      "symbols-borders",
+      "glitch-zalgo",
     ]);
-    for (const tab of GENERATOR_CATEGORY_TABS) {
-      expect(counts[tab.id]).toBeGreaterThan(0);
+
+    // Every concrete style belongs to one of the 9 family categories (no orphaned styles)
+    const familyCategories = new Set([
+      "bold-italic",
+      "cursive-script",
+      "gothic-medieval",
+      "bubble-circle",
+      "small-text",
+      "aesthetic",
+      "decorative",
+      "symbols-borders",
+      "glitch-zalgo",
+    ]);
+    for (const style of TEXT_STYLES) {
+      expect(familyCategories.has(style.category)).toBe(true);
     }
   });
 
   it.each(TEXT_STYLES.map((style) => [style.id, style] as const))(
-    "style '%s' produces exact expected output and preserves edge cases",
+    "style '%s' produces exact expected output, respects combining caps, and preserves edge cases",
     (styleId, style) => {
       // 1. Exact expected output (uppercase, lowercase, Letterlike holes, numbers, punctuation, emoji)
       const actual = style.transform(CANONICAL_INPUT);
       expect(actual).toBe(EXACT_STYLE_EXPECTATIONS[styleId]);
       expect(hasLoneSurrogate(actual)).toBe(false);
+      expect(getMaxCombiningMarksPerCharacter(actual)).toBeLessThanOrEqual(
+        MAX_COMBINING_MARKS_PER_CHAR,
+      );
 
       // 2. Empty input returns empty string
       expect(style.transform("")).toBe("");
@@ -211,7 +354,16 @@ describe("Central Style Registry — Exhaustive Style Coverage", () => {
       ) {
         expect(splitGraphemes(urduOut).reverse().join("")).toBe(urdu);
       } else if (style.usesCombiningMarks) {
-        expect(urduOut.normalize("NFD").replace(/[\u0300-\u036f]/g, "")).toContain("س");
+        expect(
+          urduOut
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f\u20d0-\u20ff]/g, ""),
+        ).toContain("س");
+        expect(
+          arabicOut
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f\u20d0-\u20ff]/g, ""),
+        ).toContain("م");
       } else {
         expect(urduOut).toContain(urdu);
         expect(arabicOut).toContain(arabic);
@@ -241,12 +393,78 @@ describe("Central Style Registry — Exhaustive Style Coverage", () => {
     );
   });
 
+  it("verifies Regional Indicator prevents unintended country flag ligatures while preserving real flags", () => {
+    const out = toRegionalIndicator("US PK 🇵🇰");
+    // Adjacent letters are separated by spaces so 'U'+'S' never forms 🇺🇸 and 'P'+'K' never forms 🇵🇰
+    expect(out).toBe("🇺 🇸  🇵 🇰 🇵🇰");
+    expect(out).not.toContain("🇺🇸");
+    expect(out.endsWith("🇵🇰")).toBe(true);
+  });
+
+  it("verifies new line, enclosing, spaced, small-text, and combining-marks transforms precisely", () => {
+    expect(toUnderline("Ab 1!")).toBe("A\u0332b\u0332 1\u0332!\u0332");
+    expect(toDoubleUnderline("Ab")).toBe("A\u0333b\u0333");
+    expect(toStrikethrough("Ab")).toBe("A\u0336b\u0336");
+    expect(toOverline("Ab")).toBe("A\u0305b\u0305");
+    expect(toTopBottomLine("Ab")).toBe("A\u0305\u0332b\u0305\u0332");
+    expect(getMaxCombiningMarksPerCharacter(toTopBottomLine("Ab"))).toBe(2);
+
+    // Enclosing shapes attach only to Latin letters & digits, leaving spaces/punctuation/Urdu intact
+    expect(toHaloCircled("A1! سلام")).toBe("A\u20DD1\u20DD! سلام");
+    expect(toBoxedCombining("B2")).toBe("B\u20DE2\u20DE");
+    expect(toDiamondEnclosed("C3")).toBe("C\u20DF3\u20DF");
+
+    // Combining Marks helper caps marks cleanly even if passed > 10 combining marks
+    const abusiveMarks = "\u0300".repeat(25);
+    const capped = applyCombiningMarks("Test", abusiveMarks);
+    expect(getMaxCombiningMarksPerCharacter(capped)).toBe(
+      MAX_COMBINING_MARKS_PER_CHAR,
+    );
+
+    // Small Text converts BOTH uppercase and lowercase uniformly (distinct from Small Caps)
+    expect(getStyleById("small-text")?.transform("Hello")).toBe("ʜᴇʟʟᴏ");
+    expect(getStyleById("small-caps")?.transform("Hello")).toBe("Hᴇʟʟᴏ");
+  });
+
+  it("matches synonym search queries via keywords without duplicating styles", () => {
+    expect(
+      searchLocalCatalog("sans bold").styles.some((s) => s.id === "bold-sans"),
+    ).toBe(true);
+    expect(
+      searchLocalCatalog("fraktur").styles.some((s) => s.id === "gothic"),
+    ).toBe(true);
+    expect(
+      searchLocalCatalog("blackletter").styles.some((s) => s.id === "gothic"),
+    ).toBe(true);
+    expect(
+      searchLocalCatalog("circled").styles.some((s) => s.id === "bubble"),
+    ).toBe(true);
+    expect(
+      searchLocalCatalog("regional indicator").styles.some(
+        (s) => s.id === "regional-indicator",
+      ),
+    ).toBe(true);
+    expect(
+      searchLocalCatalog("double underline").styles.some(
+        (s) => s.id === "double-underline",
+      ),
+    ).toBe(true);
+    expect(
+      searchLocalCatalog("combining marks").styles.some(
+        (s) => s.id === "combining-marks",
+      ),
+    ).toBe(true);
+  });
+
   it("preserves whitespace and multiline formatting cleanly", () => {
     const bold = getStyleById("bold");
     expect(bold?.transform("Line 1\n  Line 2")).toBe("𝐋𝐢𝐧𝐞 𝟏\n  𝐋𝐢𝐧𝐞 𝟐");
 
     const vaporwave = getStyleById("vaporwave");
     expect(vaporwave?.transform("AB\nCD")).toBe("Ａ Ｂ\nＣ Ｄ");
+
+    const spaced = getStyleById("spaced-text");
+    expect(spaced?.transform("AB\nCD")).toBe("A B\nC D");
   });
 });
 
@@ -271,7 +489,7 @@ describe("Input Limits & Combining Mark Safety (PRD Section 3.4 & 16.1)", () => 
     expect(countUnicodeCharacters(res.value)).toBe(1000);
   });
 
-  it("strictly caps Zalgo and Glitch marks at <= 10 combining marks per character", () => {
+  it("strictly caps Zalgo, Glitch, and Combining Marks at <= 10 combining marks per character", () => {
     const zalgoDefault = toZalgo("Hello World! 123 🔥");
     expect(getMaxCombiningMarksPerCharacter(zalgoDefault)).toBeLessThanOrEqual(
       MAX_COMBINING_MARKS_PER_CHAR,
@@ -289,13 +507,19 @@ describe("Input Limits & Combining Mark Safety (PRD Section 3.4 & 16.1)", () => 
       MAX_COMBINING_MARKS_PER_CHAR,
     );
 
+    expect(getMaxCombiningMarksPerCharacter(toCombiningMarks("Wave 123"))).toBe(
+      2,
+    );
+
     // Deterministic output for identical inputs (hydration-safe)
     expect(toZalgo("StableText")).toBe(toZalgo("StableText"));
     expect(toGlitch("StableText")).toBe(toGlitch("StableText"));
+    expect(toCombiningMarks("StableText")).toBe(toCombiningMarks("StableText"));
 
     // Never attaches combining marks to spaces, newlines, or emoji
     const whitespaceCheck = toZalgo("   \n\t 🔥");
     expect(whitespaceCheck).toBe("   \n\t 🔥");
+    expect(toCombiningMarks("   \n\t 🔥")).toBe("   \n\t 🔥");
   });
 
   it("clamps oversized inputs inside transforms gracefully", () => {
@@ -303,6 +527,10 @@ describe("Input Limits & Combining Mark Safety (PRD Section 3.4 & 16.1)", () => 
     const huge = "A".repeat(1500);
     const out = bold?.transform(huge) ?? "";
     expect(countUnicodeCharacters(out)).toBe(MAX_INPUT_LENGTH);
+
+    const underline = getStyleById("underline");
+    const underlinedHuge = underline?.transform(huge) ?? "";
+    expect(countUnicodeCharacters(underlinedHuge)).toBe(MAX_INPUT_LENGTH);
   });
 });
 

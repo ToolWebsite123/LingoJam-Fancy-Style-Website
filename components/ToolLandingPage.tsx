@@ -128,7 +128,6 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       {/* Live Tool Workspace */}
       <FancyTextGenerator
         styleIds={config.styleIds}
-        showTopNicknames={false}
         inputPlaceholder={config.inputPlaceholder}
         curatedTitle={config.shortTitle}
         toolPath={config.url}
