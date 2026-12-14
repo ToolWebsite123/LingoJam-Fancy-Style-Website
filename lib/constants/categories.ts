@@ -117,13 +117,14 @@ export function getStyleCategoryLabel(category: ConcreteStyleCategoryId): string
  * Maps directly onto existing registry categories without duplicating any styles.
  */
 export const GENERATED_STYLES_FILTER_PILLS: readonly {
-  id: StyleCategoryId | "favorites" | "recent";
+  id: StyleCategoryId | "favorites" | "recent" | "safe";
   label: string;
 }[] = [
   { id: "all", label: "All Styles" },
   { id: "popular", label: "Popular" },
   { id: "favorites", label: "Favorites" },
   { id: "recent", label: "Recently Copied" },
+  { id: "safe", label: "Safe styles ✓" },
   { id: "bold-italic", label: "Bold & Italic" },
   { id: "cursive-script", label: "Cursive" },
   { id: "gothic-medieval", label: "Gothic" },

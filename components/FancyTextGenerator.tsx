@@ -24,6 +24,7 @@ import {
   MAX_COMPARE_STYLES,
 } from "@/components/CompareStylesTray";
 import { CopyButton } from "@/components/CopyButton";
+import { NameLimitChecker } from "@/components/NameLimitChecker";
 import {
   ResultsToolbar,
   type StyleSortOption,
@@ -43,7 +44,9 @@ import {
   GENERATED_STYLES_FILTER_PILLS,
   getStyleCategoryLabel,
 } from "@/lib/constants/categories";
+import { isSafeStyle } from "@/lib/unicode/compatibility";
 import { enforceInputLimit, MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
+import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import {
   getCategoryCounts,
   getStyleById,
@@ -78,7 +81,21 @@ import {
 } from "@/lib/utils/share";
 import type { StyleCategoryId, TextStyle } from "@/types/style";
 
-type CategoryFilterId = StyleCategoryId | "favorites" | "recent";
+type CategoryFilterId = StyleCategoryId | "favorites" | "recent" | "safe";
+
+/** Hangul filler — the invisible "space" gaming names accept between words. */
+const INVISIBLE_CHARACTER = "\u3164";
+
+const RANDOM_EXAMPLES = [
+  "Shadow King",
+  "Aesthetic Girl",
+  "Pro Gamer FF",
+  "Dream Queen",
+  "Silent Killer",
+  "Cute Princess",
+  "Dark Knight",
+  "Hello World 2026",
+] as const;
 
 const QUICK_SAMPLE_PROMPTS = [
   { label: "LingoJam", value: "LingoJam" },
@@ -105,6 +122,8 @@ interface FancyTextGeneratorProps {
   curatedTitle?: string;
   /** Canonical path of the current tool for privacy-safe tool_opened analytics */
   toolPath?: string;
+  /** Prefilled demo text so styles are visible immediately on load */
+  defaultInputText?: string;
 }
 
 /**
@@ -121,9 +140,12 @@ export function FancyTextGenerator({
   inputPlaceholder = "Type any name, word, or sentence…",
   curatedTitle = "Curated Styles",
   toolPath = "/",
+  defaultInputText = "",
 }: FancyTextGeneratorProps) {
-  const [inputText, setInputText] = useState<string>("");
-  const [charCount, setCharCount] = useState<number>(0);
+  const [inputText, setInputText] = useState<string>(defaultInputText);
+  const [charCount, setCharCount] = useState<number>(
+    () => enforceInputLimit(defaultInputText, MAX_INPUT_LENGTH).length,
+  );
   const [wasTruncated, setWasTruncated] = useState<boolean>(false);
   const [activeCategory, setActiveCategory] = useState<CategoryFilterId>("all");
   const [styleQuery, setStyleQuery] = useState<string>("");
@@ -291,6 +313,8 @@ export function FancyTextGenerator({
       base = TEXT_STYLES.filter((style) => favoriteSet.has(style.id));
     } else if (activeCategory === "recent") {
       base = recentlyCopiedStyles;
+    } else if (activeCategory === "safe") {
+      base = TEXT_STYLES.filter(isSafeStyle);
     } else if (activeCategory === "all") {
       base = TEXT_STYLES;
     } else {
@@ -357,6 +381,9 @@ export function FancyTextGenerator({
     if (activeCategory === "recent") {
       return "Recently Copied";
     }
+    if (activeCategory === "safe") {
+      return "Safe Styles";
+    }
     if (activeCategory !== "all") {
       const matched = GENERATED_STYLES_FILTER_PILLS.find(
         (pill) => pill.id === activeCategory,
@@ -396,6 +423,39 @@ export function FancyTextGenerator({
     setCharCount(0);
     setWasTruncated(false);
   }, []);
+
+  const handlePaste = useCallback(async () => {
+    try {
+      const pasted = await navigator.clipboard.readText();
+      if (pasted) {
+        handleInputChange(pasted);
+        showCopyToast("Pasted ✓");
+      } else {
+        showCopyToast("Clipboard is empty");
+      }
+    } catch {
+      showCopyToast("Paste blocked — press Ctrl+V in the box");
+    }
+    inputRef.current?.focus();
+  }, [handleInputChange, showCopyToast]);
+
+  const handleRandomExample = useCallback(() => {
+    const candidates = RANDOM_EXAMPLES.filter((item) => item !== inputText);
+    const picked =
+      candidates[Math.floor(Math.random() * candidates.length)] ??
+      RANDOM_EXAMPLES[0];
+    handleInputChange(picked);
+    inputRef.current?.focus();
+  }, [handleInputChange, inputText]);
+
+  const handleCopyInvisible = useCallback(async () => {
+    const result = await copyTextToClipboard(INVISIBLE_CHARACTER);
+    showCopyToast(
+      result.ok
+        ? "Invisible space copied — paste it between name words ✓"
+        : "Copy blocked in this browser",
+    );
+  }, [showCopyToast]);
 
   const handleToggleFavorite = useCallback((styleId: string) => {
     const current = getPreferencesSnapshot().favoriteIds;
@@ -565,7 +625,9 @@ export function FancyTextGenerator({
             ? favoriteIds.length
             : pill.id === "recent"
               ? recentlyCopiedStyles.length
-              : (categoryCounts[pill.id] ?? 0);
+              : pill.id === "safe"
+                ? TEXT_STYLES.filter(isSafeStyle).length
+                : (categoryCounts[pill.id] ?? 0);
         return {
           ...pill,
           count,
@@ -602,7 +664,14 @@ export function FancyTextGenerator({
         onClearRecentHistory={clearRecentInputs}
         onClear={handleClear}
         onCopyAllResult={handleCopyAllResult}
+        onPaste={handlePaste}
+        onRandomExample={handleRandomExample}
+        onCopyInvisible={handleCopyInvisible}
+        onPlainText={() => handleTransformInput("clean-fancy")}
       />
+
+      {/* Name-limit checker (visible vs UTF-16 count) for gaming/app names */}
+      {isFullCatalog ? <NameLimitChecker text={inputText} /> : null}
 
       {/* Generated Styles Workspace */}
       <div className="mx-auto max-w-[1200px] space-y-5 px-4 pt-6 pb-12 sm:px-6 sm:pt-7 sm:pb-14">

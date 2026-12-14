@@ -599,7 +599,7 @@ export function Header() {
                           className="h-3.5 w-3.5 shrink-0"
                           aria-hidden="true"
                         />
-                        <span>All-in-One Fancy Text Studio (90+ styles)</span>
+                        <span>All-in-One Fancy Text Studio (120 styles)</span>
                         <ArrowRight
                           className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                           aria-hidden="true"

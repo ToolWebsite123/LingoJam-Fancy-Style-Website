@@ -35,7 +35,7 @@ interface DemoSceneMeta {
 const DEFAULT_SCENE: DemoSceneMeta = {
   id: "fancy-fonts",
   shortLabel: "Fancy Fonts",
-  title: "90+ Instant Unicode Font Styles",
+  title: "120 Instant Unicode Font Styles",
   subtitle: "Type once — Bold, Cursive, Gothic, Bubble & more update live",
   ctaLabel: "Try Fancy Text Generator",
   ctaHref: "/fancy-text-generator",

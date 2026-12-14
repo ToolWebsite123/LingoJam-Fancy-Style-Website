@@ -3,8 +3,10 @@ import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { HomeFaqSection } from "@/components/HomeFaqSection";
+import { PlatformPreview } from "@/components/PlatformPreview";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_CONFIG } from "@/lib/config/brand";
+import { TEXT_STYLES } from "@/lib/unicode/registry";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   buildBreadcrumbSchema,
@@ -13,9 +15,9 @@ import {
   type FaqEntry,
 } from "@/lib/seo/schema";
 
-const PAGE_TITLE = "Fancy Text Generator – Copy & Paste 90+ Unicode Fonts";
-const PAGE_DESCRIPTION =
-  "Transform ordinary text into 90+ genuine Unicode fancy text styles for Instagram, TikTok, Discord, gaming, and more — instant live preview and one-click copy in your browser.";
+const STYLE_COUNT = TEXT_STYLES.length;
+const PAGE_TITLE = `Fancy Text Generator – Copy & Paste ${STYLE_COUNT} Unicode Fonts`;
+const PAGE_DESCRIPTION = `Transform ordinary text into ${STYLE_COUNT} genuine Unicode fancy text styles for Instagram, TikTok, Discord, gaming, and more — instant live preview, compatibility badges, name-limit checker and one-click copy in your browser.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -43,6 +45,16 @@ const GENERATOR_FAQS: readonly FaqEntry[] = [
     question: "Does fancy bold or cursive text work for Urdu or Arabic letters?",
     answer:
       "Unicode mathematical bold, cursive, and gothic alphabets exist only for Latin (English) letters. When you enter Urdu or Arabic text, our generator keeps your original letters intact and lets you frame them cleanly with Decorative and Symbols styles.",
+  },
+  {
+    question: "Which fancy styles are safe for gaming names without boxes?",
+    answer:
+      "Use the Safe styles filter above. Bold, italic, small caps and monospace Unicode letters render on virtually every device. Bubble, squared and glitch/zalgo styles are the ones most often shown as empty boxes or rejected by games — each card carries a compatibility badge so you can check before copying.",
+  },
+  {
+    question: "Why does my game reject a fancy name that looks short enough?",
+    answer:
+      "Most fancy Unicode letters count as 2 characters (UTF-16 units) in game name fields, so a 12-letter styled name can count as 24. Use the name limit checker above the styles — it shows both the visible count and the counted length for Free Fire, PUBG/BGMI, Discord, WhatsApp and Instagram bio limits.",
   },
 ];
 
@@ -87,7 +99,7 @@ export default function FancyTextGeneratorPage() {
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-bg-subtle px-3.5 py-1 text-xs font-semibold text-brand-primary">
                 <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>90+ Unicode Styles · Instant Copy</span>
+                <span>{STYLE_COUNT} Unicode Styles · Instant Copy</span>
               </span>
             </div>
 
@@ -130,8 +142,13 @@ export default function FancyTextGeneratorPage() {
         </div>
       </section>
 
-      {/* Pure 90-Style Live Fancy Text Generator */}
-      <FancyTextGenerator toolPath="/fancy-text-generator" />
+      {/* Live Fancy Text Generator (demo text prefilled, styles visible on load) */}
+      <FancyTextGenerator toolPath="/fancy-text-generator" defaultInputText="LingoJam" />
+
+      {/* Platform preview mockups (own input state, approximation labeled in-component) */}
+      <div className="mx-auto max-w-[1200px] px-4 pt-2 pb-2 sm:px-6">
+        <PlatformPreview initialText="LingoJam" />
+      </div>
 
       {/* Cohesive Editorial FAQ */}
       <div className="editorial-section-perf mx-auto max-w-[1200px] px-4 pt-6 pb-8 sm:px-6">

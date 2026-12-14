@@ -37,7 +37,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     isLive: true,
     navSection: "font-generator",
     shortDescription:
-      "Transform normal text into 90+ stylish Unicode fonts instantly in your browser.",
+      "Transform normal text into 120 stylish Unicode fonts instantly in your browser.",
   },
   {
     id: "cursive-font-generator",

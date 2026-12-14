@@ -1,0 +1,100 @@
+import type { TextStyle } from "@/types/style";
+
+/**
+ * Honest per-style compatibility levels shown as badges on style cards.
+ *
+ * Mapping rationale (documented, deliberately conservative):
+ * - "safe"    — widely-supported alphabets only: mathematical bold/italic,
+ *               clean sans, small caps and monospace. These render on
+ *               virtually every modern phone, browser and game.
+ * - "usually" — script/gothic/aesthetic/decorative/symbol styles. They work
+ *               in most apps, but older devices or strict game fonts may
+ *               miss a few glyphs.
+ * - "risky"   — bubble/squared/enclosed letters, glitch/zalgo and any style
+ *               built on combining marks (underline/strike/boxed etc.).
+ *               These are the styles users most often report as empty
+ *               boxes (□) or rejected names on other devices/games.
+ */
+export type CompatibilityLevel = "safe" | "usually" | "risky";
+
+export interface StyleCompatibility {
+  level: CompatibilityLevel;
+  label: string;
+  description: string;
+}
+
+const SAFE_STYLE_IDS: ReadonlySet<string> = new Set([
+  "bold",
+  "bold-sans",
+  "italic",
+  "bold-italic",
+  "sans-italic",
+  "sans-bold-italic",
+  "clean-sans",
+  "small-caps",
+  "monospace",
+]);
+
+const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
+  "underline",
+  "strikethrough",
+  "bold-underline",
+  "bold-strike",
+  "underlined-script",
+  "gothic-underline",
+  "boxed-combining",
+  "double-underline",
+  "slash-through",
+  "overline",
+  "top-bottom-line",
+  "wavy-strike",
+  "bold-sans-underline",
+  "bold-gothic-underline",
+  "small-text-underline",
+  "dotted-letters",
+  "zigzag-underline",
+  "regional-indicator",
+  "keycap-brackets",
+]);
+
+const COMPATIBILITY_META: Record<
+  CompatibilityLevel,
+  Omit<StyleCompatibility, "level">
+> = {
+  safe: {
+    label: "Safe everywhere",
+    description:
+      "Widely supported Unicode letters — renders on virtually every phone, app and game.",
+  },
+  usually: {
+    label: "Usually works",
+    description:
+      "Works in most apps; older devices or strict game fonts may miss a few letters.",
+  },
+  risky: {
+    label: "May show □ boxes",
+    description:
+      "Some devices/games lack these glyphs and show empty boxes or reject the name. Test before saving.",
+  },
+};
+
+export function getStyleCompatibility(style: TextStyle): StyleCompatibility {
+  let level: CompatibilityLevel;
+  if (SAFE_STYLE_IDS.has(style.id)) {
+    level = "safe";
+  } else if (
+    RISKY_STYLE_IDS.has(style.id) ||
+    style.usesCombiningMarks ||
+    style.category === "bubble-circle" ||
+    style.category === "glitch-zalgo"
+  ) {
+    level = "risky";
+  } else {
+    level = "usually";
+  }
+  return { level, ...COMPATIBILITY_META[level] };
+}
+
+export function isSafeStyle(style: TextStyle): boolean {
+  return getStyleCompatibility(style).level === "safe";
+}

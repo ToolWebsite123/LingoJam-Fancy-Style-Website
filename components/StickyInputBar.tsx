@@ -1,7 +1,7 @@
 "use client";
 
 import type { KeyboardEvent, RefObject } from "react";
-import { Clock, PenLine, X } from "lucide-react";
+import { ClipboardPaste, Clock, Dices, Eraser, EyeOff, PenLine, X } from "lucide-react";
 import { CopyButton } from "@/components/CopyButton";
 import { MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
 
@@ -21,6 +21,10 @@ interface StickyInputBarProps {
   onClearRecentHistory: () => void;
   onClear: () => void;
   onCopyAllResult: (ok: boolean) => void;
+  onPaste?: () => void;
+  onRandomExample?: () => void;
+  onCopyInvisible?: () => void;
+  onPlainText?: () => void;
 }
 
 /**
@@ -45,6 +49,10 @@ export function StickyInputBar({
   onClearRecentHistory,
   onClear,
   onCopyAllResult,
+  onPaste,
+  onRandomExample,
+  onCopyInvisible,
+  onPlainText,
 }: StickyInputBarProps) {
   const isAtLimit = characterCount >= MAX_INPUT_LENGTH;
 
@@ -132,6 +140,62 @@ export function StickyInputBar({
             className="min-h-[52px] rounded-2xl border-border-strong bg-bg-card px-3.5 text-xs font-semibold text-text-main hover:border-brand-primary hover:bg-bg-subtle hover:text-brand-primary sm:min-h-[56px] sm:px-5 sm:text-sm"
           />
         </div>
+
+
+        {/* Utility actions: paste, random example, invisible space, plain-text decode */}
+        {onPaste || onRandomExample || onCopyInvisible || onPlainText ? (
+          <div
+            data-testid="input-utility-bar"
+            className="tabs-scroll-hidden mt-2.5 flex min-w-0 items-center gap-1.5 overflow-x-auto pb-0.5"
+          >
+            {onPaste ? (
+              <button
+                type="button"
+                onClick={onPaste}
+                data-testid="paste-button"
+                className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold whitespace-nowrap text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+              >
+                <ClipboardPaste className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+                Paste
+              </button>
+            ) : null}
+            {onRandomExample ? (
+              <button
+                type="button"
+                onClick={onRandomExample}
+                data-testid="random-example-button"
+                className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold whitespace-nowrap text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+              >
+                <Dices className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+                Random example
+              </button>
+            ) : null}
+            {onCopyInvisible ? (
+              <button
+                type="button"
+                onClick={onCopyInvisible}
+                data-testid="copy-invisible-button"
+                title="Copies the invisible Hangul filler character gamers use as a space in names"
+                className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold whitespace-nowrap text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+              >
+                <EyeOff className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+                Copy invisible space (gaming name)
+              </button>
+            ) : null}
+            {onPlainText ? (
+              <button
+                type="button"
+                onClick={onPlainText}
+                data-testid="plain-text-button"
+                title="Convert fancy Unicode text in the box back to normal plain text"
+                className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold whitespace-nowrap text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+              >
+                <Eraser className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+                Fancy → Plain text
+              </button>
+            ) : null}
+          </div>
+        ) : null}
 
         {/* Recent History chip strip (appears only when saved entries exist in localStorage) */}
         {recentInputs.length > 0 ? (
