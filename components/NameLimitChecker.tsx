@@ -43,7 +43,7 @@ export function NameLimitChecker({ text }: { text: string }) {
       data-testid="name-limit-checker"
       className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-6"
     >
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-border-subtle bg-bg-card px-4 py-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-3xl border border-brand-primary/20 bg-[linear-gradient(90deg,var(--bg-subtle),var(--bg-card)_60%,var(--bg-subtle))] px-4 py-3.5 shadow-[0_12px_28px_-18px_rgba(128,15,58,0.4)]">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-text-main uppercase">
           <Ruler className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
           Name limit checker

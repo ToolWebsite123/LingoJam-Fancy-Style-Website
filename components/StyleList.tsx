@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ChevronDown, Clock, Heart, SearchX, Sparkles } from "lucide-react";
+import { CompactStyleCard } from "@/components/CompactStyleCard";
 import { StyleCard } from "@/components/StyleCard";
 import { StyleRow } from "@/components/StyleRow";
 import type { GeneratorViewMode } from "@/lib/utils/preferences";
@@ -23,6 +24,8 @@ interface StyleListProps {
   favoriteSet: ReadonlySet<string>;
   compareSet?: ReadonlySet<string>;
   emptyStateKind?: "search" | "favorites" | "recent";
+  /** Short wide strip cards, 2 per row (1 on mobile) — Fancy page design */
+  compactCards?: boolean;
   /** Number of cards to render initially before lazy-loading more */
   initialVisibleCount?: number;
   onToggleFavorite: (styleId: string) => void;
@@ -53,6 +56,7 @@ export function StyleList({
   favoriteSet,
   compareSet,
   emptyStateKind = "search",
+  compactCards = false,
   initialVisibleCount = INITIAL_LAZY_RENDER_COUNT,
   onToggleFavorite,
   onToggleCompare,
@@ -131,7 +135,34 @@ export function StyleList({
 
   return (
     <div id="style-results-panel" className="space-y-5">
-      {viewMode === "list" ? (
+      {compactCards ? (
+        <div
+          data-testid="style-grid"
+          className={
+            viewMode === "list"
+              ? "grid grid-cols-1 gap-3"
+              : "grid grid-cols-1 gap-3 sm:grid-cols-2"
+          }
+        >
+          {visibleItems.map(({ style, output }, index) => (
+            <CompactStyleCard
+              key={style.id}
+              styleItem={style}
+              output={output}
+              rawInput={liveText}
+              toolPath={toolPath}
+              decoratorId={decoratorId}
+              isFavorite={favoriteSet.has(style.id)}
+              isCompared={compareSet?.has(style.id) ?? false}
+              deferRender={index >= INITIAL_LAZY_RENDER_COUNT}
+              onToggleFavorite={onToggleFavorite}
+              onToggleCompare={onToggleCompare}
+              onStyleCopied={onStyleCopied}
+              onShareFeedback={onShareFeedback}
+            />
+          ))}
+        </div>
+      ) : viewMode === "list" ? (
         <div
           data-testid="style-list"
           className="divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-bg-card"

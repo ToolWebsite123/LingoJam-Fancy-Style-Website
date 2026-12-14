@@ -19,16 +19,20 @@ import {
   toCurvySquiggle,
   toCyberGlitch,
   toDiamondEnclosed,
+  toDottedBelow,
+  toDottedSpace,
   toDottedLetters,
   toDoubleStruck,
   toDoubleUnderline,
   toFraktur,
   toFullwidth,
   toGlitch,
+  toHeartBetween,
   toGreekAesthetic,
   toHaloCircled,
   toItalic,
   toKeycapBrackets,
+  toLenticular,
   toMirrorText,
   toMonospace,
   toNegativeCircle,
@@ -65,6 +69,7 @@ import {
   toStrokedLatin,
   toSubscript,
   toSuperscript,
+  toTildeBelow,
   toTinyText,
   toTopBottomLine,
   toUnderline,
@@ -97,8 +102,8 @@ function createStyle(
 /**
  * SINGLE CENTRAL STYLE REGISTRY (PRD Sections 3.2, 4.1, 4.2 & 12.4)
  *
- * Contains 90 genuinely distinct Unicode transformations and decorative styles
- * organized across 11 registry categories (+ dynamic Favorites = 12 total).
+ * Contains genuinely distinct Unicode transformations and decorative styles
+ * organized across registry categories (+ dynamic Favorites).
  * Zero duplicate styles under different names; all existing style IDs preserved.
  * The first 20 entries are tagged "popular" so the default "All Styles" view
  * highlights the highest-impact styles immediately.
@@ -853,6 +858,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "star-decorated",
     name: "Star Decorated",
     category: "decorative",
+    categories: ["gaming-names"],
     keywords: ["stars decoration", "star", "shooting star", "sparkle"],
     slug: "/decorated-text-generator",
     description: "Frames your text in classic twin shooting-star flourishes.",
@@ -1058,6 +1064,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "symbol-crown",
     name: "Gaming Crown",
     category: "symbols-borders",
+    categories: ["gaming-names"],
     keywords: ["gaming crown", "pro", "free fire", "pubg", "bgmi"],
     slug: "/fancy-symbols",
     description: "Distinctive crown-like Unicode emblem for standout handles.",
@@ -1070,6 +1077,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     id: "symbol-kaomoji",
     name: "Playful Prefix",
     category: "symbols-borders",
+    categories: ["gaming-names"],
     keywords: ["kaomoji", "playful", "prefix", "gaming", "cute"],
     slug: "/fancy-symbols",
     description: "Playful ×͜× kaomoji-style prefix paired with your original text.",
@@ -1623,6 +1631,193 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     transform: toPhantomGlitch,
     usesCombiningMarks: true,
   }),
+
+  // =========================================================================
+  // GAMING NAMES (clan-ready wrappers; exotic symbols may show boxes in games)
+  // =========================================================================
+  createStyle({
+    id: "gaming-royal-frame",
+    name: "Royal Frame",
+    category: "gaming-names",
+    categories: ["popular"],
+    keywords: ["royal frame", "gaming", "free fire", "pubg", "clan", "king"],
+    description: "Royal wing-and-scroll frame around bold letters for clan tags.",
+    compatibilityNotes: "Exotic frame glyphs (꧁ ༺ ༻ ꧂) are missing from some game fonts and may show as boxes — test before renaming.",
+    transform: (input: string) => wrapWithDecoration(toBold(input), "꧁༺ ", " ༻꧂"),
+    supportsNonLatinDecoration: true,
+  }),
+  createStyle({
+    id: "gaming-warrior",
+    name: "Warrior",
+    category: "gaming-names",
+    categories: ["popular"],
+    keywords: ["warrior", "gaming", "free fire", "pubg", "bgmi", "clan"],
+    description: "Warrior emblem frame around bold letters for battle-royale names.",
+    compatibilityNotes: "The ☬ emblem and wing brackets may show as boxes in strict game fonts — test before renaming.",
+    transform: (input: string) => wrapWithDecoration(toBold(input), "꧁☬ ", " ☬꧂"),
+    supportsNonLatinDecoration: true,
+  }),
+  createStyle({
+    id: "gaming-sniper",
+    name: "Sniper",
+    category: "gaming-names",
+    categories: ["popular"],
+    keywords: ["sniper", "gaming", "free fire", "pubg", "gun", "awm"],
+    description: "Sniper-rifle ASCII-art frame around bold letters.",
+    compatibilityNotes: "Block and katakana glyphs (▄ ︻ デ) may show as boxes in some games — test before renaming.",
+    transform: (input: string) => wrapWithDecoration(toBold(input), "▄︻デ ", " ══━一"),
+    supportsNonLatinDecoration: true,
+  }),
+  createStyle({
+    id: "gaming-thunder",
+    name: "Thunder",
+    category: "gaming-names",
+    keywords: ["thunder", "lightning", "gaming", "free fire", "electric"],
+    description: "Lightning bolts framing bold letters for high-energy gaming names.",
+    compatibilityNotes: "⚡ renders as emoji on most phones; a few games strip it. Bold letters inside are widely supported.",
+    transform: (input: string) => wrapWithDecoration(toBold(input), "⚡ ", " ⚡"),
+    supportsNonLatinDecoration: true,
+  }),
+  createStyle({
+    id: "gaming-crown-frame",
+    name: "Crown Frame",
+    category: "gaming-names",
+    categories: ["popular"],
+    keywords: ["crown frame", "gaming", "king", "free fire", "pubg", "royal"],
+    description: "Corner-crown wing frame around bold letters.",
+    compatibilityNotes: "Corner triangles and wing brackets (◥ ꧁ ꧂ ◤) may show as boxes in some game fonts — test first.",
+    transform: (input: string) => wrapWithDecoration(toBold(input), "◥꧁ ", " ꧂◤"),
+    supportsNonLatinDecoration: true,
+  }),
+  createStyle({
+    id: "gaming-god-tag",
+    name: "God Tag",
+    category: "gaming-names",
+    categories: ["popular"],
+    keywords: ["god tag", "gaming", "free fire", "pubg", "pro", "legend"],
+    description: "Superscript ᴳᵒᵈ prefix with small-caps letters, a classic pro-player tag.",
+    compatibilityNotes: "Superscript and small-caps letters are single-unit and render in most games; fits short name limits well.",
+    transform: (input: string) => wrapWithDecoration(toSmallCaps(input), "ᴳᵒᵈ ", ""),
+    supportsNonLatinDecoration: true,
+  }),
+  createStyle({
+    id: "gaming-pharaoh-wings",
+    name: "Pharaoh Wings",
+    category: "gaming-names",
+    keywords: ["pharaoh", "wings", "egyptian", "gaming", "hieroglyph"],
+    description: "Egyptian hieroglyph wing brackets around your name.",
+    compatibilityNotes: "Hieroglyphs (𓆩 𓆪) are missing from most game and older phone fonts and often show as boxes.",
+    transform: (input: string) => wrapWithDecoration(input, "𓆩 ", " 𓆪"),
+    supportsNonLatinDecoration: true,
+  }),
+
+  // =========================================================================
+  // AESTHETIC / CUTE ADDITIONS (Cute & Decorative)
+  // =========================================================================
+  createStyle({
+    id: "butterfly-soft",
+    name: "Butterfly",
+    category: "decorative",
+    categories: ["aesthetic"],
+    keywords: ["butterfly", "cute", "aesthetic", "soft", "kawaii"],
+    description: "Soft butterfly-wing accents framing your text.",
+    compatibilityNotes: "Preserves original text across scripts; wing glyphs render in most modern apps.",
+    transform: (input: string) => wrapWithDecoration(input, "˚ʚ ", " ɞ˚"),
+    supportsNonLatinDecoration: true,
+  }),
+  createStyle({
+    id: "retro-wave-frame",
+    name: "Retro Wave",
+    category: "decorative",
+    categories: ["aesthetic"],
+    keywords: ["retro", "wave", "aesthetic", "vintage", "cute"],
+    description: "Retro wave flourishes on both sides of your text.",
+    compatibilityNotes: "Preserves original text across scripts and emoji.",
+    transform: (input: string) => wrapWithDecoration(input, "•´¯`•. ", " .•´¯`•"),
+    supportsNonLatinDecoration: true,
+  }),
+  createStyle({
+    id: "soft-frame",
+    name: "Soft Frame",
+    category: "decorative",
+    categories: ["aesthetic"],
+    keywords: ["soft frame", "minimal", "aesthetic", "cute", "brackets"],
+    description: "Minimal soft brackets ⊱ ⊰ framing your text.",
+    compatibilityNotes: "Preserves original text across scripts and emoji.",
+    transform: (input: string) => wrapWithDecoration(input, "⊱ ", " ⊰"),
+    supportsNonLatinDecoration: true,
+  }),
+  createStyle({
+    id: "heartbeat-frame",
+    name: "Heartbeat",
+    category: "decorative",
+    categories: ["aesthetic"],
+    keywords: ["heartbeat", "heart", "love", "cute", "aesthetic"],
+    description: "Heartbeat pulse lines with hearts framing your text.",
+    compatibilityNotes: "Arabic-script pulse glyphs may render as boxes or reorder in some apps — preview before pasting.",
+    transform: (input: string) =>
+      wrapWithDecoration(input, "ﮩ٨ـﮩﮩ٨ـ♡ ", " ♡ﮩ٨ـﮩﮩ٨ـ"),
+    supportsNonLatinDecoration: true,
+  }),
+  createStyle({
+    id: "heart-between",
+    name: "Heart Between",
+    category: "decorative",
+    categories: ["aesthetic"],
+    keywords: ["heart between", "hearts", "cute", "love", "spaced"],
+    description: "A heart between every letter, like T♥e♥x♥t.",
+    compatibilityNotes: "Original letters stay intact (Urdu and emoji included); hearts render almost everywhere.",
+    transform: toHeartBetween,
+    supportsNonLatinDecoration: true,
+  }),
+  createStyle({
+    id: "dotted-space",
+    name: "Dotted Space",
+    category: "decorative",
+    categories: ["aesthetic"],
+    keywords: ["dotted", "dots", "spaced", "aesthetic", "minimal"],
+    description: "Middle dots between every letter, like T·e·x·t.",
+    compatibilityNotes: "Original letters stay intact across scripts; middle dot renders everywhere.",
+    transform: toDottedSpace,
+    supportsNonLatinDecoration: true,
+  }),
+  createStyle({
+    id: "lenticular-brackets",
+    name: "Lenticular",
+    category: "decorative",
+    categories: ["bubble-circle"],
+    keywords: ["lenticular", "brackets", "boxed", "tiles", "japanese"],
+    description: "Each letter in its own lenticular bracket tile, like 【T】【e】【x】【t】.",
+    compatibilityNotes: "Bracket tiles render in most apps; original letters (Urdu, emoji) stay intact inside tiles.",
+    transform: toLenticular,
+    supportsNonLatinDecoration: true,
+  }),
+
+  // =========================================================================
+  // COMBINING-MARK LETTER TRANSFORMS (letters/digits only, spaces untouched)
+  // =========================================================================
+  createStyle({
+    id: "dotted-below",
+    name: "Dotted Below",
+    category: "aesthetic",
+    categories: ["decorative"],
+    keywords: ["dotted below", "combining dot", "underline dot"],
+    description: "A combining dot under every letter and digit (U+0324).",
+    compatibilityNotes: "Uses 1 combining dot below (U+0324) per letter/digit; spaces, punctuation, Urdu and emoji stay unchanged. Some apps strip combining marks.",
+    transform: toDottedBelow,
+    usesCombiningMarks: true,
+  }),
+  createStyle({
+    id: "tilde-below",
+    name: "Tilde Below",
+    category: "aesthetic",
+    categories: ["decorative"],
+    keywords: ["tilde below", "combining tilde", "wavy underline"],
+    description: "A combining tilde under every letter and digit (U+0330).",
+    compatibilityNotes: "Uses 1 combining tilde below (U+0330) per letter/digit; spaces, punctuation, Urdu and emoji stay unchanged. Some apps strip combining marks.",
+    transform: toTildeBelow,
+    usesCombiningMarks: true,
+  }),
 ];
 
 /**
@@ -1668,6 +1863,7 @@ export function getCategoryCounts(): Record<StyleCategoryId, number> {
     decorative: 0,
     "symbols-borders": 0,
     "glitch-zalgo": 0,
+    "gaming-names": 0,
   };
 
   for (const style of TEXT_STYLES) {

@@ -2,6 +2,7 @@ import type {
   NavigationSectionId,
   ToolRegistryEntry,
 } from "@/types/generator";
+import { TEXT_STYLES } from "@/lib/unicode/registry";
 
 /**
  * PRD Section 10.8 — Authoritative Master Tool Registry.
@@ -37,7 +38,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     isLive: true,
     navSection: "font-generator",
     shortDescription:
-      "Transform normal text into 120 stylish Unicode fonts instantly in your browser.",
+      `Transform normal text into ${TEXT_STYLES.length} stylish Unicode fonts instantly in your browser.`
   },
   {
     id: "cursive-font-generator",

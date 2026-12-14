@@ -78,12 +78,6 @@ export function ResultsToolbar({
         >
           {title}
         </h2>
-        <span
-          data-testid="active-category-count"
-          className="shrink-0 rounded-full bg-bg-subtle px-2.5 py-0.5 text-xs font-bold tabular-nums text-brand-primary"
-        >
-          {count}
-        </span>
         {showBackToAll && onBackToAll ? (
           <button
             type="button"

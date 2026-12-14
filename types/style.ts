@@ -15,7 +15,8 @@ export type StyleCategoryId =
   | "aesthetic"
   | "decorative"
   | "symbols-borders"
-  | "glitch-zalgo";
+  | "glitch-zalgo"
+  | "gaming-names";
 
 export type ConcreteStyleCategoryId = Exclude<StyleCategoryId, "all">;
 

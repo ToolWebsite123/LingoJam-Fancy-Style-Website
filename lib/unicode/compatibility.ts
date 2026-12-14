@@ -55,6 +55,13 @@ const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
   "zigzag-underline",
   "regional-indicator",
   "keycap-brackets",
+  // Gaming wrappers with exotic symbols many game fonts lack
+  "gaming-royal-frame",
+  "gaming-warrior",
+  "gaming-sniper",
+  "gaming-crown-frame",
+  "gaming-pharaoh-wings",
+  "heartbeat-frame",
 ]);
 
 const COMPATIBILITY_META: Record<

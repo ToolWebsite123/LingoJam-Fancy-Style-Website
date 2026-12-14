@@ -78,6 +78,11 @@ const PREVIEW_STYLE_IDS = [
 interface PlatformPreviewProps {
   defaultPlatform?: PlatformPreviewMode;
   initialText?: string;
+  /** Controlled text synced from a main generator input; hides the own input */
+  text?: string;
+  /** Controlled selected style id (e.g. set by clicking a style card) */
+  selectedStyleId?: string;
+  onSelectedStyleIdChange?: (styleId: string) => void;
 }
 
 /**
@@ -87,18 +92,33 @@ interface PlatformPreviewProps {
 export function PlatformPreview({
   defaultPlatform = "instagram-bio",
   initialText = "Creative Studio · Est. 2026",
+  text: controlledText,
+  selectedStyleId: controlledStyleId,
+  onSelectedStyleIdChange,
 }: PlatformPreviewProps) {
   const [platform, setPlatform] =
     useState<PlatformPreviewMode>(defaultPlatform);
-  const [rawText, setRawText] = useState<string>(initialText);
-  const [selectedStyleId, setSelectedStyleId] = useState<string>("bold-sans");
+  const [internalText, setInternalText] = useState<string>(initialText);
+  const rawText = controlledText ?? internalText;
+  const [internalStyleId, setInternalStyleId] = useState<string>("bold-sans");
+  const selectedStyleId = controlledStyleId ?? internalStyleId;
+  const setSelectedStyleId = (styleId: string) => {
+    if (controlledStyleId === undefined) {
+      setInternalStyleId(styleId);
+    }
+    onSelectedStyleIdChange?.(styleId);
+  };
 
+  // Synced mode: every registry style is selectable (card clicks land here).
+  // Standalone mode keeps the short curated picker.
   const availableStyles = useMemo(
     () =>
-      PREVIEW_STYLE_IDS.map((id) => TEXT_STYLES.find((s) => s.id === id)).filter(
-        (s): s is NonNullable<typeof s> => Boolean(s),
-      ),
-    [],
+      controlledText !== undefined
+        ? [...TEXT_STYLES]
+        : PREVIEW_STYLE_IDS.map((id) =>
+            TEXT_STYLES.find((s) => s.id === id),
+          ).filter((s): s is NonNullable<typeof s> => Boolean(s)),
+    [controlledText],
   );
 
   const activeStyle =
@@ -171,7 +191,14 @@ export function PlatformPreview({
       </div>
 
       {/* Preview Input + Style Picker */}
-      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_200px]">
+      <div
+        className={
+          controlledText !== undefined
+            ? "grid gap-3 sm:max-w-[260px]"
+            : "grid gap-3 sm:grid-cols-[minmax(0,1fr)_200px]"
+        }
+      >
+        {controlledText === undefined ? (
         <div>
           <label
             htmlFor="platform-preview-input"
@@ -184,12 +211,13 @@ export function PlatformPreview({
             type="text"
             value={rawText}
             maxLength={200}
-            onChange={(e) => setRawText(e.target.value)}
+            onChange={(e) => setInternalText(e.target.value)}
             data-testid="platform-preview-input"
             placeholder="Type bio, caption, or message..."
             className="min-h-11 w-full rounded-xl border border-border-subtle bg-[#FAFAF7] px-3.5 text-sm text-text-main focus:border-brand-primary focus:bg-white focus:outline-none"
           />
         </div>
+        ) : null}
 
         <div>
           <label
@@ -258,7 +286,7 @@ export function PlatformPreview({
             data-testid="platform-preview-output"
             className="font-unicode-preview break-words"
           >
-            {styledOutput || "Type text above to see a simulated preview."}
+            {styledOutput || "Type in the main box above to see a simulated preview."}
           </p>
         </div>
       </div>

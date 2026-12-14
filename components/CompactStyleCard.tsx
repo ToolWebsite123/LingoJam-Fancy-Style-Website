@@ -1,0 +1,307 @@
+"use client";
+
+import { memo, useEffect, useRef, useState } from "react";
+import {
+  Check,
+  Columns2,
+  Copy,
+  Heart,
+  ImageDown,
+  MoreHorizontal,
+} from "lucide-react";
+import { ShareStyleMenu } from "@/components/ShareStyleMenu";
+import { getStyleCompatibility } from "@/lib/unicode/compatibility";
+import { copyTextToClipboard } from "@/lib/utils/clipboard";
+import { downloadStylePng } from "@/lib/utils/pngExport";
+import { cn } from "@/lib/utils/cn";
+import type { TextStyle } from "@/types/style";
+
+interface CompactStyleCardProps {
+  styleItem: TextStyle;
+  output: string;
+  rawInput: string;
+  toolPath: string;
+  decoratorId?: string;
+  isFavorite: boolean;
+  isCompared?: boolean;
+  deferRender?: boolean;
+  onToggleFavorite: (styleId: string) => void;
+  onToggleCompare?: (styleId: string) => void;
+  onStyleCopied?: (styleItem: TextStyle) => void;
+  onShareFeedback?: (message: string) => void;
+}
+
+/**
+ * Short, wide compact style strip (Fancy Text Generator page).
+ * Single horizontal row, ~68px tall: style name (left, 120px), preview
+ * (center, ellipsis, no background box), small copy icon button (right).
+ * Click anywhere copies; border flashes green. Favorite / Share / Compare /
+ * Download PNG live in a hover "⋯" menu. Risky styles get a ⚠️ after the
+ * name with a hover tooltip. Copy/conversion logic is unchanged.
+ */
+export const CompactStyleCard = memo(function CompactStyleCard({
+  styleItem,
+  output,
+  rawInput,
+  toolPath,
+  decoratorId = "none",
+  isFavorite,
+  isCompared = false,
+  deferRender = false,
+  onToggleFavorite,
+  onToggleCompare,
+  onStyleCopied,
+  onShareFeedback,
+}: CompactStyleCardProps) {
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">(
+    "idle",
+  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  const compatibility = getStyleCompatibility(styleItem);
+  const isRisky = compatibility.level === "risky";
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current) {
+        clearTimeout(resetTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+    const handlePointerDown = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handlePointerDown);
+    };
+  }, [menuOpen]);
+
+  async function triggerCopy() {
+    if (!output) {
+      return;
+    }
+    if (resetTimerRef.current) {
+      clearTimeout(resetTimerRef.current);
+    }
+    const result = await copyTextToClipboard(output);
+    if (result.ok) {
+      setCopyState("copied");
+      onStyleCopied?.(styleItem);
+      resetTimerRef.current = setTimeout(() => setCopyState("idle"), 1600);
+    } else {
+      setCopyState("error");
+      resetTimerRef.current = setTimeout(() => setCopyState("idle"), 3200);
+    }
+  }
+
+  function handleCardClick() {
+    const selection =
+      typeof window !== "undefined" ? window.getSelection()?.toString() : "";
+    if (selection && selection.length > 0) {
+      return;
+    }
+    void triggerCopy();
+  }
+
+  const menuItemClass =
+    "flex min-h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-left text-xs font-medium text-text-main transition-colors hover:bg-bg-subtle hover:text-brand-primary";
+
+  return (
+    <article
+      data-testid={`style-card-${styleItem.id}`}
+      data-compact="true"
+      data-copy-state={copyState}
+      onClick={handleCardClick}
+      className={cn(
+        "group relative flex h-[68px] max-h-20 min-w-0 cursor-pointer items-center gap-3 rounded-xl border bg-white px-4 py-3 transition-colors duration-150 hover:bg-[#fafafa] dark:bg-bg-card dark:hover:bg-bg-subtle/60",
+        deferRender && "style-card-perf",
+        copyState === "copied"
+          ? "border-emerald-500"
+          : "border-[#eee] hover:border-[#ddd] dark:border-border-subtle dark:hover:border-border-strong",
+      )}
+    >
+      {/* Left: style name (+ ⚠️ only for may-show-boxes styles) */}
+      <div className="flex w-[120px] shrink-0 items-center gap-1">
+        <h3 className="truncate text-[13px] font-medium text-[#6b7280] dark:text-text-secondary">
+          {styleItem.name}
+        </h3>
+        {isRisky ? (
+          <span
+            role="img"
+            aria-label="May show boxes on some devices"
+            title="May show □ boxes on some devices/games — test before saving."
+            data-testid={`risky-warning-${styleItem.id}`}
+            className="shrink-0 cursor-help text-[11px] leading-none"
+            onClick={(event) => event.stopPropagation()}
+          >
+            ⚠️
+          </span>
+        ) : null}
+      </div>
+
+      {/* Center: preview, single line, no background box */}
+      <p
+        data-testid={`style-output-${styleItem.id}`}
+        title={output}
+        className="font-unicode-preview min-w-0 flex-1 truncate text-[21px] leading-normal font-medium text-text-main"
+      >
+        {output}
+      </p>
+
+      {/* Right: hover ⋯ menu + small copy icon button */}
+      <div
+        className="flex shrink-0 items-center gap-1"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div ref={menuRef} className="relative inline-flex shrink-0">
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={`More actions for ${styleItem.name}`}
+            aria-expanded={menuOpen}
+            aria-haspopup="menu"
+            data-testid={`style-menu-button-${styleItem.id}`}
+            className={cn(
+              "inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-opacity hover:bg-bg-subtle hover:text-brand-primary focus-visible:opacity-100",
+              menuOpen
+                ? "bg-bg-subtle text-brand-primary opacity-100"
+                : "opacity-0 group-hover:opacity-100 max-sm:opacity-60",
+            )}
+          >
+            <MoreHorizontal className="h-4.5 w-4.5" aria-hidden="true" />
+          </button>
+
+          {menuOpen ? (
+            <div
+              role="menu"
+              aria-label={`Actions for ${styleItem.name}`}
+              data-testid={`style-menu-${styleItem.id}`}
+              className="absolute top-full right-0 z-40 mt-1.5 w-52 max-w-[calc(100vw-2rem)] rounded-xl border border-border-strong bg-bg-card p-1.5 shadow-lg"
+            >
+              <button
+                type="button"
+                role="menuitemcheckbox"
+                onClick={() => {
+                  onToggleFavorite(styleItem.id);
+                  setMenuOpen(false);
+                }}
+                aria-checked={isFavorite}
+                data-testid={`favorite-style-${styleItem.id}`}
+                data-favorited={isFavorite ? "true" : "false"}
+                className={menuItemClass}
+              >
+                <Heart
+                  className={cn(
+                    "h-3.5 w-3.5 shrink-0 text-brand-primary",
+                    isFavorite ? "fill-current" : "",
+                  )}
+                  aria-hidden="true"
+                />
+                <span>{isFavorite ? "Favorited ✓" : "Favorite"}</span>
+              </button>
+
+              <ShareStyleMenu
+                styleId={styleItem.id}
+                styleName={styleItem.name}
+                styledOutput={output}
+                rawInput={rawInput}
+                toolPath={toolPath}
+                decoratorId={decoratorId}
+                onShareFeedback={onShareFeedback}
+                triggerLabel="Share"
+                buttonClassName={cn(menuItemClass, "h-auto w-full justify-start")}
+              />
+
+              {onToggleCompare ? (
+                <button
+                  type="button"
+                  role="menuitemcheckbox"
+                  onClick={() => {
+                    onToggleCompare(styleItem.id);
+                    setMenuOpen(false);
+                  }}
+                  aria-checked={isCompared}
+                  data-testid={`compare-style-${styleItem.id}`}
+                  data-compared={isCompared ? "true" : "false"}
+                  className={menuItemClass}
+                >
+                  <Columns2
+                    className="h-3.5 w-3.5 shrink-0 text-brand-primary"
+                    aria-hidden="true"
+                  />
+                  <span>{isCompared ? "In compare ✓" : "Compare"}</span>
+                </button>
+              ) : null}
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  downloadStylePng(output, styleItem.name);
+                  setMenuOpen(false);
+                }}
+                data-testid={`download-png-${styleItem.id}`}
+                className={menuItemClass}
+              >
+                <ImageDown
+                  className="h-3.5 w-3.5 shrink-0 text-brand-primary"
+                  aria-hidden="true"
+                />
+                <span>Download PNG</span>
+              </button>
+            </div>
+          ) : null}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => void triggerCopy()}
+          aria-label={
+            copyState === "copied"
+              ? `Copied ${styleItem.name}`
+              : `Copy ${styleItem.name}`
+          }
+          title="Copy"
+          data-testid={`copy-style-${styleItem.id}`}
+          data-copy-state={copyState}
+          className={cn(
+            "inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors",
+            copyState === "copied"
+              ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
+              : "bg-[#f3f4f6] text-[#6b7280] hover:bg-[#e5e7eb] hover:text-text-main dark:bg-bg-subtle dark:text-text-secondary dark:hover:text-text-main",
+          )}
+        >
+          {copyState === "copied" ? (
+            <Check className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Copy className="h-4 w-4" aria-hidden="true" />
+          )}
+        </button>
+
+        <span className="sr-only" role="status" aria-live="polite">
+          {copyState === "copied"
+            ? `${styleItem.name} copied to clipboard.`
+            : copyState === "error"
+              ? "Automatic copy is blocked in this browser. Select the text and press Ctrl+C."
+              : ""}
+        </span>
+      </div>
+    </article>
+  );
+});

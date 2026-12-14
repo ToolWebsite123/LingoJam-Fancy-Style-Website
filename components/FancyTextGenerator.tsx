@@ -124,6 +124,13 @@ interface FancyTextGeneratorProps {
   toolPath?: string;
   /** Prefilled demo text so styles are visible immediately on load */
   defaultInputText?: string;
+  /** Short wide strip cards (2 per row) instead of tall grid cards */
+  compactCards?: boolean;
+  /** Controlled main input text (lifted state, e.g. synced platform preview) */
+  inputText?: string;
+  onInputTextChange?: (next: string) => void;
+  /** Fired when a style card is clicked/copied (e.g. sync preview style) */
+  onStyleCardClick?: (style: TextStyle) => void;
 }
 
 /**
@@ -141,8 +148,28 @@ export function FancyTextGenerator({
   curatedTitle = "Curated Styles",
   toolPath = "/",
   defaultInputText = "",
+  compactCards = false,
+  inputText: controlledInputText,
+  onInputTextChange,
+  onStyleCardClick,
 }: FancyTextGeneratorProps) {
-  const [inputText, setInputText] = useState<string>(defaultInputText);
+  const [internalInputText, setInternalInputText] =
+    useState<string>(defaultInputText);
+  const inputText = controlledInputText ?? internalInputText;
+  const setInputText = useCallback(
+    (next: string) => {
+      if (controlledInputText === undefined) {
+        setInternalInputText(next);
+      }
+      onInputTextChange?.(next);
+    },
+    [controlledInputText, onInputTextChange],
+  );
+  // Stable ref so the one-time URL-param effect never re-runs on keystrokes
+  const setInputTextRef = useRef(setInputText);
+  useEffect(() => {
+    setInputTextRef.current = setInputText;
+  }, [setInputText]);
   const [charCount, setCharCount] = useState<number>(
     () => enforceInputLimit(defaultInputText, MAX_INPUT_LENGTH).length,
   );
@@ -205,7 +232,7 @@ export function FancyTextGenerator({
       frameId = requestAnimationFrame(() => {
         if (textParam && textParam.trim().length > 0) {
           const limited = enforceInputLimit(textParam, MAX_INPUT_LENGTH);
-          setInputText(limited.value);
+          setInputTextRef.current(limited.value);
           setCharCount(limited.length);
           setWasTruncated(limited.wasTruncated);
         }
@@ -402,7 +429,7 @@ export function FancyTextGenerator({
     setInputText(limited.value);
     setCharCount(limited.length);
     setWasTruncated(limited.wasTruncated);
-  }, []);
+  }, [setInputText]);
 
   const handleCommitRecent = useCallback(() => {
     if (inputText.trim().length > 0) {
@@ -422,7 +449,7 @@ export function FancyTextGenerator({
     setInputText("");
     setCharCount(0);
     setWasTruncated(false);
-  }, []);
+  }, [setInputText]);
 
   const handlePaste = useCallback(async () => {
     try {
@@ -484,12 +511,13 @@ export function FancyTextGenerator({
         recordRecentInput(inputText);
       }
       showCopyToast("Copied ✓");
+      onStyleCardClick?.(styleItem);
       trackAnalyticsEvent("style_copied", {
         style_id: styleItem.id,
         category: styleItem.category,
       });
     },
-    [inputText, showCopyToast],
+    [inputText, showCopyToast, onStyleCardClick],
   );
 
   const handleCopyAllResult = useCallback(
@@ -513,15 +541,6 @@ export function FancyTextGenerator({
       activeCategory,
       filteredStyles.length,
     ],
-  );
-
-  const handleCopyPlainResult = useCallback(
-    (ok: boolean) => {
-      if (ok) {
-        showCopyToast("Plain text copied ✓");
-      }
-    },
-    [showCopyToast],
   );
 
   const handleShuffleStyle = useCallback(() => {
@@ -695,8 +714,8 @@ export function FancyTextGenerator({
               Type above to unlock{" "}
               <span className="text-brand-primary">
                 {curatedStyles
-                  ? `${curatedStyles.length} ${curatedTitle.toLowerCase()} styles`
-                  : `${TEXT_STYLES.length} fancy text styles`}
+                  ? `${curatedTitle.toLowerCase()} styles`
+                  : "fancy text styles"}
               </span>
             </h2>
 
@@ -777,10 +796,10 @@ export function FancyTextGenerator({
                       data-testid={`category-pill-${pill.id}`}
                       onClick={() => setActiveCategory(pill.id)}
                       className={cn(
-                        "inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors",
+                        "inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-[13px] font-semibold whitespace-nowrap transition-all duration-150",
                         isActive
-                          ? "border-[#800F3A] bg-[#800F3A] text-white"
-                          : "border-border-subtle bg-bg-card text-text-main hover:border-brand-primary/40 hover:bg-bg-subtle hover:text-brand-primary",
+                          ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow-[0_10px_20px_-10px_rgba(128,15,58,0.65)]"
+                          : "border-border-subtle bg-bg-card text-text-main hover:-translate-y-px hover:border-brand-primary/50 hover:bg-bg-subtle hover:text-brand-primary",
                       )}
                     >
                       {isFav ? (
@@ -840,7 +859,7 @@ export function FancyTextGenerator({
                   )}
                 >
                   <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Symbols</span>
+                  <span>Add Symbols</span>
                 </button>
 
                 <button
@@ -1083,6 +1102,7 @@ export function FancyTextGenerator({
               favoriteSet={favoriteSet}
               compareSet={compareSet}
               emptyStateKind={emptyStateKind}
+              compactCards={compactCards}
               initialVisibleCount={
                 isFullCatalog
                   ? FULL_CATALOG_LAZY_RENDER_COUNT
@@ -1111,15 +1131,6 @@ export function FancyTextGenerator({
                 Fancy Unicode text may not be accessible to screen readers. For
                 important information, use normal readable text.
               </span>
-              <CopyButton
-                text={inputText}
-                label="Copy plain text"
-                copiedLabel="Plain text copied ✓"
-                ariaLabel="Copy plain text to clipboard"
-                variant="link"
-                onCopied={handleCopyPlainResult}
-                testId="copy-plain-text-button"
-              />
             </p>
           </section>
         )}

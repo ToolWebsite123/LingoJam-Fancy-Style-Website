@@ -762,3 +762,61 @@ export function toStaticWave(input: string): string {
 export function toPhantomGlitch(input: string): string {
   return toGlitch(toMonospace(input), 2);
 }
+
+/** Combining mark on ASCII letters/digits only; spaces, punctuation, Urdu and emoji pass through unchanged. */
+export function applyCombiningMarkAlnum(input: string, mark: string): string {
+  const safe = clampInput(input);
+  return splitGraphemes(safe)
+    .map((cluster) => (ASCII_ALNUM_REGEX.test(cluster) ? `${cluster}${mark}` : cluster))
+    .join("");
+}
+
+export function toDottedBelow(input: string): string {
+  return applyCombiningMarkAlnum(input, "\u0324");
+}
+
+export function toTildeBelow(input: string): string {
+  return applyCombiningMarkAlnum(input, "\u0330");
+}
+
+/**
+ * Joins consecutive ASCII letters/digits with a separator. Everything else
+ * (spaces, punctuation, connected Urdu/Arabic script, emoji) passes through
+ * unchanged and acts as a boundary, so non-Latin words are never broken up.
+ */
+export function joinGraphemesWith(input: string, separator: string): string {
+  const safe = clampInput(input);
+  const clusters = splitGraphemes(safe);
+  let output = "";
+  clusters.forEach((cluster, index) => {
+    const prev = clusters[index - 1];
+    if (
+      index > 0 &&
+      prev !== undefined &&
+      ASCII_ALNUM_REGEX.test(cluster) &&
+      ASCII_ALNUM_REGEX.test(prev)
+    ) {
+      output += separator;
+    }
+    output += cluster;
+  });
+  return output;
+}
+
+export function toHeartBetween(input: string): string {
+  return joinGraphemesWith(input, "♥");
+}
+
+export function toDottedSpace(input: string): string {
+  return joinGraphemesWith(input, "·");
+}
+
+/** Wraps each ASCII letter/digit in lenticular brackets 【x】; other text passes through. */
+export function toLenticular(input: string): string {
+  const safe = clampInput(input);
+  return splitGraphemes(safe)
+    .map((cluster) =>
+      ASCII_ALNUM_REGEX.test(cluster) ? `【${cluster}】` : cluster,
+    )
+    .join("");
+}

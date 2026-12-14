@@ -5,19 +5,17 @@ import {
   useId,
   useRef,
   useState,
-  useSyncExternalStore,
   type ComponentType,
 } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
   ChevronDown,
   ChevronRight,
   Gamepad2,
-  Heart,
   Home,
   Info,
   LayoutGrid,
@@ -38,12 +36,7 @@ import {
   IS_BLOG_LIVE,
 } from "@/lib/constants/tools";
 import { cn } from "@/lib/utils/cn";
-import {
-  getPreferencesSnapshot,
-  getServerPreferencesSnapshot,
-  notifySelectFavorites,
-  subscribePreferences,
-} from "@/lib/utils/preferences";
+import { TEXT_STYLES } from "@/lib/unicode/registry";
 import type { ToolRegistryEntry } from "@/types/generator";
 
 const HeaderSearchModal = dynamic(
@@ -66,7 +59,7 @@ interface ToolMenuGroup {
  * Clean, balanced 3-zone sticky Header for LingoJam.online.
  * - Left: LingoJam brand wordmark.
  * - Center (>= 1024px): Home, Tools (interactive 2-pane tabbed mega-menu), Blog, About, Contact.
- * - Right: Compact Search pill (Ctrl K), subtle Favorites & Theme icon controls, single Explore Tools CTA, Mobile Drawer (< 1024px).
+ * - Right: Compact Search pill (Ctrl K), Theme icon control, single Explore Tools CTA, Mobile Drawer (< 1024px).
  */
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -82,14 +75,7 @@ export function Header() {
   const toolsMenuId = useId();
   const headerRef = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
-  const router = useRouter();
 
-  const preferences = useSyncExternalStore(
-    subscribePreferences,
-    getPreferencesSnapshot,
-    getServerPreferencesSnapshot,
-  );
-  const favoriteCount = preferences.favoriteIds.length;
 
   const studioToolIds = new Set([
     "custom-style-builder",
@@ -219,17 +205,6 @@ export function Header() {
     setSearchOpen(true);
   }
 
-  function handleFavoritesClick() {
-    setMobileMenuOpen(false);
-    setToolsMenuOpen(false);
-    if (pathname === "/fancy-text-generator") {
-      notifySelectFavorites();
-      const results = document.getElementById("results-anchor");
-      results?.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      router.push("/fancy-text-generator?view=favorites#results-anchor");
-    }
-  }
 
   const desktopNavLinkBase =
     "inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-2 text-sm whitespace-nowrap transition-colors xl:px-3.5";
@@ -368,7 +343,7 @@ export function Header() {
                 aria-hidden="true"
               />
               <span className="hidden text-xs font-medium text-text-secondary transition-colors group-hover:text-brand-primary sm:inline">
-                Search
+                Search tools
               </span>
               <kbd className="hidden rounded-md border border-border-subtle bg-bg-card px-1.5 py-0.5 font-sans text-[10px] font-semibold tracking-tight text-text-secondary xl:inline-flex">
                 Ctrl K
@@ -379,30 +354,6 @@ export function Header() {
               aria-hidden="true"
               className="mx-0.5 hidden h-5 w-px bg-border-subtle lg:block"
             />
-
-            <button
-              type="button"
-              onClick={handleFavoritesClick}
-              aria-label={`View favorite styles (${favoriteCount} saved)`}
-              data-testid="header-favorites-button"
-              className="relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary min-[380px]:h-11 min-[380px]:w-11 lg:h-9 lg:w-9"
-            >
-              <Heart
-                className={cn(
-                  "h-[18px] w-[18px]",
-                  favoriteCount > 0 && "fill-brand-primary text-brand-primary",
-                )}
-                aria-hidden="true"
-              />
-              {favoriteCount > 0 ? (
-                <span
-                  data-testid="header-favorites-badge"
-                  className="absolute top-0.5 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#800F3A] px-1 text-[10px] leading-none font-bold text-white tabular-nums"
-                >
-                  {favoriteCount}
-                </span>
-              ) : null}
-            </button>
 
             <ThemeToggle />
 
@@ -599,7 +550,7 @@ export function Header() {
                           className="h-3.5 w-3.5 shrink-0"
                           aria-hidden="true"
                         />
-                        <span>All-in-One Fancy Text Studio (120 styles)</span>
+                        <span>All-in-One Fancy Text Studio ({TEXT_STYLES.length} styles)</span>
                         <ArrowRight
                           className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                           aria-hidden="true"
@@ -637,7 +588,7 @@ export function Header() {
                   className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl border border-border-subtle bg-bg-subtle/45 px-3.5 text-left text-sm text-text-secondary transition-colors hover:border-brand-primary/35 hover:text-brand-primary"
                 >
                   <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Search {totalToolsCount}+ tools &amp; styles...</span>
+                  <span>Search tools</span>
                 </button>
 
                 {/* Primary Pages 2x2 Grid */}

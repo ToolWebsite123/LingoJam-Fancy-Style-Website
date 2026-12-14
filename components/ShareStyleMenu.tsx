@@ -27,6 +27,8 @@ interface ShareStyleMenuProps {
   decoratorId?: string;
   onShareFeedback?: (message: string) => void;
   buttonClassName?: string;
+  /** Optional text label next to the share icon (menu-row trigger) */
+  triggerLabel?: string;
   placement?: "down" | "up";
   testIdPrefix?: string;
 }
@@ -45,6 +47,7 @@ export function ShareStyleMenu({
   decoratorId = "none",
   onShareFeedback,
   buttonClassName,
+  triggerLabel,
   placement = "down",
   testIdPrefix = "",
 }: ShareStyleMenuProps) {
@@ -133,7 +136,7 @@ export function ShareStyleMenu({
   return (
     <div
       ref={containerRef}
-      className="relative inline-flex shrink-0"
+      className={cn("relative shrink-0", triggerLabel ? "block w-full" : "inline-flex")}
       onClick={(event) => event.stopPropagation()}
     >
       <button
@@ -151,7 +154,11 @@ export function ShareStyleMenu({
           buttonClassName,
         )}
       >
-        <Share2 className="h-4 w-4" aria-hidden="true" />
+        <Share2
+          className={triggerLabel ? "h-3.5 w-3.5 shrink-0 text-brand-primary" : "h-4 w-4"}
+          aria-hidden="true"
+        />
+        {triggerLabel ? <span>{triggerLabel}</span> : null}
       </button>
 
       {open ? (

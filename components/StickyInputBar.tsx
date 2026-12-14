@@ -70,7 +70,7 @@ export function StickyInputBar({
       <div className="mx-auto max-w-[1200px] px-3 py-3 sm:px-6 sm:py-3.5">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           {/* Elevated studio live input container */}
-          <div className="command-bar-surface relative flex min-w-0 flex-1 items-center rounded-2xl border border-border-strong bg-bg-card transition-all duration-150 hover:border-brand-primary/50 focus-within:border-brand-primary focus-within:ring-4 focus-within:ring-brand-primary/12">
+          <div className="command-bar-surface relative flex min-w-0 flex-1 items-center rounded-2xl border-2 border-brand-primary/35 bg-bg-card transition-all duration-150 hover:border-brand-primary/60 focus-within:border-brand-primary focus-within:shadow-[0_0_0_4px_rgba(217,70,120,0.16),0_14px_30px_-14px_rgba(128,15,58,0.45)]">
             <label htmlFor="fancy-text-input" className="sr-only">
               Type any name, word, or sentence
             </label>
@@ -133,11 +133,11 @@ export function StickyInputBar({
             label="Copy All"
             copiedLabel="Copied ✓"
             ariaLabel={copyAllAriaLabel}
-            variant="outline"
+            variant="primary"
             size="md"
             onCopied={onCopyAllResult}
             testId="copy-all-button"
-            className="min-h-[52px] rounded-2xl border-border-strong bg-bg-card px-3.5 text-xs font-semibold text-text-main hover:border-brand-primary hover:bg-bg-subtle hover:text-brand-primary sm:min-h-[56px] sm:px-5 sm:text-sm"
+            className="min-h-[52px] rounded-2xl border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] px-3.5 text-xs font-bold text-white shadow-[0_14px_28px_-12px_rgba(128,15,58,0.65)] transition-transform hover:scale-[1.03] hover:from-[#6D0B31] hover:to-[#C22A63] disabled:opacity-50 disabled:hover:scale-100 sm:min-h-[56px] sm:px-6 sm:text-sm"
           />
         </div>
 
@@ -146,7 +146,7 @@ export function StickyInputBar({
         {onPaste || onRandomExample || onCopyInvisible || onPlainText ? (
           <div
             data-testid="input-utility-bar"
-            className="tabs-scroll-hidden mt-2.5 flex min-w-0 items-center gap-1.5 overflow-x-auto pb-0.5"
+            className="mt-2.5 flex min-w-0 flex-wrap items-center gap-1.5 pb-0.5"
           >
             {onPaste ? (
               <button

@@ -13,7 +13,7 @@ export const STYLE_CATEGORIES: readonly StyleCategoryMeta[] = [
   {
     id: "popular",
     label: "Popular",
-    description: "The 20 most widely used styles for bios, posts, and usernames.",
+    description: "The most widely used styles for bios, posts, and usernames.",
   },
   {
     id: "bold-italic",
@@ -56,6 +56,11 @@ export const STYLE_CATEGORIES: readonly StyleCategoryMeta[] = [
     description: "Ornate wings, brackets, ribbons, and borders that preserve all languages.",
   },
   {
+    id: "gaming-names",
+    label: "Gaming Names",
+    description: "Royal frames, warrior tags and clan-ready wrappers for Free Fire, PUBG and BGMI names.",
+  },
+  {
     id: "glitch-zalgo",
     label: "Glitch & Zalgo",
     description: "Zalgo, glitch, combining marks, cursed gothic, and flipped distortion effects.",
@@ -78,6 +83,7 @@ export const GENERATOR_CATEGORY_TAB_IDS = [
   "decorative",
   "symbols-borders",
   "glitch-zalgo",
+  "gaming-names",
 ] as const;
 
 export const GENERATOR_CATEGORY_TABS: readonly StyleCategoryMeta[] =
@@ -106,6 +112,7 @@ export const STYLE_CATEGORY_BADGE_LABELS: Readonly<
   decorative: "Cute & Decorative",
   "symbols-borders": "Symbols",
   "glitch-zalgo": "Glitch & Zalgo",
+  "gaming-names": "Gaming Names",
 };
 
 export function getStyleCategoryLabel(category: ConcreteStyleCategoryId): string {
@@ -122,6 +129,7 @@ export const GENERATED_STYLES_FILTER_PILLS: readonly {
 }[] = [
   { id: "all", label: "All Styles" },
   { id: "popular", label: "Popular" },
+  { id: "gaming-names", label: "Gaming Names" },
   { id: "favorites", label: "Favorites" },
   { id: "recent", label: "Recently Copied" },
   { id: "safe", label: "Safe styles ✓" },

@@ -16,7 +16,7 @@ export const QUICK_DECORATORS: readonly QuickDecoratorPreset[] = [
   { id: "sparkles", label: "✨ Sparkles", prefix: "✨ ", suffix: " ✨" },
   { id: "hearts", label: "♡ Hearts", prefix: "♡ ", suffix: " ♡" },
   { id: "stars", label: "★ Stars", prefix: "★ ", suffix: " ★" },
-  { id: "wings", label: "꧁ Wings ꧂", prefix: "꧁ ", suffix: " ꧂" },
+  { id: "wings", label: "꧁ Wing Frame ꧂", prefix: "꧁ ", suffix: " ꧂" },
   { id: "brackets", label: "『 Brackets 』", prefix: "『", suffix: "』" },
   { id: "crown", label: "♛ Crown", prefix: "♛ ", suffix: " ♛" },
   { id: "ribbon", label: "୨୧ Bow", prefix: "୨୧ ", suffix: " ୨୧" },

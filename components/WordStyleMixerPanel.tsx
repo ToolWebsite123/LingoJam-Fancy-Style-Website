@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Layers, RotateCcw, Shuffle, X } from "lucide-react";
+import { Layers, Shuffle, X } from "lucide-react";
 import { CopyButton } from "@/components/CopyButton";
 import { getStyleById } from "@/lib/unicode/registry";
 import {
@@ -80,14 +80,6 @@ export function WordStyleMixerPanel({
     setWordStyles(next);
   }
 
-  function handleResetMix() {
-    const next: Record<number, string> = {};
-    for (let i = 0; i < words.length; i += 1) {
-      next[i] = "plain";
-    }
-    setWordStyles(next);
-  }
-
   return (
     <div
       data-testid="word-mixer-panel"
@@ -113,15 +105,6 @@ export function WordStyleMixerPanel({
           >
             <Shuffle className="h-3 w-3" aria-hidden="true" />
             <span>Shuffle Mix</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleResetMix}
-            data-testid="word-mixer-reset"
-            className="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border border-border-subtle bg-bg-card px-2.5 text-xs font-medium text-text-secondary transition-colors hover:border-brand-primary/45 hover:text-brand-primary"
-          >
-            <RotateCcw className="h-3 w-3" aria-hidden="true" />
-            <span>Plain</span>
           </button>
           <button
             type="button"

@@ -223,13 +223,30 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "royal-bracket-bold": "【 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 】",
   "static-wave": toStaticWave(CANONICAL_INPUT),
   "phantom-glitch": toPhantomGlitch(CANONICAL_INPUT),
+  // Gaming Names + cute + combining additions (v5)
+  "gaming-royal-frame": "꧁༺ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ༻꧂",
+  "gaming-warrior": "꧁☬ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ☬꧂",
+  "gaming-sniper": "▄︻デ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ══━一",
+  "gaming-thunder": "⚡ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ⚡",
+  "gaming-crown-frame": "◥꧁ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ꧂◤",
+  "gaming-god-tag": "ᴳᵒᵈ Hɪ BHRZ ᴇɢʜᴏ 019! 🔥",
+  "gaming-pharaoh-wings": "𓆩 Hi BHRZ egho 019! 🔥 𓆪",
+  "butterfly-soft": "˚ʚ Hi BHRZ egho 019! 🔥 ɞ˚",
+  "retro-wave-frame": "•´¯`•. Hi BHRZ egho 019! 🔥 .•´¯`•",
+  "soft-frame": "⊱ Hi BHRZ egho 019! 🔥 ⊰",
+  "heartbeat-frame": "ﮩ٨ـﮩﮩ٨ـ♡ Hi BHRZ egho 019! 🔥 ♡ﮩ٨ـﮩﮩ٨ـ",
+  "heart-between": "H♥i B♥H♥R♥Z e♥g♥h♥o 0♥1♥9! 🔥",
+  "dotted-space": "H·i B·H·R·Z e·g·h·o 0·1·9! 🔥",
+  "lenticular-brackets": "【H】【i】 【B】【H】【R】【Z】 【e】【g】【h】【o】 【0】【1】【9】! 🔥",
+  "dotted-below": "H\u0324i\u0324 B\u0324H\u0324R\u0324Z\u0324 e\u0324g\u0324h\u0324o\u0324 0\u03241\u03249\u0324! 🔥",
+  "tilde-below": "H\u0330i\u0330 B\u0330H\u0330R\u0330Z\u0330 e\u0330g\u0330h\u0330o\u0330 0\u03301\u03309\u0330! 🔥",
 };
 
-describe("Central Style Registry — Exhaustive 120-Style Coverage & Uniqueness", () => {
+describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", () => {
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
-    expect(TEXT_STYLES.length).toBe(120);
+    expect(TEXT_STYLES.length).toBe(136);
     expect(testedIds).toEqual(registeredIds);
   });
 
@@ -244,14 +261,14 @@ describe("Central Style Registry — Exhaustive 120-Style Coverage & Uniqueness"
     expect(new Set(outputsB).size).toBe(TEXT_STYLES.length);
   });
 
-  it("has unique style IDs, 11 organized registry categories (+ Favorites = 12), accurate counts, and top 20 popular ordered first", () => {
+  it("has unique style IDs, 12 organized registry categories (+ Favorites), accurate counts, and top 20 popular ordered first", () => {
     const uniqueIds = new Set(TEXT_STYLES.map((s) => s.id));
     expect(uniqueIds.size).toBe(TEXT_STYLES.length);
-    expect(STYLE_CATEGORIES).toHaveLength(11);
+    expect(STYLE_CATEGORIES).toHaveLength(12);
 
     const counts = getCategoryCounts();
     expect(counts.all).toBe(TEXT_STYLES.length);
-    expect(counts.popular).toBe(INITIAL_POPULAR_DISPLAY_COUNT);
+    expect(counts.popular).toBe(INITIAL_POPULAR_DISPLAY_COUNT + 5); // +5 new gaming styles
     expect(INITIAL_POPULAR_DISPLAY_COUNT).toBe(20);
 
     // First 20 styles in registry must all be tagged popular
@@ -268,7 +285,7 @@ describe("Central Style Registry — Exhaustive 120-Style Coverage & Uniqueness"
       expect(getStylesByCategory(cat.id).length).toBe(counts[cat.id]);
     }
 
-    // Verify exact 11 registry category IDs exposed in the generator navigation
+    // Verify exact registry category IDs exposed in the generator navigation
     expect(GENERATOR_CATEGORY_TABS.map((c) => c.id)).toEqual([
       "all",
       "popular",
@@ -281,9 +298,10 @@ describe("Central Style Registry — Exhaustive 120-Style Coverage & Uniqueness"
       "decorative",
       "symbols-borders",
       "glitch-zalgo",
+      "gaming-names",
     ]);
 
-    // Every concrete style belongs to one of the 9 family categories (no orphaned styles)
+    // Every concrete style belongs to one of the family categories (no orphaned styles)
     const familyCategories = new Set([
       "bold-italic",
       "cursive-script",
@@ -294,6 +312,7 @@ describe("Central Style Registry — Exhaustive 120-Style Coverage & Uniqueness"
       "decorative",
       "symbols-borders",
       "glitch-zalgo",
+      "gaming-names",
     ]);
     for (const style of TEXT_STYLES) {
       expect(familyCategories.has(style.category)).toBe(true);

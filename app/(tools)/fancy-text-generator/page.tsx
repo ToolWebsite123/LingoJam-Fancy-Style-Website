@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FancyTextGenerator } from "@/components/FancyTextGenerator";
+import { FancyGeneratorWithPreview } from "@/components/FancyGeneratorWithPreview";
 import { HomeFaqSection } from "@/components/HomeFaqSection";
-import { PlatformPreview } from "@/components/PlatformPreview";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { TEXT_STYLES } from "@/lib/unicode/registry";
@@ -16,6 +15,7 @@ import {
 } from "@/lib/seo/schema";
 
 const STYLE_COUNT = TEXT_STYLES.length;
+
 const PAGE_TITLE = `Fancy Text Generator – Copy & Paste ${STYLE_COUNT} Unicode Fonts`;
 const PAGE_DESCRIPTION = `Transform ordinary text into ${STYLE_COUNT} genuine Unicode fancy text styles for Instagram, TikTok, Discord, gaming, and more — instant live preview, compatibility badges, name-limit checker and one-click copy in your browser.`;
 
@@ -60,7 +60,7 @@ const GENERATOR_FAQS: readonly FaqEntry[] = [
 
 export default function FancyTextGeneratorPage() {
   return (
-    <div className="w-full bg-bg-main">
+    <div className="fancy-v3 w-full bg-bg-main">
       <JsonLd
         data={buildBreadcrumbSchema([
           { label: "Home", href: "/" },
@@ -76,83 +76,78 @@ export default function FancyTextGeneratorPage() {
       />
       <JsonLd data={buildFaqSchema(GENERATOR_FAQS)} />
 
-      {/* Clean Airy Editorial Hero Header */}
+      {/* Compact gradient hero */}
       <section
         aria-labelledby="hero-heading"
         data-testid="hero-band"
-        className="relative overflow-hidden bg-bg-main"
+        className="fancy-hero-band relative overflow-hidden text-white"
       >
+        <div aria-hidden="true" className="fancy-hero-dots pointer-events-none absolute inset-0" />
         <div
           aria-hidden="true"
-          className="hero-ambient-wave pointer-events-none absolute inset-x-0 top-0 h-full bg-[radial-gradient(ellipse_70%_80%_at_50%_0%,rgba(252,234,241,0.75),transparent_72%)]"
+          className="pointer-events-none absolute -top-24 right-[8%] h-56 w-56 rounded-full bg-[#D94678]/40 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-28 left-[4%] h-56 w-56 rounded-full bg-[#F294B4]/30 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-[1200px] px-4 pt-4 pb-6 sm:px-6 sm:pt-5 sm:pb-7">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Fancy Text Generator", href: "/fancy-text-generator" },
-            ]}
-          />
+        <div className="relative mx-auto max-w-[1200px] px-4 pt-3 pb-3.5 sm:px-6 sm:pt-3.5 sm:pb-4">
+          <div className="[&_a]:text-white/75 [&_a:hover]:text-white [&_span]:text-white/90">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Fancy Text Generator", href: "/fancy-text-generator" },
+              ]}
+            />
+          </div>
 
-          <div className="mx-auto mt-3 max-w-2xl space-y-3 text-center sm:mt-4">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-bg-subtle px-3.5 py-1 text-xs font-semibold text-brand-primary">
-                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{STYLE_COUNT} Unicode Styles · Instant Copy</span>
-              </span>
-            </div>
+          <div className="mx-auto mt-1.5 max-w-3xl space-y-2 text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Unicode Styles · Instant Copy · No Sign-up</span>
+            </span>
 
             <h1
               id="hero-heading"
-              className="font-display text-[30px] leading-[1.12] font-bold tracking-[-0.025em] text-text-main sm:text-[42px] lg:text-[46px]"
+              className="font-display text-[30px] leading-[1.05] font-bold tracking-[-0.025em] sm:text-[44px]"
             >
-              Fancy Text <span className="text-brand-primary">Generator</span>
+              Fancy Text <span className="fancy-gradient-word">Generator</span>
             </h1>
 
-            <p className="mx-auto max-w-xl text-sm leading-relaxed text-text-secondary sm:text-base">
-              Type or paste your text below to create stylish Unicode fonts for
-              Instagram, TikTok, Discord, gaming tags, and creative bios.
+            <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
+              Type once, get stylish Unicode fonts for Instagram,
+              TikTok, Discord, gaming tags, and creative bios — copy in one click.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 pt-0.5 text-xs font-medium text-text-secondary">
-              <span className="inline-flex items-center gap-1.5">
-                <Zap
-                  className="h-3.5 w-3.5 text-brand-primary"
-                  aria-hidden="true"
-                />
-                <span>Live instant preview</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Copy
-                  className="h-3.5 w-3.5 text-brand-primary"
-                  aria-hidden="true"
-                />
-                <span>One-click copy</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck
-                  className="h-3.5 w-3.5 text-brand-primary"
-                  aria-hidden="true"
-                />
-                <span>100% free &amp; private</span>
-              </span>
+            <div className="tabs-scroll-hidden flex items-center justify-start gap-2 overflow-x-auto pt-0.5 text-xs font-semibold sm:flex-wrap sm:justify-center">
+              {[
+                { icon: Zap, label: "Live instant preview" },
+                { icon: Copy, label: "One-click copy" },
+                { icon: ShieldCheck, label: "100% free & private" },
+              ].map(({ icon: Icon, label }) => (
+                <span
+                  key={label}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 whitespace-nowrap text-white backdrop-blur-sm"
+                >
+                  <Icon className="h-3.5 w-3.5 text-[#FFD7E6]" aria-hidden="true" />
+                  {label}
+                </span>
+              ))}
             </div>
           </div>
+
         </div>
       </section>
 
-      {/* Live Fancy Text Generator (demo text prefilled, styles visible on load) */}
-      <FancyTextGenerator toolPath="/fancy-text-generator" defaultInputText="LingoJam" />
-
-      {/* Platform preview mockups (own input state, approximation labeled in-component) */}
-      <div className="mx-auto max-w-[1200px] px-4 pt-2 pb-2 sm:px-6">
-        <PlatformPreview initialText="LingoJam" />
-      </div>
+      {/* Live generator + synced platform preview (shared lifted state) */}
+      <FancyGeneratorWithPreview />
 
       {/* Cohesive Editorial FAQ */}
-      <div className="editorial-section-perf mx-auto max-w-[1200px] px-4 pt-6 pb-8 sm:px-6">
-        <HomeFaqSection items={GENERATOR_FAQS} />
+      <div className="fancy-band-faq">
+        <div className="editorial-section-perf mx-auto max-w-[1200px] px-4 pt-10 pb-12 sm:px-6">
+          <HomeFaqSection items={GENERATOR_FAQS} />
+        </div>
       </div>
     </div>
   );

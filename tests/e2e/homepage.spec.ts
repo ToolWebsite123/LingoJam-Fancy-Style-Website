@@ -161,7 +161,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
 
     // Header Search & Favorites buttons present
     await expect(page.getByTestId("header-search-button")).toBeVisible();
-    await expect(page.getByTestId("header-favorites-button")).toBeVisible();
+    await expect(page.getByTestId("header-favorites-button")).toHaveCount(0);
 
     // Essential SEO metadata & valid Schema.org JSON-LD
     expect(await page.title()).toContain("LingoJam");
@@ -231,7 +231,6 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(page.getByTestId("active-category-heading")).toHaveText(
       "Fancy Text Styles",
     );
-    await expect(page.getByTestId("active-category-count")).toHaveText("120");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(24);
     await expect(page.getByTestId("character-count")).toHaveText("12 / 1,000");
     await expect(page.getByTestId("style-output-bold")).toHaveText(
@@ -261,7 +260,6 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(page.getByTestId("active-category-heading")).toHaveText(
       "Recently Copied",
     );
-    await expect(page.getByTestId("active-category-count")).toHaveText("2");
     const recentCards = page.locator('[data-testid^="style-card-"]');
     await expect(recentCards).toHaveCount(2);
     await expect(recentCards.nth(0)).toHaveAttribute(
@@ -285,13 +283,11 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       "glitch-zalgo",
     ]) {
       await page.getByTestId(`category-pill-${catId}`).click();
-      const countText = await page
-        .getByTestId("active-category-count")
-        .textContent();
-      expect(Number(countText)).toBeGreaterThan(0);
+      await expect(
+        page.locator('[data-testid^="style-card-"]').first(),
+      ).toBeVisible();
     }
     await page.getByTestId("category-pill-all").click();
-    await expect(page.getByTestId("active-category-count")).toHaveText("120");
 
     // Verify real-data Sorting dropdown (Popular vs Alphabetical A–Z)
     await page.getByTestId("style-sort-select").selectOption("az");
@@ -316,13 +312,12 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("style-search-input").fill("zzzz-no-style-match");
     await expect(page.getByTestId("empty-results-state")).toBeVisible();
     await page.getByTestId("clear-style-search").click();
-    await expect(page.getByTestId("active-category-count")).toHaveText("120");
 
-    // Load More increments from 24 -> 48, then Show all reveals all 120
+    // Load More increments from 24 -> 48, then Show all reveals all styles
     await page.getByTestId("load-more-styles-button").click();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(48);
     await page.getByTestId("show-all-styles-button").click();
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(120);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(136);
 
     // Global Header Search Modal searches both live tools and styles
     await page.getByTestId("header-search-button").click();
@@ -366,11 +361,6 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("clear-recent-history").click();
     await expect(page.getByTestId("recent-history-bar")).toHaveCount(0);
 
-    // Copy plain text works cleanly
-    await page.getByTestId("copy-plain-text-button").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      "Lingo 2026 🔥",
-    );
   });
 
   test("supports Share Style popover (WhatsApp, X, Telegram, Shareable Link hydration), Quick Decorate wrapper, Surprise Pick shuffle, and .txt export", async ({
@@ -533,19 +523,19 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
 
     await page.getByTestId("favorite-style-bold").click();
     await page.getByTestId("favorite-style-script").click();
-    await expect(page.getByTestId("header-favorites-badge")).toHaveText("2");
+    await expect(page.getByTestId("category-pill-favorites")).toContainText("2");
 
     await page.reload();
     await expect(page.locator("#generator")).toHaveAttribute(
       "data-hydrated",
       "true",
     );
-    await expect(page.getByTestId("header-favorites-badge")).toHaveText("2");
+    await expect(page.getByTestId("category-pill-favorites")).toContainText("2");
     await page.getByTestId("generator-input").fill("LingoJam");
     await expect(page.getByTestId("font-size-value")).toHaveText("26px");
     await expect(page.getByTestId("style-list")).toBeVisible();
 
-    await page.getByTestId("header-favorites-button").click();
+    await page.getByTestId("category-pill-favorites").click();
     await expect(page.getByTestId("active-category-heading")).toHaveText(
       "Favorite Styles",
     );
@@ -558,7 +548,6 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(page.getByTestId("active-category-heading")).toHaveText(
       "Fancy Text Styles",
     );
-    await expect(page.getByTestId("active-category-count")).toHaveText("120");
   });
 
   test("guarantees ZERO horizontal page overflow across 320px, 390px, 768px, 1024px, 1440px, and 1920px viewports on homepage and generator", async ({

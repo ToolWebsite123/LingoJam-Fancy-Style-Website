@@ -10,10 +10,10 @@ import {
 } from "@/lib/generators/custom-builder";
 import { getStylesByCategory } from "@/lib/unicode/registry";
 
-describe("Organized 12-Category Navigation (11 Registry Categories + Dynamic Favorites)", () => {
+describe("Organized Category Navigation (Registry Categories + Dynamic Favorites)", () => {
   it("exposes all required organized style families with rich non-empty style collections", () => {
-    expect(GENERATOR_CATEGORY_TAB_IDS).toHaveLength(11);
-    expect(GENERATOR_CATEGORY_TABS).toHaveLength(11);
+    expect(GENERATOR_CATEGORY_TAB_IDS).toHaveLength(12);
+    expect(GENERATOR_CATEGORY_TABS).toHaveLength(12);
 
     const requiredIds = [
       "all",
@@ -27,6 +27,7 @@ describe("Organized 12-Category Navigation (11 Registry Categories + Dynamic Fav
       "decorative",
       "symbols-borders",
       "glitch-zalgo",
+      "gaming-names",
     ] as const;
 
     for (const id of requiredIds) {

@@ -95,7 +95,7 @@ export function HeaderSearchModal({ open, onClose }: HeaderSearchModalProps) {
             data-testid="header-search-input"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search tools or styles (cursive, gothic, zalgo, instagram)…"
+            placeholder="Search tools"
             className="min-h-11 min-w-0 flex-1 bg-transparent text-sm text-text-main placeholder:text-text-secondary/65 focus:outline-none focus-visible:outline-none sm:text-base"
           />
           <button

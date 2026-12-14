@@ -9,6 +9,7 @@ import {
   Crown,
   Flame,
   Frame,
+  Gamepad2,
   Heart,
   LayoutGrid,
   PenTool,
@@ -53,6 +54,7 @@ const CATEGORY_ICONS: Record<
   decorative: Wand2,
   "symbols-borders": Frame,
   "glitch-zalgo": Zap,
+  "gaming-names": Gamepad2,
 };
 
 /**

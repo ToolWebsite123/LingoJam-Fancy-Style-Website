@@ -102,7 +102,7 @@ export const StyleCard = memo(function StyleCard({
       data-copy-state={copyState}
       onClick={handleCardClick}
       className={cn(
-        "group relative flex h-full min-h-[196px] min-w-0 cursor-pointer flex-col justify-between gap-3 rounded-2xl border p-4 transition-colors duration-150",
+        "group relative flex h-full min-h-[206px] min-w-0 cursor-pointer flex-col justify-between gap-3 overflow-hidden rounded-3xl border p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_34px_-16px_rgba(128,15,58,0.35)]",
         deferRender && "style-card-perf",
         copyState === "copied"
           ? "border-brand-primary/50 bg-bg-subtle/80"
@@ -242,7 +242,7 @@ export const StyleCard = memo(function StyleCard({
       </div>
 
       {/* Center: Visually prominent transformed Unicode specimen preview */}
-      <div className="flex min-h-[5.25rem] flex-1 items-center justify-center rounded-xl border border-border-subtle/70 bg-[#FFF8FB] px-3.5 py-3.5 transition-colors duration-150 group-hover:border-brand-primary/20 group-hover:bg-bg-subtle/70">
+      <div className="flex min-h-[5.75rem] flex-1 items-center justify-center rounded-2xl border border-border-subtle/70 bg-[linear-gradient(135deg,var(--bg-subtle),var(--bg-card)_55%,var(--bg-subtle))] px-3.5 py-4 transition-all duration-200 group-hover:border-brand-primary/30">
         <p
           data-testid={`style-output-${styleItem.id}`}
           style={{ fontSize: `${fontSize}px` }}
@@ -268,10 +268,10 @@ export const StyleCard = memo(function StyleCard({
           data-testid={`copy-style-${styleItem.id}`}
           data-copy-state={copyState}
           className={cn(
-            "inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition-colors duration-150",
+            "inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3.5 text-sm font-bold transition-all duration-150",
             copyState === "copied"
-              ? "border-[#52001F] bg-[#52001F] text-white"
-              : "border-border-subtle bg-bg-subtle/80 text-brand-primary group-hover:border-[#800F3A] group-hover:bg-[#800F3A] group-hover:text-white hover:border-[#52001F] hover:bg-[#52001F] hover:text-white",
+              ? "border-transparent bg-gradient-to-r from-emerald-600 to-emerald-500 text-white"
+              : "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow-[0_10px_20px_-10px_rgba(128,15,58,0.6)] hover:from-[#6D0B31] hover:to-[#C22A63]",
           )}
         >
           {copyState === "copied" ? (

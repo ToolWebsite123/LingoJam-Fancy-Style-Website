@@ -22,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
+import { TEXT_STYLES } from "@/lib/unicode/registry";
 
 interface DemoSceneMeta {
   id: string;
@@ -35,7 +36,7 @@ interface DemoSceneMeta {
 const DEFAULT_SCENE: DemoSceneMeta = {
   id: "fancy-fonts",
   shortLabel: "Fancy Fonts",
-  title: "120 Instant Unicode Font Styles",
+  title: `${TEXT_STYLES.length} Instant Unicode Font Styles`,
   subtitle: "Type once — Bold, Cursive, Gothic, Bubble & more update live",
   ctaLabel: "Try Fancy Text Generator",
   ctaHref: "/fancy-text-generator",
