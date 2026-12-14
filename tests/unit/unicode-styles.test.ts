@@ -361,13 +361,42 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "sparkle-sans-italic": "✨ 𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥 ✨",
   "heart-sans-italic": "♥ 𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥 ♥",
   "star-sans-italic": "★ 𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥 ★",
+  // Cursive consistency expansion (+28 cursive styles -> 280 total; page 38 -> 68)
+  "cursive-caps": "ℋℐ ℬℋℛ𝒵 ℰ𝒢ℋ𝒪 019! 🔥",
+  "cursive-lowercase": "𝒽𝒾 𝒷𝒽𝓇𝓏 ℯℊ𝒽ℴ 019! 🔥",
+  "cursive-strike": "ℋ̶𝒾̶ ℬ̶ℋ̶ℛ̶𝒵̶ ℯ̶ℊ̶𝒽̶ℴ̶ 0̶1̶9̶! 🔥",
+  "cursive-slash": "ℋ̸𝒾̸ ℬ̸ℋ̸ℛ̸𝒵̸ ℯ̸ℊ̸𝒽̸ℴ̸ 0̸1̸9̸! 🔥",
+  "circled-cursive": "ℋ⃝𝒾⃝ ℬ⃝ℋ⃝ℛ⃝𝒵⃝ ℯ⃝ℊ⃝𝒽⃝ℴ⃝ 0⃝1⃝9⃝! 🔥",
+  "superscript-cursive-mix": "ℋⁱ ℬᴴᴿᶻ ℰᵍʰᵒ 019! 🔥",
+  "wide-spaced-cursive": "ℋ  𝒾     ℬ  ℋ  ℛ  𝒵     ℯ  ℊ  𝒽  ℴ     0  1  9  !     🔥",
+  "bold-cursive-caps": "𝓗𝓘 𝓑𝓗𝓡𝓩 𝓔𝓖𝓗𝓞 019! 🔥",
+  "bold-cursive-lowercase": "𝓱𝓲 𝓫𝓱𝓻𝔃 𝓮𝓰𝓱𝓸 019! 🔥",
+  "bold-cursive-slash": "𝓗̸𝓲̸ 𝓑̸𝓗̸𝓡̸𝓩̸ 𝓮̸𝓰̸𝓱̸𝓸̸ 0̸1̸9̸! 🔥",
+  "bold-cursive-overline": "𝓗̅𝓲̅ 𝓑̅𝓗̅𝓡̅𝓩̅ 𝓮̅𝓰̅𝓱̅𝓸̅ 0̅1̅9̅! 🔥",
+  "bold-cursive-dotted": "𝓗̤𝓲̤ 𝓑̤𝓗̤𝓡̤𝓩̤ 𝓮̤𝓰̤𝓱̤𝓸̤ 0̤1̤9̤! 🔥",
+  "circled-bold-cursive": "𝓗⃝𝓲⃝ 𝓑⃝𝓗⃝𝓡⃝𝓩⃝ 𝓮⃝𝓰⃝𝓱⃝𝓸⃝ 0⃝1⃝9⃝! 🔥",
+  "small-caps-bold-cursive-mix": "𝓗ɪ 𝓑HRZ 𝓔ɢʜᴏ 019! 🔥",
+  "wide-spaced-bold-cursive": "𝓗  𝓲     𝓑  𝓗  𝓡  𝓩     𝓮  𝓰  𝓱  𝓸     0  1  9  !     🔥",
+  "diamond-cursive": "◆ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ◆",
+  "lightning-cursive": "⚡ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ⚡",
+  "arrow-cursive": "➤ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ➤",
+  "star-cursive": "★ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ★",
+  "heart-cursive": "♥ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ♥",
+  "brackets-script": "『ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥』",
+  "royal-script": "꧁༺ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ༻꧂",
+  "sparkle-bold-cursive": "✨ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ✨",
+  "crown-bold-cursive": "♛ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ♛",
+  "moon-bold-cursive": "☾ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ☽",
+  "butterfly-bold-cursive": "ʚ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ɞ",
+  "music-bold-cursive": "♪ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ♫",
+  "quote-bold-cursive": "❝ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ❞",
 };
 
 describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", () => {
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
-    expect(TEXT_STYLES.length).toBe(252);
+    expect(TEXT_STYLES.length).toBe(280);
     expect(testedIds).toEqual(registeredIds);
   });
 

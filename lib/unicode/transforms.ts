@@ -498,6 +498,74 @@ export function toSuperscriptItalicMix(input: string): string {
   return toHeadMix(input, ITALIC_SERIF_MAP, SUPERSCRIPT_MAP);
 }
 
+/** Cursive consistency expansion: caps/lowercase, line marks, circled,
+ * mixes and wide spacing for the script alphabets. Combining marks attach
+ * only to styled Latin letters/digits (applyMarkToStyledLetters), so Urdu,
+ * emoji, spaces and punctuation pass through untouched. Unicode has no
+ * script digits, so digits stay upright (and receive marks like letters). */
+export function toScriptCaps(input: string): string {
+  return toCaseWith(input, SCRIPT_MAP, true);
+}
+export function toScriptLowercase(input: string): string {
+  return toCaseWith(input, SCRIPT_MAP, false);
+}
+export function toBoldScriptCaps(input: string): string {
+  return toCaseWith(input, BOLD_SCRIPT_MAP, true);
+}
+export function toBoldScriptLowercase(input: string): string {
+  return toCaseWith(input, BOLD_SCRIPT_MAP, false);
+}
+export function toStruckScript(input: string): string {
+  return applyMarkToStyledLetters(toScript(input), "\u0336");
+}
+export function toSlashedScript(input: string): string {
+  return applyMarkToStyledLetters(toScript(input), "\u0338");
+}
+export function toCircledScript(input: string): string {
+  return applyMarkToStyledLetters(toScript(input), "\u20DD");
+}
+export function toSlashedBoldScript(input: string): string {
+  return applyMarkToStyledLetters(toBoldScript(input), "\u0338");
+}
+export function toOverlinedBoldScript(input: string): string {
+  return applyMarkToStyledLetters(toBoldScript(input), "\u0305");
+}
+export function toDottedBoldScript(input: string): string {
+  return applyMarkToStyledLetters(toBoldScript(input), "\u0324");
+}
+export function toCircledBoldScript(input: string): string {
+  return applyMarkToStyledLetters(toBoldScript(input), "\u20DD");
+}
+export function toSmallCapsBoldScriptMix(input: string): string {
+  return toHeadMix(input, BOLD_SCRIPT_MAP, SMALL_CAPS_MAP);
+}
+export function toSuperscriptScriptMix(input: string): string {
+  return toHeadMix(input, SCRIPT_MAP, SUPERSCRIPT_MAP);
+}
+
+/** Extra-wide letter spacing (double spaces) for script alphabets.
+ * Pure Urdu/Arabic input is returned untouched so connected letters are
+ * never split apart (same guard as the single-spaced variants). */
+function toWideSpacedWithMap(input: string, map: CharMap): string {
+  const safe = clampInput(input);
+  if (!safe) {
+    return "";
+  }
+  if (HAS_ARABIC_SCRIPT.test(safe) && !HAS_ASCII_PRINTABLE.test(safe)) {
+    return safe;
+  }
+  return safe
+    .split("\n")
+    .map((line) => splitGraphemes(applyCharMap(line, map)).join("  "))
+    .join("\n");
+}
+export function toWideSpacedScript(input: string): string {
+  return toWideSpacedWithMap(input, SCRIPT_MAP);
+}
+export function toWideSpacedBoldScript(input: string): string {
+  return toWideSpacedWithMap(input, BOLD_SCRIPT_MAP);
+}
+
 /** Bold letters inside combining enclosing circles (U+20DD). */
 export function toCircledBold(input: string): string {
   return applyMarkToStyledLetters(toBold(input), "\u20DD");

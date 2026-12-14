@@ -74,6 +74,7 @@ const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
   "royal-bold-italic",
   "wing-italic",
   "royal-italic",
+  "royal-script",
 ]);
 
 const COMPATIBILITY_META: Record<

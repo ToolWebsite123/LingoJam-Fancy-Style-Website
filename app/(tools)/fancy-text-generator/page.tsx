@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CursiveAlphabet } from "@/components/CursiveAlphabet";
 import { FancyGeneratorWithPreview } from "@/components/FancyGeneratorWithPreview";
+import { RelatedTools } from "@/components/RelatedTools";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { TEXT_STYLES } from "@/lib/unicode/registry";
@@ -68,7 +70,15 @@ export default function FancyTextGeneratorPage() {
           <div className="mx-auto mt-1.5 max-w-3xl space-y-2 text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{STYLE_COUNT} Styles · 24 Image Fonts · No Sign-up</span>
+              <span>
+                {STYLE_COUNT}{" "}
+                <span className="hidden min-[420px]:inline">Copy-Paste </span>
+                Styles · 24 Image Fonts
+                <span className="hidden min-[420px]:inline">
+                  {" "}
+                  · No Sign-up
+                </span>
+              </span>
             </span>
 
             <h1
@@ -84,15 +94,15 @@ export default function FancyTextGeneratorPage() {
               click, or download real fancy display fonts as PNG images.
             </p>
 
-            <div className="tabs-scroll-hidden flex items-center justify-start gap-2 overflow-x-auto pt-0.5 text-xs font-semibold sm:flex-wrap sm:justify-center">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5 text-xs font-semibold sm:gap-2">
               {[
-                { icon: Zap, label: "Live instant preview" },
+                { icon: Zap, label: "Instant preview" },
                 { icon: Copy, label: "One-click copy" },
-                { icon: ShieldCheck, label: "100% free & private" },
+                { icon: ShieldCheck, label: "100% free" },
               ].map(({ icon: Icon, label }) => (
                 <span
                   key={label}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 whitespace-nowrap text-white backdrop-blur-sm"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[11px] whitespace-nowrap text-white backdrop-blur-sm sm:gap-1.5 sm:px-2.5 sm:text-xs"
                 >
                   <Icon className="h-3.5 w-3.5 text-[#FFD7E6]" aria-hidden="true" />
                   {label}
@@ -106,6 +116,19 @@ export default function FancyTextGeneratorPage() {
 
       {/* Live generator + synced platform preview (shared lifted state) */}
       <FancyGeneratorWithPreview withImageFonts />
+
+      <CursiveAlphabet variant="fancy" />
+
+      <RelatedTools
+        urls={[
+          "/cursive-font-generator",
+          "/bold-font-generator",
+          "/italic-font-generator",
+          "/instagram-fonts",
+          "/discord-fonts",
+        ]}
+        excludeUrl="/fancy-text-generator"
+      />
     </div>
   );
 }

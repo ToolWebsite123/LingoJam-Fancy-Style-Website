@@ -1,9 +1,10 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowRight, Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { JsonLd } from "@/components/JsonLd";
+import { RelatedTools } from "@/components/RelatedTools";
 import type { PlatformPreviewMode } from "@/components/PlatformPreview";
 
 const CompatibilityChecker = dynamic(() =>
@@ -287,17 +288,23 @@ const CURSIVE_FILTER_GROUPS = [
     label: "Classic Script",
     styleIds: [
       "script",
+      "cursive-caps",
+      "cursive-lowercase",
       "spaced-script",
-      "underlined-script",
+      "wide-spaced-cursive",
       "swash-cursive",
       "cherokee-fancy",
       "curvy-squiggle",
-      "quote-cursive",
+      "small-caps-cursive-mix",
+      "superscript-cursive-mix",
+      "underlined-script",
       "double-underline-cursive",
       "overline-cursive",
       "wavy-cursive",
       "dotted-cursive",
-      "small-caps-cursive-mix",
+      "cursive-strike",
+      "cursive-slash",
+      "circled-cursive",
     ],
   },
   {
@@ -305,39 +312,61 @@ const CURSIVE_FILTER_GROUPS = [
     label: "Bold Cursive",
     styleIds: [
       "bold-script",
+      "bold-cursive-caps",
+      "bold-cursive-lowercase",
       "bold-script-spaced",
-      "signature-cursive",
+      "wide-spaced-bold-cursive",
+      "small-caps-bold-cursive-mix",
       "bold-cursive-underline",
+      "bold-script-double-underline",
+      "bold-cursive-overline",
+      "bold-script-wavy",
+      "bold-cursive-dotted",
       "bold-cursive-strike",
-      "flower-bold-cursive",
-      "star-bold-cursive",
+      "bold-cursive-slash",
+      "circled-bold-cursive",
     ],
   },
   {
     id: "decorated",
     label: "Decorated",
     styleIds: [
+      "signature-cursive",
       "cursive-sparkle",
-      "bold-script-hearts",
-      "cursive-ribbon",
-      "flower-cursive",
-      "moon-cursive",
-      "starlight-cursive",
-      "wing-cursive",
-      "crown-cursive",
-      "butterfly-cursive",
-      "aesthetic-cursive",
-      "flower-bold-cursive",
-      "star-bold-cursive",
-      "blossom-cursive",
       "sparkles-cursive",
+      "sparkle-bold-cursive",
+      "aesthetic-cursive",
+      "bold-script-hearts",
+      "heart-cursive",
       "red-heart-cursive",
       "soft-heart-cursive",
+      "flower-cursive",
+      "flower-bold-cursive",
+      "blossom-cursive",
       "leaf-cursive",
-      "music-cursive",
-      "cloud-cursive",
-      "brackets-cursive",
+      "star-cursive",
+      "star-bold-cursive",
+      "starlight-cursive",
+      "moon-cursive",
+      "moon-bold-cursive",
+      "crown-cursive",
+      "crown-bold-cursive",
+      "butterfly-cursive",
+      "butterfly-bold-cursive",
+      "wing-cursive",
       "royal-cursive",
+      "royal-script",
+      "brackets-cursive",
+      "brackets-script",
+      "quote-cursive",
+      "quote-bold-cursive",
+      "music-cursive",
+      "music-bold-cursive",
+      "cloud-cursive",
+      "diamond-cursive",
+      "lightning-cursive",
+      "arrow-cursive",
+      "cursive-ribbon",
     ],
   },
   {
@@ -350,7 +379,6 @@ const CURSIVE_FILTER_GROUPS = [
 ] as const;
 
 import { BRAND_CONFIG } from "@/lib/config/brand";
-import { getToolByUrl } from "@/lib/constants/tools";
 import { buildWebApplicationSchema } from "@/lib/seo/schema";
 import { getStyleById } from "@/lib/unicode/registry";
 
@@ -381,13 +409,6 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       output: style.transform(sample),
     };
   });
-
-  const relatedTools = config.relatedToolUrls
-    .map((url) => getToolByUrl(url))
-    .filter(
-      (tool): tool is NonNullable<typeof tool> =>
-        tool !== undefined && tool.isLive && tool.url !== config.url,
-    );
 
   const isFancyStandard = FANCY_STANDARD_SLUGS.has(slug);
 
@@ -618,44 +639,7 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       ) : null}
 
       {/* Related Live Tools */}
-      <div className="mx-auto max-w-[680px] px-4 pt-2 pb-14 sm:px-6 sm:pb-20">
-        {relatedTools.length > 0 ? (
-          <section
-            aria-labelledby="related-tools-heading"
-            className="space-y-5 border-t border-border-subtle pt-8"
-          >
-            <h2
-              id="related-tools-heading"
-              className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-            >
-              Related Tools
-            </h2>
-            <ul className="divide-y divide-border-subtle border-y border-border-subtle">
-              {relatedTools.map((tool) => (
-                <li key={tool.id}>
-                  <Link
-                    href={tool.url}
-                    className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
-                  >
-                    <div className="min-w-0">
-                      <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
-                        {tool.name}
-                      </span>
-                      <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
-                        {tool.shortDescription}
-                      </span>
-                    </div>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-      </div>
+      <RelatedTools urls={config.relatedToolUrls} excludeUrl={config.url} />
     </div>
   );
 }

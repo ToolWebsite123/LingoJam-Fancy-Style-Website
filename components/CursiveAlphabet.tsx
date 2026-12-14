@@ -5,6 +5,7 @@ import { Check, Copy } from "lucide-react";
 import {
   toBold,
   toBoldSans,
+  toBubble,
   toBoldScript,
   toItalic,
   toSansItalic,
@@ -26,6 +27,7 @@ type AlphabetTabId =
   | "bold-sans"
   | "serif-italic"
   | "sans-italic"
+  | "bubble"
   | "numbers";
 
 const CURSIVE_TABS: { id: AlphabetTabId; label: string }[] = [
@@ -46,6 +48,13 @@ const ITALIC_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "numbers", label: "Numbers" },
 ];
 
+const FANCY_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "bold-serif", label: "Bold" },
+  { id: "script", label: "Cursive Script" },
+  { id: "bubble", label: "Bubble" },
+  { id: "numbers", label: "Numbers" },
+];
+
 const TRANSFORMS = {
   script: toScript,
   "bold-script": toBoldScript,
@@ -53,6 +62,7 @@ const TRANSFORMS = {
   "bold-sans": toBoldSans,
   "serif-italic": toItalic,
   "sans-italic": toSansItalic,
+  bubble: toBubble,
 } as const;
 
 /**
@@ -63,13 +73,20 @@ const TRANSFORMS = {
 export function CursiveAlphabet({
   variant = "cursive",
 }: {
-  variant?: "cursive" | "bold" | "italic";
+  variant?: "cursive" | "bold" | "italic" | "fancy";
 }) {
   const isBold = variant === "bold";
   const isItalic = variant === "italic";
-  const tabs = isBold ? BOLD_TABS : isItalic ? ITALIC_TABS : CURSIVE_TABS;
+  const isFancy = variant === "fancy";
+  const tabs = isFancy
+    ? FANCY_TABS
+    : isBold
+      ? BOLD_TABS
+      : isItalic
+        ? ITALIC_TABS
+        : CURSIVE_TABS;
   const [activeTab, setActiveTab] = useState<AlphabetTabId>(
-    isBold ? "bold-serif" : isItalic ? "serif-italic" : "script",
+    isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : "script",
   );
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -164,13 +181,22 @@ export function CursiveAlphabet({
   const renderNumberRows = () => (
     <div className="space-y-4">
       {[
-        { label: isItalic ? "Bold digits (no italic digits in Unicode)" : isBold ? "Bold serif digits" : "Bold digits", glyphs: BOLD_DIGITS, prefix: "number" },
-        ...(isBold
+        { label: isItalic ? "Bold digits (no italic digits in Unicode)" : isBold || isFancy ? "Bold serif digits" : "Bold digits", glyphs: BOLD_DIGITS, prefix: "number" },
+        ...(isBold || isFancy
           ? [
               {
                 label: "Bold sans digits",
                 glyphs: BOLD_SANS_DIGITS,
                 prefix: "number-sans",
+              },
+            ]
+          : []),
+        ...(isFancy
+          ? [
+              {
+                label: "Bubble digits",
+                glyphs: toBubble("0123456789"),
+                prefix: "number-bubble",
               },
             ]
           : []),
@@ -198,9 +224,11 @@ export function CursiveAlphabet({
         </div>
       ))}
       <p className="text-xs text-text-secondary">
-        {isBold
-          ? "Bold serif digits 𝟎–𝟗 and bold sans digits pair with bold names; double-struck is the outline alternative."
-          : isItalic
+        {isFancy
+          ? "Bold, bold sans, bubble and double-struck digits pair with fancy names and bios."
+          : isBold
+            ? "Bold serif digits 𝟎–𝟗 and bold sans digits pair with bold names; double-struck is the outline alternative."
+            : isItalic
             ? "Unicode has no italic digits, so numbers stay upright — bold and double-struck digits pair best with italic text."
             : "Unicode has no cursive digits, so bold and double-struck digits pair best with cursive names."}
       </p>
@@ -226,7 +254,13 @@ export function CursiveAlphabet({
               id={`${variant}-alphabet-heading`}
               className="font-heading text-xl font-bold tracking-[-0.02em] text-text-main sm:text-2xl"
             >
-              {isBold ? "Bold Alphabet" : isItalic ? "Italic Alphabet" : "Cursive Alphabet"}
+              {isFancy
+                ? "Fancy Alphabet"
+                : isBold
+                  ? "Bold Alphabet"
+                  : isItalic
+                    ? "Italic Alphabet"
+                    : "Cursive Alphabet"}
             </h2>
             <p className="mt-1 text-sm text-text-secondary">
               Tap a letter or number to copy it.

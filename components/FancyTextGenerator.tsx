@@ -1322,7 +1322,7 @@ export function FancyTextGenerator({
               decoratorId={decoratorId}
               applyDecorator={applyDecoration}
               postProcessOutput={postProcessOutput}
-              showCharCount={cursiveOptions}
+              showCharCount={cursiveOptions || isFullCatalog}
               viewMode={viewMode}
               fontSize={fontSize}
               favoriteSet={favoriteSet}

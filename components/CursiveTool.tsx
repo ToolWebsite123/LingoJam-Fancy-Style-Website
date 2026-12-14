@@ -29,6 +29,7 @@ import {
   type GeneratorMode,
 } from "@/components/GeneratorModeTabs";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
+import { NameLimitChecker } from "@/components/NameLimitChecker";
 import { PlatformPreview } from "@/components/PlatformPreview";
 import { CURSIVE_EXAMPLE_PRESETS } from "@/lib/cursive/cursiveOptions";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
@@ -409,6 +410,8 @@ export function CursiveTool({
             ) : null}
           </div>
 
+          {/* Compact name-limit line (same as Fancy page, under the input) */}
+          <NameLimitChecker text={inputText} compact />
         </div>
       </div>
 

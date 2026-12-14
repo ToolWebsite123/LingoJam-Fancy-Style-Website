@@ -12,10 +12,10 @@ const NEW_IDS = [
 ] as const;
 
 describe("cursive v3 expansion", () => {
-  it("adds 18 cursive styles; page lists 38, registry 163", () => {
+  it("adds 18 cursive styles; page lists 68, registry 280", () => {
     for (const id of NEW_IDS) expect(getStyleById(id), id).toBeDefined();
-    expect(MVP_TOOL_PAGES["cursive-font-generator"].styleIds).toHaveLength(38);
-    expect(TEXT_STYLES.length).toBe(252);
+    expect(MVP_TOOL_PAGES["cursive-font-generator"].styleIds).toHaveLength(68);
+    expect(TEXT_STYLES.length).toBe(280);
     const outputs = TEXT_STYLES.map((s) => s.transform("Fancy Text"));
     expect(new Set(outputs).size).toBe(outputs.length);
   });
