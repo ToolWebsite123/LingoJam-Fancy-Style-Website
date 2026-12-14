@@ -105,8 +105,10 @@ const PREVIEW_STYLE_IDS = [
 interface PlatformPreviewProps {
   defaultPlatform?: PlatformPreviewMode;
   initialText?: string;
-  /** Controlled text synced from a main generator input; hides the own input */
+  /** Controlled text synced two-way with a main generator input */
   text?: string;
+  /** Called when the user types in the preview input (controlled mode) */
+  onTextChange?: (text: string) => void;
   /** Controlled selected style id (e.g. set by clicking a style card) */
   selectedStyleId?: string;
   onSelectedStyleIdChange?: (styleId: string) => void;
@@ -120,6 +122,7 @@ export function PlatformPreview({
   defaultPlatform = "instagram-bio",
   initialText = "Creative Studio · Est. 2026",
   text: controlledText,
+  onTextChange,
   selectedStyleId: controlledStyleId,
   onSelectedStyleIdChange,
 }: PlatformPreviewProps) {
@@ -242,14 +245,7 @@ export function PlatformPreview({
       </div>
 
       {/* Preview Input + Style Picker */}
-      <div
-        className={
-          controlledText !== undefined
-            ? "grid gap-3 sm:max-w-[320px]"
-            : "grid gap-3 sm:grid-cols-[minmax(0,1fr)_220px]"
-        }
-      >
-        {controlledText === undefined ? (
+      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_260px]">
         <div>
           <label
             htmlFor="platform-preview-input"
@@ -261,14 +257,19 @@ export function PlatformPreview({
             id="platform-preview-input"
             type="text"
             value={rawText}
-            maxLength={200}
-            onChange={(e) => setInternalText(e.target.value)}
+            maxLength={controlledText !== undefined ? 1000 : 200}
+            onChange={(e) => {
+              if (controlledText !== undefined) {
+                onTextChange?.(e.target.value);
+              } else {
+                setInternalText(e.target.value);
+              }
+            }}
             data-testid="platform-preview-input"
             placeholder="Type bio, caption, or message..."
             className="min-h-11 w-full rounded-xl border border-border-subtle bg-[#FAFAF7] px-3.5 text-sm text-text-main focus:border-brand-primary focus:bg-white focus:outline-none"
           />
         </div>
-        ) : null}
 
         <div>
           <label
@@ -383,7 +384,7 @@ export function PlatformPreview({
               </>
             ) : (
               styledOutput ||
-              "Type in the main box above to see a simulated preview."
+              "Type in the preview box above to see a simulated preview."
             )}
           </p>
           {platform === "whatsapp" && styledOutput ? (

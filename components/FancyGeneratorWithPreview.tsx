@@ -6,9 +6,10 @@ import { PlatformPreview } from "@/components/PlatformPreview";
 import type { TextStyle } from "@/types/style";
 
 /**
- * Fancy page composition with lifted state: the platform preview mirrors the
- * main generator input live, and clicking any style card selects that style
- * in the preview dropdown. Other pages keep their standalone components.
+ * Fancy page composition with lifted state: the platform preview input and
+ * the main generator input share one state (two-way sync), and clicking any
+ * style card selects that style in the preview dropdown. Other pages keep
+ * their standalone components.
  */
 export function FancyGeneratorWithPreview() {
   const [inputText, setInputText] = useState<string>("LingoJam");
@@ -33,6 +34,7 @@ export function FancyGeneratorWithPreview() {
         <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
           <PlatformPreview
             text={inputText}
+            onTextChange={setInputText}
             selectedStyleId={previewStyleId}
             onSelectedStyleIdChange={setPreviewStyleId}
           />
