@@ -75,6 +75,11 @@ const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
   "wing-italic",
   "royal-italic",
   "royal-script",
+  "royal-gothic",
+  "gothic-wings",
+  "skull-gothic",
+  "sword-bold-gothic",
+  "cursed-gothic",
 ]);
 
 const COMPATIBILITY_META: Record<

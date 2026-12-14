@@ -85,6 +85,7 @@ const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
   "cursive-font-generator",
   "bold-font-generator",
   "italic-font-generator",
+  "gothic-font-generator",
 ]);
 
 const ITALIC_FILTER_GROUPS = [
@@ -378,6 +379,107 @@ const CURSIVE_FILTER_GROUPS = [
   },
 ] as const;
 
+
+const GOTHIC_FILTER_GROUPS = [
+  { id: "all", label: "All Gothic", styleIds: [] },
+  {
+    id: "classic",
+    label: "Classic Gothic",
+    styleIds: [
+      "gothic",
+      "gothic-spaced",
+      "wide-spaced-gothic",
+      "gothic-caps",
+      "gothic-lowercase",
+      "small-caps-gothic-mix",
+      "superscript-gothic-mix",
+      "alternating-gothic",
+      "double-struck",
+      "double-struck-spaced",
+      "double-struck-caps",
+      "double-struck-lowercase",
+      "nordic-runic",
+      "spaced-runic",
+    ],
+  },
+  {
+    id: "bold",
+    label: "Bold Gothic",
+    styleIds: [
+      "bold-fraktur",
+      "spaced-bold-gothic",
+      "wide-spaced-bold-gothic",
+      "bold-gothic-caps",
+      "bold-gothic-lowercase",
+      "small-caps-bold-gothic-mix",
+      "superscript-bold-gothic-mix",
+      "alternating-bold-gothic",
+      "bold-gothic-initial",
+      "gothic-mixed",
+      "blackletter-outline-mix",
+      "runic-gothic-mix",
+    ],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "gothic-underline",
+      "gothic-strike",
+      "gothic-double-underline",
+      "gothic-wavy",
+      "gothic-dotted",
+      "gothic-overline",
+      "gothic-slash",
+      "circled-gothic",
+      "bold-gothic-underline",
+      "bold-gothic-strike",
+      "bold-gothic-double-underline",
+      "bold-gothic-wavy",
+      "bold-gothic-dotted",
+      "bold-gothic-overline",
+      "bold-gothic-slash",
+      "circled-bold-gothic",
+      "medieval-crest",
+      "royal-blackletter",
+      "gothic-wings",
+      "dark-scroll-gothic",
+      "cursed-gothic",
+      "cross-gothic",
+      "dagger-gothic",
+      "moon-gothic",
+      "sword-gothic",
+      "crown-gothic",
+      "brackets-gothic",
+      "quote-gothic",
+      "star-gothic",
+      "sparkle-gothic",
+      "diamond-gothic",
+      "cross-bold-gothic",
+      "dagger-bold-gothic",
+      "moon-bold-gothic",
+      "sword-bold-gothic",
+      "royal-gothic",
+      "brackets-bold-gothic",
+      "star-bold-gothic",
+      "diamond-bold-gothic",
+      "skull-gothic",
+    ],
+  },
+  {
+    // Bold Fraktur is one contiguous Unicode block — widest gothic support.
+    // Regular Fraktur has letterlike gaps (ℭℌℑℜℨ), so it is not "safe".
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: [
+      "bold-fraktur",
+      "spaced-bold-gothic",
+      "bold-gothic-caps",
+      "bold-gothic-lowercase",
+    ],
+  },
+] as const;
+
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildWebApplicationSchema } from "@/lib/seo/schema";
 import { getStyleById } from "@/lib/unicode/registry";
@@ -471,7 +573,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                   ? "Bold Font"
                   : slug === "italic-font-generator"
                     ? "Italic Font"
-                    : "Cursive Font"}{" "}
+                    : slug === "gothic-font-generator"
+                      ? "Gothic & Old English Font"
+                      : "Cursive Font"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
               <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
@@ -533,7 +637,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       {/* Live Tool Workspace — merged/differentiated pages get dedicated panels */}
       {slug === "cursive-font-generator" ||
       slug === "bold-font-generator" ||
-      slug === "italic-font-generator" ? (
+      slug === "italic-font-generator" ||
+      slug === "gothic-font-generator" ? (
         <CursiveTool
           styleIds={config.styleIds}
           toolPath={config.url}
@@ -544,14 +649,18 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
               ? BOLD_FILTER_GROUPS
               : slug === "italic-font-generator"
                 ? ITALIC_FILTER_GROUPS
-                : CURSIVE_FILTER_GROUPS
+                : slug === "gothic-font-generator"
+                  ? GOTHIC_FILTER_GROUPS
+                  : CURSIVE_FILTER_GROUPS
           }
           variant={
             slug === "bold-font-generator"
               ? "bold"
               : slug === "italic-font-generator"
                 ? "italic"
-                : "cursive"
+                : slug === "gothic-font-generator"
+                  ? "gothic"
+                  : "cursive"
           }
         />
       ) : isFancyStandard ? (
@@ -588,6 +697,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         <CursiveAlphabet variant="bold" />
       ) : slug === "italic-font-generator" ? (
         <CursiveAlphabet variant="italic" />
+      ) : slug === "gothic-font-generator" ? (
+        <CursiveAlphabet variant="gothic" />
       ) : null}
 
       {/* Small Text <-> Small Caps cross-link (differentiated pages) */}

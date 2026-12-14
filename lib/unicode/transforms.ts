@@ -286,7 +286,7 @@ export function toUnderlinedScript(input: string): string {
  * alphanumeric block, letterlike script capitals, ASCII digits) so Urdu,
  * punctuation, spaces and emoji pass through untouched. */
 function applyMarkToStyledLetters(styled: string, mark: string): string {
-  const letterlike = new Set(["ℬ","ℰ","ℱ","ℋ","ℐ","ℒ","ℳ","ℛ","ℯ","ℊ","ℴ","ℎ"]);
+  const letterlike = new Set(["ℬ","ℰ","ℱ","ℋ","ℐ","ℒ","ℳ","ℛ","ℯ","ℊ","ℴ","ℎ","ℭ","ℌ","ℑ","ℜ","ℨ","ℂ","ℍ","ℕ","ℙ","ℚ","ℝ","ℤ"]);
   let output = "";
   for (const cluster of splitGraphemes(styled)) {
     const cp = cluster.codePointAt(0) ?? 0;
@@ -566,6 +566,115 @@ export function toWideSpacedBoldScript(input: string): string {
   return toWideSpacedWithMap(input, BOLD_SCRIPT_MAP);
 }
 
+/** Gothic page variants: caps/lowercase, wide spacing, head mixes,
+ * alternating fraktur weights and line marks on the two blackletter
+ * alphabets. Marks attach only to styled Latin letters/digits (incl.
+ * letterlike ℭℌℑℜℨ), so Urdu, emoji, spaces and punctuation pass through
+ * untouched. Unicode has no fraktur digits, so digits stay upright. */
+export function toGothicCaps(input: string): string {
+  return toCaseWith(input, FRAKTUR_MAP, true);
+}
+export function toGothicLowercase(input: string): string {
+  return toCaseWith(input, FRAKTUR_MAP, false);
+}
+export function toBoldGothicCaps(input: string): string {
+  return toCaseWith(input, BOLD_FRAKTUR_MAP, true);
+}
+export function toBoldGothicLowercase(input: string): string {
+  return toCaseWith(input, BOLD_FRAKTUR_MAP, false);
+}
+export function toDoubleStruckCaps(input: string): string {
+  return toCaseWith(input, DOUBLE_STRUCK_MAP, true);
+}
+export function toDoubleStruckLowercase(input: string): string {
+  return toCaseWith(input, DOUBLE_STRUCK_MAP, false);
+}
+export function toWideSpacedGothic(input: string): string {
+  return toWideSpacedWithMap(input, FRAKTUR_MAP);
+}
+export function toWideSpacedBoldGothic(input: string): string {
+  return toWideSpacedWithMap(input, BOLD_FRAKTUR_MAP);
+}
+export function toSpacedRunic(input: string): string {
+  return toSpacedWithOptionalMap(input, RUNIC_MAP);
+}
+export function toSmallCapsGothicMix(input: string): string {
+  return toHeadMix(input, FRAKTUR_MAP, SMALL_CAPS_MAP);
+}
+export function toSmallCapsBoldGothicMix(input: string): string {
+  return toHeadMix(input, BOLD_FRAKTUR_MAP, SMALL_CAPS_MAP);
+}
+export function toSuperscriptGothicMix(input: string): string {
+  return toHeadMix(input, FRAKTUR_MAP, SUPERSCRIPT_MAP);
+}
+export function toSuperscriptBoldGothicMix(input: string): string {
+  return toHeadMix(input, BOLD_FRAKTUR_MAP, SUPERSCRIPT_MAP);
+}
+export function toBoldGothicInitial(input: string): string {
+  return toHeadMix(input, BOLD_FRAKTUR_MAP, FRAKTUR_MAP);
+}
+export function toGothicMixed(input: string): string {
+  return toHeadMix(input, FRAKTUR_MAP, BOLD_FRAKTUR_MAP);
+}
+export function toBlackletterOutlineMix(input: string): string {
+  return toHeadMix(input, DOUBLE_STRUCK_MAP, BOLD_FRAKTUR_MAP);
+}
+export function toRunicGothicMix(input: string): string {
+  return toHeadMix(input, RUNIC_MAP, FRAKTUR_MAP);
+}
+/** Alternate fraktur / bold fraktur per Latin letter (yaytext-style). */
+function toAlternatingGothicWith(input: string, startBold: boolean): string {
+  const safe = clampInput(input);
+  let letterIndex = 0;
+  return safe.replace(/[A-Za-z]/g, (ch) => {
+    const useBold = letterIndex % 2 === 0 ? startBold : !startBold;
+    letterIndex += 1;
+    return applyCharMap(ch, useBold ? BOLD_FRAKTUR_MAP : FRAKTUR_MAP);
+  });
+}
+export function toAlternatingGothic(input: string): string {
+  return toAlternatingGothicWith(input, false);
+}
+export function toAlternatingBoldGothic(input: string): string {
+  return toAlternatingGothicWith(input, true);
+}
+export function toStruckGothic(input: string): string {
+  return applyMarkToStyledLetters(toFraktur(input), "\u0336");
+}
+export function toDoubleUnderlinedGothic(input: string): string {
+  return applyMarkToStyledLetters(toFraktur(input), "\u0333");
+}
+export function toWavyGothic(input: string): string {
+  return applyMarkToStyledLetters(toFraktur(input), "\u0330");
+}
+export function toDottedGothic(input: string): string {
+  return applyMarkToStyledLetters(toFraktur(input), "\u0324");
+}
+export function toOverlinedGothic(input: string): string {
+  return applyMarkToStyledLetters(toFraktur(input), "\u0305");
+}
+export function toSlashedGothic(input: string): string {
+  return applyMarkToStyledLetters(toFraktur(input), "\u0338");
+}
+export function toCircledGothic(input: string): string {
+  return applyMarkToStyledLetters(toFraktur(input), "\u20DD");
+}
+export function toWavyBoldGothic(input: string): string {
+  return applyMarkToStyledLetters(toBoldFraktur(input), "\u0330");
+}
+export function toDottedBoldGothic(input: string): string {
+  return applyMarkToStyledLetters(toBoldFraktur(input), "\u0324");
+}
+export function toOverlinedBoldGothic(input: string): string {
+  return applyMarkToStyledLetters(toBoldFraktur(input), "\u0305");
+}
+export function toSlashedBoldGothic(input: string): string {
+  return applyMarkToStyledLetters(toBoldFraktur(input), "\u0338");
+}
+export function toCircledBoldGothic(input: string): string {
+  return applyMarkToStyledLetters(toBoldFraktur(input), "\u20DD");
+}
+
 /** Bold letters inside combining enclosing circles (U+20DD). */
 export function toCircledBold(input: string): string {
   return applyMarkToStyledLetters(toBold(input), "\u20DD");
@@ -643,7 +752,7 @@ export function toSmallCapsCursiveMix(input: string): string {
 }
 
 export function toUnderlinedGothic(input: string): string {
-  return applyCombiningMarks(toFraktur(input), "\u0332");
+  return applyMarkToStyledLetters(toFraktur(input), "\u0332");
 }
 
 export function toNordicRunic(input: string): string {

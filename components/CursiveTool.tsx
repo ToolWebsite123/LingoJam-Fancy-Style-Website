@@ -22,6 +22,7 @@ import { ControlMenu, controlMenuItemClass } from "@/components/ControlMenu";
 import {
   BOLD_IMAGE_FONTS,
   CursiveImageFonts,
+  GOTHIC_IMAGE_FONTS,
   ITALIC_IMAGE_FONTS,
 } from "@/components/CursiveImageFonts";
 import {
@@ -54,7 +55,7 @@ interface CursiveToolProps {
     styleIds: readonly string[];
   }[];
   /** "bold"/"italic" reuse this shell with own presets/defaults/image fonts */
-  variant?: "cursive" | "bold" | "italic";
+  variant?: "cursive" | "bold" | "italic" | "gothic";
 }
 
 
@@ -86,6 +87,15 @@ const ITALIC_PRESETS = [
   "Est. 2026",
 ] as const;
 
+const GOTHIC_PRESETS = [
+  "Dark Knight",
+  "Medieval",
+  "Vampire",
+  "Old English",
+  "Tattoo",
+  "Est. 2026",
+] as const;
+
 const BOLD_PRESETS = [
   "Breaking News",
   "Important",
@@ -105,17 +115,20 @@ export function CursiveTool({
 }: CursiveToolProps) {
   const isBold = variant === "bold";
   const isItalic = variant === "italic";
+  const isGothic = variant === "gothic";
   const prefix = variant;
   const presets = isBold
     ? BOLD_PRESETS
     : isItalic
       ? ITALIC_PRESETS
-      : CURSIVE_EXAMPLE_PRESETS;
+      : isGothic
+        ? GOTHIC_PRESETS
+        : CURSIVE_EXAMPLE_PRESETS;
   const [inputText, setInputText] = useState<string>(
-    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : "Hello Beautiful",
+    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : "Hello Beautiful",
   );
   const [previewStyleId, setPreviewStyleId] = useState<string>(
-    isBold ? "bold" : isItalic ? "italic" : "bold-script",
+    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : "bold-script",
   );
   const [tab, setTab] = useState<GeneratorMode>("copy");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -178,13 +191,13 @@ export function CursiveTool({
   }, [showFeedback]);
 
   const handleRandom = useCallback(() => {
-    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : RANDOM_EXAMPLES;
+    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : RANDOM_EXAMPLES;
     const candidates = pool.filter((item) => item !== inputText);
     const picked =
       candidates[Math.floor(Math.random() * candidates.length)] ??
       pool[0];
     setInputText(picked);
-  }, [inputText, isBold, isItalic]);
+  }, [inputText, isBold, isItalic, isGothic]);
 
   const handleCopyInvisible = useCallback(async () => {
     const result = await copyTextToClipboard(INVISIBLE_CHARACTER);
@@ -420,7 +433,7 @@ export function CursiveTool({
           <FancyTextGenerator
             styleIds={styleIds}
             toolPath={toolPath}
-            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : "Hello Beautiful"}
+            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : "Hello Beautiful"}
             inputPlaceholder={inputPlaceholder}
             curatedTitle={curatedTitle}
             compactCards
@@ -447,7 +460,18 @@ export function CursiveTool({
             </div>
           </section>
         </>
-      ) : isItalic ? (
+      ) : isGothic ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={GOTHIC_IMAGE_FONTS}
+            fontDir="gothic"
+            filePrefix="lingojam-gothic"
+            ariaLabel="Gothic image fonts"
+            fallbackText="Dark Knight"
+            genericFamily="serif"
+            note="Real blackletter fonts as images — download PNG for tattoos, band logos, posters and print. For Instagram/TikTok bios use the Copy & Paste tab, because bios need text, not pictures."
+          />
+        ) : isItalic ? (
           <CursiveImageFonts
             text={inputText}
             fonts={ITALIC_IMAGE_FONTS}

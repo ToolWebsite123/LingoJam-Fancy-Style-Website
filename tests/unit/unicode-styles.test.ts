@@ -361,6 +361,7 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "sparkle-sans-italic": "✨ 𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥 ✨",
   "heart-sans-italic": "♥ 𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥 ♥",
   "star-sans-italic": "★ 𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥 ★",
+  // Gothic page expansion (+50 gothic styles -> 330 total; page 66)
   // Cursive consistency expansion (+28 cursive styles -> 280 total; page 38 -> 68)
   "cursive-caps": "ℋℐ ℬℋℛ𝒵 ℰ𝒢ℋ𝒪 019! 🔥",
   "cursive-lowercase": "𝒽𝒾 𝒷𝒽𝓇𝓏 ℯℊ𝒽ℴ 019! 🔥",
@@ -390,13 +391,63 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "butterfly-bold-cursive": "ʚ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ɞ",
   "music-bold-cursive": "♪ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ♫",
   "quote-bold-cursive": "❝ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ❞",
+  "gothic-caps": "ℌℑ 𝔅ℌℜℨ 𝔈𝔊ℌ𝔒 019! 🔥",
+  "gothic-lowercase": "𝔥𝔦 𝔟𝔥𝔯𝔷 𝔢𝔤𝔥𝔬 019! 🔥",
+  "wide-spaced-gothic": "ℌ  𝔦     𝔅  ℌ  ℜ  ℨ     𝔢  𝔤  𝔥  𝔬     0  1  9  !     🔥",
+  "small-caps-gothic-mix": "ℌɪ 𝔅HRZ 𝔈ɢʜᴏ 019! 🔥",
+  "superscript-gothic-mix": "ℌⁱ 𝔅ᴴᴿᶻ 𝔈ᵍʰᵒ 019! 🔥",
+  "alternating-gothic": "ℌ𝖎 𝔅𝕳ℜ𝖅 𝔢𝖌𝔥𝖔 019! 🔥",
+  "double-struck-caps": "ℍ𝕀 𝔹ℍℝℤ 𝔼𝔾ℍ𝕆 𝟘𝟙𝟡! 🔥",
+  "double-struck-lowercase": "𝕙𝕚 𝕓𝕙𝕣𝕫 𝕖𝕘𝕙𝕠 𝟘𝟙𝟡! 🔥",
+  "spaced-runic": "ᚺ ᛁ   ᛒ ᚺ ᚱ ᛉ   ᛖ ᚷ ᚺ ᛟ   0 1 9 !   🔥",
+  "bold-gothic-caps": "𝕳𝕴 𝕭𝕳𝕽𝖅 𝕰𝕲𝕳𝕺 019! 🔥",
+  "bold-gothic-lowercase": "𝖍𝖎 𝖇𝖍𝖗𝖟 𝖊𝖌𝖍𝖔 019! 🔥",
+  "wide-spaced-bold-gothic": "𝕳  𝖎     𝕭  𝕳  𝕽  𝖅     𝖊  𝖌  𝖍  𝖔     0  1  9  !     🔥",
+  "small-caps-bold-gothic-mix": "𝕳ɪ 𝕭HRZ 𝕰ɢʜᴏ 019! 🔥",
+  "superscript-bold-gothic-mix": "𝕳ⁱ 𝕭ᴴᴿᶻ 𝕰ᵍʰᵒ 019! 🔥",
+  "alternating-bold-gothic": "𝕳𝔦 𝕭ℌ𝕽ℨ 𝖊𝔤𝖍𝔬 019! 🔥",
+  "bold-gothic-initial": "𝕳𝔦 𝕭ℌℜℨ 𝕰𝔤𝔥𝔬 019! 🔥",
+  "gothic-mixed": "ℌ𝖎 𝔅𝕳𝕽𝖅 𝔈𝖌𝖍𝖔 019! 🔥",
+  "blackletter-outline-mix": "ℍ𝖎 𝔹𝕳𝕽𝖅 𝔼𝖌𝖍𝖔 019! 🔥",
+  "runic-gothic-mix": "ᚺ𝔦 ᛒℌℜℨ ᛖ𝔤𝔥𝔬 019! 🔥",
+  "gothic-strike": "ℌ\u0336𝔦\u0336 𝔅\u0336ℌ\u0336ℜ\u0336ℨ\u0336 𝔢\u0336𝔤\u0336𝔥\u0336𝔬\u0336 0\u03361\u03369\u0336! 🔥",
+  "gothic-double-underline": "ℌ\u0333𝔦\u0333 𝔅\u0333ℌ\u0333ℜ\u0333ℨ\u0333 𝔢\u0333𝔤\u0333𝔥\u0333𝔬\u0333 0\u03331\u03339\u0333! 🔥",
+  "gothic-wavy": "ℌ\u0330𝔦\u0330 𝔅\u0330ℌ\u0330ℜ\u0330ℨ\u0330 𝔢\u0330𝔤\u0330𝔥\u0330𝔬\u0330 0\u03301\u03309\u0330! 🔥",
+  "gothic-dotted": "ℌ\u0324𝔦\u0324 𝔅\u0324ℌ\u0324ℜ\u0324ℨ\u0324 𝔢\u0324𝔤\u0324𝔥\u0324𝔬\u0324 0\u03241\u03249\u0324! 🔥",
+  "gothic-overline": "ℌ\u0305𝔦\u0305 𝔅\u0305ℌ\u0305ℜ\u0305ℨ\u0305 𝔢\u0305𝔤\u0305𝔥\u0305𝔬\u0305 0\u03051\u03059\u0305! 🔥",
+  "gothic-slash": "ℌ\u0338𝔦\u0338 𝔅\u0338ℌ\u0338ℜ\u0338ℨ\u0338 𝔢\u0338𝔤\u0338𝔥\u0338𝔬\u0338 0\u03381\u03389\u0338! 🔥",
+  "circled-gothic": "ℌ\u20dd𝔦\u20dd 𝔅\u20ddℌ\u20ddℜ\u20ddℨ\u20dd 𝔢\u20dd𝔤\u20dd𝔥\u20dd𝔬\u20dd 0\u20dd1\u20dd9\u20dd! 🔥",
+  "bold-gothic-wavy": "𝕳\u0330𝖎\u0330 𝕭\u0330𝕳\u0330𝕽\u0330𝖅\u0330 𝖊\u0330𝖌\u0330𝖍\u0330𝖔\u0330 0\u03301\u03309\u0330! 🔥",
+  "bold-gothic-dotted": "𝕳\u0324𝖎\u0324 𝕭\u0324𝕳\u0324𝕽\u0324𝖅\u0324 𝖊\u0324𝖌\u0324𝖍\u0324𝖔\u0324 0\u03241\u03249\u0324! 🔥",
+  "bold-gothic-overline": "𝕳\u0305𝖎\u0305 𝕭\u0305𝕳\u0305𝕽\u0305𝖅\u0305 𝖊\u0305𝖌\u0305𝖍\u0305𝖔\u0305 0\u03051\u03059\u0305! 🔥",
+  "bold-gothic-slash": "𝕳\u0338𝖎\u0338 𝕭\u0338𝕳\u0338𝕽\u0338𝖅\u0338 𝖊\u0338𝖌\u0338𝖍\u0338𝖔\u0338 0\u03381\u03389\u0338! 🔥",
+  "circled-bold-gothic": "𝕳\u20dd𝖎\u20dd 𝕭\u20dd𝕳\u20dd𝕽\u20dd𝖅\u20dd 𝖊\u20dd𝖌\u20dd𝖍\u20dd𝖔\u20dd 0\u20dd1\u20dd9\u20dd! 🔥",
+  "cross-gothic": "✝ ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥 ✝",
+  "dagger-gothic": "‡ ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥 ‡",
+  "moon-gothic": "☽ ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥 ☾",
+  "sword-gothic": "⚔ ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥 ⚔",
+  "crown-gothic": "♔ ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥 ♔",
+  "brackets-gothic": "『 ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥 』",
+  "quote-gothic": "❝ ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥 ❞",
+  "star-gothic": "★ ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥 ★",
+  "sparkle-gothic": "✨ ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥 ✨",
+  "diamond-gothic": "◆ ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥 ◆",
+  "cross-bold-gothic": "✞ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ✞",
+  "dagger-bold-gothic": "† 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 †",
+  "moon-bold-gothic": "☾ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ☽",
+  "sword-bold-gothic": "🗡 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 🗡",
+  "royal-gothic": "꧁༺ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ༻꧂",
+  "brackets-bold-gothic": "【 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 】",
+  "star-bold-gothic": "✦ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ✦",
+  "diamond-bold-gothic": "◇ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ◇",
+  "skull-gothic": "☠ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ☠",
 };
 
 describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", () => {
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
-    expect(TEXT_STYLES.length).toBe(280);
+    expect(TEXT_STYLES.length).toBe(330);
     expect(testedIds).toEqual(registeredIds);
   });
 

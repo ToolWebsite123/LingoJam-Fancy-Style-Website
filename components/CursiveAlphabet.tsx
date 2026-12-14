@@ -4,9 +4,11 @@ import { useCallback, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import {
   toBold,
+  toBoldFraktur,
   toBoldSans,
   toBubble,
   toBoldScript,
+  toFraktur,
   toItalic,
   toSansItalic,
   toScript,
@@ -28,6 +30,8 @@ type AlphabetTabId =
   | "serif-italic"
   | "sans-italic"
   | "bubble"
+  | "fraktur"
+  | "bold-fraktur"
   | "numbers";
 
 const CURSIVE_TABS: { id: AlphabetTabId; label: string }[] = [
@@ -48,6 +52,12 @@ const ITALIC_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "numbers", label: "Numbers" },
 ];
 
+const GOTHIC_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "fraktur", label: "Fraktur" },
+  { id: "bold-fraktur", label: "Bold Fraktur" },
+  { id: "numbers", label: "Numbers" },
+];
+
 const FANCY_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "bold-serif", label: "Bold" },
   { id: "script", label: "Cursive Script" },
@@ -63,6 +73,8 @@ const TRANSFORMS = {
   "serif-italic": toItalic,
   "sans-italic": toSansItalic,
   bubble: toBubble,
+  fraktur: toFraktur,
+  "bold-fraktur": toBoldFraktur,
 } as const;
 
 /**
@@ -73,20 +85,23 @@ const TRANSFORMS = {
 export function CursiveAlphabet({
   variant = "cursive",
 }: {
-  variant?: "cursive" | "bold" | "italic" | "fancy";
+  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic";
 }) {
   const isBold = variant === "bold";
   const isItalic = variant === "italic";
   const isFancy = variant === "fancy";
+  const isGothic = variant === "gothic";
   const tabs = isFancy
     ? FANCY_TABS
     : isBold
       ? BOLD_TABS
       : isItalic
         ? ITALIC_TABS
-        : CURSIVE_TABS;
+        : isGothic
+          ? GOTHIC_TABS
+          : CURSIVE_TABS;
   const [activeTab, setActiveTab] = useState<AlphabetTabId>(
-    isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : "script",
+    isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
   );
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -181,7 +196,7 @@ export function CursiveAlphabet({
   const renderNumberRows = () => (
     <div className="space-y-4">
       {[
-        { label: isItalic ? "Bold digits (no italic digits in Unicode)" : isBold || isFancy ? "Bold serif digits" : "Bold digits", glyphs: BOLD_DIGITS, prefix: "number" },
+        { label: isItalic ? "Bold digits (no italic digits in Unicode)" : isGothic ? "Bold digits (no fraktur digits in Unicode)" : isBold || isFancy ? "Bold serif digits" : "Bold digits", glyphs: BOLD_DIGITS, prefix: "number" },
         ...(isBold || isFancy
           ? [
               {
@@ -230,7 +245,9 @@ export function CursiveAlphabet({
             ? "Bold serif digits 𝟎–𝟗 and bold sans digits pair with bold names; double-struck is the outline alternative."
             : isItalic
             ? "Unicode has no italic digits, so numbers stay upright — bold and double-struck digits pair best with italic text."
-            : "Unicode has no cursive digits, so bold and double-struck digits pair best with cursive names."}
+            : isGothic
+              ? "Unicode has no fraktur digits, so numbers stay upright — bold and double-struck digits pair best with gothic names."
+              : "Unicode has no cursive digits, so bold and double-struck digits pair best with cursive names."}
       </p>
     </div>
   );
@@ -260,7 +277,9 @@ export function CursiveAlphabet({
                   ? "Bold Alphabet"
                   : isItalic
                     ? "Italic Alphabet"
-                    : "Cursive Alphabet"}
+                    : isGothic
+                      ? "Gothic Alphabet"
+                      : "Cursive Alphabet"}
             </h2>
             <p className="mt-1 text-sm text-text-secondary">
               Tap a letter or number to copy it.

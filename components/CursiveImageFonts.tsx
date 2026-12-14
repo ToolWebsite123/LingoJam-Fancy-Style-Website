@@ -140,6 +140,36 @@ export const ITALIC_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "DM Sans Italic", family: "DM Sans", slug: "dm-sans", weight: 700, licence: "OFL", style: "italic" },
 ] as const;
 
+
+/** Gothic/blackletter/medieval image fonts for the gothic page (OFL;
+ * Smokum Apache 2.0 — verified against google/fonts licence folders). */
+export const GOTHIC_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "UnifrakturMaguntia", family: "UnifrakturMaguntia", slug: "unifrakturmaguntia", weight: 400, licence: "OFL" },
+  { name: "UnifrakturCook", family: "UnifrakturCook", slug: "unifrakturcook", weight: 700, licence: "OFL" },
+  { name: "Pirata One", family: "Pirata One", slug: "pirata-one", weight: 400, licence: "OFL" },
+  { name: "Cinzel Decorative", family: "Cinzel Decorative", slug: "cinzel-decorative", weight: 700, licence: "OFL" },
+  { name: "IM Fell English", family: "IM Fell English", slug: "im-fell-english", weight: 400, licence: "OFL" },
+  { name: "MedievalSharp", family: "MedievalSharp", slug: "medievalsharp", weight: 400, licence: "OFL" },
+  { name: "Grenze Gotisch", family: "Grenze Gotisch", slug: "grenze-gotisch", weight: 700, licence: "OFL" },
+  { name: "Jacquard 12", family: "Jacquard 12", slug: "jacquard-12", weight: 400, licence: "OFL" },
+  { name: "Jacquard 24", family: "Jacquard 24", slug: "jacquard-24", weight: 400, licence: "OFL" },
+  { name: "Ewert", family: "Ewert", slug: "ewert", weight: 400, licence: "OFL" },
+  { name: "Rye", family: "Rye", slug: "rye", weight: 400, licence: "OFL" },
+  { name: "Smokum", family: "Smokum", slug: "smokum", weight: 400, licence: "Apache 2.0" },
+  { name: "Sancreek", family: "Sancreek", slug: "sancreek", weight: 400, licence: "OFL" },
+  { name: "Bigelow Rules", family: "Bigelow Rules", slug: "bigelow-rules", weight: 400, licence: "OFL" },
+  { name: "Astloch", family: "Astloch", slug: "astloch", weight: 700, licence: "OFL" },
+  { name: "Frijole", family: "Frijole", slug: "frijole", weight: 400, licence: "OFL" },
+  { name: "New Rocker", family: "New Rocker", slug: "new-rocker", weight: 400, licence: "OFL" },
+  { name: "Metal Mania", family: "Metal Mania", slug: "metal-mania", weight: 400, licence: "OFL" },
+  { name: "Trade Winds", family: "Trade Winds", slug: "trade-winds", weight: 400, licence: "OFL" },
+  { name: "Ribeye Marrow", family: "Ribeye Marrow", slug: "ribeye-marrow", weight: 400, licence: "OFL" },
+  { name: "Eater", family: "Eater", slug: "eater", weight: 400, licence: "OFL" },
+  { name: "Nosifer", family: "Nosifer", slug: "nosifer", weight: 400, licence: "OFL" },
+  { name: "Butcherman", family: "Butcherman", slug: "butcherman", weight: 400, licence: "OFL" },
+  { name: "Creepster", family: "Creepster", slug: "creepster", weight: 400, licence: "OFL" },
+] as const;
+
 const COLOR_PRESETS = [
   { id: "black", label: "Black", value: "#1a1a1a" },
   { id: "maroon", label: "Maroon", value: "#800F3A" },
