@@ -41,6 +41,8 @@ export interface CursiveControlRowsProps extends CustomizeMenuProps {
   onDigitsModeChange: (mode: CursiveDigitsMode) => void;
   caseMode: CursiveCaseMode;
   onCaseModeChange: (mode: CursiveCaseMode) => void;
+  /** Bubble page: also offer digit-by-digit / whole-number enclosed digits */
+  enclosedDigitModes?: boolean;
 }
 
 /**
@@ -73,6 +75,7 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
     onDigitsModeChange,
     caseMode,
     onCaseModeChange,
+    enclosedDigitModes = false,
     ...customizeProps
   } = props;
 
@@ -279,6 +282,16 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
                     <option value="plain">Keep plain 123</option>
                     <option value="bold">Bold 𝟏𝟐𝟑</option>
                     <option value="double-struck">Double-struck 𝟙𝟚𝟛</option>
+                    {enclosedDigitModes ? (
+                      <>
+                        <option value="digit-by-digit">
+                          Digit by digit ①②③
+                        </option>
+                        <option value="whole-numbers">
+                          Whole numbers ⑩⑪⑫
+                        </option>
+                      </>
+                    ) : null}
                   </select>
                 </label>
                 <label className="inline-flex min-w-[130px] flex-1 items-center gap-1.5 text-xs font-semibold text-white/85">

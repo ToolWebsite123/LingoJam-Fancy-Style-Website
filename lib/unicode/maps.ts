@@ -258,6 +258,27 @@ export const SQUARED_MAP: CharMap = buildCaseFoldedMap(0x1f130);
 
 export const NEGATIVE_SQUARED_MAP: CharMap = buildCaseFoldedMap(0x1f170);
 
+/**
+ * Circled letters with double-circled digits (⓵–⓽ U+24F5–U+24FD).
+ * Unicode has no double-circled zero, so 0 keeps the circled form ⓪.
+ */
+export const DOUBLE_CIRCLED_MAP: CharMap = buildRangeMap({
+  upperStart: 0x24b6,
+  lowerStart: 0x24d0,
+  overrides: {
+    "0": "\u24EA",
+    "1": "\u24F5",
+    "2": "\u24F6",
+    "3": "\u24F7",
+    "4": "\u24F8",
+    "5": "\u24F9",
+    "6": "\u24FA",
+    "7": "\u24FB",
+    "8": "\u24FC",
+    "9": "\u24FD",
+  },
+});
+
 // --- Small Text Maps ---
 
 export const SMALL_CAPS_MAP: CharMap = {

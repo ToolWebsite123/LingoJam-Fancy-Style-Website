@@ -86,6 +86,7 @@ const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
   "bold-font-generator",
   "italic-font-generator",
   "gothic-font-generator",
+  "bubble-text-generator",
 ]);
 
 const ITALIC_FILTER_GROUPS = [
@@ -480,6 +481,108 @@ const GOTHIC_FILTER_GROUPS = [
   },
 ] as const;
 
+const BUBBLE_FILTER_GROUPS = [
+  { id: "all", label: "All Bubble", styleIds: [] },
+  {
+    id: "classic",
+    label: "Classic Bubble",
+    styleIds: [
+      "bubble",
+      "bubble-spaced",
+      "wide-spaced-bubble",
+      "bubble-caps",
+      "bubble-lowercase",
+      "bubble-alternating-case",
+      "parenthesized",
+      "parenthesized-spaced",
+      "parenthesized-caps",
+      "parenthesized-lowercase",
+      "halo-circled",
+      "halo-spaced",
+      "sentence-case-bubble",
+      "circled-bold",
+      "bubble-initial",
+      "black-white-bubble",
+      "small-caps-bubble-mix",
+    ],
+  },
+  {
+    id: "black-square",
+    label: "Black & Square",
+    styleIds: [
+      "negative-circle",
+      "negative-circle-spaced",
+      "wide-spaced-negative-circle",
+      "squared",
+      "squared-spaced",
+      "wide-spaced-squared",
+      "negative-squared",
+      "negative-squared-spaced",
+      "wide-spaced-negative-squared",
+      "regional-indicator",
+      "boxed-combining",
+      "diamond-enclosed",
+      "keycap-brackets",
+      "lenticular-brackets",
+      "alternating-black-square",
+      "black-square-initial",
+    ],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "bubble-underline",
+      "bubble-strike",
+      "bubble-double-underline",
+      "bubble-wavy",
+      "bubble-dotted",
+      "bubble-overline",
+      "bubble-slash",
+      "black-bubble-underline",
+      "squared-underline",
+      "negative-squared-underline",
+      "sparkle-bubble",
+      "heart-bubble",
+      "star-bubble",
+      "crown-bubble",
+      "royal-bubble",
+      "brackets-bubble",
+      "bubble-frame",
+      "flower-bubble",
+      "moon-bubble",
+      "butterfly-bubble",
+      "wing-bubble",
+      "quote-bubble",
+      "diamond-bubble",
+      "music-bubble",
+      "sparkle-black-bubble",
+      "heart-black-bubble",
+      "star-black-bubble",
+      "crown-black-bubble",
+      "royal-black-bubble",
+      "brackets-black-bubble",
+      "crown-squared",
+      "royal-squared",
+      "brackets-squared",
+    ],
+  },
+  {
+    // Plain circled letters — widest enclosed-alphabet support.
+    // Squared/negative/emoji-presentation forms are risky, not safe.
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: [
+      "bubble",
+      "bubble-spaced",
+      "wide-spaced-bubble",
+      "bubble-caps",
+      "bubble-lowercase",
+      "bubble-alternating-case",
+    ],
+  },
+] as const;
+
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildWebApplicationSchema } from "@/lib/seo/schema";
 import { getStyleById } from "@/lib/unicode/registry";
@@ -575,7 +678,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                     ? "Italic Font"
                     : slug === "gothic-font-generator"
                       ? "Gothic & Old English Font"
-                      : "Cursive Font"}{" "}
+                      : slug === "bubble-text-generator"
+                        ? "Bubble Text"
+                        : "Cursive Font"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
               <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
@@ -638,7 +743,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       {slug === "cursive-font-generator" ||
       slug === "bold-font-generator" ||
       slug === "italic-font-generator" ||
-      slug === "gothic-font-generator" ? (
+      slug === "gothic-font-generator" ||
+      slug === "bubble-text-generator" ? (
         <CursiveTool
           styleIds={config.styleIds}
           toolPath={config.url}
@@ -651,7 +757,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                 ? ITALIC_FILTER_GROUPS
                 : slug === "gothic-font-generator"
                   ? GOTHIC_FILTER_GROUPS
-                  : CURSIVE_FILTER_GROUPS
+                  : slug === "bubble-text-generator"
+                    ? BUBBLE_FILTER_GROUPS
+                    : CURSIVE_FILTER_GROUPS
           }
           variant={
             slug === "bold-font-generator"
@@ -660,7 +768,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                 ? "italic"
                 : slug === "gothic-font-generator"
                   ? "gothic"
-                  : "cursive"
+                  : slug === "bubble-text-generator"
+                    ? "bubble"
+                    : "cursive"
           }
         />
       ) : isFancyStandard ? (
@@ -699,6 +809,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         <CursiveAlphabet variant="italic" />
       ) : slug === "gothic-font-generator" ? (
         <CursiveAlphabet variant="gothic" />
+      ) : slug === "bubble-text-generator" ? (
+        <CursiveAlphabet variant="bubble" />
       ) : null}
 
       {/* Small Text <-> Small Caps cross-link (differentiated pages) */}

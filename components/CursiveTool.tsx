@@ -21,6 +21,7 @@ import {
 import { ControlMenu, controlMenuItemClass } from "@/components/ControlMenu";
 import {
   BOLD_IMAGE_FONTS,
+  BUBBLE_IMAGE_FONTS,
   CursiveImageFonts,
   GOTHIC_IMAGE_FONTS,
   ITALIC_IMAGE_FONTS,
@@ -33,6 +34,7 @@ import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { NameLimitChecker } from "@/components/NameLimitChecker";
 import { PlatformPreview } from "@/components/PlatformPreview";
 import { CURSIVE_EXAMPLE_PRESETS } from "@/lib/cursive/cursiveOptions";
+import { normalizeFancyUnicodeToPlain } from "@/lib/unicode/utilities";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import {
   clearRecentInputs,
@@ -55,7 +57,7 @@ interface CursiveToolProps {
     styleIds: readonly string[];
   }[];
   /** "bold"/"italic" reuse this shell with own presets/defaults/image fonts */
-  variant?: "cursive" | "bold" | "italic" | "gothic";
+  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble";
 }
 
 
@@ -96,6 +98,15 @@ const GOTHIC_PRESETS = [
   "Est. 2026",
 ] as const;
 
+const BUBBLE_PRESETS = [
+  "Bubble Tea",
+  "Cute Name",
+  "Hello",
+  "Kawaii",
+  "Party",
+  "Est. 2026",
+] as const;
+
 const BOLD_PRESETS = [
   "Breaking News",
   "Important",
@@ -116,6 +127,7 @@ export function CursiveTool({
   const isBold = variant === "bold";
   const isItalic = variant === "italic";
   const isGothic = variant === "gothic";
+  const isBubble = variant === "bubble";
   const prefix = variant;
   const presets = isBold
     ? BOLD_PRESETS
@@ -123,12 +135,14 @@ export function CursiveTool({
       ? ITALIC_PRESETS
       : isGothic
         ? GOTHIC_PRESETS
-        : CURSIVE_EXAMPLE_PRESETS;
+        : isBubble
+          ? BUBBLE_PRESETS
+          : CURSIVE_EXAMPLE_PRESETS;
   const [inputText, setInputText] = useState<string>(
-    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : "Hello Beautiful",
+    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : "Hello Beautiful",
   );
   const [previewStyleId, setPreviewStyleId] = useState<string>(
-    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : "bold-script",
+    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : "bold-script",
   );
   const [tab, setTab] = useState<GeneratorMode>("copy");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -191,13 +205,13 @@ export function CursiveTool({
   }, [showFeedback]);
 
   const handleRandom = useCallback(() => {
-    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : RANDOM_EXAMPLES;
+    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : RANDOM_EXAMPLES;
     const candidates = pool.filter((item) => item !== inputText);
     const picked =
       candidates[Math.floor(Math.random() * candidates.length)] ??
       pool[0];
     setInputText(picked);
-  }, [inputText, isBold, isItalic, isGothic]);
+  }, [inputText, isBold, isItalic, isGothic, isBubble]);
 
   const handleCopyInvisible = useCallback(async () => {
     const result = await copyTextToClipboard(INVISIBLE_CHARACTER);
@@ -209,10 +223,9 @@ export function CursiveTool({
   }, [showFeedback]);
 
   const handlePlainText = useCallback(() => {
-    // Strip combining marks + map styled letters back via NFKC where possible.
-    setInputText((prev) =>
-      prev.normalize("NFKC").replace(/[\u0300-\u036f]/g, ""),
-    );
+    // Reverse-map styled letters/digits (incl. enclosed bubble forms
+    // and whole numbers like ⑩) back to plain text.
+    setInputText((prev) => normalizeFancyUnicodeToPlain(prev));
     showFeedback("Converted to plain text ✓");
   }, [showFeedback]);
 
@@ -433,7 +446,7 @@ export function CursiveTool({
           <FancyTextGenerator
             styleIds={styleIds}
             toolPath={toolPath}
-            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : "Hello Beautiful"}
+            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : "Hello Beautiful"}
             inputPlaceholder={inputPlaceholder}
             curatedTitle={curatedTitle}
             compactCards
@@ -460,7 +473,18 @@ export function CursiveTool({
             </div>
           </section>
         </>
-      ) : isGothic ? (
+      ) : isBubble ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={BUBBLE_IMAGE_FONTS}
+            fontDir="bubble"
+            filePrefix="lingojam-bubble"
+            ariaLabel="Bubble image fonts"
+            fallbackText="Bubble Tea"
+            genericFamily="sans-serif"
+            note="Real rounded bubble fonts as images — download PNG for stickers, party invites, logos and thumbnails. For Instagram/TikTok bios use the Copy & Paste tab, because bios need text, not pictures."
+          />
+        ) : isGothic ? (
           <CursiveImageFonts
             text={inputText}
             fonts={GOTHIC_IMAGE_FONTS}

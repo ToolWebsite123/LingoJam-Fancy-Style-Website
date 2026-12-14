@@ -441,13 +441,66 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "star-bold-gothic": "✦ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ✦",
   "diamond-bold-gothic": "◇ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ◇",
   "skull-gothic": "☠ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ☠",
+
+  // Bubble page expansion (+51 bubble styles -> 381 total; page 66)
+  "wide-spaced-bubble": "Ⓗ  ⓘ     Ⓑ  Ⓗ  Ⓡ  Ⓩ     ⓔ  ⓖ  ⓗ  ⓞ     ⓪  ①  ⑨  !     🔥",
+  "bubble-caps": "ⒽⒾ ⒷⒽⓇⓏ ⒺⒼⒽⓄ ⓪①⑨! 🔥",
+  "bubble-lowercase": "ⓗⓘ ⓑⓗⓡⓩ ⓔⓖⓗⓞ ⓪①⑨! 🔥",
+  "bubble-alternating-case": "Ⓗⓘ ⒷⓗⓇⓩ ⒺⓖⒽⓞ ⓪①⑨! 🔥",
+  "parenthesized-spaced": "🄗 ⒤   🄑 🄗 🄡 🄩   ⒠ ⒢ ⒣ ⒪   0 ⑴ ⑼ !   🔥",
+  "parenthesized-caps": "🄗🄘 🄑🄗🄡🄩 🄔🄖🄗🄞 0⑴⑼! 🔥",
+  "parenthesized-lowercase": "⒣⒤ ⒝⒣⒭⒵ ⒠⒢⒣⒪ 0⑴⑼! 🔥",
+  "halo-spaced": "H⃝ i⃝   B⃝ H⃝ R⃝ Z⃝   e⃝ g⃝ h⃝ o⃝   0⃝ 1⃝ 9⃝ !   🔥",
+  "sentence-case-bubble": "Ⓗⓘ ⓑⓗⓡⓩ ⓔⓖⓗⓞ ⓪①⑨! 🔥",
+  "bubble-initial": "🅗ⓘ 🅑ⒽⓇⓏ 🅔ⓖⓗⓞ 019! 🔥",
+  "black-white-bubble": "Ⓗ🅘 Ⓑ🅗Ⓡ🅩 ⓔ🅖ⓗ🅞 ⓪❶⑨! 🔥",
+  "small-caps-bubble-mix": "Ⓗɪ ⒷHRZ Ⓔɢʜᴏ 019! 🔥",
+  "wide-spaced-negative-circle": "🅗  🅘     🅑  🅗  🅡  🅩     🅔  🅖  🅗  🅞     ⓿  ❶  ❾  !     🔥",
+  "wide-spaced-squared": "🄷  🄸     🄱  🄷  🅁  🅉     🄴  🄶  🄷  🄾     0  1  9  !     🔥",
+  "negative-squared-spaced": "🅷 🅸   🅱 🅷 🆁 🆉   🅴 🅶 🅷 🅾   0 1 9 !   🔥",
+  "wide-spaced-negative-squared": "🅷  🅸     🅱  🅷  🆁  🆉     🅴  🅶  🅷  🅾     0  1  9  !     🔥",
+  "alternating-black-square": "🅗🅸 🅑🅷🅡🆉 🅔🅶🅗🅾 ⓿1❾! 🔥",
+  "black-square-initial": "🅷🅘 🅱🅗🅡🅩 🅴🅖🅗🅞 019! 🔥",
+  "bubble-underline": "Ⓗ̲ⓘ̲ Ⓑ̲Ⓗ̲Ⓡ̲Ⓩ̲ ⓔ̲ⓖ̲ⓗ̲ⓞ̲ ⓪̲①̲⑨̲! 🔥",
+  "bubble-strike": "Ⓗ̶ⓘ̶ Ⓑ̶Ⓗ̶Ⓡ̶Ⓩ̶ ⓔ̶ⓖ̶ⓗ̶ⓞ̶ ⓪̶①̶⑨̶! 🔥",
+  "bubble-double-underline": "Ⓗ̳ⓘ̳ Ⓑ̳Ⓗ̳Ⓡ̳Ⓩ̳ ⓔ̳ⓖ̳ⓗ̳ⓞ̳ ⓪̳①̳⑨̳! 🔥",
+  "bubble-wavy": "Ⓗ̰ⓘ̰ Ⓑ̰Ⓗ̰Ⓡ̰Ⓩ̰ ⓔ̰ⓖ̰ⓗ̰ⓞ̰ ⓪̰①̰⑨̰! 🔥",
+  "bubble-dotted": "Ⓗ̤ⓘ̤ Ⓑ̤Ⓗ̤Ⓡ̤Ⓩ̤ ⓔ̤ⓖ̤ⓗ̤ⓞ̤ ⓪̤①̤⑨̤! 🔥",
+  "bubble-overline": "Ⓗ̅ⓘ̅ Ⓑ̅Ⓗ̅Ⓡ̅Ⓩ̅ ⓔ̅ⓖ̅ⓗ̅ⓞ̅ ⓪̅①̅⑨̅! 🔥",
+  "bubble-slash": "Ⓗ̸ⓘ̸ Ⓑ̸Ⓗ̸Ⓡ̸Ⓩ̸ ⓔ̸ⓖ̸ⓗ̸ⓞ̸ ⓪̸①̸⑨̸! 🔥",
+  "black-bubble-underline": "🅗̲🅘̲ 🅑̲🅗̲🅡̲🅩̲ 🅔̲🅖̲🅗̲🅞̲ ⓿̲❶̲❾̲! 🔥",
+  "squared-underline": "🄷̲🄸̲ 🄱̲🄷̲🅁̲🅉̲ 🄴̲🄶̲🄷̲🄾̲ 0̲1̲9̲! 🔥",
+  "negative-squared-underline": "🅷̲🅸̲ 🅱̲🅷̲🆁̲🆉̲ 🅴̲🅶̲🅷̲🅾̲ 0̲1̲9̲! 🔥",
+  "sparkle-bubble": "✨ Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 ✨",
+  "heart-bubble": "♡ Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 ♡",
+  "star-bubble": "★ Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 ★",
+  "crown-bubble": "♛ Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 ♛",
+  "royal-bubble": "꧁༺ Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 ༻꧂",
+  "brackets-bubble": "『 Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 』",
+  "bubble-frame": "🫧 Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 🫧",
+  "flower-bubble": "✿ Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 ✿",
+  "moon-bubble": "☽ Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 ☾",
+  "butterfly-bubble": "˚ʚ Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 ɞ˚",
+  "wing-bubble": "꧁ Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 ꧂",
+  "quote-bubble": "❝ Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 ❞",
+  "diamond-bubble": "◆ Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 ◆",
+  "music-bubble": "♪ Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 ♪",
+  "sparkle-black-bubble": "✨ 🅗🅘 🅑🅗🅡🅩 🅔🅖🅗🅞 ⓿❶❾! 🔥 ✨",
+  "heart-black-bubble": "♡ 🅗🅘 🅑🅗🅡🅩 🅔🅖🅗🅞 ⓿❶❾! 🔥 ♡",
+  "star-black-bubble": "★ 🅗🅘 🅑🅗🅡🅩 🅔🅖🅗🅞 ⓿❶❾! 🔥 ★",
+  "crown-black-bubble": "♛ 🅗🅘 🅑🅗🅡🅩 🅔🅖🅗🅞 ⓿❶❾! 🔥 ♛",
+  "royal-black-bubble": "꧁༺ 🅗🅘 🅑🅗🅡🅩 🅔🅖🅗🅞 ⓿❶❾! 🔥 ༻꧂",
+  "brackets-black-bubble": "『 🅗🅘 🅑🅗🅡🅩 🅔🅖🅗🅞 ⓿❶❾! 🔥 』",
+  "crown-squared": "♛ 🄷🄸 🄱🄷🅁🅉 🄴🄶🄷🄾 019! 🔥 ♛",
+  "royal-squared": "꧁༺ 🄷🄸 🄱🄷🅁🅉 🄴🄶🄷🄾 019! 🔥 ༻꧂",
+  "brackets-squared": "【 🄷🄸 🄱🄷🅁🅉 🄴🄶🄷🄾 019! 🔥 】",
 };
 
 describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", () => {
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
-    expect(TEXT_STYLES.length).toBe(330);
+    expect(TEXT_STYLES.length).toBe(381);
     expect(testedIds).toEqual(registeredIds);
   });
 

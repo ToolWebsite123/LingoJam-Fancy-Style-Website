@@ -129,7 +129,12 @@ export function applyCursiveDecoration(
   return `${decoration.prefix}${styledText}${decoration.suffix}`;
 }
 
-export type CursiveDigitsMode = "plain" | "bold" | "double-struck";
+export type CursiveDigitsMode =
+  | "plain"
+  | "bold"
+  | "double-struck"
+  | "digit-by-digit"
+  | "whole-numbers";
 
 const BOLD_DIGITS = "𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗";
 const DOUBLE_STRUCK_DIGITS = "𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡";
@@ -144,6 +149,9 @@ export function applyCursiveDigits(
 ): string {
   if (mode === "plain" || !text) {
     return text;
+  }
+  if (mode === "digit-by-digit" || mode === "whole-numbers") {
+    return applyEnclosedDigits(text, mode);
   }
   const map = Array.from(
     mode === "bold" ? BOLD_DIGITS : DOUBLE_STRUCK_DIGITS,
@@ -192,3 +200,151 @@ export const CURSIVE_EXAMPLE_PRESETS = [
   "Forever",
   "Emma",
 ] as const;
+
+/**
+ * Bubble digits modes (bubble page Decorate panel):
+ * - "digit-by-digit": every number becomes circled digits one by one
+ *   (10 -> ①⓪); whole enclosed glyphs already in the text expand too.
+ * - "whole-numbers": a number with a single enclosed glyph uses it
+ *   (10 -> ⑩), keeping the style's own family — circled 0-20,
+ *   parenthesized 1-20, negative circled 1-10, double-circled 1-10,
+ *   dingbat 1-10. Larger numbers (and leading-zero numbers like 007)
+ *   stay digit by digit in that family. Plain/styled digit runs
+ *   (squared styles leave digits plain) become circled.
+ */
+type EnclosedDigitFamily =
+  | "circled"
+  | "parenthesized"
+  | "negative"
+  | "double"
+  | "dingbat"
+  | "negative-dingbat";
+
+const WHOLE_NUMBER_MAX: Record<EnclosedDigitFamily, number> = {
+  circled: 20,
+  parenthesized: 20,
+  negative: 10,
+  double: 10,
+  dingbat: 10,
+  "negative-dingbat": 10,
+};
+
+function wholeNumberGlyph(
+  family: EnclosedDigitFamily,
+  value: number,
+): string | null {
+  if (value === 0) {
+    return family === "negative" ? "\u24FF" : "\u24EA"; // ⓿ / ⓪
+  }
+  if (value < 1 || value > WHOLE_NUMBER_MAX[family]) return null;
+  const start =
+    family === "circled"
+      ? 0x2460
+      : family === "parenthesized"
+        ? 0x2474
+        : family === "negative"
+          ? 0x2776
+          : family === "double"
+            ? 0x24f5
+            : family === "dingbat"
+              ? 0x2780
+              : 0x278a;
+  return String.fromCodePoint(start + value - 1);
+}
+
+/** Single-digit glyph in a family (0 falls back where Unicode has none). */
+function digitGlyph(family: EnclosedDigitFamily, digit: number): string {
+  if (digit === 0) {
+    // Parenthesized/double/dingbat have no zero: parenthesized keeps
+    // plain 0 (matching the style), the rest use circled ⓪.
+    if (family === "parenthesized") return "0";
+    return family === "negative" || family === "negative-dingbat"
+      ? "\u24FF"
+      : "\u24EA";
+  }
+  return wholeNumberGlyph(family, digit) ?? String(digit);
+}
+
+interface DigitGlyphInfo {
+  /** Digit string this glyph stands for ("7", or "10" for ⑩) */
+  digits: string;
+  family: EnclosedDigitFamily | null;
+  /** Zero glyphs do not decide the family (⓵⓪ is double, ❶⓿ negative) */
+  neutral: boolean;
+}
+
+function digitGlyphInfo(char: string): DigitGlyphInfo | null {
+  if (/[0-9]/.test(char)) return { digits: char, family: null, neutral: char === "0" };
+  const cp = char.codePointAt(0) ?? 0;
+  const ranges: readonly (readonly [number, number, EnclosedDigitFamily])[] = [
+    [0x2460, 20, "circled"],
+    [0x2474, 20, "parenthesized"],
+    [0x2776, 10, "negative"],
+    [0x24f5, 10, "double"],
+    [0x2780, 10, "dingbat"],
+    [0x278a, 10, "negative-dingbat"],
+  ];
+  for (const [start, max, family] of ranges) {
+    if (cp >= start && cp < start + max) {
+      return { digits: String(cp - start + 1), family, neutral: false };
+    }
+  }
+  if (cp === 0x24ea) return { digits: "0", family: "circled", neutral: true };
+  if (cp === 0x24ff) return { digits: "0", family: "negative", neutral: true };
+  // Bold / bold-sans / double-struck styled digits -> circled family.
+  for (const set of [BOLD_DIGITS, "𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵", DOUBLE_STRUCK_DIGITS]) {
+    const idx = Array.from(set).indexOf(char);
+    if (idx >= 0) return { digits: String(idx), family: null, neutral: idx === 0 };
+  }
+  return null;
+}
+
+function applyEnclosedDigits(
+  text: string,
+  mode: "digit-by-digit" | "whole-numbers",
+): string {
+  const chars = Array.from(text);
+  let output = "";
+  let i = 0;
+  while (i < chars.length) {
+    // Leave digits that already carry an enclosing combining mark
+    // (halo/boxed/diamond styles) or sit in keycap/lenticular brackets.
+    const nextCp = chars[i + 1]?.codePointAt(0) ?? 0;
+    if (
+      !digitGlyphInfo(chars[i]!) ||
+      (nextCp >= 0x20dd && nextCp <= 0x20df) ||
+      chars[i - 1] === "[" ||
+      chars[i - 1] === "【"
+    ) {
+      output += chars[i];
+      i += 1;
+      continue;
+    }
+    // Maximal run of digit glyphs (any family / plain / styled).
+    const run: DigitGlyphInfo[] = [];
+    while (i < chars.length) {
+      const info = digitGlyphInfo(chars[i]!);
+      if (!info) break;
+      run.push(info);
+      i += 1;
+    }
+    const digits = run.map((info) => info.digits).join("");
+    const family: EnclosedDigitFamily =
+      run.find((info) => info.family && !info.neutral)?.family ?? "circled";
+    if (mode === "digit-by-digit") {
+      output += Array.from(digits)
+        .map((d) => digitGlyph(family, Number(d)))
+        .join("");
+      continue;
+    }
+    const value = Number(digits);
+    const hasLeadingZero = digits.length > 1 && digits.startsWith("0");
+    const whole = hasLeadingZero ? null : wholeNumberGlyph(family, value);
+    output +=
+      whole ??
+      Array.from(digits)
+        .map((d) => digitGlyph(family, Number(d)))
+        .join("");
+  }
+  return output;
+}

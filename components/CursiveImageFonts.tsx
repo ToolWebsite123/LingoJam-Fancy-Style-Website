@@ -170,6 +170,35 @@ export const GOTHIC_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "Creepster", family: "Creepster", slug: "creepster", weight: 400, licence: "OFL" },
 ] as const;
 
+/** Bubble/rounded/cute image fonts for the bubble page (OFL; Chewy,
+ * Luckiest Guy and Ultra Apache 2.0 — verified against google/fonts). */
+export const BUBBLE_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Baloo 2", family: "Baloo 2", slug: "baloo-2", weight: 700, licence: "OFL" },
+  { name: "Fredoka", family: "Fredoka", slug: "fredoka", weight: 600, licence: "OFL" },
+  { name: "Chewy", family: "Chewy", slug: "chewy", weight: 400, licence: "Apache 2.0" },
+  { name: "Luckiest Guy", family: "Luckiest Guy", slug: "luckiest-guy", weight: 400, licence: "Apache 2.0" },
+  { name: "Titan One", family: "Titan One", slug: "titan-one", weight: 400, licence: "OFL" },
+  { name: "Bungee", family: "Bungee", slug: "bungee", weight: 400, licence: "OFL" },
+  { name: "Bangers", family: "Bangers", slug: "bangers", weight: 400, licence: "OFL" },
+  { name: "Comic Neue", family: "Comic Neue", slug: "comic-neue", weight: 700, licence: "OFL" },
+  { name: "Patrick Hand", family: "Patrick Hand", slug: "patrick-hand", weight: 400, licence: "OFL" },
+  { name: "Quicksand", family: "Quicksand", slug: "quicksand", weight: 700, licence: "OFL" },
+  { name: "Nunito", family: "Nunito", slug: "nunito", weight: 900, licence: "OFL" },
+  { name: "Comfortaa", family: "Comfortaa", slug: "comfortaa", weight: 700, licence: "OFL" },
+  { name: "Righteous", family: "Righteous", slug: "righteous", weight: 400, licence: "OFL" },
+  { name: "Paytone One", family: "Paytone One", slug: "paytone-one", weight: 400, licence: "OFL" },
+  { name: "Changa One", family: "Changa One", slug: "changa-one", weight: 400, licence: "OFL" },
+  { name: "Sigmar", family: "Sigmar", slug: "sigmar", weight: 400, licence: "OFL" },
+  { name: "Lilita One", family: "Lilita One", slug: "lilita-one", weight: 400, licence: "OFL" },
+  { name: "Bowlby One", family: "Bowlby One", slug: "bowlby-one", weight: 400, licence: "OFL" },
+  { name: "Cherry Bomb One", family: "Cherry Bomb One", slug: "cherry-bomb-one", weight: 400, licence: "OFL" },
+  { name: "Darumadrop One", family: "Darumadrop One", slug: "darumadrop-one", weight: 400, licence: "OFL" },
+  { name: "Mochiy Pop One", family: "Mochiy Pop One", slug: "mochiy-pop-one", weight: 400, licence: "OFL" },
+  { name: "Shrikhand", family: "Shrikhand", slug: "shrikhand", weight: 400, licence: "OFL" },
+  { name: "Ultra", family: "Ultra", slug: "ultra", weight: 400, licence: "Apache 2.0" },
+  { name: "Caprasimo", family: "Caprasimo", slug: "caprasimo", weight: 400, licence: "OFL" },
+] as const;
+
 const COLOR_PRESETS = [
   { id: "black", label: "Black", value: "#1a1a1a" },
   { id: "maroon", label: "Maroon", value: "#800F3A" },

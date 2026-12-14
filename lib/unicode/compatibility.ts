@@ -10,7 +10,12 @@ import type { TextStyle } from "@/types/style";
  * - "usually" — script/gothic/aesthetic/decorative/symbol styles. They work
  *               in most apps, but older devices or strict game fonts may
  *               miss a few glyphs.
- * - "risky"   — bubble/squared/enclosed letters, glitch/zalgo and any style
+ * - "usually" also covers plain circled (bubble) letters — the widest-
+ *               supported enclosed alphabet; they are the bubble page's
+ *               "Safe only" set, though strict game name fields may
+ *               still reject them.
+ * - "risky"   — squared/negative/emoji-presentation enclosed letters,
+ *               glitch/zalgo and any style
  *               built on combining marks (underline/strike/boxed etc.).
  *               These are the styles users most often report as empty
  *               boxes (□) or rejected names on other devices/games.
@@ -33,6 +38,16 @@ const SAFE_STYLE_IDS: ReadonlySet<string> = new Set([
   "clean-sans",
   "small-caps",
   "monospace",
+]);
+
+/** Plain circled styles: bubble page "Safe only" set (not risky). */
+const CIRCLED_STYLE_IDS: ReadonlySet<string> = new Set([
+  "bubble",
+  "bubble-spaced",
+  "wide-spaced-bubble",
+  "bubble-caps",
+  "bubble-lowercase",
+  "bubble-alternating-case",
 ]);
 
 const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
@@ -107,6 +122,8 @@ export function getStyleCompatibility(style: TextStyle): StyleCompatibility {
   let level: CompatibilityLevel;
   if (SAFE_STYLE_IDS.has(style.id)) {
     level = "safe";
+  } else if (CIRCLED_STYLE_IDS.has(style.id)) {
+    level = "usually";
   } else if (
     RISKY_STYLE_IDS.has(style.id) ||
     style.usesCombiningMarks ||

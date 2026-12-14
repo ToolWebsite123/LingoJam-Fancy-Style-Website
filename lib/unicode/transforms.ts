@@ -15,6 +15,7 @@ import {
   CHEROKEE_FANCY_MAP,
   CURRENCY_STYLE_MAP,
   CURVY_SQUIGGLE_MAP,
+  DOUBLE_CIRCLED_MAP,
   DOUBLE_STRUCK_MAP,
   FRAKTUR_MAP,
   FULLWIDTH_MAP,
@@ -673,6 +674,165 @@ export function toSlashedBoldGothic(input: string): string {
 }
 export function toCircledBoldGothic(input: string): string {
   return applyMarkToStyledLetters(toBoldFraktur(input), "\u20DD");
+}
+
+
+/** Bubble page variants. Caps-only alphabets (negative circled 🅐,
+ * squared 🄰, negative squared 🅰) fold BOTH cases to the capital glyph
+ * via buildCaseFoldedMap, so no plain lowercase ever leaks through.
+ * Combining line marks attach only to enclosed Latin letters/digits;
+ * Urdu, emoji, spaces and punctuation pass through untouched. */
+export function toWideSpacedBubble(input: string): string {
+  return toWideSpacedWithMap(input, BUBBLE_MAP);
+}
+export function toBubbleCaps(input: string): string {
+  return toCaseWith(input, BUBBLE_MAP, true);
+}
+export function toBubbleLowercase(input: string): string {
+  return toCaseWith(input, BUBBLE_MAP, false);
+}
+/** aLtErNaTiNg case inside circled letters (per Latin letter). */
+export function toAlternatingCaseBubble(input: string): string {
+  const safe = clampInput(input);
+  let letterIndex = 0;
+  return safe.replace(/[A-Za-z0-9]/g, (ch) => {
+    if (/[0-9]/.test(ch)) return applyCharMap(ch, BUBBLE_MAP);
+    const cased =
+      letterIndex % 2 === 0 ? ch.toUpperCase() : ch.toLowerCase();
+    letterIndex += 1;
+    return applyCharMap(cased, BUBBLE_MAP);
+  });
+}
+export function toSpacedParenthesized(input: string): string {
+  return toSpacedWithOptionalMap(input, PARENTHESIZED_MAP);
+}
+export function toParenthesizedCaps(input: string): string {
+  return toCaseWith(input, PARENTHESIZED_MAP, true);
+}
+export function toParenthesizedLowercase(input: string): string {
+  return toCaseWith(input, PARENTHESIZED_MAP, false);
+}
+/** Ringed combining circle (U+20DD) letters with letter spacing. */
+export function toSpacedHaloCircled(input: string): string {
+  const safe = clampInput(input);
+  if (!safe) return "";
+  if (HAS_ARABIC_SCRIPT.test(safe) && !HAS_ASCII_PRINTABLE.test(safe)) {
+    return safe;
+  }
+  return safe
+    .split("\n")
+    .map((line) => splitGraphemes(toHaloCircled(line)).join(" "))
+    .join("\n");
+}
+/** Sentence case inside circled letters: first Latin letter capital,
+ * the rest lowercase (digits circled). */
+export function toSentenceCaseBubble(input: string): string {
+  const safe = clampInput(input);
+  let seenLetter = false;
+  return safe.replace(/[A-Za-z0-9]/g, (ch) => {
+    if (/[0-9]/.test(ch)) return applyCharMap(ch, BUBBLE_MAP);
+    const cased = seenLetter ? ch.toLowerCase() : ch.toUpperCase();
+    seenLetter = true;
+    return applyCharMap(cased, BUBBLE_MAP);
+  });
+}
+export function toDoubleCircled(input: string): string {
+  return applyCharMap(clampInput(input), DOUBLE_CIRCLED_MAP);
+}
+/** Black (negative circled) word-initial, circled rest. */
+export function toBubbleInitial(input: string): string {
+  return toHeadMix(input, NEGATIVE_CIRCLE_MAP, BUBBLE_MAP);
+}
+/** Alternate circled / negative-circled per Latin letter or digit. */
+function toAlternatingEnclosed(
+  input: string,
+  firstMap: CharMap,
+  secondMap: CharMap,
+): string {
+  const safe = clampInput(input);
+  let index = 0;
+  return safe.replace(/[A-Za-z0-9]/g, (ch) => {
+    const map = index % 2 === 0 ? firstMap : secondMap;
+    index += 1;
+    return applyCharMap(ch, map);
+  });
+}
+export function toBlackWhiteBubble(input: string): string {
+  return toAlternatingEnclosed(input, BUBBLE_MAP, NEGATIVE_CIRCLE_MAP);
+}
+export function toSmallCapsBubbleMix(input: string): string {
+  return toHeadMix(input, BUBBLE_MAP, SMALL_CAPS_MAP);
+}
+export function toWideSpacedNegativeCircle(input: string): string {
+  return toWideSpacedWithMap(input, NEGATIVE_CIRCLE_MAP);
+}
+export function toWideSpacedSquared(input: string): string {
+  return toWideSpacedWithMap(input, SQUARED_MAP);
+}
+export function toSpacedNegativeSquared(input: string): string {
+  return toSpacedWithOptionalMap(input, NEGATIVE_SQUARED_MAP);
+}
+export function toWideSpacedNegativeSquared(input: string): string {
+  return toWideSpacedWithMap(input, NEGATIVE_SQUARED_MAP);
+}
+export function toAlternatingBlackSquare(input: string): string {
+  return toAlternatingEnclosed(
+    input,
+    NEGATIVE_CIRCLE_MAP,
+    NEGATIVE_SQUARED_MAP,
+  );
+}
+/** Filled-squared word-initial, negative-circled rest. */
+export function toBlackSquareInitial(input: string): string {
+  return toHeadMix(input, NEGATIVE_SQUARED_MAP, NEGATIVE_CIRCLE_MAP);
+}
+
+/** Attach a line mark only to enclosed letters/digits (circled,
+ * parenthesized, squared, negative forms, dingbat digits) and plain
+ * ASCII digits (squared/parenthesized styles leave some digits plain),
+ * so Urdu, emoji, spaces and punctuation stay untouched. */
+function applyMarkToEnclosed(styled: string, mark: string): string {
+  let output = "";
+  for (const cluster of splitGraphemes(styled)) {
+    const cp = cluster.codePointAt(0) ?? 0;
+    const isEnclosed =
+      (cp >= 0x2460 && cp <= 0x24ff) ||
+      (cp >= 0x2776 && cp <= 0x2793) ||
+      (cp >= 0x1f110 && cp <= 0x1f189) ||
+      /^[0-9]$/.test(cluster);
+    output += isEnclosed ? `${cluster}${mark}` : cluster;
+  }
+  return output;
+}
+export function toUnderlinedBubble(input: string): string {
+  return applyMarkToEnclosed(toBubble(input), "\u0332");
+}
+export function toStruckBubble(input: string): string {
+  return applyMarkToEnclosed(toBubble(input), "\u0336");
+}
+export function toDoubleUnderlinedBubble(input: string): string {
+  return applyMarkToEnclosed(toBubble(input), "\u0333");
+}
+export function toWavyBubble(input: string): string {
+  return applyMarkToEnclosed(toBubble(input), "\u0330");
+}
+export function toDottedBubble(input: string): string {
+  return applyMarkToEnclosed(toBubble(input), "\u0324");
+}
+export function toOverlinedBubble(input: string): string {
+  return applyMarkToEnclosed(toBubble(input), "\u0305");
+}
+export function toSlashedBubble(input: string): string {
+  return applyMarkToEnclosed(toBubble(input), "\u0338");
+}
+export function toUnderlinedNegativeCircle(input: string): string {
+  return applyMarkToEnclosed(toNegativeCircle(input), "\u0332");
+}
+export function toUnderlinedSquared(input: string): string {
+  return applyMarkToEnclosed(toSquared(input), "\u0332");
+}
+export function toUnderlinedNegativeSquared(input: string): string {
+  return applyMarkToEnclosed(toNegativeSquared(input), "\u0332");
 }
 
 /** Bold letters inside combining enclosing circles (U+20DD). */

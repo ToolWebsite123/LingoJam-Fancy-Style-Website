@@ -10,6 +10,7 @@ import {
   toBoldScript,
   toFraktur,
   toItalic,
+  toNegativeCircle,
   toSansItalic,
   toScript,
 } from "@/lib/unicode/transforms";
@@ -30,6 +31,7 @@ type AlphabetTabId =
   | "serif-italic"
   | "sans-italic"
   | "bubble"
+  | "black-bubble"
   | "fraktur"
   | "bold-fraktur"
   | "numbers";
@@ -58,6 +60,12 @@ const GOTHIC_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "numbers", label: "Numbers" },
 ];
 
+const BUBBLE_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "bubble", label: "Circled" },
+  { id: "black-bubble", label: "Black Bubble" },
+  { id: "numbers", label: "Numbers" },
+];
+
 const FANCY_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "bold-serif", label: "Bold" },
   { id: "script", label: "Cursive Script" },
@@ -73,6 +81,7 @@ const TRANSFORMS = {
   "serif-italic": toItalic,
   "sans-italic": toSansItalic,
   bubble: toBubble,
+  "black-bubble": toNegativeCircle,
   fraktur: toFraktur,
   "bold-fraktur": toBoldFraktur,
 } as const;
@@ -85,13 +94,16 @@ const TRANSFORMS = {
 export function CursiveAlphabet({
   variant = "cursive",
 }: {
-  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic";
+  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble";
 }) {
   const isBold = variant === "bold";
   const isItalic = variant === "italic";
   const isFancy = variant === "fancy";
   const isGothic = variant === "gothic";
-  const tabs = isFancy
+  const isBubble = variant === "bubble";
+  const tabs = isBubble
+    ? BUBBLE_TABS
+    : isFancy
     ? FANCY_TABS
     : isBold
       ? BOLD_TABS
@@ -101,7 +113,7 @@ export function CursiveAlphabet({
           ? GOTHIC_TABS
           : CURSIVE_TABS;
   const [activeTab, setActiveTab] = useState<AlphabetTabId>(
-    isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
+    isBubble ? "bubble" : isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
   );
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -166,10 +178,19 @@ export function CursiveAlphabet({
     const transform = TRANSFORMS[tabId];
     return (
       <div className="space-y-4">
-        {[
-          { label: "Capital letters", letters: UPPERCASE },
-          { label: "Small letters", letters: LOWERCASE },
-        ].map(({ label, letters }) => (
+        {(tabId === "black-bubble"
+          ? [
+              {
+                label:
+                  "Capital letters (lowercase becomes capital too — Unicode has no small black bubbles)",
+                letters: UPPERCASE,
+              },
+            ]
+          : [
+              { label: "Capital letters", letters: UPPERCASE },
+              { label: "Small letters", letters: LOWERCASE },
+            ]
+        ).map(({ label, letters }) => (
           <div key={label}>
             <h3 className="mb-1.5 text-xs font-bold tracking-wide text-text-secondary uppercase">
               {label}
@@ -195,32 +216,66 @@ export function CursiveAlphabet({
 
   const renderNumberRows = () => (
     <div className="space-y-4">
-      {[
-        { label: isItalic ? "Bold digits (no italic digits in Unicode)" : isGothic ? "Bold digits (no fraktur digits in Unicode)" : isBold || isFancy ? "Bold serif digits" : "Bold digits", glyphs: BOLD_DIGITS, prefix: "number" },
-        ...(isBold || isFancy
-          ? [
-              {
-                label: "Bold sans digits",
-                glyphs: BOLD_SANS_DIGITS,
-                prefix: "number-sans",
-              },
-            ]
-          : []),
-        ...(isFancy
-          ? [
-              {
-                label: "Bubble digits",
-                glyphs: toBubble("0123456789"),
-                prefix: "number-bubble",
-              },
-            ]
-          : []),
-        {
-          label: "Double-struck digits",
-          glyphs: DOUBLE_STRUCK_DIGITS,
-          prefix: "number-double",
-        },
-      ].map(({ label, glyphs, prefix }) => (
+      {(isBubble
+        ? [
+            {
+              label: "Circled digits",
+              glyphs: toBubble("0123456789"),
+              prefix: "number-bubble",
+            },
+            {
+              label: "Black bubble digits",
+              glyphs: toNegativeCircle("0123456789"),
+              prefix: "number-black",
+            },
+            {
+              label: "Double-circled digits",
+              glyphs: "⓵⓶⓷⓸⓹⓺⓻⓼⓽⓾",
+              prefix: "number-double-circled",
+            },
+            {
+              label: "Whole circled numbers",
+              glyphs: "⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳",
+              prefix: "number-whole",
+            },
+          ]
+        : [
+            {
+              label: isItalic
+                ? "Bold digits (no italic digits in Unicode)"
+                : isGothic
+                  ? "Bold digits (no fraktur digits in Unicode)"
+                  : isBold || isFancy
+                    ? "Bold serif digits"
+                    : "Bold digits",
+              glyphs: BOLD_DIGITS,
+              prefix: "number",
+            },
+            ...(isBold || isFancy
+              ? [
+                  {
+                    label: "Bold sans digits",
+                    glyphs: BOLD_SANS_DIGITS,
+                    prefix: "number-sans",
+                  },
+                ]
+              : []),
+            ...(isFancy
+              ? [
+                  {
+                    label: "Bubble digits",
+                    glyphs: toBubble("0123456789"),
+                    prefix: "number-bubble",
+                  },
+                ]
+              : []),
+            {
+              label: "Double-struck digits",
+              glyphs: DOUBLE_STRUCK_DIGITS,
+              prefix: "number-double",
+            },
+          ]
+      ).map(({ label, glyphs, prefix }) => (
         <div key={label}>
           <h3 className="mb-1.5 text-xs font-bold tracking-wide text-text-secondary uppercase">
             {label}
@@ -230,8 +285,8 @@ export function CursiveAlphabet({
               renderTile(
                 `${prefix}-${index}`,
                 glyph,
-                String(index),
-                `Copy ${label.toLowerCase()} ${index}`,
+                String(prefix === "number-whole" ? index + 10 : prefix === "number-double-circled" ? index + 1 : index),
+                `Copy ${label.toLowerCase()} ${prefix === "number-whole" ? index + 10 : prefix === "number-double-circled" ? index + 1 : index}`,
                 `alphabet-${prefix}-${index}`,
               ),
             )}
@@ -239,7 +294,9 @@ export function CursiveAlphabet({
         </div>
       ))}
       <p className="text-xs text-text-secondary">
-        {isFancy
+        {isBubble
+          ? "Whole numbers ⑩–⑳ are single glyphs — pick Whole numbers in the Decorate digits menu to use them automatically."
+          : isFancy
           ? "Bold, bold sans, bubble and double-struck digits pair with fancy names and bios."
           : isBold
             ? "Bold serif digits 𝟎–𝟗 and bold sans digits pair with bold names; double-struck is the outline alternative."
@@ -254,8 +311,12 @@ export function CursiveAlphabet({
 
   const copyAllText =
     activeTab === "numbers"
-      ? BOLD_DIGITS
-      : `${TRANSFORMS[activeTab](UPPERCASE)} ${TRANSFORMS[activeTab](LOWERCASE)}`;
+      ? isBubble
+        ? toBubble("0123456789")
+        : BOLD_DIGITS
+      : activeTab === "black-bubble"
+        ? TRANSFORMS[activeTab](UPPERCASE)
+        : `${TRANSFORMS[activeTab](UPPERCASE)} ${TRANSFORMS[activeTab](LOWERCASE)}`;
   const copyAllKey = `${activeTab}-all`;
 
   return (
@@ -271,8 +332,10 @@ export function CursiveAlphabet({
               id={`${variant}-alphabet-heading`}
               className="font-heading text-xl font-bold tracking-[-0.02em] text-text-main sm:text-2xl"
             >
-              {isFancy
-                ? "Fancy Alphabet"
+              {isBubble
+                ? "Bubble Alphabet"
+                : isFancy
+                  ? "Fancy Alphabet"
                 : isBold
                   ? "Bold Alphabet"
                   : isItalic

@@ -212,6 +212,30 @@ const REVERSE_FANCY_CHAR_MAP: Readonly<Record<string, string>> = (() => {
     reverse[regional] = letter;
   }
 
+  // Whole enclosed numbers -> plain digits (bubble -> plain):
+  // circled ⑩–⑳ and ㉑–㊿, parenthesized ⑴–⒇, negative circled
+  // ❶–❿, double-circled ⓵–⓾, dingbat circled ➀–➉ / ➊–➓.
+  const enclosedNumberRanges: readonly (readonly [number, number, number])[] = [
+    [0x2460, 1, 20], // ①..⑳
+    [0x3251, 21, 35], // ㉑..㉟
+    [0x32b1, 36, 50], // ㊱..㊿
+    [0x2474, 1, 20], // ⑴..⒇
+    [0x2776, 1, 10], // ❶..❿
+    [0x24f5, 1, 10], // ⓵..⓾
+    [0x2780, 1, 10], // ➀..➉
+    [0x278a, 1, 10], // ➊..➓
+  ];
+  for (const [start, firstValue, lastValue] of enclosedNumberRanges) {
+    for (let value = firstValue; value <= lastValue; value += 1) {
+      const glyph = String.fromCodePoint(start + value - firstValue);
+      if (!(glyph in reverse)) {
+        reverse[glyph] = String(value);
+      }
+    }
+  }
+  reverse["\u24ea"] = "0"; // ⓪
+  reverse["\u24ff"] = "0"; // ⓿
+
   const orderedMaps: readonly CharMap[] = [
     BOLD_SERIF_MAP,
     BOLD_SANS_MAP,

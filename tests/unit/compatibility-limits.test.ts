@@ -16,8 +16,11 @@ describe("style compatibility badges", () => {
     }
   });
 
-  it("marks bubble/squared/zalgo styles as may-show-boxes", () => {
-    for (const id of ["bubble", "squared", "zalgo", "negative-circle"]) {
+  it("marks squared/negative/zalgo styles as may-show-boxes; plain circled usually works", () => {
+    expect(getStyleCompatibility(getStyleById("bubble")!).level).toBe(
+      "usually",
+    );
+    for (const id of ["squared", "zalgo", "negative-circle"]) {
       const style = getStyleById(id);
       expect(style, id).toBeTruthy();
       expect(getStyleCompatibility(style!).level).toBe("risky");
