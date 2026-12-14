@@ -1,7 +1,6 @@
 import type { ToolPageConfig } from "@/content/tools/mvp-tools";
 
 export type Phase4PlatformSlug =
-  | "instagram-bio-fonts"
   | "tiktok-fonts"
   | "whatsapp-fonts"
   | "facebook-fonts"
@@ -13,91 +12,10 @@ export type Phase4PlatformSlug =
 export const PHASE4_PLATFORM_PAGES: Readonly<
   Record<Phase4PlatformSlug, ToolPageConfig<Phase4PlatformSlug>>
 > = {
-  "instagram-bio-fonts": {
-    slug: "instagram-bio-fonts",
-    url: "/instagram-bio-fonts",
-    shortTitle: "Instagram Bio Fonts",
-    categoryLabel: "Social Media",
-    seoTitle: "Instagram Bio Fonts – Aesthetic Copy & Paste Profile Text",
-    seoDescription:
-      "Design clean, scannable Instagram bios with curated Small Caps, Bold Sans, Cursive, and aesthetic Unicode frames plus live Instagram Bio Preview.",
-    h1: "Instagram Bio Fonts – Aesthetic Profile Text",
-    intro:
-      "Craft crisp, scannable Instagram bios with high-compatibility Unicode fonts, live Instagram Bio simulation preview, and honest character-count tips.",
-    inputPlaceholder: "Type your Instagram bio headline or line...",
-    styleIds: [
-      "small-caps",
-      "bold-sans",
-      "bold-script",
-      "sans-italic",
-      "monospace",
-      "aesthetic-spaced",
-      "cursive-sparkle",
-      "symbol-hearts",
-      "flower-decorated",
-      "symbol-corner-brackets",
-      "bubble",
-      "italic",
-    ],
-    ogImage: "/og/instagram-bio-fonts.png",
-    examplePhrases: ["Digital Designer", "NYC · Est. 2026", "Links below"],
-    howItWorks: [
-      "Instagram bios cap out at 150 characters and strip HTML or rich-text styling. Our bio generator converts Latin text into compact Unicode styles tailored specifically for short bio lines and visual hierarchy.",
-      "Use the live Instagram Bio Preview below the cards to check line breaks and balance before pasting into Instagram → Edit Profile.",
-    ],
-    howToUse: [
-      "Type a short bio line, role title, or call-to-action above.",
-      "Compare clean Small Caps, Bold Sans, and Cursive options updating live.",
-      "Preview your pick in the simulated Instagram Bio mockup, copy with one click, and paste into Edit Profile.",
-    ],
-    useCases: [
-      "Clean two-line creator bios pairing a Bold Sans role with Small Caps location.",
-      "Highlighting a brand tagline or link-in-bio arrow without clutter.",
-      "Styling minimalist portfolio and photography profile headers.",
-    ],
-    compatibility: [
-      "Small Caps, Bold Sans, Bold Cursive, Sans Italic, and Monospace render reliably on modern iPhone and Android Instagram builds.",
-      "Remember that astral-plane mathematical symbols count as 2 UTF-16 code units in some fields—keep bio lines concise.",
-    ],
-    limitations: [
-      "Instagram search matches plain text better than mathematical Unicode letters; keep searchable job titles in plain text if discovery matters.",
-      "Screen readers may skip mathematical Unicode characters—keep business emails and booking details in plain readable text.",
-    ],
-    faqs: [
-      {
-        question: "How is Instagram Bio Fonts different from Instagram Fonts?",
-        answer:
-          "Instagram Bio Fonts focuses specifically on compact, scannable bio lines (Small Caps, Monospace, Bold Sans, and light frames) paired with a live Instagram Bio Preview, while Instagram Fonts covers broader caption, Reels, and comment styles.",
-      },
-      {
-        question: "Why did Instagram cut off my fancy bio before 150 letters?",
-        answer:
-          "Mathematical Unicode letters use surrogate pairs (2 UTF-16 code units each), so 70 fancy letters can consume ~140 units of Instagram's 150-unit bio cap.",
-      },
-      {
-        question: "Which bio font is easiest to read on both iOS and Android?",
-        answer:
-          "Bold Sans and Small Caps are the crispest and most consistent across iOS San Francisco and Android Roboto fallback fonts.",
-      },
-      {
-        question: "Can I preview how my bio looks before updating Instagram?",
-        answer:
-          "Yes—use the simulated Instagram Bio Preview right below the generator (note that it is a visual approximation).",
-      },
-    ],
-    relatedToolUrls: [
-      "/instagram-fonts",
-      "/small-caps-generator",
-      "/cursive-font-generator",
-      "/tiktok-fonts",
-      "/",
-    ],
-  },
-
   "tiktok-fonts": {
     slug: "tiktok-fonts",
     url: "/tiktok-fonts",
-    shortTitle: "TikTok Fonts",
+    shortTitle: "TikTok Font Generator",
     categoryLabel: "Social Media",
     seoTitle: "TikTok Fonts Generator – Stylish Bio, Nickname & Comment Text",
     seoDescription:
@@ -168,7 +86,6 @@ export const PHASE4_PLATFORM_PAGES: Readonly<
     ],
     relatedToolUrls: [
       "/instagram-fonts",
-      "/instagram-bio-fonts",
       "/discord-fonts",
       "/bubble-text-generator",
       "/",
@@ -178,7 +95,7 @@ export const PHASE4_PLATFORM_PAGES: Readonly<
   "whatsapp-fonts": {
     slug: "whatsapp-fonts",
     url: "/whatsapp-fonts",
-    shortTitle: "WhatsApp Fonts",
+    shortTitle: "WhatsApp Font Generator",
     categoryLabel: "Social Media",
     seoTitle: "WhatsApp Fonts Generator – Stylish Chats, Status & About Text",
     seoDescription:
@@ -259,7 +176,7 @@ export const PHASE4_PLATFORM_PAGES: Readonly<
   "facebook-fonts": {
     slug: "facebook-fonts",
     url: "/facebook-fonts",
-    shortTitle: "Facebook Fonts",
+    shortTitle: "Facebook Font Generator",
     categoryLabel: "Social Media",
     seoTitle: "Facebook Fonts Generator – Bold, Cursive & Stylish Post Text",
     seoDescription:
@@ -340,7 +257,7 @@ export const PHASE4_PLATFORM_PAGES: Readonly<
   "x-fonts": {
     slug: "x-fonts",
     url: "/x-fonts",
-    shortTitle: "X Fonts",
+    shortTitle: "X Font Generator",
     categoryLabel: "Social Media",
     seoTitle: "X (Twitter) Fonts Generator – Bold, Italic & Monospace Profile Text",
     seoDescription:

@@ -63,6 +63,14 @@ const nextConfig: NextConfig = {
         destination: "/fancy-text-generator",
         statusCode: 301,
       },
+      // Permanent 301 redirects for merged duplicate tool pages (v6 dedupe)
+      { source: "/old-english-text-generator", destination: "/gothic-font-generator", statusCode: 301 },
+      { source: "/glitch-text-generator", destination: "/zalgo-text-generator", statusCode: 301 },
+      { source: "/text-reverser", destination: "/mirror-text-generator", statusCode: 301 },
+      { source: "/instagram-bio-fonts", destination: "/instagram-fonts", statusCode: 301 },
+      { source: "/bgmi-stylish-name", destination: "/pubg-stylish-name", statusCode: 301 },
+      { source: "/social-bio-previewer", destination: "/fancy-text-generator", statusCode: 301 },
+      { source: "/unicode-text-converter", destination: "/fancy-text-generator", statusCode: 301 },
     ];
   },
 };

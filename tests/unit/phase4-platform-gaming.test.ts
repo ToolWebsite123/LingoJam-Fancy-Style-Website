@@ -82,8 +82,8 @@ describe("Gaming Name Generators & 6 Gaming Landing Pages (PRD Section 7)", () =
     expect(generateGamingNames("   ", { category: "all" })).toEqual([]);
   });
 
-  it("validates all 6 Phase 4 gaming page configs, live registry entries, and on-disk OG PNGs", () => {
-    expect(PHASE4_GAMING_SLUGS).toHaveLength(6);
+  it("validates all 5 Phase 4 gaming page configs, live registry entries, and on-disk OG PNGs", () => {
+    expect(PHASE4_GAMING_SLUGS).toHaveLength(5);
 
     for (const slug of PHASE4_GAMING_SLUGS) {
       const config = getGamingPageConfig(slug);

@@ -63,7 +63,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(page.getByTestId("style-grid")).toHaveCount(0);
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(0);
 
-    // Desktop clean single-line navigation: Home, Tools (interactive tabbed mega-menu), Blog, About, Contact + Explore Tools CTA
+    // Desktop clean single-line navigation: Home, Tools (interactive tabbed mega-menu), Blog, About, Contact (no desktop Explore Tools CTA)
     const viewport = page.viewportSize();
     if (viewport && viewport.width >= 1024) {
       const navItems = page.locator(
@@ -82,20 +82,17 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       await expect(page.getByTestId("nav-menu-all-tools")).toContainText(
         "Fancy Text Generator",
       );
-      await page.getByTestId("nav-tools-tab-design-studio").click();
+      await expect(page.getByTestId("nav-tools-tab-design-studio")).toHaveCount(0);
       await expect(page.getByTestId("nav-menu-all-tools")).toContainText(
-        "Custom Style Builder",
-      );
-      await expect(page.getByTestId("nav-menu-all-tools")).toContainText(
-        "Live Social Bio Previewer",
+        "Custom Style Generator",
       );
       await page.getByTestId("nav-tools-tab-social-media").click();
       await expect(page.getByTestId("nav-menu-all-tools")).toContainText(
-        "Instagram Fonts",
+        "Instagram Font Generator",
       );
       await page.keyboard.press("Escape");
       await expect(page.getByTestId("nav-menu-all-tools")).toHaveCount(0);
-      await expect(page.getByTestId("header-explore-tools")).toBeVisible();
+      await expect(page.getByTestId("header-explore-tools")).toHaveCount(0);
     }
 
     // 6 Popular Tools cards
@@ -114,7 +111,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       "Small Text Generator",
     );
     await expect(page.getByTestId("popular-tool-reverse-text")).toContainText(
-      "Reverse Text Generator",
+      "Mirror & Reverse Text Generator",
     );
     await expect(
       page.getByTestId("popular-tool-upside-down-text"),
@@ -127,7 +124,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("home-category-social-media-tools").click();
     await expect(page.getByTestId("home-category-tools-panel")).toBeVisible();
     await expect(page.getByTestId("home-category-tools-panel")).toContainText(
-      "Instagram Fonts",
+      "Instagram Font Generator",
     );
     await page.getByTestId("close-category-panel").click();
     await expect(page.getByTestId("home-category-tools-panel")).toHaveCount(0);

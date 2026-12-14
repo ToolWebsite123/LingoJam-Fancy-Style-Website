@@ -88,7 +88,7 @@ export default function CustomStyleBuilderPage() {
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-bg-subtle px-3.5 py-1 text-xs font-semibold text-brand-primary">
                 <Wand2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Design Studio · Custom Borders &amp; Symbols</span>
+                <span>Fancy Text Tools · Custom Borders &amp; Symbols</span>
               </span>
             </div>
 

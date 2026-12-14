@@ -22,6 +22,26 @@ const CustomStyleBuilder = dynamic(() =>
 const PlatformPreview = dynamic(() =>
   import("@/components/PlatformPreview").then((mod) => mod.PlatformPreview),
 );
+
+const ZalgoGlitchTool = dynamic(() =>
+  import("@/components/MergedToolPanels").then((mod) => mod.ZalgoGlitchTool),
+);
+
+const MirrorReverseTool = dynamic(() =>
+  import("@/components/MergedToolPanels").then(
+    (mod) => mod.MirrorReverseTool,
+  ),
+);
+
+const SymbolLibrary = dynamic(() =>
+  import("@/components/MergedToolPanels").then((mod) => mod.SymbolLibrary),
+);
+
+const InstagramBioSection = dynamic(() =>
+  import("@/components/MergedToolPanels").then(
+    (mod) => mod.InstagramBioSection,
+  ),
+);
 import {
   getStyleToolConfig,
   type LiveStyleToolSlug,
@@ -35,7 +55,6 @@ const PLATFORM_PREVIEW_BY_SLUG: Partial<
   >
 > = {
   "instagram-fonts": { mode: "instagram-caption", compatTarget: "instagram" },
-  "instagram-bio-fonts": { mode: "instagram-bio", compatTarget: "instagram" },
   "discord-fonts": { mode: "discord-profile", compatTarget: "discord" },
   "tiktok-fonts": { mode: "tiktok-bio", compatTarget: "android" },
   "whatsapp-fonts": { mode: "whatsapp", compatTarget: "android" },
@@ -125,13 +144,47 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         />
       </div>
 
-      {/* Live Tool Workspace */}
-      <FancyTextGenerator
-        styleIds={config.styleIds}
-        inputPlaceholder={config.inputPlaceholder}
-        curatedTitle={config.shortTitle}
-        toolPath={config.url}
-      />
+      {/* Live Tool Workspace — merged/differentiated pages get dedicated panels */}
+      {slug === "zalgo-text-generator" ? (
+        <ZalgoGlitchTool placeholder={config.inputPlaceholder} />
+      ) : slug === "mirror-text-generator" ? (
+        <MirrorReverseTool placeholder={config.inputPlaceholder} />
+      ) : slug === "fancy-symbols" ? (
+        <SymbolLibrary />
+      ) : (
+        <FancyTextGenerator
+          styleIds={config.styleIds}
+          inputPlaceholder={config.inputPlaceholder}
+          curatedTitle={config.shortTitle}
+          toolPath={config.url}
+        />
+      )}
+
+      {/* Small Text <-> Small Caps cross-link (differentiated pages) */}
+      {slug === "small-text-generator" ? (
+        <p className="mx-auto max-w-[1000px] px-3 pb-8 text-center text-sm text-text-secondary sm:px-6">
+          Looking for small capitals instead?{" "}
+          <Link
+            href="/small-caps-generator"
+            className="font-semibold text-brand-primary hover:underline"
+          >
+            Try Small Caps Generator →
+          </Link>
+        </p>
+      ) : slug === "small-caps-generator" ? (
+        <p className="mx-auto max-w-[1000px] px-3 pb-8 text-center text-sm text-text-secondary sm:px-6">
+          Looking for superscript?{" "}
+          <Link
+            href="/small-text-generator"
+            className="font-semibold text-brand-primary hover:underline"
+          >
+            Try Small Text →
+          </Link>
+        </p>
+      ) : null}
+
+      {/* Instagram Bio Fonts section (merged from the old bio page) */}
+      {slug === "instagram-fonts" ? <InstagramBioSection /> : null}
 
       {/* Platform Preview & Honest Compatibility Checker on Platform Tool Pages (PRD Section 5.1 & 5.2) */}
       {PLATFORM_PREVIEW_BY_SLUG[slug] ? (
@@ -149,7 +202,7 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         </div>
       ) : null}
 
-      {slug === "decorated-text-generator" || slug === "fancy-symbols" ? (
+      {slug === "decorated-text-generator" ? (
         <div className="mx-auto max-w-[1000px] px-3 pb-10 sm:px-6">
           <CustomStyleBuilder />
         </div>
@@ -157,7 +210,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
 
       {/* Calm Editorial SEO Content Sections (~680px max width) */}
       <div className="editorial-section-perf mx-auto max-w-[680px] space-y-16 border-t border-border-subtle/80 px-4 pt-14 pb-16 sm:px-6 sm:pb-24">
-        {/* Real Output Examples */}
+        {/* Real Output Examples (not on the symbol-library page) */}
+        {slug !== "fancy-symbols" ? (
         <section aria-labelledby="examples-heading" className="space-y-4">
           <h2
             id="examples-heading"
@@ -184,6 +238,7 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
             ))}
           </div>
         </section>
+        ) : null}
 
         {/* How to Use — 3-step horizontal row */}
         <section aria-labelledby="how-to-use-heading" className="space-y-7">
@@ -209,6 +264,28 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
             ))}
           </ol>
         </section>
+
+        {/* Old English section (merged Old English page) */}
+        {slug === "gothic-font-generator" ? (
+          <section aria-labelledby="old-english-heading" className="space-y-4">
+            <h2
+              id="old-english-heading"
+              className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
+            >
+              Old English Text in Gothic Fraktur Style
+            </h2>
+            <p className="text-sm leading-[1.75] text-text-secondary sm:text-base">
+              Old English lettering and Gothic text are the same visual style:
+              the blackletter Fraktur alphabet used in medieval manuscripts,
+              newspaper mastheads, and tattoo lettering. Type above to create
+              old english text in regular Gothic, Bold Fraktur, and
+              Double-Struck variants, then copy it into names, bios, and
+              titles. Note this changes how letters look — it does not
+              translate modern English into the historical Anglo-Saxon
+              language.
+            </p>
+          </section>
+        ) : null}
 
         {/* How It Works */}
         <section aria-labelledby="how-it-works-heading" className="space-y-4">

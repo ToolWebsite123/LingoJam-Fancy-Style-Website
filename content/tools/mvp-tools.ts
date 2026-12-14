@@ -279,14 +279,14 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
   "gothic-font-generator": {
     slug: "gothic-font-generator",
     url: "/gothic-font-generator",
-    shortTitle: "Gothic Font Generator",
+    shortTitle: "Gothic & Old English Font Generator",
     categoryLabel: "Font Styles",
-    seoTitle: "Gothic Font Generator – Fraktur & Blackletter Unicode Text",
+    seoTitle: "Gothic & Old English Font Generator – Copy Old English Text",
     seoDescription:
-      "Transform normal text into Gothic, Fraktur, Bold Gothic, and Double-Struck blackletter Unicode styles. Copy and paste instantly in your browser.",
-    h1: "Gothic Font Generator – Fraktur & Blackletter Text",
+      "Create old english text with Gothic, Fraktur, Bold Gothic, and Double-Struck blackletter Unicode styles. Copy and paste instantly in your browser.",
+    h1: "Gothic & Old English Font Generator – Fraktur Text",
     intro:
-      "Give usernames, band aesthetics, and dramatic titles a bold medieval look using Unicode Fraktur, Bold Gothic, and Double-Struck characters.",
+      "Give usernames, band aesthetics, and dramatic titles a bold medieval look — Gothic and Old English lettering are the same Fraktur blackletter style.",
     inputPlaceholder: "Type a name or title for Gothic Fraktur styling...",
     styleIds: [
       "gothic",
@@ -438,30 +438,28 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     url: "/small-text-generator",
     shortTitle: "Small Text Generator",
     categoryLabel: "Font Styles",
-    seoTitle: "Small Text Generator – Small Caps, Superscript & Tiny Text",
+    seoTitle: "Small Text Generator – Superscript, Subscript & Tiny Text",
     seoDescription:
-      "Shrink normal text into Small Caps, Superscript, Subscript, and Tiny Unicode text. One-click copy for clean bios, footnotes, and aesthetic captions.",
-    h1: "Small Text Generator – Tiny, Superscript & Small Caps",
+      "Shrink normal text into tiny Superscript, Subscript, and miniature Unicode text. One-click copy for clean bios, footnotes, and aesthetic captions.",
+    h1: "Small Text Generator – Tiny Superscript & Subscript",
     intro:
-      "Create compact miniature text with Small Caps, raised Superscript, lowered Subscript, and Tiny Text Unicode variants for subtle bios, tags, and captions.",
+      "Create compact miniature text with raised Superscript, lowered Subscript, and Tiny Text Unicode variants for subtle bios, tags, and captions.",
     inputPlaceholder: "Type a tagline, note, or handle to make small...",
     styleIds: [
-      "small-text",
-      "small-caps",
-      "tiny-text",
       "superscript",
       "subscript",
-      "aesthetic-spaced",
+      "tiny-text",
+      "tiny-sparkles",
     ],
     ogImage: "/og/small-text-generator.png",
     examplePhrases: ["minimal bio", "est. 2026", "tiny note"],
     howItWorks: [
-      "This generator maps Latin letters and digits to genuine Unicode Small Capital, Modifier Letter Superscript, and Subscript code points.",
+      "This generator maps Latin letters and digits to genuine Unicode Modifier Letter Superscript, Subscript, and tiny miniature code points.",
       "Characters without a well-supported Unicode equivalent are kept safely intact rather than substituted with unrelated symbols.",
     ],
     howToUse: [
       "Enter your text (up to 1,000 characters) above.",
-      "Watch Small Caps, Superscript, Subscript, Tiny Text, and Spaced Small Caps update live.",
+      "Watch Superscript, Subscript, Tiny Text, and Tiny Sparkle update live.",
       "Click any box to copy immediately and paste into your bio, caption, or footnote.",
     ],
     useCases: [
@@ -470,7 +468,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
       "Subtle role labels or dividers in Discord server descriptions.",
     ],
     compatibility: [
-      "Small Caps and Superscript digits (⁰–⁹) display reliably on virtually all modern phones and desktop browsers.",
+      "Superscript digits (⁰–⁹) display reliably on virtually all modern phones and desktop browsers.",
       "Subscript supports all digits (₀–₉) and the subset of lowercase Latin letters defined by Unicode (a, e, h, i, j, k, l, m, n, o, p, r, s, t, u, v, x).",
     ],
     limitations: [
@@ -486,12 +484,12 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
       {
         question: "Which small text style looks best for social media bios?",
         answer:
-          "Small Caps is the most legible and uniform choice for bios because nearly every lowercase letter has a matching Unicode small capital.",
+          "Tiny Text is the most uniform choice for bios, while Superscript works best for raised tags, dates, and footnotes.",
       },
       {
-        question: "Does Small Caps change capital letters?",
+        question: "What is the difference between Small Text and Small Caps?",
         answer:
-          "Uppercase letters stay regular capitals while lowercase letters shrink into small capitals, preserving natural title-case hierarchy.",
+          "Small Text makes letters truly tiny (superscript, subscript, and miniature glyphs), while Small Caps keeps letters on the baseline as miniature capitals. Use the Small Caps Generator for that look.",
       },
       {
         question: "Are superscript numbers useful for math or dates?",
@@ -504,14 +502,14 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
       "/bubble-text-generator",
       "/instagram-fonts",
       "/discord-fonts",
-      "/upside-down-text",
+      "/small-caps-generator",
     ],
   },
 
   "upside-down-text": {
     slug: "upside-down-text",
     url: "/upside-down-text",
-    shortTitle: "Upside Down Text",
+    shortTitle: "Upside Down Text Generator",
     categoryLabel: "Text Styles",
     seoTitle: "Upside Down Text Generator – Flip Text Backwards & Inverted",
     seoDescription:
@@ -584,14 +582,14 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
   "fancy-symbols": {
     slug: "fancy-symbols",
     url: "/fancy-symbols",
-    shortTitle: "Fancy Symbols",
+    shortTitle: "Fancy Symbols Generator",
     categoryLabel: "Symbols",
-    seoTitle: "Fancy Symbols – Copy Aesthetic Borders & Name Decorations",
+    seoTitle: "Fancy Symbols Generator – Copy Hearts, Stars, Arrows & Crowns",
     seoDescription:
-      "Frame any name or phrase with aesthetic Unicode symbols, wings, stars, hearts, brackets, and crowns. Preserves English, Urdu, Arabic, and all scripts.",
-    h1: "Fancy Symbols – Decorate Names & Text",
+      "Copy aesthetic Unicode symbols in one click — hearts, stars, arrows, crowns, frames, dividers, and kaomoji grouped for bios, names, and chats.",
+    h1: "Fancy Symbols Generator – Copy Hearts, Stars & Crowns",
     intro:
-      "Wrap any name, bio line, or handle in aesthetic Unicode borders, stars, hearts, brackets, and ornate emblems—while keeping your exact letters untouched in any language.",
+      "A pure symbol library: browse hearts, stars, arrows, crowns, frames, and kaomoji, then click any symbol to copy it instantly.",
     inputPlaceholder: "Type a name or phrase (English, Urdu, Arabic, or any script)...",
     styleIds: [
       "symbol-wings",
@@ -615,13 +613,13 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ogImage: "/og/fancy-symbols.png",
     examplePhrases: ["Nova", "Aesthetic", "سلام دنیا"],
     howItWorks: [
-      "Unlike Latin alphabet converters, symbol decorators keep every character you enter untouched and wrap your phrase with balanced Unicode prefixes and suffixes.",
-      "Because your original text is never substituted, Fancy Symbols works naturally with English, Urdu, Arabic, Hindi, numbers, and emoji alike.",
+      "Every symbol below is a standard Unicode character or short symbol pair, grouped by theme so you can find hearts, stars, arrows, and crowns quickly.",
+      "Clicking a symbol copies it to your clipboard, ready to paste into bios, names, chats, and captions in any language.",
     ],
     howToUse: [
-      "Enter your name, title, or phrase in any language into the input box above.",
-      "Browse 14 curated symbol and decorative borders wrapping your text live as you type.",
-      "Click any box to copy immediately and paste into profiles, bios, channels, or games.",
+      "Browse the symbol groups below — hearts, stars, crowns, frames, arrows, and kaomoji.",
+      "Click any symbol to copy it instantly.",
+      "Paste it into profiles, bios, channels, names, or games. To wrap your own text in frames, use the Decorated Text Generator.",
     ],
     useCases: [
       "Framing stylish social media display names and bio section headers.",
@@ -654,9 +652,9 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
           "Those ornate brackets belong to the Javanese and Tibetan Unicode blocks. Older phones without those language font files installed fall back to an empty box.",
       },
       {
-        question: "Can I copy all symbol variations at once?",
+        question: "How do I put symbols around my name or text?",
         answer:
-          "Yes—click Copy All in the sticky bar above the results to copy every generated decoration in one click.",
+          "Copy symbols from this library and paste them around your text, or use the Decorated Text Generator to wrap your text in ready-made frames automatically.",
       },
     ],
     relatedToolUrls: [
@@ -671,7 +669,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
   "instagram-fonts": {
     slug: "instagram-fonts",
     url: "/instagram-fonts",
-    shortTitle: "Instagram Fonts",
+    shortTitle: "Instagram Font Generator",
     categoryLabel: "Social Media",
     seoTitle: "Instagram Fonts Generator – Stylish Bio & Caption Text",
     seoDescription:
@@ -754,7 +752,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
   "discord-fonts": {
     slug: "discord-fonts",
     url: "/discord-fonts",
-    shortTitle: "Discord Fonts",
+    shortTitle: "Discord Font Generator",
     categoryLabel: "Social Media",
     seoTitle: "Discord Fonts Generator – Stylish Nicknames, Bios & Channels",
     seoDescription:

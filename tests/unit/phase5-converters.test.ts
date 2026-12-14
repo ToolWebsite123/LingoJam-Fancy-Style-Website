@@ -138,8 +138,8 @@ describe("Phase 5 Converters & Translators Engine (PRD Section 6)", () => {
 });
 
 describe("Phase 5 Translator Page Configs, Metadata & OG Assets", () => {
-  it("validates all 7 canonical translator pages against Master Tool Registry, unique SEO fields, and on-disk OG PNGs", () => {
-    expect(PHASE5_TRANSLATOR_SLUGS).toHaveLength(7);
+  it("validates all 4 canonical translator pages against Master Tool Registry, unique SEO fields, and on-disk OG PNGs", () => {
+    expect(PHASE5_TRANSLATOR_SLUGS).toHaveLength(4);
 
     const titles = new Set<string>();
     const descriptions = new Set<string>();
@@ -179,9 +179,9 @@ describe("Phase 5 Translator Page Configs, Metadata & OG Assets", () => {
       expect(meta.alternates?.canonical).toBe(buildCanonicalUrl(config.url));
     }
 
-    expect(titles.size).toBe(7);
-    expect(descriptions.size).toBe(7);
-    expect(h1s.size).toBe(7);
+    expect(titles.size).toBe(4);
+    expect(descriptions.size).toBe(4);
+    expect(h1s.size).toBe(4);
   });
 });
 

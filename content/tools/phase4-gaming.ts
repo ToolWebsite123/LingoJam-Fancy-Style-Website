@@ -5,7 +5,6 @@ import type { FaqEntry } from "@/lib/seo/schema";
 export type Phase4GamingSlug =
   | "free-fire-stylish-name"
   | "pubg-stylish-name"
-  | "bgmi-stylish-name"
   | "roblox-username-generator"
   | "gaming-name-generator"
   | "clan-name-generator";
@@ -30,7 +29,7 @@ export interface GamingPageConfig {
 }
 
 /**
- * PRD Section 7, 10.5 & 10.8 (Phase 4) — All 6 Gaming Name Generator landing pages.
+ * PRD Section 7, 10.5 & 10.8 (Phase 4) — Gaming Name Generator landing pages (PUBG & BGMI merged).
  */
 export const PHASE4_GAMING_PAGES: Readonly<
   Record<Phase4GamingSlug, GamingPageConfig>
@@ -82,7 +81,6 @@ export const PHASE4_GAMING_PAGES: Readonly<
     ],
     relatedToolUrls: [
       "/pubg-stylish-name",
-      "/bgmi-stylish-name",
       "/clan-name-generator",
       "/gaming-name-generator",
       "/fancy-symbols",
@@ -92,14 +90,14 @@ export const PHASE4_GAMING_PAGES: Readonly<
   "pubg-stylish-name": {
     slug: "pubg-stylish-name",
     url: "/pubg-stylish-name",
-    shortTitle: "PUBG Stylish Name Generator",
-    seoTitle: "PUBG Stylish Name Generator – Pro Player & Squad Nicknames",
+    shortTitle: "PUBG & BGMI Stylish Name Generator",
+    seoTitle: "PUBG & BGMI Stylish Name Generator – Pro Player Nicknames",
     seoDescription:
-      "Create bold, pro-style PUBG Mobile nicknames with custom prefixes, suffixes, clan brackets, and symbols across 9 categories. Free, instant, browser-based.",
-    h1: "PUBG Stylish Name Generator – Pro Nicknames & Tags",
+      "Create bold, pro-style PUBG Mobile and BGMI nicknames with custom prefixes, suffixes, clan brackets, and symbols across 9 categories. Free, instant, browser-based.",
+    h1: "PUBG & BGMI Stylish Name Generator – Pro Nicknames",
     intro:
-      "Craft sharp PUBG Mobile player names, squad prefixes, and emblem tags using 9 gaming categories and custom prefix/suffix combinators.",
-    inputPlaceholder: "Enter your PUBG player name (e.g. Ghost, Viper)...",
+      "Craft sharp PUBG Mobile and BGMI player names, squad prefixes, and emblem tags using 9 gaming categories and custom prefix/suffix combinators.",
+    inputPlaceholder: "Enter your PUBG or BGMI player name (e.g. Ghost, Viper)...",
     defaultCategory: "pro-player",
     defaultCompatTarget: "pubg-bgmi",
     ogImage: "/og/pubg-stylish-name.png",
@@ -135,65 +133,11 @@ export const PHASE4_GAMING_PAGES: Readonly<
       },
     ],
     relatedToolUrls: [
-      "/bgmi-stylish-name",
+      "/fancy-symbols",
       "/free-fire-stylish-name",
       "/clan-name-generator",
       "/gaming-name-generator",
       "/gothic-font-generator",
-    ],
-  },
-
-  "bgmi-stylish-name": {
-    slug: "bgmi-stylish-name",
-    url: "/bgmi-stylish-name",
-    shortTitle: "BGMI Stylish Name Generator",
-    seoTitle: "BGMI Stylish Name Generator – Squad Tags & Pro In-Game Names",
-    seoDescription:
-      "Generate stylish BGMI in-game names, IND squad prefixes, clan tags, and crown emblems across 9 gaming categories with instant one-click copy.",
-    h1: "BGMI Stylish Name Generator – Pro Tags & Nicknames",
-    intro:
-      "Design clean, memorable Battlegrounds Mobile India (BGMI) nicknames and squad tags with pro prefixes, crowns, heavy brackets, and one-click copy.",
-    inputPlaceholder: "Enter your BGMI name (e.g. Jonathan, Scout)...",
-    defaultCategory: "pro-player",
-    defaultCompatTarget: "pubg-bgmi",
-    ogImage: "/og/bgmi-stylish-name.png",
-    sampleNames: ["Mortal", "Blaze", "Titan"],
-    howItWorks: [
-      "Type your BGMI player tag, choose from 9 tailored categories (Pro Player, Cool, Attitude, Stylish, Short, Clan, Royal, Cute, Minimal), and layer prefixes like IND×, PRO×, or 亗 emblems.",
-      "Everything runs locally in your browser with zero account credentials ever requested.",
-    ],
-    compatibilityNotes: [
-      "BGMI enforces strict character length limits and blocks restricted symbols or stacked combining marks in player handles.",
-      "Preview your pasted name inside BGMI's Rename Card window to verify every glyph displays properly before confirming.",
-    ],
-    faqs: [
-      {
-        question: "How can I make a clean BGMI squad name for my whole team?",
-        answer:
-          "Pick a short 2–4 letter squad tag, select the 'Clan Names' or 'Pro Player Names' category, and share the exact prefix symbol (such as 亗 or 『 』) with your teammates.",
-      },
-      {
-        question: "Which BGMI symbols have the cleanest in-game support?",
-        answer:
-          "Compact combinations using Small Caps, Bold Sans, ★, ✦, ×, and corner brackets (`『 』`) generally fare better than heavy multi-mark text.",
-      },
-      {
-        question: "Why does BGMI block spaces in some stylish names?",
-        answer:
-          "BGMI often trims or disallows standard spaces in usernames—use compact separators like `×`, `•`, or `·` instead of spaces.",
-      },
-      {
-        question: "Do I need to link my BGMI ID here?",
-        answer:
-          "Never. LingoJam is 100% browser-based and never asks for your game login, UID, or password.",
-      },
-    ],
-    relatedToolUrls: [
-      "/pubg-stylish-name",
-      "/free-fire-stylish-name",
-      "/clan-name-generator",
-      "/gaming-name-generator",
-      "/fancy-symbols",
     ],
   },
 
@@ -299,7 +243,6 @@ export const PHASE4_GAMING_PAGES: Readonly<
     relatedToolUrls: [
       "/free-fire-stylish-name",
       "/pubg-stylish-name",
-      "/bgmi-stylish-name",
       "/clan-name-generator",
       "/discord-fonts",
     ],
@@ -354,7 +297,6 @@ export const PHASE4_GAMING_PAGES: Readonly<
       "/gaming-name-generator",
       "/free-fire-stylish-name",
       "/pubg-stylish-name",
-      "/bgmi-stylish-name",
       "/discord-fonts",
     ],
   },

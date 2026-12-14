@@ -3,10 +3,7 @@ import type { FaqEntry } from "@/lib/seo/schema";
 export type Phase5TranslatorSlug =
   | "morse-code-translator"
   | "pig-latin-translator"
-  | "old-english-text-generator"
   | "binary-text-converter"
-  | "text-reverser"
-  | "unicode-text-converter"
   | "text-repeater";
 
 export interface TranslatorPageConfig {
@@ -77,8 +74,8 @@ export const PHASE5_TRANSLATOR_PAGES: Readonly<
     relatedToolUrls: [
       "/binary-text-converter",
       "/pig-latin-translator",
-      "/unicode-text-converter",
-      "/text-reverser",
+      "/fancy-text-generator",
+      "/mirror-text-generator",
       "/",
     ],
   },
@@ -128,61 +125,9 @@ export const PHASE5_TRANSLATOR_PAGES: Readonly<
     ],
     relatedToolUrls: [
       "/morse-code-translator",
-      "/text-reverser",
+      "/mirror-text-generator",
       "/binary-text-converter",
       "/upside-down-text",
-      "/",
-    ],
-  },
-
-  "old-english-text-generator": {
-    slug: "old-english-text-generator",
-    url: "/old-english-text-generator",
-    shortTitle: "Old English Style Converter",
-    seoTitle: "Old English Style Converter – Blackletter & Fraktur Unicode Text",
-    seoDescription:
-      "Convert modern Latin letters into Gothic Blackletter / Fraktur Unicode visual styles (not historical Anglo-Saxon language translation). Instant browser copy.",
-    h1: "Old English Style Converter – Blackletter & Fraktur Visual Text",
-    intro:
-      "Transform English letters into dramatic Blackletter and Fraktur Unicode visuals—note that this is a visual Gothic font style converter, NOT a historical Old English (Anglo-Saxon) language translator.",
-    inputPlaceholder: "Type a title, band name, or phrase...",
-    ogImage: "/og/old-english-text-generator.png",
-    examples: [
-      { input: "Old English", output: "𝔒𝔩𝔡 𝔈𝔫𝔤𝔩𝔦𝔰𝔥" },
-      { input: "Bold Gothic", output: "𝕭𝖔𝖑𝖉 𝕲𝖔𝖙𝖍𝖎𝖈" },
-      { input: "Est. 1890", output: "𝔼𝕤𝕥. 𝟙𝟠𝟡𝟘" },
-    ],
-    howItWorks: [
-      "Important distinction: 'Old English' text generators do NOT translate modern English words into the historical Anglo-Saxon Old English language (such as 'Hwæt! We Gardena...'). Instead, they map modern Latin letters to Mathematical Fraktur and Bold Fraktur Unicode glyphs—the medieval Blackletter lettering style commonly called Old English print.",
-      "Our converter handles every Unicode Letterlike exception in Fraktur (`ℭ, ℌ, ℑ, ℜ, ℨ`) and Double-Struck (`ℂ, ℍ, ℕ, ℙ, ℚ, ℝ, ℤ`) so uppercase words never show broken boxes.",
-    ],
-    faqs: [
-      {
-        question: "Does this translate modern English into historical Old English (Anglo-Saxon)?",
-        answer:
-          "No. This is strictly a visual Blackletter / Fraktur Unicode style converter that keeps your modern English words and renders them in medieval-style Gothic letterforms.",
-      },
-      {
-        question: "What is the difference between Light Fraktur and Bold Blackletter?",
-        answer:
-          "Light Fraktur (𝔒𝔩𝔡 𝔈𝔫𝔤𝔩𝔦𝔰𝔥) has finer calligraphic strokes, while Bold Fraktur (𝕺𝖑𝖉 𝕰𝖓𝖌𝖑𝖎𝖘𝖍) uses thicker blackletter strokes that stay easier to read on small phone screens.",
-      },
-      {
-        question: "Are numbers supported in Old English Style Converter?",
-        answer:
-          "Unicode does not define Fraktur digits, so numbers remain clean plain digits in Fraktur and Bold Fraktur—while Double-Struck converts digits 0–9 cleanly.",
-      },
-      {
-        question: "Where does this style look best?",
-        answer:
-          "Short 1–4 word display names, tattoos/logo mockups, Discord headers, and vintage titles—avoid long paragraphs for readability and screen-reader accessibility.",
-      },
-    ],
-    relatedToolUrls: [
-      "/gothic-font-generator",
-      "/cursive-font-generator",
-      "/bold-font-generator",
-      "/discord-fonts",
       "/",
     ],
   },
@@ -231,114 +176,10 @@ export const PHASE5_TRANSLATOR_PAGES: Readonly<
       },
     ],
     relatedToolUrls: [
-      "/unicode-text-converter",
+      "/fancy-text-generator",
       "/morse-code-translator",
       "/monospace-font-generator",
-      "/text-reverser",
-      "/",
-    ],
-  },
-
-  "text-reverser": {
-    slug: "text-reverser",
-    url: "/text-reverser",
-    shortTitle: "Text Reverser",
-    seoTitle: "Text Reverser – Reverse Text, Words & Lines Safely",
-    seoDescription:
-      "Reverse strings character-by-character, reverse word order, or flip multi-line lists backwards with emoji-safe Unicode grapheme handling. Copy in one click.",
-    h1: "Text Reverser – Flip Characters, Words & Lines Backwards",
-    intro:
-      "Reverse entire strings, flip word order within each line, or invert multi-line lists cleanly—preserving multi-code-point emoji and surrogate pairs.",
-    inputPlaceholder: "Type or paste text to reverse backwards...",
-    ogImage: "/og/text-reverser.png",
-    examples: [
-      { input: "Hello World!", output: "!dlroW olleH" },
-      { input: "One Two Three (Words)", output: "Three Two One" },
-      { input: "Fire 🔥 Star", output: "ratS 🔥 eriF" },
-    ],
-    howItWorks: [
-      "Naive JavaScript `.split('').reverse().join('')` splits surrogate pairs and breaks emoji like 🔥 or family flags into corrupted symbols.",
-      "Our Text Reverser splits along genuine Unicode grapheme clusters (`Intl.Segmenter`) before reversing, and lets you switch between Reverse Characters, Reverse Words, and Reverse Lines.",
-    ],
-    faqs: [
-      {
-        question: "Will reversing text break emoji or flags?",
-        answer:
-          "No—our engine reverses by Unicode grapheme clusters so flags, skin-tone modifiers, and multi-person emoji stay completely intact.",
-      },
-      {
-        question: "What is the difference between Reverse Characters, Reverse Words, and Reverse Lines?",
-        answer:
-          "Reverse Characters flips every letter ('Hello World' → 'dlroW olleH'), Reverse Words flips word order ('World Hello'), and Reverse Lines flips multi-line lists from bottom to top.",
-      },
-      {
-        question: "How is Text Reverser different from Upside Down Text or Mirror Text?",
-        answer:
-          "Text Reverser keeps your exact normal letters in backwards order, whereas Upside Down and Mirror Text substitute inverted Unicode look-alike glyphs.",
-      },
-      {
-        question: "What is the maximum text length?",
-        answer:
-          "Up to 1,000 characters per conversion, running instantly in your browser.",
-      },
-    ],
-    relatedToolUrls: [
-      "/upside-down-text",
       "/mirror-text-generator",
-      "/pig-latin-translator",
-      "/text-repeater",
-      "/",
-    ],
-  },
-
-  "unicode-text-converter": {
-    slug: "unicode-text-converter",
-    url: "/unicode-text-converter",
-    shortTitle: "Unicode Text Converter",
-    seoTitle: "Unicode Text Converter – Inspect Code Points, Escapes & Entities",
-    seoDescription:
-      "Inspect exact Unicode code points (U+XXXX), JavaScript escapes (\\uXXXX), HTML hex entities (&#xXXXX;), UTF-16 code units, and UTF-8 byte counts live.",
-    h1: "Unicode Text Converter – Code Points, Escapes & Entities",
-    intro:
-      "Inspect any plain or fancy Unicode string to view its exact `U+XXXX` code points, JavaScript/JSON escape sequences, HTML hex entities, and real UTF-16 / UTF-8 sizes.",
-    inputPlaceholder: "Paste any normal or fancy Unicode text (e.g. 𝐋𝐢𝐧𝐠𝐨 🔥)...",
-    ogImage: "/og/unicode-text-converter.png",
-    examples: [
-      { input: "A", output: "U+0041 · \\u0041 · &#x41;" },
-      { input: "𝐀", output: "U+1D400 · \\u{1D400} · &#x1D400;" },
-      { input: "🔥", output: "U+1F525 · \\u{1F525} · &#x1F525;" },
-    ],
-    howItWorks: [
-      "Iterates every Unicode scalar code point in your string (handling astral surrogate pairs properly) to generate standardized `U+XXXX` notation, ES6 `\\u{...}` escapes, and HTML numeric entities.",
-      "Also reports visible grapheme count, UTF-16 code units (used by JavaScript and many social bio counters), and UTF-8 byte size.",
-    ],
-    faqs: [
-      {
-        question: "Why does '𝐀' show 1 character but 2 UTF-16 units?",
-        answer:
-          "Mathematical Bold A (U+1D400) sits in the Unicode Supplementary Multilingual Plane (above U+FFFF), so UTF-16 encodes it as a surrogate pair of two 16-bit code units.",
-      },
-      {
-        question: "Can I use HTML entities output directly in web pages?",
-        answer:
-          "Yes—numeric hexadecimal entities like `&#x1D400;` work across HTML5 documents regardless of file encoding.",
-      },
-      {
-        question: "Does this inspect emoji and non-Latin scripts like Urdu or Arabic?",
-        answer:
-          "Yes—every Unicode code point across all scripts and emoji blocks is inspected accurately.",
-      },
-      {
-        question: "Is pasted text ever logged?",
-        answer:
-          "Never. Inspection runs entirely in client-side browser memory.",
-      },
-    ],
-    relatedToolUrls: [
-      "/binary-text-converter",
-      "/morse-code-translator",
-      "/monospace-font-generator",
-      "/fancy-symbols",
       "/",
     ],
   },
@@ -387,7 +228,7 @@ export const PHASE5_TRANSLATOR_PAGES: Readonly<
       },
     ],
     relatedToolUrls: [
-      "/text-reverser",
+      "/mirror-text-generator",
       "/fancy-symbols",
       "/decorated-text-generator",
       "/whatsapp-fonts",

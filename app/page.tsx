@@ -83,15 +83,15 @@ const POPULAR_TOOLS = [
   },
   {
     id: "reverse-text",
-    href: "/text-reverser",
-    title: "Reverse Text Generator",
+    href: "/mirror-text-generator",
+    title: "Mirror & Reverse Text Generator",
     description: "Flip your text",
     icon: <ArrowLeftRight className="h-5 w-5" />,
   },
   {
     id: "upside-down-text",
     href: "/upside-down-text",
-    title: "Upside Down Text",
+    title: "Upside Down Text Generator",
     description: "Turn text upside down",
     icon: <ArrowUpDown className="h-5 w-5" />,
   },

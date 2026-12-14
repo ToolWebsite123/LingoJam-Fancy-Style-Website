@@ -15,36 +15,29 @@ const LIVE_TOOL_ROUTES = [
   // Phase 3 Core Enhancements
   "/small-caps-generator",
   "/zalgo-text-generator",
-  "/glitch-text-generator",
   "/vaporwave-text-generator",
   "/monospace-font-generator",
   "/mirror-text-generator",
   "/decorated-text-generator",
   // Phase 4 Platforms & Gaming
-  "/instagram-bio-fonts",
   "/tiktok-fonts",
   "/whatsapp-fonts",
   "/facebook-fonts",
   "/x-fonts",
   "/free-fire-stylish-name",
   "/pubg-stylish-name",
-  "/bgmi-stylish-name",
   "/roblox-username-generator",
   "/gaming-name-generator",
   "/clan-name-generator",
   // Phase 5 Converters & Translators
   "/morse-code-translator",
   "/pig-latin-translator",
-  "/old-english-text-generator",
   "/binary-text-converter",
-  "/text-reverser",
-  "/unicode-text-converter",
   "/text-repeater",
 ] as const;
 
 const STUDIO_TOOL_ROUTES = [
   "/custom-style-builder",
-  "/social-bio-previewer",
 ] as const;
 
 const PUBLISHED_BLOG_ROUTES = [
@@ -67,7 +60,7 @@ const LEGAL_AND_STATIC_ROUTES = [
 ] as const;
 
 test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & Published Blog", () => {
-  test("all 35 dedicated tool pages, 35 tool OG PNGs, published blog guides, and 7 legal/static pages return 200 with unique titles and single H1", async ({
+  test("all 29 dedicated tool pages, 29 tool OG PNGs, published blog guides, and 7 legal/static pages return 200 with unique titles and single H1", async ({
     request,
   }) => {
     const seenTitles = new Set<string>();
@@ -323,7 +316,7 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     expect(overflow).toBe(false);
   });
 
-  test("Phase 5 Converters (/morse-code-translator, /old-english-text-generator, /binary-text-converter) work end-to-end", async ({
+  test("Phase 5 Converters (/morse-code-translator, /binary-text-converter) and merged Gothic page work end-to-end", async ({
     page,
     context,
   }) => {
@@ -338,15 +331,15 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     await page.getByTestId("converter-input").fill("... --- ...");
     await expect(page.getByTestId("converter-output")).toHaveText("SOS");
 
-    // Old English Style Converter honest disclaimer + Blackletter output
+    // Old English merged into Gothic page (301) with Old English H2 section
     await page.goto("/old-english-text-generator");
-    await expect(page.getByTestId("old-english-disclaimer")).toContainText(
-      "Anglo-Saxon",
+    await expect(page).toHaveURL(/\/gothic-font-generator$/);
+    await expect(page.locator("h1")).toContainText(
+      "Gothic & Old English Font Generator",
     );
-    await page.getByTestId("converter-input").fill("Gothic");
-    await expect(page.getByTestId("converter-output-fraktur")).toHaveText(
-      "𝔊𝔬𝔱𝔥𝔦𝔠",
-    );
+    await expect(
+      page.getByRole("heading", { name: /Old English Text in Gothic/ }),
+    ).toBeVisible();
 
     // Binary Text Converter encode + invalid input handling
     await page.goto("/binary-text-converter");
@@ -364,7 +357,7 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     expect(overflow).toBe(false);
   });
 
-  test("Dedicated Design Studio routes (/custom-style-builder & /social-bio-previewer) work end-to-end with line-break copy", async ({
+  test("Custom Style Builder route works end-to-end; removed Social Bio Previewer redirects to Fancy Text Generator", async ({
     page,
     context,
   }) => {
@@ -393,43 +386,12 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     await page.getByTestId("custom-builder-reset").click();
     await expect(page.getByTestId("custom-builder-input")).toHaveValue("Player");
 
-    // Live Social Bio & Profile Previewer dedicated route
+    // Removed Social Bio Previewer 301-redirects to Fancy Text Generator
     await page.goto("/social-bio-previewer");
-    await expect(page.locator("h1")).toContainText("Profile Previewer");
-    await expect(page.getByTestId("png-export-tool")).toHaveCount(0);
-    await expect(page.getByTestId("social-bio-previewer")).toBeVisible();
-    await expect(page.getByTestId("social-preview-card-instagram")).toBeVisible();
-
-    await page.getByTestId("social-preview-name-input").fill("Nova Creator");
-    await page.getByTestId("social-preview-name-style").selectOption("bold");
-    await expect(page.getByTestId("social-preview-name-output")).toHaveText(
-      "𝐍𝐨𝐯𝐚 𝐂𝐫𝐞𝐚𝐭𝐨𝐫",
-    );
-
-    await page.getByTestId("social-preview-bio-style").selectOption("bold-sans");
-    await page
-      .getByTestId("social-preview-bio-input")
-      .fill("Line One\nLine Two");
-    await expect(page.getByTestId("social-preview-bio-output")).toHaveText(
-      "𝗟𝗶𝗻𝗲 𝗢𝗻𝗲\n𝗟𝗶𝗻𝗲 𝗧𝘄𝗼",
-    );
-
-    await page.getByTestId("social-preview-copy-bio").click();
-    await expect(page.getByTestId("social-preview-copy-bio")).toContainText(
-      "Bio Copied ✓",
-    );
-    const copiedBio = (
-      await page.evaluate(() => navigator.clipboard.readText())
-    ).replace(/\r\n/g, "\n");
-    expect(copiedBio).toBe("𝗟𝗶𝗻𝗲 𝗢𝗻𝗲\n𝗟𝗶𝗻𝗲 𝗧𝘄𝗼");
-
-    await page.getByTestId("social-preview-tab-tiktok").click();
-    await expect(page.getByTestId("social-preview-card-tiktok")).toBeVisible();
-    await page.getByTestId("social-preview-tab-gaming").click();
-    await expect(page.getByTestId("social-preview-card-gaming")).toBeVisible();
-    await expect(page.getByTestId("social-preview-name-output")).toHaveText(
-      "𝐍𝐨𝐯𝐚 𝐂𝐫𝐞𝐚𝐭𝐨𝐫",
-    );
+    await expect(page).toHaveURL(/\/fancy-text-generator$/);
+    await expect(
+      page.getByRole("heading", { name: "Platform Preview" }),
+    ).toBeVisible();
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,

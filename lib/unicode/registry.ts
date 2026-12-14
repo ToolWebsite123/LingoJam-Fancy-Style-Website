@@ -652,7 +652,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
   // =========================================================================
   createStyle({
     id: "small-text",
-    name: "Small Text",
+    name: "All Small Caps",
     category: "small-text",
     categories: ["aesthetic"],
     keywords: ["small text", "mini text", "all small caps", "compact"],
@@ -844,7 +844,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     category: "aesthetic",
     categories: ["glitch-zalgo"],
     keywords: ["reversed", "backwards", "reverse string"],
-    slug: "/text-reverser",
+    slug: "/mirror-text-generator",
     description: "Reverses character order cleanly while keeping multi-code-point emoji intact.",
     compatibilityNotes: "Works across scripts using grapheme-cluster reversal.",
     transform: toReversedText,
@@ -1188,7 +1188,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     name: "Glitch Text",
     category: "glitch-zalgo",
     keywords: ["glitch", "cyberpunk", "static", "distorted", "combining"],
-    slug: "/glitch-text-generator",
+    slug: "/zalgo-text-generator",
     description: "Controlled distorted overlay marks capped safely for readable glitch flair.",
     compatibilityNotes:
       "Strictly capped at <= 10 combining marks per character. Skips whitespace and emoji.",
@@ -1200,7 +1200,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     name: "Combining Marks",
     category: "glitch-zalgo",
     keywords: ["combining marks", "diacritics", "accents", "ornamental marks"],
-    slug: "/glitch-text-generator",
+    slug: "/zalgo-text-generator",
     description: "Rhythmic pattern of Unicode diacritic marks above and below each character.",
     compatibilityNotes:
       "Applies 2 deterministic combining marks per character (strictly <= 10 cap). Skips spaces and emoji.",
@@ -1236,7 +1236,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     name: "Cyber Glitch",
     category: "glitch-zalgo",
     keywords: ["cyber glitch", "bold glitch", "hacker", "matrix", "neon"],
-    slug: "/glitch-text-generator",
+    slug: "/zalgo-text-generator",
     description: "Heavy Bold Sans characters paired with controlled horizontal glitch static.",
     compatibilityNotes:
       "Combines Bold Sans with 2 combining glitch marks per character (strictly <= 10 cap).",
@@ -1611,7 +1611,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     name: "Static Wave",
     category: "glitch-zalgo",
     keywords: ["static wave", "tilde glitch", "wavy glitch", "signal distortion"],
-    slug: "/glitch-text-generator",
+    slug: "/zalgo-text-generator",
     description: "Rhythmic tilde-above and underline distortion creating a subtle static wave.",
     compatibilityNotes:
       "Strictly uses 2 combining marks per character (<= 10 cap) for crisp readability.",
@@ -1624,7 +1624,7 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     category: "glitch-zalgo",
     categories: ["aesthetic"],
     keywords: ["phantom glitch", "monospace glitch", "terminal glitch", "hacker text"],
-    slug: "/glitch-text-generator",
+    slug: "/zalgo-text-generator",
     description: "Fixed-width Monospace terminal letters corrupted with controlled glitch marks.",
     compatibilityNotes:
       "Combines Monospace Unicode glyphs with 2 controlled glitch marks per character.",

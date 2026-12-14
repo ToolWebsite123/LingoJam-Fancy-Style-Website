@@ -25,14 +25,12 @@ import {
   Search,
   Share2,
   Sparkles,
-  Wand2,
   X,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   getLiveToolsBySection,
-  getToolByUrl,
   IS_BLOG_LIVE,
 } from "@/lib/constants/tools";
 import { cn } from "@/lib/utils/cn";
@@ -59,7 +57,7 @@ interface ToolMenuGroup {
  * Clean, balanced 3-zone sticky Header for LingoJam.online.
  * - Left: LingoJam brand wordmark.
  * - Center (>= 1024px): Home, Tools (interactive 2-pane tabbed mega-menu), Blog, About, Contact.
- * - Right: Compact Search pill (Ctrl K), Theme icon control, single Explore Tools CTA, Mobile Drawer (< 1024px).
+ * - Right: Compact Search pill (Ctrl K), Theme icon control, Mobile Drawer (< 1024px).
  */
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -77,24 +75,9 @@ export function Header() {
   const pathname = usePathname();
 
 
-  const studioToolIds = new Set([
-    "custom-style-builder",
-    "social-bio-previewer",
-  ]);
-  const studioTools = [
-    getToolByUrl("/custom-style-builder"),
-    getToolByUrl("/social-bio-previewer"),
-  ].filter(
-    (tool): tool is ToolRegistryEntry => Boolean(tool && tool.isLive),
-  );
-
   const fontTools = getLiveToolsBySection("font-generator");
-  const textTools = getLiveToolsBySection("text-styles").filter(
-    (tool) => !studioToolIds.has(tool.id),
-  );
-  const socialTools = getLiveToolsBySection("social-media").filter(
-    (tool) => !studioToolIds.has(tool.id),
-  );
+  const textTools = getLiveToolsBySection("text-styles");
+  const socialTools = getLiveToolsBySection("social-media");
   const gamingTools = getLiveToolsBySection("gaming-names");
   const translatorTools = getLiveToolsBySection("text-translators");
 
@@ -105,13 +88,6 @@ export function Header() {
       subtitle: "Stylish Unicode alphabets, bold, cursive & gothic fonts",
       icon: Sparkles,
       tools: fontTools,
-    },
-    {
-      id: "design-studio",
-      label: "Design Studio",
-      subtitle: "Custom border/symbol builder & live social bio previewer",
-      icon: Wand2,
-      tools: studioTools,
     },
     {
       id: "social-media",
@@ -130,14 +106,14 @@ export function Header() {
     {
       id: "text-converters",
       label: "Text Converters",
-      subtitle: "Morse, Binary, Reverser, Repeater & Unicode utilities",
+      subtitle: "Morse, Binary, Pig Latin & text repeater utilities",
       icon: RefreshCw,
       tools: translatorTools,
     },
     {
       id: "more-tools",
       label: "More Text Styles",
-      subtitle: "Zalgo, Glitch, Vaporwave, Mirror, Symbols & frames",
+      subtitle: "Zalgo & Glitch, Vaporwave, Mirror, Symbols & frames",
       icon: LayoutGrid,
       tools: textTools,
     },
@@ -336,7 +312,10 @@ export function Header() {
               onClick={handleOpenSearch}
               aria-label="Search tools and styles"
               data-testid="header-search-button"
-              className="group inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary min-[380px]:h-11 min-[380px]:w-11 sm:h-9 sm:w-auto sm:gap-2 sm:border sm:border-border-subtle sm:bg-bg-subtle/45 sm:px-3 sm:hover:border-brand-primary/35 sm:hover:bg-bg-subtle"
+              className={cn(
+                "group h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary min-[380px]:h-11 min-[380px]:w-11 sm:h-9 sm:w-auto sm:gap-2 sm:border sm:border-border-subtle sm:bg-bg-subtle/45 sm:px-3 sm:hover:border-brand-primary/35 sm:hover:bg-bg-subtle",
+                mobileMenuOpen ? "hidden lg:inline-flex" : "inline-flex",
+              )}
             >
               <Search
                 className="h-[18px] w-[18px] shrink-0 sm:h-4 sm:w-4"
@@ -356,16 +335,6 @@ export function Header() {
             />
 
             <ThemeToggle />
-
-            <Link
-              href="/#popular-tools"
-              data-testid="header-explore-tools"
-              onClick={() => setToolsMenuOpen(false)}
-              className="ml-1 hidden h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#800F3A] px-4 text-sm font-semibold whitespace-nowrap text-white shadow-[0_8px_18px_-10px_rgba(128,15,58,0.55)] transition-colors hover:bg-[#52001F] lg:inline-flex"
-            >
-              <span>Explore Tools</span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </Link>
 
             <button
               type="button"

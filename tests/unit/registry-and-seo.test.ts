@@ -90,8 +90,8 @@ afterEach(() => {
 });
 
 describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
-  it("contains all 39 canonical live routes with unique root-level URLs and unique IDs", () => {
-    expect(MASTER_TOOL_REGISTRY.length).toBe(39);
+  it("contains all 32 canonical live routes with unique root-level URLs and unique IDs", () => {
+    expect(MASTER_TOOL_REGISTRY.length).toBe(32);
 
     const urls = new Set<string>();
     const ids = new Set<string>();
@@ -114,13 +114,15 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
     expect(urls.has("/fancy-text-generator")).toBe(true);
   });
 
-  it("exposes all 39 live Phase 2–5 routes, all 7 navigation items, and Blog", () => {
+  it("exposes all 32 live Phase 2–5 routes, all 7 navigation items, and Blog", () => {
     const liveTools = getLiveTools();
-    expect(liveTools).toHaveLength(39);
+    expect(liveTools).toHaveLength(32);
     expect(liveTools.map((t) => t.url)).toContain("/fancy-text-generator");
     expect(liveTools.map((t) => t.url)).toContain("/custom-style-builder");
-    expect(liveTools.map((t) => t.url)).toContain("/social-bio-previewer");
-    expect(liveTools.map((t) => t.url)).toContain("/instagram-bio-fonts");
+    expect(liveTools.map((t) => t.url)).not.toContain("/social-bio-previewer");
+    expect(liveTools.map((t) => t.url)).not.toContain("/instagram-bio-fonts");
+    expect(liveTools.map((t) => t.url)).toContain("/instagram-fonts");
+    expect(liveTools.map((t) => t.url)).toContain("/gothic-font-generator");
     expect(liveTools.map((t) => t.url)).toContain("/tiktok-fonts");
     expect(liveTools.map((t) => t.url)).toContain("/free-fire-stylish-name");
     expect(liveTools.map((t) => t.url)).toContain("/clan-name-generator");
@@ -146,8 +148,8 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
 });
 
 describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 10.7, 10.8 & 11.2)", () => {
-  it("validates all 22 live style/platform tool pages against Master Tool Registry, TEXT_STYLES, unique SEO fields, and on-disk OG PNGs", () => {
-    expect(ALL_STYLE_TOOL_SLUGS).toHaveLength(22);
+  it("validates all 20 live style/platform tool pages against Master Tool Registry, TEXT_STYLES, unique SEO fields, and on-disk OG PNGs", () => {
+    expect(ALL_STYLE_TOOL_SLUGS).toHaveLength(20);
 
     const seoTitles = new Set<string>();
     const seoDescriptions = new Set<string>();
@@ -208,9 +210,9 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
       expect(metadata.alternates?.canonical).toBe(buildCanonicalUrl(config.url));
     }
 
-    expect(seoTitles.size).toBe(22);
-    expect(seoDescriptions.size).toBe(22);
-    expect(h1s.size).toBe(22);
+    expect(seoTitles.size).toBe(20);
+    expect(seoDescriptions.size).toBe(20);
+    expect(h1s.size).toBe(20);
   });
 
   it("validates all 6 published Phase 3–6 blog articles, their OG PNGs, and related live tool links", () => {
@@ -255,7 +257,7 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     expect(urls).toContain(buildCanonicalUrl("/binary-text-converter"));
     expect(urls).toContain(buildCanonicalUrl("/text-repeater"));
     expect(urls).toContain(buildCanonicalUrl("/custom-style-builder"));
-    expect(urls).toContain(buildCanonicalUrl("/social-bio-previewer"));
+    expect(urls).not.toContain(buildCanonicalUrl("/social-bio-previewer"));
     expect(urls).toContain(buildCanonicalUrl("/blog"));
     expect(urls).toContain(buildCanonicalUrl("/blog/free-fire-stylish-name-guide"));
     expect(urls).toContain(buildCanonicalUrl("/privacy-policy"));

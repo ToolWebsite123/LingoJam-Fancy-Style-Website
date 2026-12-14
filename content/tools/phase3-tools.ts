@@ -3,7 +3,6 @@ import type { ToolPageConfig } from "@/content/tools/mvp-tools";
 export type Phase3ToolSlug =
   | "small-caps-generator"
   | "zalgo-text-generator"
-  | "glitch-text-generator"
   | "vaporwave-text-generator"
   | "monospace-font-generator"
   | "mirror-text-generator"
@@ -32,9 +31,7 @@ export const PHASE3_TOOL_PAGES: Readonly<
       "small-caps",
       "small-text",
       "aesthetic-spaced",
-      "tiny-text",
-      "superscript",
-      "subscript",
+      "small-caps-bold-frame",
     ],
     ogImage: "/og/small-caps-generator.png",
     examplePhrases: ["Minimal Bio", "Design Studio", "Est. 2026"],
@@ -44,7 +41,7 @@ export const PHASE3_TOOL_PAGES: Readonly<
     ],
     howToUse: [
       "Type or paste your heading, bio tagline, or label into the input bar above.",
-      "Compare Small Caps, Spaced Small Caps, Tiny Text, and Superscript updating live in your browser.",
+      "Compare Small Caps, All Small Caps, Spaced Small Caps, and Minimal Small Caps updating live in your browser.",
       "Click any card or Copy button to copy immediately and paste into Instagram, Discord, X, or notes.",
     ],
     useCases: [
@@ -63,9 +60,9 @@ export const PHASE3_TOOL_PAGES: Readonly<
     ],
     faqs: [
       {
-        question: "How is Small Caps different from Tiny Text or Superscript?",
+        question: "How is Small Caps different from Small Text?",
         answer:
-          "Small Caps keeps letters sitting evenly on the normal baseline as miniature capitals (ʜᴇʟʟᴏ), whereas Superscript lifts letters above the baseline (ʰᵉˡˡᵒ) for footnotes or raised tags.",
+          "Small Caps keeps letters sitting evenly on the normal baseline as miniature capitals (ʜᴇʟʟᴏ), while Small Text makes letters truly tiny with superscript, subscript, and miniature glyphs. Use the Small Text Generator for that look.",
       },
       {
         question: "Why doesn't capital typing change in Small Caps?",
@@ -95,22 +92,24 @@ export const PHASE3_TOOL_PAGES: Readonly<
   "zalgo-text-generator": {
     slug: "zalgo-text-generator",
     url: "/zalgo-text-generator",
-    shortTitle: "Zalgo Text Generator",
+    shortTitle: "Zalgo & Glitch Text Generator",
     categoryLabel: "Special Styles",
-    seoTitle: "Zalgo Text Generator – Safe Creepy & Cursed Unicode Text",
+    seoTitle: "Zalgo & Glitch Text Generator – Creepy Cursed Unicode Text",
     seoDescription:
-      "Create eerie Zalgo and creepy stacked Unicode text with built-in combining-mark safety limits (<= 10 marks per character) so browsers and chat apps stay responsive.",
-    h1: "Zalgo Text Generator – Safe Creepy & Cursed Text",
+      "Create eerie Zalgo and glitch text with Light, Medium, and Crazy intensity — built-in combining-mark safety limits keep browsers and chat apps responsive.",
+    h1: "Zalgo & Glitch Text Generator – Creepy Cursed Text",
     intro:
-      "Generate spooky, corrupted, dripping Unicode text for memes, Halloween posts, and horror aesthetics—strictly capped at safe combining-mark limits so it never freezes browsers.",
+      "Generate spooky Zalgo and cyberpunk glitch text for memes, Halloween posts, and horror aesthetics — pick Light, Medium, or Crazy intensity, always capped at safe combining-mark limits.",
     inputPlaceholder: "Type a spooky phrase or username...",
     styleIds: [
       "zalgo",
       "zalgo-mild",
       "zalgo-max",
-      "cursed-gothic",
-      "combining-marks",
       "glitch-text",
+      "cyber-glitch",
+      "combining-marks",
+      "cursed-gothic",
+      "phantom-glitch",
     ],
     ogImage: "/og/zalgo-text-generator.png",
     examplePhrases: ["System Error", "Beware", "Glitch Mode"],
@@ -120,8 +119,8 @@ export const PHASE3_TOOL_PAGES: Readonly<
     ],
     howToUse: [
       "Type a short word, spooky caption, or meme punchline above.",
-      "Preview Zalgo Text alongside Glitch Text and Gothic Fraktur updating live.",
-      "Click the Zalgo card to copy and paste into Discord, Reddit comments, or captions.",
+      "Slide the intensity between Light, Medium, and Crazy to control how heavy the Zalgo and glitch marks get.",
+      "Click any card to copy and paste into Discord, Reddit comments, or captions.",
     ],
     useCases: [
       "Creepy meme captions, ARG clues, and horror-themed social media posts.",
@@ -160,84 +159,9 @@ export const PHASE3_TOOL_PAGES: Readonly<
     ],
     relatedToolUrls: [
       "/",
-      "/glitch-text-generator",
+      "/decorated-text-generator",
       "/gothic-font-generator",
       "/upside-down-text",
-      "/discord-fonts",
-    ],
-  },
-
-  "glitch-text-generator": {
-    slug: "glitch-text-generator",
-    url: "/glitch-text-generator",
-    shortTitle: "Glitch Text Generator",
-    categoryLabel: "Special Styles",
-    seoTitle: "Glitch Text Generator – Cyberpunk & Distorted Unicode Text",
-    seoDescription:
-      "Turn ordinary text into cyberpunk static and distorted glitch Unicode characters with safe combining-mark limits. Copy and paste into bios, chats, and gaming tags.",
-    h1: "Glitch Text Generator – Distorted Cyberpunk Text",
-    intro:
-      "Add crisp digital static, signal distortion, and cyberpunk glitch energy to short titles and handles—using controlled Unicode combining marks that stay readable and fast.",
-    inputPlaceholder: "Type a cyberpunk handle or title to glitch...",
-    styleIds: [
-      "glitch-text",
-      "cyber-glitch",
-      "combining-marks",
-      "zalgo-mild",
-      "zalgo",
-      "zalgo-max",
-    ],
-    ogImage: "/og/glitch-text-generator.png",
-    examplePhrases: ["CYBERPUNK", "Signal Lost", "Override 01"],
-    howItWorks: [
-      "Glitch Text pairs your characters with carefully selected Unicode combining overlays, strokes, and light diacritic static—staying well within our strict 10-mark-per-character safety limit.",
-      "Unlike heavy Zalgo distortion, Glitch Text prioritizes horizontal signal texture so short titles remain recognizable across social feeds and gaming lobbies.",
-    ],
-    howToUse: [
-      "Enter a short word, cyberpunk tag, or title in the live input bar above.",
-      "Preview Glitch Text side-by-side with Zalgo, Vaporwave, and Monospace styles.",
-      "Click the Glitch Text card to copy instantly and paste into your profile or post.",
-    ],
-    useCases: [
-      "Cyberpunk, synthwave, and sci-fi themed Discord bios and channel headers.",
-      "Stylized video titles, gaming clan intros, and edgy aesthetic captions.",
-      "Short hacker-aesthetic accents paired with Monospace code text.",
-    ],
-    compatibility: [
-      "Works across modern desktop and mobile browsers supporting Unicode Combining Diacritical Marks.",
-      "Keep glitched phrases short (1–4 words) because combining marks count toward character caps on social platforms.",
-    ],
-    limitations: [
-      "Game username filters frequently block combining diacritical marks in account handles—always test inside the game before committing a rename.",
-      "Screen readers cannot pronounce combining-mark glitch text normally; use plain text for essential info.",
-    ],
-    faqs: [
-      {
-        question: "How is Glitch Text different from Zalgo Text?",
-        answer:
-          "Glitch Text applies lighter, controlled static marks that stay closer to the text baseline so words remain readable, whereas Zalgo creates tall vertical dripping stacks.",
-      },
-      {
-        question: "Will Glitch Text slow down my phone or browser?",
-        answer:
-          "No. Our engine strictly caps combining marks at <= 10 per character and enforces a 1,000-character input limit so every render stays smooth.",
-      },
-      {
-        question: "Does Glitch Text work with numbers and spaces?",
-        answer:
-          "Spaces stay cleanly unglitched so word boundaries stay clear, while letters and digits receive balanced static marks.",
-      },
-      {
-        question: "Can I copy plain text if a site blocks glitch marks?",
-        answer:
-          "Yes—use the 'Copy plain text' link directly under the results anytime.",
-      },
-    ],
-    relatedToolUrls: [
-      "/",
-      "/zalgo-text-generator",
-      "/vaporwave-text-generator",
-      "/monospace-font-generator",
       "/discord-fonts",
     ],
   },
@@ -312,7 +236,7 @@ export const PHASE3_TOOL_PAGES: Readonly<
       "/",
       "/monospace-font-generator",
       "/small-caps-generator",
-      "/glitch-text-generator",
+      "/zalgo-text-generator",
       "/instagram-fonts",
     ],
   },
@@ -395,14 +319,14 @@ export const PHASE3_TOOL_PAGES: Readonly<
   "mirror-text-generator": {
     slug: "mirror-text-generator",
     url: "/mirror-text-generator",
-    shortTitle: "Mirror Text Generator",
+    shortTitle: "Mirror & Reverse Text Generator",
     categoryLabel: "Text Styles",
-    seoTitle: "Mirror Text Generator – Reflect & Flip Text Backwards",
+    seoTitle: "Mirror & Reverse Text Generator – Flip Text Backwards",
     seoDescription:
-      "Create horizontally mirrored Unicode text approximations alongside Upside Down and Reversed text with emoji-safe grapheme splitting. Copy in one click.",
-    h1: "Mirror Text Generator – Horizontally Reflected Text",
+      "Reverse letters, reverse words, or create horizontally mirrored text with flipped Unicode characters — emoji-safe and copyable in one click.",
+    h1: "Mirror & Reverse Text Generator – Flip Text Backwards",
     intro:
-      "Reflect words horizontally with backwards mirror-look Unicode characters—processed safely at Unicode grapheme boundaries so complex emoji never split or corrupt.",
+      "Three modes in one tool: reverse letters, reverse word order, or reflect text horizontally with flipped mirror-look Unicode characters — complex emoji never split or corrupt.",
     inputPlaceholder: "Type a word or phrase to mirror backwards...",
     styleIds: [
       "mirror-text",
@@ -417,9 +341,9 @@ export const PHASE3_TOOL_PAGES: Readonly<
       "Symmetric letters like A, H, I, M, O, T, U, V, W, X, and Y stay naturally identical, while emoji and surrogate pairs remain intact thanks to grapheme-cluster iteration.",
     ],
     howToUse: [
-      "Type or paste the word or short phrase you want to reflect above.",
-      "Compare Mirror Text, Upside Down Text, and plain Reversed Text updating instantly.",
-      "Click the Mirror Text card to copy and paste into chats, bios, puzzles, or jokes.",
+      "Type or paste the word or short phrase you want to flip above.",
+      "Pick a mode tab: Reverse letters, Reverse words, or Mirror (flipped characters).",
+      "Click the output card to copy and paste into chats, bios, puzzles, or jokes.",
     ],
     useCases: [
       "Fun backwards riddle answers, playful social media comments, and creative bios.",
@@ -489,13 +413,6 @@ export const PHASE3_TOOL_PAGES: Readonly<
       "starlight-frame",
       "blossom-frame",
       "cloud-dream",
-      "underline",
-      "double-underline",
-      "strikethrough",
-      "overline",
-      "top-bottom-line",
-      "wavy-strike",
-      "slash-through",
     ],
     ogImage: "/og/decorated-text-generator.png",
     examplePhrases: ["Welcome", "VIP Member", "سلام دنیا"],
@@ -505,7 +422,7 @@ export const PHASE3_TOOL_PAGES: Readonly<
     ],
     howToUse: [
       "Enter any name, section header, or multilingual phrase in the sticky input bar above.",
-      "Browse 12 curated star, heart, floral, crown, arrow, and bracket frame styles updating live.",
+      "Browse 11 curated star, heart, floral, crown, arrow, and bracket frame styles updating live.",
       "Click any card to copy instantly and paste into bios, Discord channels, captions, or profiles.",
     ],
     useCases: [
@@ -530,7 +447,7 @@ export const PHASE3_TOOL_PAGES: Readonly<
       {
         question: "How is Decorated Text different from Fancy Symbols?",
         answer:
-          "Decorated Text focuses on classic universal frames (stars, hearts, flowers, crowns, arrows, brackets, and sparkle cursive), while Fancy Symbols highlights gaming and ornate script emblems like wings and blades.",
+          "Decorated Text wraps your typed text in ready-made frames (꧁ text ꧂, ★彡 text 彡★). Fancy Symbols is a symbol library only — click a single symbol there to copy it, with no text input.",
       },
       {
         question: "Can I copy all decorated variations at once?",
