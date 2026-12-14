@@ -288,13 +288,45 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "arrow-bold": "➤ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ➤",
   "quote-bold": "❝ 𝑯𝒊 𝑩𝑯𝑹𝒁 𝒆𝒈𝒉𝒐 019! 🔥 ❞",
   "wing-bold": "꧁ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ꧂",
+  // Bold expansion v2 (+31 bold styles -> 212 total; page 38 -> 72)
+  "bold-caps": "𝐇𝐈 𝐁𝐇𝐑𝐙 𝐄𝐆𝐇𝐎 𝟎𝟏𝟗! 🔥",
+  "bold-sans-caps": "𝗛𝗜 𝗕𝗛𝗥𝗭 𝗘𝗚𝗛𝗢 𝟬𝟭𝟵! 🔥",
+  "small-caps-bold-sans-mix": "𝗛ɪ 𝗕HRZ 𝗘ɢʜᴏ 019! 🔥",
+  "bold-italic-caps": "𝑯𝑰 𝑩𝑯𝑹𝒁 𝑬𝑮𝑯𝑶 019! 🔥",
+  "sans-bold-italic-underline": "𝙃̲𝙞̲ 𝘽̲𝙃̲𝙍̲𝙕̲ 𝙚̲𝙜̲𝙝̲𝙤̲ 0̲1̲9̲! 🔥",
+  "sans-bold-italic-strike": "𝙃̶𝙞̶ 𝘽̶𝙃̶𝙍̶𝙕̶ 𝙚̶𝙜̶𝙝̶𝙤̶ 0̶1̶9̶! 🔥",
+  "bold-italic-strike": "𝑯̶𝒊̶ 𝑩̶𝑯̶𝑹̶𝒁̶ 𝒆̶𝒈̶𝒉̶𝒐̶ 0̶1̶9̶! 🔥",
+  "bold-italic-double-underline": "𝑯̳𝒊̳ 𝑩̳𝑯̳𝑹̳𝒁̳ 𝒆̳𝒈̳𝒉̳𝒐̳ 0̳1̳9̳! 🔥",
+  "bold-italic-wavy": "𝑯̰𝒊̰ 𝑩̰𝑯̰𝑹̰𝒁̰ 𝒆̰𝒈̰𝒉̰𝒐̰ 0̰1̰9̰! 🔥",
+  "crown-bold-italic": "♛ 𝑯𝒊 𝑩𝑯𝑹𝒁 𝒆𝒈𝒉𝒐 019! 🔥 ♛",
+  "heart-bold-italic": "♥ 𝑯𝒊 𝑩𝑯𝑹𝒁 𝒆𝒈𝒉𝒐 019! 🔥 ♥",
+  "royal-bold-italic": "꧁༺ 𝑯𝒊 𝑩𝑯𝑹𝒁 𝒆𝒈𝒉𝒐 019! 🔥 ༻꧂",
+  "brackets-bold-italic": "『𝑯𝒊 𝑩𝑯𝑹𝒁 𝒆𝒈𝒉𝒐 019! 🔥』",
+  "bold-sans-double-underline": "𝗛̳𝗶̳ 𝗕̳𝗛̳𝗥̳𝗭̳ 𝗲̳𝗴̳𝗵̳𝗼̳ 𝟬̳𝟭̳𝟵̳! 🔥",
+  "bold-sans-wavy": "𝗛̰𝗶̰ 𝗕̰𝗛̰𝗥̰𝗭̰ 𝗲̰𝗴̰𝗵̰𝗼̰ 𝟬̰𝟭̰𝟵̰! 🔥",
+  "bold-sans-slash": "𝗛̸𝗶̸ 𝗕̸𝗛̸𝗥̸𝗭̸ 𝗲̸𝗴̸𝗵̸𝗼̸ 𝟬̸𝟭̸𝟵̸! 🔥",
+  "bold-serif-overline": "𝐇̅𝐢̅ 𝐁̅𝐇̅𝐑̅𝐙̅ 𝐞̅𝐠̅𝐡̅𝐨̅ 𝟎̅𝟏̅𝟗̅! 🔥",
+  "bold-serif-dotted": "𝐇̤𝐢̤ 𝐁̤𝐇̤𝐑̤𝐙̤ 𝐞̤𝐠̤𝐡̤𝐨̤ 𝟎̤𝟏̤𝟗̤! 🔥",
+  "bold-gothic-strike": "𝕳̶𝖎̶ 𝕭̶𝕳̶𝕽̶𝖅̶ 𝖊̶𝖌̶𝖍̶𝖔̶ 0̶1̶9̶! 🔥",
+  "bold-gothic-double-underline": "𝕳̳𝖎̳ 𝕭̳𝕳̳𝕽̳𝖅̳ 𝖊̳𝖌̳𝖍̳𝖔̳ 0̳1̳9̳! 🔥",
+  "bold-script-double-underline": "𝓗̳𝓲̳ 𝓑̳𝓗̳𝓡̳𝓩̳ 𝓮̳𝓰̳𝓱̳𝓸̳ 0̳1̳9̳! 🔥",
+  "bold-script-wavy": "𝓗̰𝓲̰ 𝓑̰𝓗̰𝓡̰𝓩̰ 𝓮̰𝓰̰𝓱̰𝓸̰ 0̰1̰9̰! 🔥",
+  "star-bold-sans": "★ 𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥 ★",
+  "sparkle-bold-sans": "✨ 𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥 ✨",
+  "wing-bold-sans": "꧁ 𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥 ꧂",
+  "flower-bold-sans": "✿ 𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥 ✿",
+  "music-bold": "♪ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ♫",
+  "lightning-bold-sans": "⚡ 𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥 ⚡",
+  "diamond-bold": "◆ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ◆",
+  "circled-bold": "𝐇⃝𝐢⃝ 𝐁⃝𝐇⃝𝐑⃝𝐙⃝ 𝐞⃝𝐠⃝𝐡⃝𝐨⃝ 𝟎⃝𝟏⃝𝟗⃝! 🔥",
+  "superscript-bold-mix": "𝐇ⁱ 𝐁ᴴᴿᶻ 𝐄ᵍʰᵒ 019! 🔥",
 };
 
 describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", () => {
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
-    expect(TEXT_STYLES.length).toBe(181);
+    expect(TEXT_STYLES.length).toBe(212);
     expect(testedIds).toEqual(registeredIds);
   });
 

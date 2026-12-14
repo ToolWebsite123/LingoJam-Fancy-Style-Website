@@ -929,7 +929,7 @@ export function FancyTextGenerator({
               />
             ) : null}
 
-            {/* Cursive rows 2+3 in fancy design */}
+            {/* Curated toolbar in fancy design (category dropdown, no tabs row) */}
             {cursiveOptions && curatedStyles && curatedFilterGroups ? (
               <CursiveControlRows
                 groups={curatedFilterGroups
@@ -937,7 +937,17 @@ export function FancyTextGenerator({
                   .map((group) => ({
                     id: group.id,
                     label: group.id === "all" ? "All" : group.label,
+                    count:
+                      group.id === "all"
+                        ? curatedStyles.length
+                        : curatedStyles.filter((style) =>
+                            group.styleIds.includes(style.id),
+                          ).length,
                   }))}
+                safeCount={
+                  curatedFilterGroups.find((group) => group.id === "safe")
+                    ?.styleIds.length
+                }
                 allCount={curatedStyles.length}
                 activeTab={
                   activeCategory === "favorites" || activeCategory === "recent"

@@ -70,6 +70,8 @@ const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
   "bold-serif-strike",
   "bold-italic-underline",
   "wing-bold",
+  "wing-bold-sans",
+  "royal-bold-italic",
 ]);
 
 const COMPATIBILITY_META: Record<

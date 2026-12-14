@@ -352,6 +352,97 @@ export function toSpacedSansBoldItalic(input: string): string {
 export function toSpacedBoldGothic(input: string): string {
   return toSpacedWithOptionalMap(input, BOLD_FRAKTUR_MAP);
 }
+/** Bold expansion v2: more alphabet × line-mark combinations. Marks attach
+ * only to styled Latin letters/digits (applyMarkToStyledLetters), so Urdu,
+ * emoji, spaces and punctuation pass through untouched. */
+export function toDoubleUnderlinedBoldSans(input: string): string {
+  return applyMarkToStyledLetters(toBoldSans(input), "\u0333");
+}
+export function toWavyBoldSans(input: string): string {
+  return applyMarkToStyledLetters(toBoldSans(input), "\u0330");
+}
+export function toSlashedBoldSans(input: string): string {
+  return applyMarkToStyledLetters(toBoldSans(input), "\u0338");
+}
+export function toOverlinedBoldSerif(input: string): string {
+  return applyMarkToStyledLetters(toBold(input), "\u0305");
+}
+export function toDottedBoldSerif(input: string): string {
+  return applyMarkToStyledLetters(toBold(input), "\u0324");
+}
+export function toStruckBoldItalic(input: string): string {
+  return applyMarkToStyledLetters(toBoldItalic(input), "\u0336");
+}
+export function toDoubleUnderlinedBoldItalic(input: string): string {
+  return applyMarkToStyledLetters(toBoldItalic(input), "\u0333");
+}
+export function toWavyBoldItalic(input: string): string {
+  return applyMarkToStyledLetters(toBoldItalic(input), "\u0330");
+}
+export function toUnderlinedSansBoldItalic(input: string): string {
+  return applyMarkToStyledLetters(toSansBoldItalic(input), "\u0332");
+}
+export function toStruckSansBoldItalic(input: string): string {
+  return applyMarkToStyledLetters(toSansBoldItalic(input), "\u0336");
+}
+export function toStruckBoldGothic(input: string): string {
+  return applyMarkToStyledLetters(toBoldFraktur(input), "\u0336");
+}
+export function toDoubleUnderlinedBoldGothic(input: string): string {
+  return applyMarkToStyledLetters(toBoldFraktur(input), "\u0333");
+}
+export function toDoubleUnderlinedBoldScript(input: string): string {
+  return applyMarkToStyledLetters(toBoldScript(input), "\u0333");
+}
+export function toWavyBoldScript(input: string): string {
+  return applyMarkToStyledLetters(toBoldScript(input), "\u0330");
+}
+/** Bold letters inside combining enclosing circles (U+20DD). */
+export function toCircledBold(input: string): string {
+  return applyMarkToStyledLetters(toBold(input), "\u20DD");
+}
+
+/** ASCII-only uppercase, then a bold alphabet (Urdu/emoji untouched). */
+function toBoldCapsWith(input: string, map: CharMap): string {
+  const safe = clampInput(input).replace(/[a-z]/g, (ch) => ch.toUpperCase());
+  return applyCharMap(safe, map);
+}
+export function toBoldCaps(input: string): string {
+  return toBoldCapsWith(input, BOLD_SERIF_MAP);
+}
+export function toBoldSansCaps(input: string): string {
+  return toBoldCapsWith(input, BOLD_SANS_MAP);
+}
+export function toBoldItalicCaps(input: string): string {
+  return toBoldCapsWith(input, BOLD_ITALIC_SERIF_MAP);
+}
+
+/** Bold sans capital leading into small caps. */
+export function toSmallCapsBoldSansMix(input: string): string {
+  const safe = clampInput(input);
+  if (!safe) return "";
+  return safe.replace(/[A-Za-z]+/g, (word) => {
+    const [first, ...rest] = Array.from(word);
+    const head = first
+      ? applyCharMap(first.toUpperCase(), BOLD_SANS_MAP)
+      : "";
+    const tail = applyCharMap(rest.join(""), SMALL_CAPS_MAP);
+    return `${head}${tail}`;
+  });
+}
+
+/** Bold capital leading into superscript letters. */
+export function toSuperscriptBoldMix(input: string): string {
+  const safe = clampInput(input);
+  if (!safe) return "";
+  return safe.replace(/[A-Za-z]+/g, (word) => {
+    const [first, ...rest] = Array.from(word);
+    const head = first ? applyCharMap(first.toUpperCase(), BOLD_SERIF_MAP) : "";
+    const tail = applyCharMap(rest.join(""), SUPERSCRIPT_MAP);
+    return `${head}${tail}`;
+  });
+}
+
 /** Bold capital leading into small caps (biofonts-style hybrid). */
 export function toSmallCapsBoldMix(input: string): string {
   const safe = clampInput(input);

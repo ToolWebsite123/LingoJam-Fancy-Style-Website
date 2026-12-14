@@ -1,10 +1,9 @@
 "use client";
 
-import { Check, ChevronDown, Clock, Heart } from "lucide-react";
+import { Check, ChevronDown, Clock, Heart, Layers } from "lucide-react";
 import { ControlMenu, controlMenuItemClass } from "@/components/ControlMenu";
 import {
   CustomizeMenu,
-  fancyTabClass,
   fancyToolbarButtonClass,
   SafeOnlyToggleItem,
   StyleSearchSort,
@@ -20,7 +19,8 @@ import { cn } from "@/lib/utils/cn";
 
 export interface CursiveControlRowsProps extends CustomizeMenuProps {
   /** Filter groups excluding the safe group (All/Classic/Bold/Decorated) */
-  groups: readonly { id: string; label: string }[];
+  groups: readonly { id: string; label: string; count?: number }[];
+  safeCount?: number;
   allCount: number;
   /** Active group id, or "favorites" / "recent" */
   activeTab: string;
@@ -44,15 +44,16 @@ export interface CursiveControlRowsProps extends CustomizeMenuProps {
 }
 
 /**
- * Cursive page control rows in the fancy page's simplified design:
- * Row 2 — category tabs (count only on All) + More menu (Safe only)
- *         + Favorites/Recently Copied icons.
- * Row 3 — search, sort, ✨ Decorate dropdown (31 frames in 6 categories
- *         + digits/case), ⚙ Customize panel.
+ * Curated-page (cursive/bold) controls in the fancy page's simplified
+ * design: one toolbar row — search, sort, Category dropdown (all
+ * categories + Safe only toggle), ✨ Decorate dropdown (31 frames in 6
+ * categories + digits/case), Favorites/Recently Copied icons and the
+ * ⚙ Customize panel on the right. No category tabs row.
  */
 export function CursiveControlRows(props: CursiveControlRowsProps) {
   const {
     groups,
+    safeCount,
     allCount,
     activeTab,
     onTabChange,
@@ -83,115 +84,97 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
       (category) => category.id === decorationCategory,
     )?.decorations ?? [];
 
+  const activeGroup = groups.find((group) => group.id === activeTab);
+  const activeLabel =
+    activeTab === "favorites"
+      ? "Favorites"
+      : activeTab === "recent"
+        ? "Recently Copied"
+        : (activeGroup?.label ?? "Category");
+  const activeCount =
+    activeTab === "favorites"
+      ? favoritesCount
+      : activeTab === "recent"
+        ? recentCount
+        : (activeGroup?.count ?? allCount);
+  const isFiltered = activeTab !== "all" || safeOnly;
+  // cn() does not merge conflicting utilities, so active state needs its
+  // own full class string (bg-white would otherwise win over bg-[#800F3A]).
+  const iconButtonClass = (active: boolean) =>
+    active
+      ? "relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-[#800F3A] px-0 text-sm font-medium whitespace-nowrap text-white transition-colors"
+      : cn(fancyToolbarButtonClass, "relative w-9 justify-center px-0");
+  const badgeClass =
+    "absolute -top-1 -right-1 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#800F3A] px-1 text-[10px] leading-none font-bold text-white ring-2 ring-white dark:ring-[#1a0a10]";
+
   return (
-    <>
-      {/* ROW 2 — category tabs */}
-      <div className="flex items-center gap-2">
-        <div
-          role="tablist"
-          aria-label="Filter cursive styles"
-          data-testid="curated-filter-strip"
-          className="tabs-scroll-hidden flex min-w-0 flex-1 items-center gap-2 overflow-x-auto overflow-y-hidden py-1"
-        >
-          {groups.map((group) => (
-            <button
-              key={group.id}
-              type="button"
-              role="tab"
-              aria-selected={activeTab === group.id}
-              data-testid={`curated-pill-${group.id}`}
-              onClick={() => onTabChange(group.id)}
-              className={fancyTabClass(activeTab === group.id)}
-            >
-              <span>{group.label}</span>
-              {group.id === "all" ? (
-                <span
-                  className={cn(
-                    "rounded-full px-1.5 py-0.5 text-[11px] leading-none font-semibold tabular-nums",
-                    activeTab === "all"
-                      ? "bg-white/20 text-white"
-                      : "bg-[#f5f5f5] text-text-secondary dark:bg-white/10",
-                  )}
-                >
-                  {allCount}
-                </span>
-              ) : null}
-            </button>
-          ))}
-
-          <ControlMenu
-            testId="category-more-menu"
-            ariaLabel="More filters"
-            buttonClassName={fancyTabClass(safeOnly)}
-            label={
-              <>
-                <span>More</span>
-                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-              </>
-            }
-          >
-            {() => (
-              <SafeOnlyToggleItem
-                safeOnly={safeOnly}
-                onSafeOnlyChange={onSafeOnlyChange}
-              />
-            )}
-          </ControlMenu>
-        </div>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "favorites"}
-          aria-label="Favorites"
-          title="Favorites"
-          data-testid="category-pill-favorites"
-          onClick={() => onTabChange("favorites")}
-          className={cn(
-            fancyTabClass(activeTab === "favorites"),
-            "relative w-9 justify-center px-0",
-          )}
-        >
-          <Heart
-            className={cn("h-4 w-4", activeTab === "favorites" && "fill-white")}
-            aria-hidden="true"
-          />
-          {favoritesCount > 0 ? (
-            <span className="absolute -top-1 -right-1 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#800F3A] px-1 text-[10px] leading-none font-bold text-white ring-2 ring-white dark:ring-[#1a0a10]">
-              {favoritesCount}
-            </span>
-          ) : null}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "recent"}
-          aria-label="Recently Copied"
-          title="Recently Copied"
-          data-testid="category-pill-recent"
-          onClick={() => onTabChange("recent")}
-          className={cn(
-            fancyTabClass(activeTab === "recent"),
-            "relative w-9 justify-center px-0",
-          )}
-        >
-          <Clock className="h-4 w-4" aria-hidden="true" />
-          {recentCount > 0 ? (
-            <span className="absolute -top-1 -right-1 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#800F3A] px-1 text-[10px] leading-none font-bold text-white ring-2 ring-white dark:ring-[#1a0a10]">
-              {recentCount}
-            </span>
-          ) : null}
-        </button>
-      </div>
-
-      {/* ROW 3 — toolbar */}
-      <div data-testid="results-toolbar" className="flex items-center gap-2">
+    <div data-testid="results-toolbar" className="flex flex-wrap items-center gap-2">
         <StyleSearchSort
           styleQuery={styleQuery}
           onStyleQueryChange={onStyleQueryChange}
           sortMode={sortMode}
           onSortModeChange={onSortModeChange}
         />
+
+        <ControlMenu
+          testId="category-menu"
+          ariaLabel="Filter by category"
+          buttonClassName={
+            isFiltered
+              ? "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-transparent bg-[#800F3A] px-3 text-sm font-medium whitespace-nowrap text-white transition-colors"
+              : fancyToolbarButtonClass
+          }
+          label={
+            <>
+              <Layers className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden max-w-[170px] truncate sm:inline">
+                {activeTab === "all" && !safeOnly
+                  ? `Category · All ${allCount}`
+                  : `${activeLabel} ${activeCount}`}
+              </span>
+              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            </>
+          }
+        >
+          {(close) => (
+            <>
+              {groups.map((group) => (
+                <button
+                  key={group.id}
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={activeTab === group.id}
+                  data-testid={`category-pill-${group.id}`}
+                  onClick={() => {
+                    onTabChange(group.id);
+                    close();
+                  }}
+                  className={controlMenuItemClass}
+                >
+                  <span className="flex-1">
+                    {group.label}
+                    <span className="ml-1.5 text-white/60">
+                      {group.count ?? allCount}
+                    </span>
+                  </span>
+                  {activeTab === group.id ? (
+                    <Check className="h-4 w-4 text-[#f294b4]" aria-hidden="true" />
+                  ) : null}
+                </button>
+              ))}
+              <div className="my-1 h-px bg-white/10" />
+              <SafeOnlyToggleItem
+                safeOnly={safeOnly}
+                onSafeOnlyChange={onSafeOnlyChange}
+              />
+              {safeCount !== undefined ? (
+                <p className="px-3 pt-1 pb-1.5 text-xs text-white/60">
+                  {safeCount} safe styles
+                </p>
+              ) : null}
+            </>
+          )}
+        </ControlMenu>
 
         <ControlMenu
           testId="decorate-menu"
@@ -318,8 +301,41 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
           )}
         </ControlMenu>
 
-        <CustomizeMenu {...customizeProps} />
-      </div>
-    </>
+        <div className="ml-auto flex items-center gap-2">
+          <button
+            type="button"
+            aria-pressed={activeTab === "favorites"}
+            aria-label="Favorites"
+            title="Favorites"
+            data-testid="category-pill-favorites"
+            onClick={() => onTabChange("favorites")}
+            className={iconButtonClass(activeTab === "favorites")}
+          >
+            <Heart
+              className={cn("h-4 w-4", activeTab === "favorites" && "fill-white")}
+              aria-hidden="true"
+            />
+            {favoritesCount > 0 ? (
+              <span className={badgeClass}>{favoritesCount}</span>
+            ) : null}
+          </button>
+          <button
+            type="button"
+            aria-pressed={activeTab === "recent"}
+            aria-label="Recently Copied"
+            title="Recently Copied"
+            data-testid="category-pill-recent"
+            onClick={() => onTabChange("recent")}
+            className={iconButtonClass(activeTab === "recent")}
+          >
+            <Clock className="h-4 w-4" aria-hidden="true" />
+            {recentCount > 0 ? (
+              <span className={badgeClass}>{recentCount}</span>
+            ) : null}
+          </button>
+
+          <CustomizeMenu {...customizeProps} />
+        </div>
+    </div>
   );
 }

@@ -5,14 +5,14 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("bold font generator page", () => {
-  it("lists 38 bold styles, registry 181, all ids resolve", () => {
+  it("lists 72 bold styles, registry 212, all ids resolve", () => {
     const config = getStyleToolConfig("bold-font-generator");
-    expect(config.styleIds).toHaveLength(38);
-    expect(new Set(config.styleIds).size).toBe(38);
+    expect(config.styleIds).toHaveLength(72);
+    expect(new Set(config.styleIds).size).toBe(72);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(181);
+    expect(TEXT_STYLES.length).toBe(212);
   });
 
   it("new bold styles transform exactly and preserve Urdu/emoji", () => {
@@ -37,6 +37,25 @@ describe("bold font generator page", () => {
     expect(
       getStyleCompatibility(getStyleById("bold-double-underline")!).level,
     ).toBe("risky");
+  });
+
+  it("v2 styles transform exactly, preserve Urdu/emoji, risky tagged", () => {
+    expect(getStyleById("bold-caps")!.transform("Bold Text")).toBe("𝐁𝐎𝐋𝐃 𝐓𝐄𝐗𝐓");
+    expect(getStyleById("circled-bold")!.transform("Hi")).toBe("𝐇⃝𝐢⃝");
+    expect(getStyleById("royal-bold-italic")!.transform("Hi")).toBe("꧁༺ 𝑯𝒊 ༻꧂");
+    for (const id of ["bold-sans-slash", "bold-script-wavy", "circled-bold"]) {
+      const out = getStyleById(id)!.transform("محمد Hi 😀");
+      expect(out).toContain("محمد");
+      expect(out).toContain("😀");
+      expect(getStyleCompatibility(getStyleById(id)!).level).toBe("risky");
+    }
+    expect(
+      getStyleCompatibility(getStyleById("royal-bold-italic")!).level,
+    ).toBe("risky");
+    // Safe set unchanged: caps variants are not in the safe set
+    expect(getStyleCompatibility(getStyleById("bold-caps")!).level).toBe(
+      "usually",
+    );
   });
 
   it("has 24 bold image fonts with licences", () => {
