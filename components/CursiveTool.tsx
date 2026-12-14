@@ -22,6 +22,7 @@ import { ControlMenu, controlMenuItemClass } from "@/components/ControlMenu";
 import {
   BOLD_IMAGE_FONTS,
   CursiveImageFonts,
+  ITALIC_IMAGE_FONTS,
 } from "@/components/CursiveImageFonts";
 import {
   GeneratorModeTabs,
@@ -51,8 +52,8 @@ interface CursiveToolProps {
     label: string;
     styleIds: readonly string[];
   }[];
-  /** "bold" reuses this shell with bold presets/defaults/image fonts */
-  variant?: "cursive" | "bold";
+  /** "bold"/"italic" reuse this shell with own presets/defaults/image fonts */
+  variant?: "cursive" | "bold" | "italic";
 }
 
 
@@ -75,6 +76,15 @@ const INVISIBLE_CHARACTER = "ㅤ"; // Hangul Filler U+3164
  * a second text box. Below: controls/filters/decoration/cards (copy tab) or
  * font controls/cards (image tab), then Platform Preview.
  */
+const ITALIC_PRESETS = [
+  "Quote of the day",
+  "Dear Diary",
+  "Emphasis",
+  "Poetry",
+  "Book Title",
+  "Est. 2026",
+] as const;
+
 const BOLD_PRESETS = [
   "Breaking News",
   "Important",
@@ -93,13 +103,18 @@ export function CursiveTool({
   variant = "cursive",
 }: CursiveToolProps) {
   const isBold = variant === "bold";
-  const prefix = isBold ? "bold" : "cursive";
-  const presets = isBold ? BOLD_PRESETS : CURSIVE_EXAMPLE_PRESETS;
+  const isItalic = variant === "italic";
+  const prefix = variant;
+  const presets = isBold
+    ? BOLD_PRESETS
+    : isItalic
+      ? ITALIC_PRESETS
+      : CURSIVE_EXAMPLE_PRESETS;
   const [inputText, setInputText] = useState<string>(
-    isBold ? "Make It Bold" : "Hello Beautiful",
+    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : "Hello Beautiful",
   );
   const [previewStyleId, setPreviewStyleId] = useState<string>(
-    isBold ? "bold" : "bold-script",
+    isBold ? "bold" : isItalic ? "italic" : "bold-script",
   );
   const [tab, setTab] = useState<GeneratorMode>("copy");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -162,13 +177,13 @@ export function CursiveTool({
   }, [showFeedback]);
 
   const handleRandom = useCallback(() => {
-    const pool = isBold ? BOLD_PRESETS : RANDOM_EXAMPLES;
+    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : RANDOM_EXAMPLES;
     const candidates = pool.filter((item) => item !== inputText);
     const picked =
       candidates[Math.floor(Math.random() * candidates.length)] ??
       pool[0];
     setInputText(picked);
-  }, [inputText, isBold]);
+  }, [inputText, isBold, isItalic]);
 
   const handleCopyInvisible = useCallback(async () => {
     const result = await copyTextToClipboard(INVISIBLE_CHARACTER);
@@ -225,7 +240,7 @@ export function CursiveTool({
               mode={tab}
               onModeChange={setTab}
               testIdPrefix={prefix}
-              ariaLabel={isBold ? "Bold generator mode" : "Cursive generator mode"}
+              ariaLabel={`${variant[0]!.toUpperCase()}${variant.slice(1)} generator mode`}
             />
           </div>
 
@@ -402,7 +417,7 @@ export function CursiveTool({
           <FancyTextGenerator
             styleIds={styleIds}
             toolPath={toolPath}
-            defaultInputText={isBold ? "Make It Bold" : "Hello Beautiful"}
+            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : "Hello Beautiful"}
             inputPlaceholder={inputPlaceholder}
             curatedTitle={curatedTitle}
             compactCards
@@ -429,7 +444,18 @@ export function CursiveTool({
             </div>
           </section>
         </>
-      ) : isBold ? (
+      ) : isItalic ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={ITALIC_IMAGE_FONTS}
+            fontDir="italic"
+            filePrefix="lingojam-italic"
+            ariaLabel="Italic image fonts"
+            fallbackText="Stay Curious"
+            genericFamily="serif"
+            note="Real italic fonts as images — download PNG for quote cards, book covers, posters and print. For Instagram/TikTok bios use the Copy & Paste tab, because bios need text, not pictures."
+          />
+        ) : isBold ? (
           <CursiveImageFonts
             text={inputText}
             fonts={BOLD_IMAGE_FONTS}

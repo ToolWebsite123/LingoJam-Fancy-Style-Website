@@ -20,6 +20,8 @@ export interface CursiveImageFont {
   slug: string;
   weight: number;
   licence: string;
+  /** Font style for @font-face/canvas (default normal) */
+  style?: "italic" | "normal";
 }
 
 export const CURSIVE_IMAGE_FONTS: readonly CursiveImageFont[] = [
@@ -110,6 +112,34 @@ export const BOLD_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "Barlow ExtraBold", family: "Barlow", slug: "barlow", weight: 800, licence: "OFL" },
 ] as const;
 
+/** Italic image fonts for the italic page — real serif/sans italics (OFL). */
+export const ITALIC_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Playfair Display Italic", family: "Playfair Display", slug: "playfair-display", weight: 700, licence: "OFL", style: "italic" },
+  { name: "EB Garamond Italic", family: "EB Garamond", slug: "eb-garamond", weight: 600, licence: "OFL", style: "italic" },
+  { name: "Lora Italic", family: "Lora", slug: "lora", weight: 600, licence: "OFL", style: "italic" },
+  { name: "Merriweather Italic", family: "Merriweather", slug: "merriweather", weight: 700, licence: "OFL", style: "italic" },
+  { name: "PT Serif Italic", family: "PT Serif", slug: "pt-serif", weight: 700, licence: "OFL", style: "italic" },
+  { name: "Crimson Pro Italic", family: "Crimson Pro", slug: "crimson-pro", weight: 600, licence: "OFL", style: "italic" },
+  { name: "Libre Baskerville Italic", family: "Libre Baskerville", slug: "libre-baskerville", weight: 400, licence: "OFL", style: "italic" },
+  { name: "Cormorant Garamond Italic", family: "Cormorant Garamond", slug: "cormorant-garamond", weight: 600, licence: "OFL", style: "italic" },
+  { name: "Spectral Italic", family: "Spectral", slug: "spectral", weight: 600, licence: "OFL", style: "italic" },
+  { name: "Source Serif Italic", family: "Source Serif 4", slug: "source-serif-4", weight: 600, licence: "OFL", style: "italic" },
+  { name: "Inter Italic", family: "Inter", slug: "inter", weight: 700, licence: "OFL", style: "italic" },
+  { name: "Roboto Italic", family: "Roboto", slug: "roboto", weight: 700, licence: "OFL", style: "italic" },
+  { name: "Open Sans Italic", family: "Open Sans", slug: "open-sans", weight: 700, licence: "OFL", style: "italic" },
+  { name: "Lato Italic", family: "Lato", slug: "lato", weight: 700, licence: "OFL", style: "italic" },
+  { name: "Montserrat Italic", family: "Montserrat", slug: "montserrat", weight: 700, licence: "OFL", style: "italic" },
+  { name: "Poppins Italic", family: "Poppins", slug: "poppins", weight: 600, licence: "OFL", style: "italic" },
+  { name: "Nunito Italic", family: "Nunito", slug: "nunito", weight: 700, licence: "OFL", style: "italic" },
+  { name: "Work Sans Italic", family: "Work Sans", slug: "work-sans", weight: 700, licence: "OFL", style: "italic" },
+  { name: "Rubik Italic", family: "Rubik", slug: "rubik", weight: 700, licence: "OFL", style: "italic" },
+  { name: "Barlow Italic", family: "Barlow", slug: "barlow", weight: 600, licence: "OFL", style: "italic" },
+  { name: "Archivo Italic", family: "Archivo", slug: "archivo", weight: 700, licence: "OFL", style: "italic" },
+  { name: "Fira Sans Italic", family: "Fira Sans", slug: "fira-sans", weight: 600, licence: "OFL", style: "italic" },
+  { name: "PT Sans Italic", family: "PT Sans", slug: "pt-sans", weight: 700, licence: "OFL", style: "italic" },
+  { name: "DM Sans Italic", family: "DM Sans", slug: "dm-sans", weight: 700, licence: "OFL", style: "italic" },
+] as const;
+
 const COLOR_PRESETS = [
   { id: "black", label: "Black", value: "#1a1a1a" },
   { id: "maroon", label: "Maroon", value: "#800F3A" },
@@ -160,7 +190,7 @@ export function CursiveImageFonts({
   const fontFaceCss = fonts
     .map(
       (font) =>
-        `@font-face{font-family:"${font.family}";src:url(/fonts/${fontDir}/${font.slug}.woff2) format("woff2");font-weight:${font.weight};font-style:normal;font-display:swap;}`,
+        `@font-face{font-family:"${font.family}";src:url(/fonts/${fontDir}/${font.slug}.woff2) format("woff2");font-weight:${font.weight};font-style:${font.style ?? "normal"};font-display:swap;}`,
     )
     .join("\n");
   const [color, setColor] = useState<string>("#800F3A");
@@ -177,7 +207,7 @@ export function CursiveImageFonts({
     let cancelled = false;
     const loads = fonts.map((font) =>
       document.fonts
-        .load(`${font.weight} 48px "${font.family}"`, text || "Hello")
+        .load(`${font.style ?? "normal"} ${font.weight} 48px "${font.family}"`, text || "Hello")
         .catch(() => []),
     );
     Promise.all(loads).then(() => {
@@ -208,7 +238,7 @@ export function CursiveImageFonts({
       }
       try {
         await document.fonts.load(
-          `${font.weight} ${size}px "${font.family}"`,
+          `${font.style ?? "normal"} ${font.weight} ${size}px "${font.family}"`,
           value,
         );
       } catch {
@@ -220,7 +250,7 @@ export function CursiveImageFonts({
       }
       let fontSize = size * EXPORT_SCALE;
       const setMeasureFont = () => {
-        measure.font = `${font.weight} ${fontSize}px "${font.family}", ${genericFamily}`;
+        measure.font = `${font.style ?? "normal"} ${font.weight} ${fontSize}px "${font.family}", ${genericFamily}`;
       };
       setMeasureFont();
       const padding = Math.round(fontSize * 0.6);
@@ -242,7 +272,7 @@ export function CursiveImageFonts({
         ctx.fillStyle = background.value;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
-      ctx.font = `${font.weight} ${fontSize}px "${font.family}", ${genericFamily}`;
+      ctx.font = `${font.style ?? "normal"} ${font.weight} ${fontSize}px "${font.family}", ${genericFamily}`;
       ctx.fillStyle = color;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -415,6 +445,7 @@ export function CursiveImageFonts({
                 style={{
                   fontFamily: `"${font.family}", ${genericFamily}`,
                   fontWeight: font.weight,
+                  fontStyle: font.style ?? "normal",
                   fontSize: `${size}px`,
                   color,
                   lineHeight: 1.25,

@@ -15,7 +15,7 @@ describe("cursive v3 expansion", () => {
   it("adds 18 cursive styles; page lists 38, registry 163", () => {
     for (const id of NEW_IDS) expect(getStyleById(id), id).toBeDefined();
     expect(MVP_TOOL_PAGES["cursive-font-generator"].styleIds).toHaveLength(38);
-    expect(TEXT_STYLES.length).toBe(212);
+    expect(TEXT_STYLES.length).toBe(252);
     const outputs = TEXT_STYLES.map((s) => s.transform("Fancy Text"));
     expect(new Set(outputs).size).toBe(outputs.length);
   });

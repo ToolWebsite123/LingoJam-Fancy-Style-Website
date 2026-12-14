@@ -6,6 +6,8 @@ import {
   toBold,
   toBoldSans,
   toBoldScript,
+  toItalic,
+  toSansItalic,
   toScript,
 } from "@/lib/unicode/transforms";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
@@ -17,7 +19,14 @@ const BOLD_DIGITS = "𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗";
 const DOUBLE_STRUCK_DIGITS = "𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡";
 const BOLD_SANS_DIGITS = "𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵";
 
-type AlphabetTabId = "script" | "bold-script" | "bold-serif" | "bold-sans" | "numbers";
+type AlphabetTabId =
+  | "script"
+  | "bold-script"
+  | "bold-serif"
+  | "bold-sans"
+  | "serif-italic"
+  | "sans-italic"
+  | "numbers";
 
 const CURSIVE_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "script", label: "Cursive Script" },
@@ -31,11 +40,19 @@ const BOLD_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "numbers", label: "Numbers" },
 ];
 
+const ITALIC_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "serif-italic", label: "Serif Italic" },
+  { id: "sans-italic", label: "Sans Italic" },
+  { id: "numbers", label: "Numbers" },
+];
+
 const TRANSFORMS = {
   script: toScript,
   "bold-script": toBoldScript,
   "bold-serif": toBold,
   "bold-sans": toBoldSans,
+  "serif-italic": toItalic,
+  "sans-italic": toSansItalic,
 } as const;
 
 /**
@@ -46,12 +63,13 @@ const TRANSFORMS = {
 export function CursiveAlphabet({
   variant = "cursive",
 }: {
-  variant?: "cursive" | "bold";
+  variant?: "cursive" | "bold" | "italic";
 }) {
   const isBold = variant === "bold";
-  const tabs = isBold ? BOLD_TABS : CURSIVE_TABS;
+  const isItalic = variant === "italic";
+  const tabs = isBold ? BOLD_TABS : isItalic ? ITALIC_TABS : CURSIVE_TABS;
   const [activeTab, setActiveTab] = useState<AlphabetTabId>(
-    isBold ? "bold-serif" : "script",
+    isBold ? "bold-serif" : isItalic ? "serif-italic" : "script",
   );
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -132,7 +150,7 @@ export function CursiveAlphabet({
                     `${tabId}-${letter}`,
                     transform(letter),
                     letter,
-                    `Copy ${isBold ? "bold" : "cursive"} letter ${letter}`,
+                    `Copy ${variant} letter ${letter}`,
                     `alphabet-letter-${tabId}-${letter}`,
                   ),
                 )}
@@ -146,7 +164,7 @@ export function CursiveAlphabet({
   const renderNumberRows = () => (
     <div className="space-y-4">
       {[
-        { label: isBold ? "Bold serif digits" : "Bold digits", glyphs: BOLD_DIGITS, prefix: "number" },
+        { label: isItalic ? "Bold digits (no italic digits in Unicode)" : isBold ? "Bold serif digits" : "Bold digits", glyphs: BOLD_DIGITS, prefix: "number" },
         ...(isBold
           ? [
               {
@@ -182,7 +200,9 @@ export function CursiveAlphabet({
       <p className="text-xs text-text-secondary">
         {isBold
           ? "Bold serif digits 𝟎–𝟗 and bold sans digits pair with bold names; double-struck is the outline alternative."
-          : "Unicode has no cursive digits, so bold and double-struck digits pair best with cursive names."}
+          : isItalic
+            ? "Unicode has no italic digits, so numbers stay upright — bold and double-struck digits pair best with italic text."
+            : "Unicode has no cursive digits, so bold and double-struck digits pair best with cursive names."}
       </p>
     </div>
   );
@@ -206,7 +226,7 @@ export function CursiveAlphabet({
               id={`${variant}-alphabet-heading`}
               className="font-heading text-xl font-bold tracking-[-0.02em] text-text-main sm:text-2xl"
             >
-              {isBold ? "Bold Alphabet" : "Cursive Alphabet"}
+              {isBold ? "Bold Alphabet" : isItalic ? "Italic Alphabet" : "Cursive Alphabet"}
             </h2>
             <p className="mt-1 text-sm text-text-secondary">
               Tap a letter or number to copy it.

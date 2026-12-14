@@ -320,13 +320,54 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "diamond-bold": "◆ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ◆",
   "circled-bold": "𝐇⃝𝐢⃝ 𝐁⃝𝐇⃝𝐑⃝𝐙⃝ 𝐞⃝𝐠⃝𝐡⃝𝐨⃝ 𝟎⃝𝟏⃝𝟗⃝! 🔥",
   "superscript-bold-mix": "𝐇ⁱ 𝐁ᴴᴿᶻ 𝐄ᵍʰᵒ 019! 🔥",
+  // Italic page expansion (+40 italic styles -> 252 total; page 66)
+  "italic-underline": "𝐻̲𝑖̲ 𝐵̲𝐻̲𝑅̲𝑍̲ 𝑒̲𝑔̲ℎ̲𝑜̲ 0̲1̲9̲! 🔥",
+  "italic-strike": "𝐻̶𝑖̶ 𝐵̶𝐻̶𝑅̶𝑍̶ 𝑒̶𝑔̶ℎ̶𝑜̶ 0̶1̶9̶! 🔥",
+  "italic-double-underline": "𝐻̳𝑖̳ 𝐵̳𝐻̳𝑅̳𝑍̳ 𝑒̳𝑔̳ℎ̳𝑜̳ 0̳1̳9̳! 🔥",
+  "italic-wavy": "𝐻̰𝑖̰ 𝐵̰𝐻̰𝑅̰𝑍̰ 𝑒̰𝑔̰ℎ̰𝑜̰ 0̰1̰9̰! 🔥",
+  "italic-dotted": "𝐻̤𝑖̤ 𝐵̤𝐻̤𝑅̤𝑍̤ 𝑒̤𝑔̤ℎ̤𝑜̤ 0̤1̤9̤! 🔥",
+  "italic-overline": "𝐻̅𝑖̅ 𝐵̅𝐻̅𝑅̅𝑍̅ 𝑒̅𝑔̅ℎ̅𝑜̅ 0̅1̅9̅! 🔥",
+  "italic-slash": "𝐻̸𝑖̸ 𝐵̸𝐻̸𝑅̸𝑍̸ 𝑒̸𝑔̸ℎ̸𝑜̸ 0̸1̸9̸! 🔥",
+  "sans-italic-underline": "𝘏̲𝘪̲ 𝘉̲𝘏̲𝘙̲𝘡̲ 𝘦̲𝘨̲𝘩̲𝘰̲ 0̲1̲9̲! 🔥",
+  "sans-italic-strike": "𝘏̶𝘪̶ 𝘉̶𝘏̶𝘙̶𝘡̶ 𝘦̶𝘨̶𝘩̶𝘰̶ 0̶1̶9̶! 🔥",
+  "sans-italic-double-underline": "𝘏̳𝘪̳ 𝘉̳𝘏̳𝘙̳𝘡̳ 𝘦̳𝘨̳𝘩̳𝘰̳ 0̳1̳9̳! 🔥",
+  "sans-italic-wavy": "𝘏̰𝘪̰ 𝘉̰𝘏̰𝘙̰𝘡̰ 𝘦̰𝘨̰𝘩̰𝘰̰ 0̰1̰9̰! 🔥",
+  "circled-italic": "𝐻⃝𝑖⃝ 𝐵⃝𝐻⃝𝑅⃝𝑍⃝ 𝑒⃝𝑔⃝ℎ⃝𝑜⃝ 0⃝1⃝9⃝! 🔥",
+  "circled-sans-italic": "𝘏⃝𝘪⃝ 𝘉⃝𝘏⃝𝘙⃝𝘡⃝ 𝘦⃝𝘨⃝𝘩⃝𝘰⃝ 0⃝1⃝9⃝! 🔥",
+  "sans-italic-spaced": "𝘏 𝘪   𝘉 𝘏 𝘙 𝘡   𝘦 𝘨 𝘩 𝘰   0 1 9 !   🔥",
+  "italic-caps": "𝐻𝐼 𝐵𝐻𝑅𝑍 𝐸𝐺𝐻𝑂 019! 🔥",
+  "sans-italic-caps": "𝘏𝘐 𝘉𝘏𝘙𝘡 𝘌𝘎𝘏𝘖 019! 🔥",
+  "sans-bold-italic-caps": "𝙃𝙄 𝘽𝙃𝙍𝙕 𝙀𝙂𝙃𝙊 019! 🔥",
+  "italic-lowercase": "ℎ𝑖 𝑏ℎ𝑟𝑧 𝑒𝑔ℎ𝑜 019! 🔥",
+  "sans-italic-lowercase": "𝘩𝘪 𝘣𝘩𝘳𝘻 𝘦𝘨𝘩𝘰 019! 🔥",
+  "bold-italic-lowercase": "𝒉𝒊 𝒃𝒉𝒓𝒛 𝒆𝒈𝒉𝒐 019! 🔥",
+  "sans-bold-italic-lowercase": "𝙝𝙞 𝙗𝙝𝙧𝙯 𝙚𝙜𝙝𝙤 019! 🔥",
+  "small-caps-italic-mix": "𝐻ɪ 𝐵HRZ 𝐸ɢʜᴏ 019! 🔥",
+  "small-caps-sans-italic-mix": "𝘏ɪ 𝘉HRZ 𝘌ɢʜᴏ 019! 🔥",
+  "small-caps-bold-italic-mix": "𝑯ɪ 𝑩HRZ 𝑬ɢʜᴏ 019! 🔥",
+  "superscript-italic-mix": "𝐻ⁱ 𝐵ᴴᴿᶻ 𝐸ᵍʰᵒ 019! 🔥",
+  "sparkle-italic": "✨ 𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥 ✨",
+  "heart-italic": "♥ 𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥 ♥",
+  "star-italic": "★ 𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥 ★",
+  "crown-italic": "♛ 𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥 ♛",
+  "royal-italic": "꧁༺ 𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥 ༻꧂",
+  "brackets-italic": "『𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥』",
+  "quote-italic": "❝ 𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥 ❞",
+  "flower-italic": "✿ 𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥 ✿",
+  "wing-italic": "꧁ 𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥 ꧂",
+  "moon-italic": "☾ 𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥 ☽",
+  "music-italic": "♪ 𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥 ♫",
+  "butterfly-italic": "ʚ 𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥 ɞ",
+  "sparkle-sans-italic": "✨ 𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥 ✨",
+  "heart-sans-italic": "♥ 𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥 ♥",
+  "star-sans-italic": "★ 𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥 ★",
 };
 
 describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", () => {
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
-    expect(TEXT_STYLES.length).toBe(212);
+    expect(TEXT_STYLES.length).toBe(252);
     expect(testedIds).toEqual(registeredIds);
   });
 

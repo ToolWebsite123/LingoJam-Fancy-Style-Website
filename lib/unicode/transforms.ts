@@ -286,7 +286,7 @@ export function toUnderlinedScript(input: string): string {
  * alphanumeric block, letterlike script capitals, ASCII digits) so Urdu,
  * punctuation, spaces and emoji pass through untouched. */
 function applyMarkToStyledLetters(styled: string, mark: string): string {
-  const letterlike = new Set(["ℬ","ℰ","ℱ","ℋ","ℐ","ℒ","ℳ","ℛ","ℯ","ℊ","ℴ"]);
+  const letterlike = new Set(["ℬ","ℰ","ℱ","ℋ","ℐ","ℒ","ℳ","ℛ","ℯ","ℊ","ℴ","ℎ"]);
   let output = "";
   for (const cluster of splitGraphemes(styled)) {
     const cp = cluster.codePointAt(0) ?? 0;
@@ -397,6 +397,107 @@ export function toDoubleUnderlinedBoldScript(input: string): string {
 export function toWavyBoldScript(input: string): string {
   return applyMarkToStyledLetters(toBoldScript(input), "\u0330");
 }
+
+/** Italic page variants: line marks on the true italic alphabets. Marks
+ * attach only to styled Latin letters/digits (incl. ℎ U+210E), so Urdu,
+ * emoji, spaces and punctuation pass through untouched. Unicode has no
+ * italic digits, so digits stay upright (and receive marks like letters). */
+export function toUnderlinedItalic(input: string): string {
+  return applyMarkToStyledLetters(toItalic(input), "\u0332");
+}
+export function toStruckItalic(input: string): string {
+  return applyMarkToStyledLetters(toItalic(input), "\u0336");
+}
+export function toDoubleUnderlinedItalic(input: string): string {
+  return applyMarkToStyledLetters(toItalic(input), "\u0333");
+}
+export function toWavyItalic(input: string): string {
+  return applyMarkToStyledLetters(toItalic(input), "\u0330");
+}
+export function toDottedItalic(input: string): string {
+  return applyMarkToStyledLetters(toItalic(input), "\u0324");
+}
+export function toOverlinedItalic(input: string): string {
+  return applyMarkToStyledLetters(toItalic(input), "\u0305");
+}
+export function toSlashedItalic(input: string): string {
+  return applyMarkToStyledLetters(toItalic(input), "\u0338");
+}
+export function toUnderlinedSansItalic(input: string): string {
+  return applyMarkToStyledLetters(toSansItalic(input), "\u0332");
+}
+export function toStruckSansItalic(input: string): string {
+  return applyMarkToStyledLetters(toSansItalic(input), "\u0336");
+}
+export function toDoubleUnderlinedSansItalic(input: string): string {
+  return applyMarkToStyledLetters(toSansItalic(input), "\u0333");
+}
+export function toWavySansItalic(input: string): string {
+  return applyMarkToStyledLetters(toSansItalic(input), "\u0330");
+}
+export function toCircledItalic(input: string): string {
+  return applyMarkToStyledLetters(toItalic(input), "\u20DD");
+}
+export function toCircledSansItalic(input: string): string {
+  return applyMarkToStyledLetters(toSansItalic(input), "\u20DD");
+}
+export function toSpacedSansItalic(input: string): string {
+  return toSpacedWithOptionalMap(input, SANS_ITALIC_MAP);
+}
+
+/** ASCII-only case forcing, then an italic alphabet (Urdu/emoji untouched). */
+function toCaseWith(input: string, map: CharMap, upper: boolean): string {
+  const safe = clampInput(input).replace(/[A-Za-z]/g, (ch) =>
+    upper ? ch.toUpperCase() : ch.toLowerCase(),
+  );
+  return applyCharMap(safe, map);
+}
+export function toItalicCaps(input: string): string {
+  return toCaseWith(input, ITALIC_SERIF_MAP, true);
+}
+export function toSansItalicCaps(input: string): string {
+  return toCaseWith(input, SANS_ITALIC_MAP, true);
+}
+export function toSansBoldItalicCaps(input: string): string {
+  return toCaseWith(input, BOLD_ITALIC_SANS_MAP, true);
+}
+export function toItalicLowercase(input: string): string {
+  return toCaseWith(input, ITALIC_SERIF_MAP, false);
+}
+export function toSansItalicLowercase(input: string): string {
+  return toCaseWith(input, SANS_ITALIC_MAP, false);
+}
+export function toBoldItalicLowercase(input: string): string {
+  return toCaseWith(input, BOLD_ITALIC_SERIF_MAP, false);
+}
+export function toSansBoldItalicLowercase(input: string): string {
+  return toCaseWith(input, BOLD_ITALIC_SANS_MAP, false);
+}
+
+/** Italic capital leading into small caps / superscript hybrids. */
+function toHeadMix(input: string, headMap: CharMap, tailMap: CharMap): string {
+  const safe = clampInput(input);
+  if (!safe) return "";
+  return safe.replace(/[A-Za-z]+/g, (word) => {
+    const [first, ...rest] = Array.from(word);
+    const head = first ? applyCharMap(first.toUpperCase(), headMap) : "";
+    const tail = applyCharMap(rest.join(""), tailMap);
+    return `${head}${tail}`;
+  });
+}
+export function toSmallCapsItalicMix(input: string): string {
+  return toHeadMix(input, ITALIC_SERIF_MAP, SMALL_CAPS_MAP);
+}
+export function toSmallCapsSansItalicMix(input: string): string {
+  return toHeadMix(input, SANS_ITALIC_MAP, SMALL_CAPS_MAP);
+}
+export function toSmallCapsBoldItalicMix(input: string): string {
+  return toHeadMix(input, BOLD_ITALIC_SERIF_MAP, SMALL_CAPS_MAP);
+}
+export function toSuperscriptItalicMix(input: string): string {
+  return toHeadMix(input, ITALIC_SERIF_MAP, SUPERSCRIPT_MAP);
+}
+
 /** Bold letters inside combining enclosing circles (U+20DD). */
 export function toCircledBold(input: string): string {
   return applyMarkToStyledLetters(toBold(input), "\u20DD");

@@ -83,7 +83,102 @@ const PLATFORM_PREVIEW_BY_SLUG: Partial<
 const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
   "cursive-font-generator",
   "bold-font-generator",
+  "italic-font-generator",
 ]);
+
+const ITALIC_FILTER_GROUPS = [
+  { id: "all", label: "All Italic", styleIds: [] },
+  {
+    id: "classic",
+    label: "Classic Italic",
+    styleIds: [
+      "italic",
+      "sans-italic",
+      "italic-spaced",
+      "sans-italic-spaced",
+      "italic-caps",
+      "sans-italic-caps",
+      "italic-lowercase",
+      "sans-italic-lowercase",
+      "small-caps-italic-mix",
+      "small-caps-sans-italic-mix",
+      "superscript-italic-mix",
+      "script",
+    ],
+  },
+  {
+    id: "bold-italic",
+    label: "Bold Italic",
+    styleIds: [
+      "bold-italic",
+      "sans-bold-italic",
+      "spaced-bold-italic",
+      "spaced-sans-bold-italic",
+      "bold-italic-caps",
+      "sans-bold-italic-caps",
+      "bold-italic-lowercase",
+      "sans-bold-italic-lowercase",
+      "small-caps-bold-italic-mix",
+      "bold-script",
+      "bold-script-spaced",
+      "signature-cursive",
+    ],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "italic-underline",
+      "italic-strike",
+      "italic-double-underline",
+      "italic-wavy",
+      "italic-dotted",
+      "italic-overline",
+      "italic-slash",
+      "sans-italic-underline",
+      "sans-italic-strike",
+      "sans-italic-double-underline",
+      "sans-italic-wavy",
+      "circled-italic",
+      "circled-sans-italic",
+      "bold-italic-underline",
+      "bold-italic-strike",
+      "bold-italic-double-underline",
+      "bold-italic-wavy",
+      "sans-bold-italic-underline",
+      "sans-bold-italic-strike",
+      "sparkle-italic",
+      "heart-italic",
+      "star-italic",
+      "crown-italic",
+      "royal-italic",
+      "brackets-italic",
+      "quote-italic",
+      "flower-italic",
+      "wing-italic",
+      "moon-italic",
+      "music-italic",
+      "butterfly-italic",
+      "sparkle-sans-italic",
+      "heart-sans-italic",
+      "star-sans-italic",
+      "crown-bold-italic",
+      "heart-bold-italic",
+      "royal-bold-italic",
+      "brackets-bold-italic",
+      "bold-italic-frame",
+      "quote-bold",
+      "flower-bold-cursive",
+      "star-bold-cursive",
+    ],
+  },
+  {
+    // Mathematical italic alphabets — widest support (compatibility "safe").
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: ["italic", "sans-italic", "bold-italic", "sans-bold-italic"],
+  },
+] as const;
 
 const BOLD_FILTER_GROUPS = [
   { id: "all", label: "All Bold", styleIds: [] },
@@ -351,7 +446,11 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                 id="hero-heading"
                 className="font-display text-[30px] leading-[1.05] font-bold tracking-[-0.025em] sm:text-[44px]"
               >
-                {slug === "bold-font-generator" ? "Bold Font" : "Cursive Font"}{" "}
+                {slug === "bold-font-generator"
+                  ? "Bold Font"
+                  : slug === "italic-font-generator"
+                    ? "Italic Font"
+                    : "Cursive Font"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
               <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
@@ -411,7 +510,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       )}
 
       {/* Live Tool Workspace — merged/differentiated pages get dedicated panels */}
-      {slug === "cursive-font-generator" || slug === "bold-font-generator" ? (
+      {slug === "cursive-font-generator" ||
+      slug === "bold-font-generator" ||
+      slug === "italic-font-generator" ? (
         <CursiveTool
           styleIds={config.styleIds}
           toolPath={config.url}
@@ -420,9 +521,17 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
           curatedFilterGroups={
             slug === "bold-font-generator"
               ? BOLD_FILTER_GROUPS
-              : CURSIVE_FILTER_GROUPS
+              : slug === "italic-font-generator"
+                ? ITALIC_FILTER_GROUPS
+                : CURSIVE_FILTER_GROUPS
           }
-          variant={slug === "bold-font-generator" ? "bold" : "cursive"}
+          variant={
+            slug === "bold-font-generator"
+              ? "bold"
+              : slug === "italic-font-generator"
+                ? "italic"
+                : "cursive"
+          }
         />
       ) : isFancyStandard ? (
         <FancyGeneratorWithPreview
@@ -456,6 +565,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         <CursiveAlphabet />
       ) : slug === "bold-font-generator" ? (
         <CursiveAlphabet variant="bold" />
+      ) : slug === "italic-font-generator" ? (
+        <CursiveAlphabet variant="italic" />
       ) : null}
 
       {/* Small Text <-> Small Caps cross-link (differentiated pages) */}
