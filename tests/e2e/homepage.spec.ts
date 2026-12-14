@@ -314,7 +314,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("load-more-styles-button").click();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(48);
     await page.getByTestId("show-all-styles-button").click();
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(136);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(145);
 
     // Global Header Search Modal searches both live tools and styles
     await page.getByTestId("header-search-button").click();

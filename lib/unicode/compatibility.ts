@@ -62,6 +62,7 @@ const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
   "gaming-crown-frame",
   "gaming-pharaoh-wings",
   "heartbeat-frame",
+  "wing-cursive",
 ]);
 
 const COMPATIBILITY_META: Record<

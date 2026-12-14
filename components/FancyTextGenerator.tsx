@@ -131,6 +131,18 @@ interface FancyTextGeneratorProps {
   onInputTextChange?: (next: string) => void;
   /** Fired when a style card is clicked/copied (e.g. sync preview style) */
   onStyleCardClick?: (style: TextStyle) => void;
+  /** Show Add Symbols/Text Tools/Mix Words/Decorate strip on curated pages too */
+  showUtilityStrip?: boolean;
+  /** Show style search in toolbar on curated pages too */
+  showSearch?: boolean;
+  /** Optional filter chips for curated pages (groups of style ids) */
+  curatedFilterGroups?: readonly {
+    id: string;
+    label: string;
+    styleIds: readonly string[];
+  }[];
+  /** Cards shown before Load More on curated pages (default 12) */
+  initialVisibleCount?: number;
 }
 
 /**
@@ -152,6 +164,10 @@ export function FancyTextGenerator({
   inputText: controlledInputText,
   onInputTextChange,
   onStyleCardClick,
+  showUtilityStrip = false,
+  showSearch = false,
+  curatedFilterGroups,
+  initialVisibleCount,
 }: FancyTextGeneratorProps) {
   const [internalInputText, setInternalInputText] =
     useState<string>(defaultInputText);
@@ -170,11 +186,12 @@ export function FancyTextGenerator({
   useEffect(() => {
     setInputTextRef.current = setInputText;
   }, [setInputText]);
-  const [charCount, setCharCount] = useState<number>(
-    () => enforceInputLimit(defaultInputText, MAX_INPUT_LENGTH).length,
-  );
+  // Derived from inputText so external changes (platform preview two-way
+  // sync, URL params) keep the counter accurate.
+  const charCount = enforceInputLimit(inputText, MAX_INPUT_LENGTH).length;
   const [wasTruncated, setWasTruncated] = useState<boolean>(false);
   const [activeCategory, setActiveCategory] = useState<CategoryFilterId>("all");
+  const [activeCuratedGroup, setActiveCuratedGroup] = useState<string>("all");
   const [styleQuery, setStyleQuery] = useState<string>("");
   const [sortMode, setSortMode] = useState<StyleSortOption>("popular");
   const [decoratorId, setDecoratorId] = useState<string>("none");
@@ -233,7 +250,6 @@ export function FancyTextGenerator({
         if (textParam && textParam.trim().length > 0) {
           const limited = enforceInputLimit(textParam, MAX_INPUT_LENGTH);
           setInputTextRef.current(limited.value);
-          setCharCount(limited.length);
           setWasTruncated(limited.wasTruncated);
         }
         if (
@@ -335,7 +351,13 @@ export function FancyTextGenerator({
   const filteredStyles = useMemo(() => {
     let base: readonly TextStyle[];
     if (curatedStyles) {
-      base = curatedStyles;
+      const group = curatedFilterGroups?.find(
+        (g) => g.id === activeCuratedGroup,
+      );
+      base =
+        group && activeCuratedGroup !== "all"
+          ? curatedStyles.filter((style) => group.styleIds.includes(style.id))
+          : curatedStyles;
     } else if (activeCategory === "favorites") {
       base = TEXT_STYLES.filter((style) => favoriteSet.has(style.id));
     } else if (activeCategory === "recent") {
@@ -376,6 +398,8 @@ export function FancyTextGenerator({
     return matched;
   }, [
     curatedStyles,
+    curatedFilterGroups,
+    activeCuratedGroup,
     activeCategory,
     favoriteSet,
     recentlyCopiedStyles,
@@ -427,7 +451,6 @@ export function FancyTextGenerator({
   const handleInputChange = useCallback((nextRaw: string) => {
     const limited = enforceInputLimit(nextRaw, MAX_INPUT_LENGTH);
     setInputText(limited.value);
-    setCharCount(limited.length);
     setWasTruncated(limited.wasTruncated);
   }, [setInputText]);
 
@@ -447,7 +470,6 @@ export function FancyTextGenerator({
 
   const handleClear = useCallback(() => {
     setInputText("");
-    setCharCount(0);
     setWasTruncated(false);
   }, [setInputText]);
 
@@ -836,8 +858,56 @@ export function FancyTextGenerator({
               </div>
             ) : null}
 
+            {/* Curated filter chips (e.g. cursive: Classic / Bold / Decorated) */}
+            {curatedStyles && curatedFilterGroups ? (
+              <div
+                role="tablist"
+                aria-label="Filter styles"
+                data-testid="curated-filter-strip"
+                className="tabs-scroll-hidden flex items-center gap-1.5 overflow-x-auto pb-1"
+              >
+                {curatedFilterGroups.map((group) => {
+                  const isActive = activeCuratedGroup === group.id;
+                  const count =
+                    group.id === "all"
+                      ? curatedStyles.length
+                      : curatedStyles.filter((style) =>
+                          group.styleIds.includes(style.id),
+                        ).length;
+                  return (
+                    <button
+                      key={group.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      data-testid={`curated-pill-${group.id}`}
+                      onClick={() => setActiveCuratedGroup(group.id)}
+                      className={cn(
+                        "inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-[13px] font-semibold whitespace-nowrap transition-all duration-150",
+                        isActive
+                          ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow-[0_10px_20px_-10px_rgba(128,15,58,0.65)]"
+                          : "border-border-subtle bg-bg-card text-text-main hover:-translate-y-px hover:border-brand-primary/50 hover:bg-bg-subtle hover:text-brand-primary",
+                      )}
+                    >
+                      <span>{group.label}</span>
+                      <span
+                        className={cn(
+                          "rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold tabular-nums",
+                          isActive
+                            ? "bg-white/20 text-white"
+                            : "bg-bg-subtle text-brand-primary",
+                        )}
+                      >
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+
             {/* Compact Utility Tools + Quick Decorate Wrapper Strip */}
-            {isFullCatalog ? (
+            {isFullCatalog || showUtilityStrip ? (
               <div
                 data-testid="quick-decorate-strip"
                 className="tabs-scroll-hidden flex items-center gap-1.5 overflow-x-auto pb-0.5"
@@ -974,7 +1044,7 @@ export function FancyTextGenerator({
               count={filteredStyles.length}
               styleQuery={styleQuery}
               sortMode={sortMode}
-              showStyleSearch={isFullCatalog}
+              showStyleSearch={isFullCatalog || showSearch}
               showSort={true}
               showBackToAll={isFullCatalog && activeCategory !== "all"}
               onBackToAll={() => {
@@ -1106,7 +1176,7 @@ export function FancyTextGenerator({
               initialVisibleCount={
                 isFullCatalog
                   ? FULL_CATALOG_LAZY_RENDER_COUNT
-                  : INITIAL_LAZY_RENDER_COUNT
+                  : (initialVisibleCount ?? INITIAL_LAZY_RENDER_COUNT)
               }
               onToggleFavorite={handleToggleFavorite}
               onToggleCompare={handleToggleCompare}

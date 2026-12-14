@@ -10,8 +10,8 @@ import {
 } from "@/lib/unicode/transforms";
 
 describe("v5 new styles", () => {
-  it("adds 16 new styles (136 total) with a Gaming Names category", () => {
-    expect(TEXT_STYLES.length).toBe(136);
+  it("adds 16 new styles with a Gaming Names category (145 total after cursive expansion)", () => {
+    expect(TEXT_STYLES.length).toBe(145);
     const gaming = getStylesByCategory("gaming-names").map((s) => s.id);
     expect(gaming).toEqual(
       expect.arrayContaining([

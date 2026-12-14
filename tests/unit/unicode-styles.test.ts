@@ -240,13 +240,23 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "lenticular-brackets": "【H】【i】 【B】【H】【R】【Z】 【e】【g】【h】【o】 【0】【1】【9】! 🔥",
   "dotted-below": "H\u0324i\u0324 B\u0324H\u0324R\u0324Z\u0324 e\u0324g\u0324h\u0324o\u0324 0\u03241\u03249\u0324! 🔥",
   "tilde-below": "H\u0330i\u0330 B\u0330H\u0330R\u0330Z\u0330 e\u0330g\u0330h\u0330o\u0330 0\u03301\u03309\u0330! 🔥",
+  // Cursive page expansion (+9 decorated script styles -> 145 total)
+  "flower-cursive": "✿ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ✿",
+  "moon-cursive": "☾ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ☽",
+  "starlight-cursive": "⋆｡°✩ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ✩°｡⋆",
+  "wing-cursive": "꧁ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ꧂",
+  "crown-cursive": "♛ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ♛",
+  "butterfly-cursive": "ʚ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ɞ",
+  "quote-cursive": "❝ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ❞",
+  "signature-cursive": "— 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 —",
+  "aesthetic-cursive": "♡₊˚ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ˚₊♡",
 };
 
 describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", () => {
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
-    expect(TEXT_STYLES.length).toBe(136);
+    expect(TEXT_STYLES.length).toBe(145);
     expect(testedIds).toEqual(registeredIds);
   });
 

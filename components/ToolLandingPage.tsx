@@ -1,6 +1,6 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { JsonLd } from "@/components/JsonLd";
@@ -36,6 +36,16 @@ const SymbolLibrary = dynamic(() =>
   import("@/components/MergedToolPanels").then((mod) => mod.SymbolLibrary),
 );
 
+const FancyGeneratorWithPreview = dynamic(() =>
+  import("@/components/FancyGeneratorWithPreview").then(
+    (mod) => mod.FancyGeneratorWithPreview,
+  ),
+);
+
+const CursiveAlphabet = dynamic(() =>
+  import("@/components/CursiveAlphabet").then((mod) => mod.CursiveAlphabet),
+);
+
 const InstagramBioSection = dynamic(() =>
   import("@/components/MergedToolPanels").then(
     (mod) => mod.InstagramBioSection,
@@ -60,6 +70,54 @@ const PLATFORM_PREVIEW_BY_SLUG: Partial<
   "facebook-fonts": { mode: "facebook", compatTarget: "windows" },
   "x-fonts": { mode: "x-profile", compatTarget: "iphone" },
 };
+/**
+ * Fancy-standard tool pages: built with the same method as the Fancy Text
+ * Generator page (compact gradient hero, compact cards, prefilled demo,
+ * utility strip, synced platform preview). Cursive is the first; add slugs
+ * here as each next page is rebuilt.
+ */
+const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
+  "cursive-font-generator",
+]);
+
+const CURSIVE_FILTER_GROUPS = [
+  { id: "all", label: "All Cursive", styleIds: [] },
+  {
+    id: "classic",
+    label: "Classic Script",
+    styleIds: [
+      "script",
+      "spaced-script",
+      "underlined-script",
+      "swash-cursive",
+      "cherokee-fancy",
+      "curvy-squiggle",
+      "quote-cursive",
+    ],
+  },
+  {
+    id: "bold",
+    label: "Bold Cursive",
+    styleIds: ["bold-script", "bold-script-spaced", "signature-cursive"],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "cursive-sparkle",
+      "bold-script-hearts",
+      "cursive-ribbon",
+      "flower-cursive",
+      "moon-cursive",
+      "starlight-cursive",
+      "wing-cursive",
+      "crown-cursive",
+      "butterfly-cursive",
+      "aesthetic-cursive",
+    ],
+  },
+] as const;
+
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getToolByUrl } from "@/lib/constants/tools";
 import { buildWebApplicationSchema } from "@/lib/seo/schema";
@@ -100,8 +158,10 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         tool !== undefined && tool.isLive && tool.url !== config.url,
     );
 
+  const isFancyStandard = FANCY_STANDARD_SLUGS.has(slug);
+
   return (
-    <div className="w-full">
+    <div className={isFancyStandard ? "fancy-v3 w-full bg-bg-main" : "w-full"}>
       <JsonLd
         data={buildWebApplicationSchema({
           name: `${config.shortTitle} — ${BRAND_CONFIG.name}`,
@@ -110,37 +170,117 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         })}
       />
 
-      {/* Compact Accent Hero Band */}
-      <section
-        aria-labelledby="hero-heading"
-        className="hero-accent-band w-full text-white"
-      >
-        <div className="mx-auto max-w-[1280px] px-4 py-5 text-center sm:px-6 sm:py-6">
-          <h1
-            id="hero-heading"
-            className="font-heading text-[26px] leading-[1.12] font-extrabold tracking-[-0.025em] text-white sm:text-[36px] lg:text-[40px]"
+      {isFancyStandard ? (
+        /* Compact gradient hero (same as Fancy Text Generator page) */
+        <section
+          aria-labelledby="hero-heading"
+          data-testid="hero-band"
+          className="fancy-hero-band relative overflow-hidden text-white"
+        >
+          <div
+            aria-hidden="true"
+            className="fancy-hero-dots pointer-events-none absolute inset-0"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 right-[8%] h-56 w-56 rounded-full bg-[#D94678]/40 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-28 left-[4%] h-56 w-56 rounded-full bg-[#F294B4]/30 blur-3xl"
+          />
+          <div className="relative mx-auto max-w-[1200px] px-4 pt-3 pb-3.5 sm:px-6 sm:pt-3.5 sm:pb-4">
+            <div className="[&_a]:text-white/75 [&_a:hover]:text-white [&_span]:text-white/90">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: config.shortTitle, href: config.url },
+                ]}
+              />
+            </div>
+            <div className="mx-auto mt-1.5 max-w-3xl space-y-2 text-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Unicode Styles · Instant Copy · No Sign-up</span>
+              </span>
+              <h1
+                id="hero-heading"
+                className="font-display text-[30px] leading-[1.05] font-bold tracking-[-0.025em] sm:text-[44px]"
+              >
+                Cursive Font{" "}
+                <span className="fancy-gradient-word">Generator</span>
+              </h1>
+              <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
+                {config.intro}
+              </p>
+              <div className="tabs-scroll-hidden flex items-center justify-start gap-2 overflow-x-auto pt-0.5 text-xs font-semibold sm:flex-wrap sm:justify-center">
+                {[
+                  { icon: Zap, label: "Live instant preview" },
+                  { icon: Copy, label: "One-click copy" },
+                  { icon: ShieldCheck, label: "100% free & private" },
+                ].map(({ icon: Icon, label }) => (
+                  <span
+                    key={label}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 whitespace-nowrap text-white backdrop-blur-sm"
+                  >
+                    <Icon
+                      className="h-3.5 w-3.5 text-[#FFD7E6]"
+                      aria-hidden="true"
+                    />
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <>
+          {/* Compact Accent Hero Band */}
+          <section
+            aria-labelledby="hero-heading"
+            className="hero-accent-band w-full text-white"
           >
-            {config.h1}
-          </h1>
+            <div className="mx-auto max-w-[1280px] px-4 py-5 text-center sm:px-6 sm:py-6">
+              <h1
+                id="hero-heading"
+                className="font-heading text-[26px] leading-[1.12] font-extrabold tracking-[-0.025em] text-white sm:text-[36px] lg:text-[40px]"
+              >
+                {config.h1}
+              </h1>
+              <p className="mx-auto mt-1.5 max-w-2xl text-xs leading-relaxed text-white sm:text-sm">
+                {config.intro}
+              </p>
+            </div>
+          </section>
 
-          <p className="mx-auto mt-1.5 max-w-2xl text-xs leading-relaxed text-white sm:text-sm">
-            {config.intro}
-          </p>
-        </div>
-      </section>
-
-      {/* Clean Breadcrumb Bar */}
-      <div className="mx-auto max-w-[1280px] px-3 pt-3 sm:px-6">
-        <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: config.shortTitle, href: config.url },
-          ]}
-        />
-      </div>
+          {/* Clean Breadcrumb Bar */}
+          <div className="mx-auto max-w-[1280px] px-3 pt-3 sm:px-6">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: config.shortTitle, href: config.url },
+              ]}
+            />
+          </div>
+        </>
+      )}
 
       {/* Live Tool Workspace — merged/differentiated pages get dedicated panels */}
-      {slug === "zalgo-text-generator" ? (
+      {isFancyStandard ? (
+        <FancyGeneratorWithPreview
+          styleIds={config.styleIds}
+          toolPath={config.url}
+          defaultInputText="Hello Beautiful"
+          inputPlaceholder={config.inputPlaceholder}
+          curatedTitle={config.shortTitle}
+          initialPreviewStyleId="bold-script"
+          showUtilityStrip
+          showSearch
+          curatedFilterGroups={CURSIVE_FILTER_GROUPS}
+          initialVisibleCount={20}
+        />
+      ) : slug === "zalgo-text-generator" ? (
         <ZalgoGlitchTool placeholder={config.inputPlaceholder} />
       ) : slug === "mirror-text-generator" ? (
         <MirrorReverseTool placeholder={config.inputPlaceholder} />
@@ -154,6 +294,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
           toolPath={config.url}
         />
       )}
+
+      {slug === "cursive-font-generator" ? <CursiveAlphabet /> : null}
 
       {/* Small Text <-> Small Caps cross-link (differentiated pages) */}
       {slug === "small-text-generator" ? (
