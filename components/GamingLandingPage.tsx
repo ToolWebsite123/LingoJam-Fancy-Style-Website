@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FAQSection } from "@/components/FAQSection";
 import { GamingNameGenerator } from "@/components/GamingNameGenerator";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -10,7 +9,7 @@ import {
 } from "@/content/tools/phase4-gaming";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getToolByUrl } from "@/lib/constants/tools";
-import { buildFaqSchema, buildWebApplicationSchema } from "@/lib/seo/schema";
+import { buildWebApplicationSchema } from "@/lib/seo/schema";
 
 interface GamingLandingPageProps {
   slug: Phase4GamingSlug;
@@ -38,7 +37,6 @@ export function GamingLandingPage({ slug }: GamingLandingPageProps) {
           path: config.url,
         })}
       />
-      <JsonLd data={buildFaqSchema(config.faqs)} />
 
       <section
         aria-labelledby="hero-heading"
@@ -72,47 +70,11 @@ export function GamingLandingPage({ slug }: GamingLandingPageProps) {
         inputPlaceholder={config.inputPlaceholder}
       />
 
-      <div className="editorial-section-perf mx-auto max-w-[680px] space-y-16 border-t border-border-subtle/80 px-4 pt-14 pb-16 sm:px-6 sm:pb-24">
-        <section aria-labelledby="how-it-works-heading" className="space-y-4">
-          <h2
-            id="how-it-works-heading"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-          >
-            How the {config.shortTitle} Works
-          </h2>
-          {config.howItWorks.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="text-sm leading-[1.75] text-text-secondary sm:text-base"
-            >
-              {paragraph}
-            </p>
-          ))}
-        </section>
-
-        <section
-          aria-labelledby="gaming-compat-heading"
-          className="space-y-4"
-        >
-          <h2
-            id="gaming-compat-heading"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-          >
-            Game Compatibility &amp; Honest Naming Rules
-          </h2>
-          <ul className="list-disc space-y-2.5 pl-5 text-sm leading-[1.7] text-text-secondary sm:text-base">
-            {config.compatibilityNotes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
-        </section>
-
-        <FAQSection items={config.faqs} />
-
+      <div className="mx-auto max-w-[680px] px-4 pt-2 pb-14 sm:px-6 sm:pb-20">
         {relatedTools.length > 0 ? (
           <section
             aria-labelledby="related-tools-heading"
-            className="space-y-5 border-t border-border-subtle pt-12"
+            className="space-y-5 border-t border-border-subtle pt-8"
           >
             <h2
               id="related-tools-heading"

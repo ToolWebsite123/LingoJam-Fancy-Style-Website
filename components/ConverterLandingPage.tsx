@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConverterToolClient } from "@/components/ConverterToolClient";
-import { FAQSection } from "@/components/FAQSection";
 import { JsonLd } from "@/components/JsonLd";
 import {
   getTranslatorPageConfig,
@@ -10,7 +9,7 @@ import {
 } from "@/content/tools/phase5-translators";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getToolByUrl } from "@/lib/constants/tools";
-import { buildFaqSchema, buildWebApplicationSchema } from "@/lib/seo/schema";
+import { buildWebApplicationSchema } from "@/lib/seo/schema";
 
 interface ConverterLandingPageProps {
   slug: Phase5TranslatorSlug;
@@ -38,7 +37,6 @@ export function ConverterLandingPage({ slug }: ConverterLandingPageProps) {
           path: config.url,
         })}
       />
-      <JsonLd data={buildFaqSchema(config.faqs)} />
 
       <section
         aria-labelledby="hero-heading"
@@ -68,54 +66,11 @@ export function ConverterLandingPage({ slug }: ConverterLandingPageProps) {
 
       <ConverterToolClient slug={slug} placeholder={config.inputPlaceholder} />
 
-      <div className="editorial-section-perf mx-auto max-w-[680px] space-y-16 border-t border-border-subtle/80 px-4 pt-14 pb-16 sm:px-6 sm:pb-24">
-        <section aria-labelledby="examples-heading" className="space-y-4">
-          <h2
-            id="examples-heading"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-          >
-            Real Examples
-          </h2>
-          <div className="divide-y divide-border-subtle border-y border-border-subtle">
-            {config.examples.map((ex) => (
-              <div
-                key={ex.input}
-                className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-              >
-                <span className="shrink-0 text-xs font-semibold text-text-secondary">
-                  {ex.input}
-                </span>
-                <span className="font-unicode-preview font-mono text-sm break-all text-text-main sm:text-right">
-                  {ex.output}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="how-it-works-heading" className="space-y-4">
-          <h2
-            id="how-it-works-heading"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-          >
-            How the {config.shortTitle} Works
-          </h2>
-          {config.howItWorks.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="text-sm leading-[1.75] text-text-secondary sm:text-base"
-            >
-              {paragraph}
-            </p>
-          ))}
-        </section>
-
-        <FAQSection items={config.faqs} />
-
+      <div className="mx-auto max-w-[680px] px-4 pt-2 pb-14 sm:px-6 sm:pb-20">
         {relatedTools.length > 0 ? (
           <section
             aria-labelledby="related-tools-heading"
-            className="space-y-5 border-t border-border-subtle pt-12"
+            className="space-y-5 border-t border-border-subtle pt-8"
           >
             <h2
               id="related-tools-heading"

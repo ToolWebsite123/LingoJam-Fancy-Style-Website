@@ -2,15 +2,12 @@ import type { Metadata } from "next";
 import { Copy, ShieldCheck, Wand2, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CustomStyleBuilder } from "@/components/CustomStyleBuilder";
-import { HomeFaqSection } from "@/components/HomeFaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   buildBreadcrumbSchema,
-  buildFaqSchema,
   buildWebApplicationSchema,
-  type FaqEntry,
 } from "@/lib/seo/schema";
 
 const PAGE_TITLE =
@@ -23,29 +20,6 @@ export const metadata: Metadata = buildPageMetadata({
   description: PAGE_DESCRIPTION,
   path: "/custom-style-builder",
 });
-
-const BUILDER_FAQS: readonly FaqEntry[] = [
-  {
-    question: "How does the Custom Style Builder work?",
-    answer:
-      "Enter any name or short phrase, pick a Unicode letter style (or keep your original script), and mix borders, prefixes, suffixes, and up to 3 accent symbols. Everything updates live and copies in one click.",
-  },
-  {
-    question: "Can I use Custom Style Builder for gaming names and social bios?",
-    answer:
-      "Yes. You can build custom decorated nicknames for Free Fire, PUBG, BGMI, Roblox, Discord, Instagram, and TikTok using standard Unicode symbols and frames.",
-  },
-  {
-    question: "Does it modify my original text or store what I type?",
-    answer:
-      "No. Your original input always stays intact while you experiment with styles, and every transformation happens locally inside your browser with zero server storage.",
-  },
-  {
-    question: "Can I combine borders with Urdu, Arabic, or non-Latin names?",
-    answer:
-      "Absolutely. Choose 'Plain (Keep Original Script)' as your letter style and frame any language cleanly with wings, brackets, prefixes, suffixes, and accent symbols.",
-  },
-];
 
 export default function CustomStyleBuilderPage() {
   return (
@@ -63,7 +37,6 @@ export default function CustomStyleBuilderPage() {
           path: "/custom-style-builder",
         })}
       />
-      <JsonLd data={buildFaqSchema(BUILDER_FAQS)} />
 
       {/* Clean Airy Editorial Hero Header */}
       <section
@@ -134,11 +107,6 @@ export default function CustomStyleBuilderPage() {
       {/* Full-Width Custom Style Builder Workbench */}
       <div className="mx-auto max-w-[1200px] px-4 pt-2 pb-16 sm:px-6 sm:pb-20">
         <CustomStyleBuilder />
-      </div>
-
-      {/* Cohesive Editorial FAQ */}
-      <div className="editorial-section-perf mx-auto max-w-[1200px] px-4 pb-8 sm:px-6">
-        <HomeFaqSection items={BUILDER_FAQS} />
       </div>
     </div>
   );

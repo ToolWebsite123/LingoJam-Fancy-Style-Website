@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FancyGeneratorWithPreview } from "@/components/FancyGeneratorWithPreview";
-import { HomeFaqSection } from "@/components/HomeFaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { TEXT_STYLES } from "@/lib/unicode/registry";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   buildBreadcrumbSchema,
-  buildFaqSchema,
   buildWebApplicationSchema,
-  type FaqEntry,
 } from "@/lib/seo/schema";
 
 const STYLE_COUNT = TEXT_STYLES.length;
@@ -24,39 +21,6 @@ export const metadata: Metadata = buildPageMetadata({
   description: PAGE_DESCRIPTION,
   path: "/fancy-text-generator",
 });
-
-const GENERATOR_FAQS: readonly FaqEntry[] = [
-  {
-    question: "Are these real downloadable fonts or Unicode characters?",
-    answer:
-      "They are standard Unicode characters — not downloadable font files. Because social media apps and games accept Unicode characters in text fields, these stylized letters keep their look when you copy and paste them into bios, captions, chats, and display names.",
-  },
-  {
-    question: "Where does my text go when I type?",
-    answer:
-      "Nowhere. Every transformation runs live inside your web browser with zero server calls, so your text is never transmitted to or stored on a backend server. Favorites and recent inputs stay locally inside your browser.",
-  },
-  {
-    question: "Why do some fancy letters show up as boxes on certain devices?",
-    answer:
-      "Each operating system, browser, and app includes its own built-in Unicode font coverage. If a device does not include a glyph for a particular Unicode character, it shows a fallback box. Always preview pasted text inside your target app.",
-  },
-  {
-    question: "Does fancy bold or cursive text work for Urdu or Arabic letters?",
-    answer:
-      "Unicode mathematical bold, cursive, and gothic alphabets exist only for Latin (English) letters. When you enter Urdu or Arabic text, our generator keeps your original letters intact and lets you frame them cleanly with Decorative and Symbols styles.",
-  },
-  {
-    question: "Which fancy styles are safe for gaming names without boxes?",
-    answer:
-      "Use the Safe styles filter above. Bold, italic, small caps and monospace Unicode letters render on virtually every device. Bubble, squared and glitch/zalgo styles are the ones most often shown as empty boxes or rejected by games — each card carries a compatibility badge so you can check before copying.",
-  },
-  {
-    question: "Why does my game reject a fancy name that looks short enough?",
-    answer:
-      "Most fancy Unicode letters count as 2 characters (UTF-16 units) in game name fields, so a 12-letter styled name can count as 24. Use the name limit checker above the styles — it shows both the visible count and the counted length for Free Fire, PUBG/BGMI, Discord, WhatsApp and Instagram bio limits.",
-  },
-];
 
 export default function FancyTextGeneratorPage() {
   return (
@@ -74,7 +38,6 @@ export default function FancyTextGeneratorPage() {
           path: "/fancy-text-generator",
         })}
       />
-      <JsonLd data={buildFaqSchema(GENERATOR_FAQS)} />
 
       {/* Compact gradient hero */}
       <section
@@ -142,13 +105,6 @@ export default function FancyTextGeneratorPage() {
 
       {/* Live generator + synced platform preview (shared lifted state) */}
       <FancyGeneratorWithPreview />
-
-      {/* Cohesive Editorial FAQ */}
-      <div className="fancy-band-faq">
-        <div className="editorial-section-perf mx-auto max-w-[1200px] px-4 pt-10 pb-12 sm:px-6">
-          <HomeFaqSection items={GENERATOR_FAQS} />
-        </div>
-      </div>
     </div>
   );
 }

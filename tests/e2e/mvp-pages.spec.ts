@@ -167,7 +167,7 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
         .allTextContents()
     ).map((raw) => JSON.parse(raw)["@type"]);
     expect(jsonLdTypes).toEqual(
-      expect.arrayContaining(["BreadcrumbList", "WebApplication", "FAQPage"]),
+      expect.arrayContaining(["BreadcrumbList", "WebApplication"]),
     );
 
     // Empty input hides results until user types, then reveals curated cards live

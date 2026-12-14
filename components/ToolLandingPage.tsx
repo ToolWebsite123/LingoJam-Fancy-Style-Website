@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
-import { FAQSection } from "@/components/FAQSection";
 import { JsonLd } from "@/components/JsonLd";
 import type { PlatformPreviewMode } from "@/components/PlatformPreview";
 
@@ -63,10 +62,7 @@ const PLATFORM_PREVIEW_BY_SLUG: Partial<
 };
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getToolByUrl } from "@/lib/constants/tools";
-import {
-  buildFaqSchema,
-  buildWebApplicationSchema,
-} from "@/lib/seo/schema";
+import { buildWebApplicationSchema } from "@/lib/seo/schema";
 import { getStyleById } from "@/lib/unicode/registry";
 
 interface ToolLandingPageProps {
@@ -76,7 +72,7 @@ interface ToolLandingPageProps {
 /**
  * PRD Section 11.2 — Reusable Dedicated Tool Landing Page Template.
  * Compact accent hero band, live tool workspace above the fold, and
- * calm ~680px editorial SEO sections below.
+ * Related Tools below (content-writing sections removed per owner request).
  */
 export function ToolLandingPage({ slug }: ToolLandingPageProps) {
   const config = getStyleToolConfig(slug);
@@ -113,7 +109,6 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
           path: config.url,
         })}
       />
-      <JsonLd data={buildFaqSchema(config.faqs)} />
 
       {/* Compact Accent Hero Band */}
       <section
@@ -208,151 +203,12 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         </div>
       ) : null}
 
-      {/* Calm Editorial SEO Content Sections (~680px max width) */}
-      <div className="editorial-section-perf mx-auto max-w-[680px] space-y-16 border-t border-border-subtle/80 px-4 pt-14 pb-16 sm:px-6 sm:pb-24">
-        {/* Real Output Examples (not on the symbol-library page) */}
-        {slug !== "fancy-symbols" ? (
-        <section aria-labelledby="examples-heading" className="space-y-4">
-          <h2
-            id="examples-heading"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-          >
-            Real Output Examples
-          </h2>
-          <div className="divide-y divide-border-subtle border-y border-border-subtle">
-            {realExamples.map((example) => (
-              <div
-                key={example.styleId}
-                className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-              >
-                <div className="shrink-0 text-xs text-text-secondary">
-                  <span className="font-semibold tracking-[0.06em] text-text-main uppercase">
-                    {example.styleName}
-                  </span>{" "}
-                  <span>(&ldquo;{example.input}&rdquo;)</span>
-                </div>
-                <p className="font-unicode-preview text-xl text-text-main sm:text-right sm:text-2xl">
-                  {example.output}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-        ) : null}
-
-        {/* How to Use — 3-step horizontal row */}
-        <section aria-labelledby="how-to-use-heading" className="space-y-7">
-          <h2
-            id="how-to-use-heading"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-          >
-            How to Use This Tool
-          </h2>
-          <ol className="grid grid-cols-1 gap-7 sm:grid-cols-3">
-            {config.howToUse.slice(0, 3).map((step, index) => (
-              <li key={step} className="space-y-2">
-                <span
-                  aria-hidden="true"
-                  className="font-heading block text-4xl font-extrabold tracking-tight text-brand-primary"
-                >
-                  0{index + 1}
-                </span>
-                <p className="text-sm leading-relaxed text-text-secondary">
-                  {step}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* Old English section (merged Old English page) */}
-        {slug === "gothic-font-generator" ? (
-          <section aria-labelledby="old-english-heading" className="space-y-4">
-            <h2
-              id="old-english-heading"
-              className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-            >
-              Old English Text in Gothic Fraktur Style
-            </h2>
-            <p className="text-sm leading-[1.75] text-text-secondary sm:text-base">
-              Old English lettering and Gothic text are the same visual style:
-              the blackletter Fraktur alphabet used in medieval manuscripts,
-              newspaper mastheads, and tattoo lettering. Type above to create
-              old english text in regular Gothic, Bold Fraktur, and
-              Double-Struck variants, then copy it into names, bios, and
-              titles. Note this changes how letters look — it does not
-              translate modern English into the historical Anglo-Saxon
-              language.
-            </p>
-          </section>
-        ) : null}
-
-        {/* How It Works */}
-        <section aria-labelledby="how-it-works-heading" className="space-y-4">
-          <h2
-            id="how-it-works-heading"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-          >
-            How the {config.shortTitle} Works
-          </h2>
-          {config.howItWorks.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="text-sm leading-[1.75] text-text-secondary sm:text-base"
-            >
-              {paragraph}
-            </p>
-          ))}
-        </section>
-
-        {/* Use Cases */}
-        <section aria-labelledby="use-cases-heading" className="space-y-4">
-          <h2
-            id="use-cases-heading"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-          >
-            Popular Use Cases
-          </h2>
-          <ul className="list-disc space-y-2.5 pl-5 text-sm leading-[1.7] text-text-secondary sm:text-base">
-            {config.useCases.map((useCase) => (
-              <li key={useCase}>{useCase}</li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Compatibility & Limitations */}
-        <section aria-labelledby="compatibility-heading" className="space-y-4">
-          <h2
-            id="compatibility-heading"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-          >
-            Compatibility &amp; Limitations
-          </h2>
-          <div className="space-y-3">
-            {config.compatibility.map((item) => (
-              <p
-                key={item}
-                className="text-sm leading-[1.75] text-text-secondary sm:text-base"
-              >
-                {item}
-              </p>
-            ))}
-          </div>
-          <ul className="list-disc space-y-2.5 pl-5 text-sm leading-[1.7] text-text-secondary sm:text-base">
-            {config.limitations.map((limitation) => (
-              <li key={limitation}>{limitation}</li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Page-Specific FAQs */}
-        <FAQSection items={config.faqs} />
-
-        {/* Related Live Tools */}
+      {/* Related Live Tools */}
+      <div className="mx-auto max-w-[680px] px-4 pt-2 pb-14 sm:px-6 sm:pb-20">
         {relatedTools.length > 0 ? (
           <section
             aria-labelledby="related-tools-heading"
-            className="space-y-5 border-t border-border-subtle pt-12"
+            className="space-y-5 border-t border-border-subtle pt-8"
           >
             <h2
               id="related-tools-heading"
