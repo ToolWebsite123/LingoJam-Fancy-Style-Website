@@ -246,16 +246,19 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       "𝐋𝐢𝐧𝐠𝐨 𝟐𝟎𝟐𝟔 🔥",
     );
 
+    await page.getByTestId("recent-history-menu").click();
     await expect(page.getByTestId("recent-history-bar")).toBeVisible();
     await expect(page.getByTestId("recent-history-item-0")).toContainText(
       "Lingo 2026 🔥",
     );
+    await page.keyboard.press("Escape");
 
     // Copy a second style and verify Recently Copied filter keeps latest first with zero duplicates
     await page.getByTestId("copy-style-script").click();
     await page.getByTestId("category-pill-recent").click();
-    await expect(page.getByTestId("active-category-heading")).toHaveText(
-      "Recently Copied",
+    await expect(page.getByTestId("category-pill-recent")).toHaveAttribute(
+      "aria-selected",
+      "true",
     );
     const recentCards = page.locator('[data-testid^="style-card-"]');
     await expect(recentCards).toHaveCount(2);
@@ -279,6 +282,11 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       "symbols-borders",
       "glitch-zalgo",
     ]) {
+      if (
+        ["gothic-medieval", "decorative", "small-text", "symbols-borders", "glitch-zalgo"].includes(catId)
+      ) {
+        await page.getByTestId("category-more-menu").click();
+      }
       await page.getByTestId(`category-pill-${catId}`).click();
       await expect(
         page.locator('[data-testid^="style-card-"]').first(),
@@ -301,7 +309,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     // Inline Style Search ("Search styles...") filters by name & category and shows empty state
     await expect(page.getByTestId("style-search-input")).toHaveAttribute(
       "placeholder",
-      "Search styles...",
+      "Search styles…",
     );
     await page.getByTestId("style-search-input").fill("vaporwave");
     await expect(input).toHaveValue("Lingo 2026 🔥");
@@ -314,7 +322,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("load-more-styles-button").click();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(48);
     await page.getByTestId("show-all-styles-button").click();
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(145);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(163);
 
     // Global Header Search Modal searches both live tools and styles
     await page.getByTestId("header-search-button").click();
@@ -353,10 +361,16 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("clear-button").click();
     await expect(input).toHaveValue("");
     await expect(page.getByTestId("empty-input-state")).toBeVisible();
+    await page.getByTestId("recent-history-menu").click();
     await page.getByTestId("recent-history-item-0").click();
     await expect(input).toHaveValue("Lingo 2026 🔥");
+    await page.getByTestId("recent-history-menu").click();
     await page.getByTestId("clear-recent-history").click();
-    await expect(page.getByTestId("recent-history-bar")).toHaveCount(0);
+    await page.getByTestId("recent-history-menu").click();
+    await expect(page.getByTestId("recent-history-bar")).toContainText(
+      "No recent texts yet",
+    );
+    await page.keyboard.press("Escape");
 
   });
 
@@ -371,6 +385,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(page.getByTestId("style-output-bold")).toHaveText("𝐍𝐨𝐯𝐚");
 
     // Quick Decorate wrapper wraps all live styles without mutating raw input
+    await page.getByTestId("decorate-menu").click();
     await page.getByTestId("decorate-pill-wings").click();
     await expect(page.getByTestId("generator-input")).toHaveValue("Nova");
     await expect(page.getByTestId("style-output-bold")).toHaveText("꧁ 𝐍𝐨𝐯𝐚 ꧂");
@@ -403,12 +418,14 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     expect(copiedShareUrl).toContain("decor=wings");
 
     // Surprise Pick shuffle displays a random style card cleanly
+    await page.getByTestId("customize-menu").click();
     await page.getByTestId("shuffle-style-button").click();
     await expect(page.getByTestId("surprise-pick-card")).toBeVisible();
     await page.getByTestId("surprise-pick-close").click();
     await expect(page.getByTestId("surprise-pick-card")).toHaveCount(0);
 
     // Download .txt triggers client-side export toast cleanly
+    await page.getByTestId("customize-menu").click();
     await page.getByTestId("export-txt-button").click();
     await expect(page.getByTestId("copy-toast")).toContainText(
       "Downloaded .txt ✓",
@@ -440,6 +457,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
 
     // Paste fancy Unicode text & clean it back to plain English via Text Tools
     await page.getByTestId("generator-input").fill("𝐇𝐞𝐥𝐥𝐨 𝒲ℴ𝓇𝓁𝒹");
+    await page.getByTestId("customize-menu").click();
     await page.getByTestId("toggle-text-tools").click();
     await expect(page.getByTestId("text-tools-panel")).toBeVisible();
     await expect(page.getByTestId("platform-limit-instagram")).toHaveAttribute(
@@ -454,6 +472,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(page.getByTestId("generator-input")).toHaveValue("Hello World");
 
     // Symbols & Kaomoji picker inserts symbol directly into input
+    await page.getByTestId("customize-menu").click();
     await page.getByTestId("toggle-symbols-picker").click();
     await expect(page.getByTestId("symbols-picker-panel")).toBeVisible();
     await page.getByTestId("symbol-item-✦").click();
@@ -461,6 +480,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
 
     // Word-by-Word Multi-Style Mixer styles each word independently and copies cleanly
     await page.getByTestId("generator-input").fill("Ali Studio");
+    await page.getByTestId("customize-menu").click();
     await page.getByTestId("toggle-word-mixer").click();
     await expect(page.getByTestId("word-mixer-panel")).toBeVisible();
     await page.getByTestId("word-mixer-select-0").selectOption("bold");
@@ -505,6 +525,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("generator-input").fill("LingoJam");
     await expect(page.getByTestId("style-grid")).toBeVisible();
 
+    await page.getByTestId("customize-menu").click();
     const slider = page.getByTestId("font-size-slider");
     await expect(page.getByTestId("font-size-value")).toHaveText("18px");
     await slider.fill("26");
@@ -515,6 +536,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     expect(boldFontSize).toBe("26px");
 
     await page.getByTestId("view-toggle-list").click();
+    await page.keyboard.press("Escape");
     await expect(page.getByTestId("style-list")).toBeVisible();
     await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(24);
 
@@ -529,21 +551,27 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     );
     await expect(page.getByTestId("category-pill-favorites")).toContainText("2");
     await page.getByTestId("generator-input").fill("LingoJam");
+    await page.getByTestId("customize-menu").click();
     await expect(page.getByTestId("font-size-value")).toHaveText("26px");
+    await page.keyboard.press("Escape");
     await expect(page.getByTestId("style-list")).toBeVisible();
 
     await page.getByTestId("category-pill-favorites").click();
-    await expect(page.getByTestId("active-category-heading")).toHaveText(
-      "Favorite Styles",
+    await expect(page.getByTestId("category-pill-favorites")).toHaveAttribute(
+      "aria-selected",
+      "true",
     );
     await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(2);
 
+    await page.getByTestId("customize-menu").click();
     await page.getByTestId("view-toggle-grid").click();
+    await page.keyboard.press("Escape");
     await expect(page.getByTestId("style-grid")).toBeVisible();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(2);
-    await page.getByTestId("back-to-all-styles").click();
-    await expect(page.getByTestId("active-category-heading")).toHaveText(
-      "Fancy Text Styles",
+    await page.getByTestId("category-pill-all").click();
+    await expect(page.getByTestId("category-pill-all")).toHaveAttribute(
+      "aria-selected",
+      "true",
     );
   });
 

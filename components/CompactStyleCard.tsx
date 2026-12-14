@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { ShareStyleMenu } from "@/components/ShareStyleMenu";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
+import { countUnicodeCharacters } from "@/lib/unicode/limits";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { downloadStylePng } from "@/lib/utils/pngExport";
 import { cn } from "@/lib/utils/cn";
@@ -25,6 +26,8 @@ interface CompactStyleCardProps {
   isFavorite: boolean;
   isCompared?: boolean;
   deferRender?: boolean;
+  /** Show visible grapheme count under the style name (cursive page) */
+  showCharCount?: boolean;
   onToggleFavorite: (styleId: string) => void;
   onToggleCompare?: (styleId: string) => void;
   onStyleCopied?: (styleItem: TextStyle) => void;
@@ -48,6 +51,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
   isFavorite,
   isCompared = false,
   deferRender = false,
+  showCharCount = false,
   onToggleFavorite,
   onToggleCompare,
   onStyleCopied,
@@ -129,7 +133,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
       data-copy-state={copyState}
       onClick={handleCardClick}
       className={cn(
-        "group relative flex h-[68px] max-h-20 min-w-0 cursor-pointer items-center gap-3 rounded-xl border bg-white px-4 py-3 transition-colors duration-150 hover:bg-[#fafafa] dark:bg-bg-card dark:hover:bg-bg-subtle/60",
+        "group relative flex h-[68px] max-h-20 min-w-0 cursor-pointer items-center gap-2 rounded-xl border bg-white px-3 py-3 sm:gap-3 sm:px-4 transition-colors duration-150 hover:bg-[#fafafa] dark:bg-bg-card dark:hover:bg-bg-subtle/60",
         deferRender && "style-card-perf",
         copyState === "copied"
           ? "border-emerald-500"
@@ -137,8 +141,9 @@ export const CompactStyleCard = memo(function CompactStyleCard({
       )}
     >
       {/* Left: style name (+ ⚠️ only for may-show-boxes styles) */}
-      <div className="flex w-[120px] shrink-0 items-center gap-1">
-        <h3 className="truncate text-[13px] font-medium text-[#6b7280] dark:text-text-secondary">
+      <div className="flex w-[88px] shrink-0 flex-col justify-center gap-0.5 min-[420px]:w-[104px] sm:w-[120px]">
+        <div className="flex items-center gap-1">
+        <h3 className="truncate text-xs font-medium text-[#6b7280] sm:text-[13px] dark:text-text-secondary">
           {styleItem.name}
         </h3>
         {isRisky ? (
@@ -153,13 +158,22 @@ export const CompactStyleCard = memo(function CompactStyleCard({
             ⚠️
           </span>
         ) : null}
+        </div>
+        {showCharCount ? (
+          <span
+            data-testid={`char-count-${styleItem.id}`}
+            className="text-[11px] leading-none text-[#9ca3af] tabular-nums dark:text-text-secondary"
+          >
+            {countUnicodeCharacters(output)} chars
+          </span>
+        ) : null}
       </div>
 
       {/* Center: preview, single line, no background box */}
       <p
         data-testid={`style-output-${styleItem.id}`}
         title={output}
-        className="font-unicode-preview min-w-0 flex-1 truncate text-[21px] leading-normal font-medium text-text-main"
+        className="font-unicode-preview min-w-0 flex-1 truncate text-[19px] leading-normal font-medium text-text-main sm:text-[21px]"
       >
         {output}
       </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { toBoldScript, toScript } from "@/lib/unicode/transforms";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
@@ -8,27 +8,158 @@ import { cn } from "@/lib/utils/cn";
 
 const UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const LOWERCASE = "abcdefghijklmnopqrstuvwxyz";
+const BOLD_DIGITS = "𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗";
+const DOUBLE_STRUCK_DIGITS = "𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡";
 
-const ALPHABETS = [
-  { id: "script", label: "Cursive Script", transform: toScript },
-  { id: "bold-script", label: "Bold Cursive", transform: toBoldScript },
-] as const;
+type AlphabetTabId = "script" | "bold-script" | "numbers";
+
+const TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "script", label: "Cursive Script" },
+  { id: "bold-script", label: "Bold Cursive" },
+  { id: "numbers", label: "Numbers" },
+];
+
+const TRANSFORMS = {
+  script: toScript,
+  "bold-script": toBoldScript,
+} as const;
 
 /**
- * Click-to-copy cursive alphabet (A–Z, a–z) for users who need single
- * letters — a feature cursive competitors offer. Functional tool section,
- * not content writing.
+ * Tabbed click-to-copy cursive alphabet. One style set at a time
+ * (Cursive Script / Bold Cursive / Numbers) so the section stays compact
+ * instead of stacking every grid. Functional tool section, not content.
  */
 export function CursiveAlphabet() {
+  const [activeTab, setActiveTab] = useState<AlphabetTabId>("script");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const timerRef = useRef<number | null>(null);
 
   const handleCopy = useCallback(async (key: string, text: string) => {
     const result = await copyTextToClipboard(text);
     if (result.ok) {
       setCopiedKey(key);
-      window.setTimeout(() => setCopiedKey(null), 1500);
+      setToast(text.length <= 2 ? `Copied ${text} ✓` : "Copied ✓");
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => {
+        setCopiedKey(null);
+        setToast(null);
+      }, 1500);
     }
   }, []);
+
+  const renderTile = (
+    key: string,
+    glyph: string,
+    plain: string,
+    ariaLabel: string,
+    testId: string,
+  ) => {
+    const isCopied = copiedKey === key;
+    return (
+      <button
+        key={key}
+        type="button"
+        data-testid={testId}
+        aria-label={ariaLabel}
+        title={`Copy ${glyph}`}
+        onClick={() => handleCopy(key, glyph)}
+        className={cn(
+          "flex min-h-13 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-1.5 transition-colors",
+          isCopied
+            ? "border-emerald-500 bg-emerald-50 text-emerald-700"
+            : "border-border-subtle bg-bg-main text-text-main hover:border-brand-primary/50 hover:bg-bg-subtle",
+        )}
+      >
+        <span className="text-xl leading-none" aria-hidden="true">
+          {isCopied ? "✓" : glyph}
+        </span>
+        <span
+          className={cn(
+            "text-[10px] leading-none font-medium",
+            isCopied ? "text-emerald-600" : "text-text-secondary",
+          )}
+          aria-hidden="true"
+        >
+          {plain}
+        </span>
+      </button>
+    );
+  };
+
+  const gridClass =
+    "grid grid-cols-6 gap-1.5 min-[420px]:grid-cols-7 sm:grid-cols-9 lg:grid-cols-[repeat(13,minmax(0,1fr))]";
+
+  const renderLetterRows = (tabId: "script" | "bold-script") => {
+    const transform = TRANSFORMS[tabId];
+    return (
+      <div className="space-y-4">
+        {[
+          { label: "Capital letters", letters: UPPERCASE },
+          { label: "Small letters", letters: LOWERCASE },
+        ].map(({ label, letters }) => (
+          <div key={label}>
+            <h3 className="mb-1.5 text-xs font-bold tracking-wide text-text-secondary uppercase">
+              {label}
+            </h3>
+            <div className={gridClass}>
+              {letters
+                .split("")
+                .map((letter) =>
+                  renderTile(
+                    `${tabId}-${letter}`,
+                    transform(letter),
+                    letter,
+                    `Copy cursive letter ${letter}`,
+                    `alphabet-letter-${tabId}-${letter}`,
+                  ),
+                )}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  const renderNumberRows = () => (
+    <div className="space-y-4">
+      {[
+        { label: "Bold digits", glyphs: BOLD_DIGITS, prefix: "number" },
+        {
+          label: "Double-struck digits",
+          glyphs: DOUBLE_STRUCK_DIGITS,
+          prefix: "number-double",
+        },
+      ].map(({ label, glyphs, prefix }) => (
+        <div key={label}>
+          <h3 className="mb-1.5 text-xs font-bold tracking-wide text-text-secondary uppercase">
+            {label}
+          </h3>
+          <div className="grid grid-cols-5 gap-1.5 min-[420px]:grid-cols-10">
+            {Array.from(glyphs).map((glyph, index) =>
+              renderTile(
+                `${prefix}-${index}`,
+                glyph,
+                String(index),
+                `Copy ${label.toLowerCase()} ${index}`,
+                `alphabet-${prefix}-${index}`,
+              ),
+            )}
+          </div>
+        </div>
+      ))}
+      <p className="text-xs text-text-secondary">
+        Unicode has no cursive digits, so bold and double-struck digits pair
+        best with cursive names.
+      </p>
+    </div>
+  );
+
+  const copyAllText =
+    activeTab === "numbers"
+      ? BOLD_DIGITS
+      : `${TRANSFORMS[activeTab](UPPERCASE)} ${TRANSFORMS[activeTab](LOWERCASE)}`;
+  const copyAllKey = `${activeTab}-all`;
 
   return (
     <section
@@ -37,76 +168,82 @@ export function CursiveAlphabet() {
       className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6"
     >
       <div className="rounded-3xl border border-border-subtle bg-bg-card p-5 sm:p-7">
-        <h2
-          id="cursive-alphabet-heading"
-          className="font-heading text-xl font-bold tracking-[-0.02em] text-text-main sm:text-2xl"
-        >
-          Cursive Alphabet — Tap a Letter to Copy
-        </h2>
-        <p className="mt-1 text-sm text-text-secondary">
-          Need one letter at a time? Tap any cursive letter to copy it, or copy
-          the whole set.
-        </p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2
+              id="cursive-alphabet-heading"
+              className="font-heading text-xl font-bold tracking-[-0.02em] text-text-main sm:text-2xl"
+            >
+              Cursive Alphabet
+            </h2>
+            <p className="mt-1 text-sm text-text-secondary">
+              Tap a letter or number to copy it.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-testid={`alphabet-copy-all-${activeTab}`}
+            onClick={() => handleCopy(copyAllKey, copyAllText)}
+            className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-[#FFF8FB] px-3.5 text-xs font-semibold text-brand-primary transition-colors hover:border-brand-primary/50"
+          >
+            {copiedKey === copyAllKey ? (
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            {copiedKey === copyAllKey
+              ? "Copied ✓"
+              : activeTab === "numbers"
+                ? "Copy all numbers"
+                : "Copy whole alphabet"}
+          </button>
+        </div>
 
-        <div className="mt-5 space-y-6">
-          {ALPHABETS.map((alphabet) => {
-            const fullSet = `${alphabet.transform(UPPERCASE)} ${alphabet.transform(LOWERCASE)}`;
-            const copyAllKey = `${alphabet.id}-all`;
+        <div
+          role="tablist"
+          aria-label="Alphabet style"
+          className="mt-4 flex flex-wrap gap-1.5"
+        >
+          {TABS.map((tab) => {
+            const isActive = activeTab === tab.id;
             return (
-              <div key={alphabet.id}>
-                <div className="mb-2 flex items-center justify-between gap-3">
-                  <h3 className="text-sm font-bold text-text-main">
-                    {alphabet.label}
-                  </h3>
-                  <button
-                    type="button"
-                    data-testid={`alphabet-copy-all-${alphabet.id}`}
-                    onClick={() => handleCopy(copyAllKey, fullSet)}
-                    className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-[#FFF8FB] px-3 text-xs font-semibold text-brand-primary transition-colors hover:border-brand-primary/50"
-                  >
-                    {copiedKey === copyAllKey ? (
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    {copiedKey === copyAllKey ? "Copied ✓" : "Copy whole alphabet"}
-                  </button>
-                </div>
-                {[UPPERCASE, LOWERCASE].map((letters) => (
-                  <div
-                    key={letters}
-                    className="mb-1.5 flex flex-wrap gap-1.5"
-                  >
-                    {letters.split("").map((letter) => {
-                      const styled = alphabet.transform(letter);
-                      const key = `${alphabet.id}-${letter}`;
-                      const isCopied = copiedKey === key;
-                      return (
-                        <button
-                          key={key}
-                          type="button"
-                          data-testid={`alphabet-letter-${key}`}
-                          aria-label={`Copy cursive letter ${letter}`}
-                          title={`Copy ${styled}`}
-                          onClick={() => handleCopy(key, styled)}
-                          className={cn(
-                            "flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border text-lg transition-colors",
-                            isCopied
-                              ? "border-emerald-500 bg-emerald-50 text-emerald-700"
-                              : "border-border-subtle bg-bg-main text-text-main hover:border-brand-primary/50 hover:bg-bg-subtle",
-                          )}
-                        >
-                          {isCopied ? "✓" : styled}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))}
-              </div>
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                data-testid={`alphabet-tab-${tab.id}`}
+                onClick={() => setActiveTab(tab.id)}
+                className={cn(
+                  "inline-flex min-h-10 cursor-pointer items-center rounded-full px-3 text-[13px] font-semibold whitespace-nowrap transition-all sm:px-4 sm:text-sm",
+                  isActive
+                    ? "bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                    : "border border-border-subtle bg-bg-main text-text-main hover:border-brand-primary/50 hover:bg-bg-subtle",
+                )}
+              >
+                {tab.label}
+              </button>
             );
           })}
         </div>
+
+        <div className="mt-4" role="tabpanel">
+          {activeTab === "numbers"
+            ? renderNumberRows()
+            : renderLetterRows(activeTab)}
+        </div>
       </div>
+
+      {toast ? (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="alphabet-toast"
+          className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#2B0A18] px-4 py-2 text-sm font-semibold text-white shadow-lg"
+        >
+          {toast}
+        </div>
+      ) : null}
     </section>
   );
 }

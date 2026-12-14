@@ -1,0 +1,396 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Check, Copy, Download, ImageDown } from "lucide-react";
+import { cn } from "@/lib/utils/cn";
+
+/**
+ * Real-font "Image Fonts" mode for the cursive page — the biggest feature
+ * of the top cursive competitors (cursivegeneratoronline / cursive-kit):
+ * genuine handwriting typefaces rendered to PNG for invitations, logos,
+ * tattoos and print, where copy-paste Unicode cannot go.
+ *
+ * Fonts are open-licence (OFL), self-hosted as woff2 and fetched only
+ * when this tab is opened so the rest of the site pays nothing for them.
+ */
+export interface CursiveImageFont {
+  name: string;
+  family: string;
+  /** Self-hosted woff2 under /public/fonts/cursive/<slug>.woff2 */
+  slug: string;
+  weight: number;
+  licence: string;
+}
+
+export const CURSIVE_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Great Vibes", family: "Great Vibes", slug: "great-vibes", weight: 400, licence: "OFL" },
+  { name: "Dancing Script", family: "Dancing Script", slug: "dancing-script", weight: 600, licence: "OFL" },
+  { name: "Pacifico", family: "Pacifico", slug: "pacifico", weight: 400, licence: "OFL" },
+  { name: "Allura", family: "Allura", slug: "allura", weight: 400, licence: "OFL" },
+  { name: "Alex Brush", family: "Alex Brush", slug: "alex-brush", weight: 400, licence: "OFL" },
+  { name: "Parisienne", family: "Parisienne", slug: "parisienne", weight: 400, licence: "OFL" },
+  { name: "Sacramento", family: "Sacramento", slug: "sacramento", weight: 400, licence: "OFL" },
+  { name: "Satisfy", family: "Satisfy", slug: "satisfy", weight: 400, licence: "OFL" },
+  { name: "Pinyon Script", family: "Pinyon Script", slug: "pinyon-script", weight: 400, licence: "OFL" },
+  { name: "Caveat", family: "Caveat", slug: "caveat", weight: 600, licence: "OFL" },
+  { name: "Kaushan Script", family: "Kaushan Script", slug: "kaushan-script", weight: 400, licence: "OFL" },
+  { name: "Cookie", family: "Cookie", slug: "cookie", weight: 400, licence: "OFL" },
+  { name: "Tangerine", family: "Tangerine", slug: "tangerine", weight: 700, licence: "OFL" },
+  { name: "Yellowtail", family: "Yellowtail", slug: "yellowtail", weight: 400, licence: "Apache 2.0" },
+  { name: "Italianno", family: "Italianno", slug: "italianno", weight: 400, licence: "OFL" },
+  { name: "Rochester", family: "Rochester", slug: "rochester", weight: 400, licence: "OFL" },
+  { name: "Herr Von Muellerhoff", family: "Herr Von Muellerhoff", slug: "herr-von-muellerhoff", weight: 400, licence: "OFL" },
+  { name: "Mrs Saint Delafield", family: "Mrs Saint Delafield", slug: "mrs-saint-delafield", weight: 400, licence: "OFL" },
+  { name: "Monsieur La Doulaise", family: "Monsieur La Doulaise", slug: "monsieur-la-doulaise", weight: 400, licence: "OFL" },
+  { name: "Mr Dafoe", family: "Mr Dafoe", slug: "mr-dafoe", weight: 400, licence: "OFL" },
+  { name: "Shadows Into Light", family: "Shadows Into Light", slug: "shadows-into-light", weight: 400, licence: "OFL" },
+  { name: "Kalam", family: "Kalam", slug: "kalam", weight: 400, licence: "OFL" },
+  { name: "Patrick Hand", family: "Patrick Hand", slug: "patrick-hand", weight: 400, licence: "OFL" },
+  { name: "Homemade Apple", family: "Homemade Apple", slug: "homemade-apple", weight: 400, licence: "Apache 2.0" },
+] as const;
+
+const FONT_FACE_CSS = CURSIVE_IMAGE_FONTS.map(
+  (font) =>
+    `@font-face{font-family:"${font.family}";src:url(/fonts/cursive/${font.slug}.woff2) format("woff2");font-weight:${font.weight};font-style:normal;font-display:swap;}`,
+).join("\n");
+
+const COLOR_PRESETS = [
+  { id: "black", label: "Black", value: "#1a1a1a" },
+  { id: "maroon", label: "Maroon", value: "#800F3A" },
+  { id: "rose", label: "Rose", value: "#D94678" },
+  { id: "gold", label: "Gold", value: "#B8860B" },
+  { id: "blue", label: "Blue", value: "#1D4ED8" },
+] as const;
+
+const BACKGROUNDS = [
+  { id: "transparent", label: "Transparent", value: null },
+  { id: "white", label: "White", value: "#ffffff" },
+  { id: "cream", label: "Cream", value: "#FFF8FB" },
+  { id: "dark", label: "Dark", value: "#1f1220" },
+] as const;
+
+type BackgroundId = (typeof BACKGROUNDS)[number]["id"];
+
+const EXPORT_SCALE = 3;
+const MAX_EXPORT_WIDTH = 3000;
+
+interface CursiveImageFontsProps {
+  text: string;
+}
+
+export function CursiveImageFonts({ text }: CursiveImageFontsProps) {
+  const [color, setColor] = useState<string>("#800F3A");
+  const [size, setSize] = useState<number>(48);
+  const [backgroundId, setBackgroundId] =
+    useState<BackgroundId>("transparent");
+  const [fontsReady, setFontsReady] = useState<boolean>(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
+  const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Fonts are self-hosted (OFL woff2 in /public/fonts/cursive) and only
+  // fetched when this tab renders the previews that use them.
+  useEffect(() => {
+    let cancelled = false;
+    const loads = CURSIVE_IMAGE_FONTS.map((font) =>
+      document.fonts
+        .load(`${font.weight} 48px "${font.family}"`, text || "Hello")
+        .catch(() => []),
+    );
+    Promise.all(loads).then(() => {
+      if (!cancelled) {
+        setFontsReady(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+    // Load once on mount; text changes do not need a reload.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const showFeedback = useCallback((message: string) => {
+    if (feedbackTimerRef.current) {
+      clearTimeout(feedbackTimerRef.current);
+    }
+    setFeedback(message);
+    feedbackTimerRef.current = setTimeout(() => setFeedback(null), 2200);
+  }, []);
+
+  const renderPngBlob = useCallback(
+    async (font: CursiveImageFont): Promise<Blob | null> => {
+      const value = text.trim();
+      if (!value) {
+        return null;
+      }
+      try {
+        await document.fonts.load(
+          `${font.weight} ${size}px "${font.family}"`,
+          value,
+        );
+      } catch {
+        // Fall through and render with whatever is available.
+      }
+      const measure = document.createElement("canvas").getContext("2d");
+      if (!measure) {
+        return null;
+      }
+      let fontSize = size * EXPORT_SCALE;
+      const setMeasureFont = () => {
+        measure.font = `${font.weight} ${fontSize}px "${font.family}", cursive`;
+      };
+      setMeasureFont();
+      const padding = Math.round(fontSize * 0.6);
+      let textWidth = measure.measureText(value).width;
+      while (textWidth + padding * 2 > MAX_EXPORT_WIDTH && fontSize > 36) {
+        fontSize -= 6;
+        setMeasureFont();
+        textWidth = measure.measureText(value).width;
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.ceil(textWidth + padding * 2);
+      canvas.height = Math.ceil(fontSize * 1.9);
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        return null;
+      }
+      const background = BACKGROUNDS.find((bg) => bg.id === backgroundId);
+      if (background?.value) {
+        ctx.fillStyle = background.value;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.font = `${font.weight} ${fontSize}px "${font.family}", cursive`;
+      ctx.fillStyle = color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(value, canvas.width / 2, canvas.height / 2);
+      return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    },
+    [text, size, color, backgroundId],
+  );
+
+  const handleDownload = useCallback(
+    async (font: CursiveImageFont) => {
+      const blob = await renderPngBlob(font);
+      if (!blob) {
+        showFeedback("Type some text first");
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.download = `lingojam-cursive-${font.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showFeedback(`Downloaded ${font.name} PNG ✓`);
+    },
+    [renderPngBlob, showFeedback],
+  );
+
+  const handleCopyImage = useCallback(
+    async (font: CursiveImageFont) => {
+      const blob = await renderPngBlob(font);
+      if (!blob) {
+        showFeedback("Type some text first");
+        return;
+      }
+      try {
+        if (
+          typeof ClipboardItem === "undefined" ||
+          !navigator.clipboard?.write
+        ) {
+          throw new Error("unsupported");
+        }
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": blob }),
+        ]);
+        showFeedback(`Copied ${font.name} image ✓`);
+      } catch {
+        showFeedback("Copy image not supported here — use Download PNG");
+      }
+    },
+    [renderPngBlob, showFeedback],
+  );
+
+  const previewText = text.trim() || "Hello Beautiful";
+  const background = BACKGROUNDS.find((bg) => bg.id === backgroundId);
+  const previewBg =
+    backgroundId === "transparent"
+      ? "repeating-conic-gradient(#f3f4f6 0% 25%, #ffffff 0% 50%) 0 0 / 18px 18px"
+      : (background?.value ?? "#ffffff");
+
+  return (
+    <section
+      aria-label="Cursive image fonts"
+      data-testid="cursive-image-fonts"
+      className="mx-auto max-w-[1200px] space-y-4 px-4 pt-4 pb-12 sm:px-6 sm:pb-14"
+    >
+      <style>{FONT_FACE_CSS}</style>
+      {/* Controls card — text comes from the one shared input above the tabs */}
+      <div className="rounded-3xl border border-border-subtle bg-bg-card p-4 shadow-[0_18px_40px_-24px_rgba(82,0,31,0.35)] sm:p-5">
+
+        {/* Controls: colour, size, background */}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-text-secondary uppercase">
+              Colour
+            </span>
+            {COLOR_PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                data-testid={`image-color-${preset.id}`}
+                aria-label={`Text colour ${preset.label}`}
+                aria-pressed={color === preset.value}
+                onClick={() => setColor(preset.value)}
+                style={{ backgroundColor: preset.value }}
+                className={cn(
+                  "h-9 w-9 cursor-pointer rounded-full border-2 transition-transform hover:scale-110 sm:h-7 sm:w-7",
+                  color === preset.value
+                    ? "border-brand-primary ring-2 ring-brand-primary/30"
+                    : "border-white shadow",
+                )}
+              />
+            ))}
+            <input
+              type="color"
+              data-testid="image-color-picker"
+              aria-label="Custom text colour"
+              value={color}
+              onChange={(event) => setColor(event.target.value)}
+              className="h-9 w-10 cursor-pointer rounded-md border border-border-subtle bg-transparent sm:h-7 sm:w-9"
+            />
+          </div>
+
+          <label className="flex items-center gap-2 text-xs font-bold text-text-secondary uppercase">
+            Size
+            <input
+              type="range"
+              data-testid="image-size-slider"
+              min={28}
+              max={84}
+              step={2}
+              value={size}
+              onChange={(event) => setSize(Number(event.target.value))}
+              className="w-36 min-w-0 flex-1 accent-[#800F3A] sm:w-28 sm:flex-none"
+            />
+            <span className="text-xs font-semibold text-text-main normal-case tabular-nums">
+              {size}px
+            </span>
+          </label>
+
+          <div
+            role="radiogroup"
+            aria-label="Image background"
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            <span className="text-xs font-bold text-text-secondary uppercase">
+              Background
+            </span>
+            {BACKGROUNDS.map((bg) => (
+              <button
+                key={bg.id}
+                type="button"
+                role="radio"
+                aria-checked={backgroundId === bg.id}
+                data-testid={`image-bg-${bg.id}`}
+                onClick={() => setBackgroundId(bg.id)}
+                className={cn(
+                  "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-colors sm:min-h-8",
+                  backgroundId === bg.id
+                    ? "border-brand-primary bg-bg-subtle text-brand-primary"
+                    : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/40 hover:text-brand-primary",
+                )}
+              >
+                {bg.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <p className="text-center text-sm text-text-secondary">
+        Real handwriting fonts as images — for invitations, logos, tattoos and
+        print. For Instagram/TikTok bios use the Copy &amp; Paste tab, because
+        bios need text, not pictures.
+        {!fontsReady ? " Loading fonts…" : ""}
+      </p>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {CURSIVE_IMAGE_FONTS.map((font) => (
+          <article
+            key={font.name}
+            data-testid={`image-font-card-${font.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+            className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-card transition-all duration-150 hover:-translate-y-0.5 hover:border-brand-primary/40 hover:shadow-[0_16px_32px_-20px_rgba(82,0,31,0.45)]"
+          >
+            <div
+              className="flex min-h-[104px] items-center justify-center overflow-hidden px-4 py-4"
+              style={{ background: previewBg }}
+            >
+              <span
+                data-testid="image-font-preview"
+                style={{
+                  fontFamily: `"${font.family}", cursive`,
+                  fontWeight: font.weight,
+                  fontSize: `${size}px`,
+                  color,
+                  lineHeight: 1.25,
+                }}
+                className="max-w-full truncate text-center"
+              >
+                {previewText}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle px-4 py-2.5">
+              <span className="text-[13px] font-semibold text-text-main">
+                {font.name}{" "}
+                <span className="ml-1 rounded-full bg-bg-subtle px-1.5 py-0.5 text-[10px] font-bold text-brand-primary">
+                  {font.licence} licence
+                </span>
+              </span>
+              <span className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-testid={`image-copy-${font.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                  onClick={() => void handleCopyImage(font)}
+                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/50 hover:text-brand-primary sm:min-h-8"
+                >
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  Copy Image
+                </button>
+                <button
+                  type="button"
+                  data-testid={`image-download-${font.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                  onClick={() => void handleDownload(font)}
+                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-gradient-to-r from-[#800F3A] to-[#D94678] px-3 text-xs font-semibold text-white transition-transform hover:scale-[1.03] sm:min-h-8"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  PNG
+                </button>
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p className="flex items-center justify-center gap-1.5 text-center text-xs text-text-secondary">
+        <ImageDown className="h-3.5 w-3.5" aria-hidden="true" />
+        PNG exports at {EXPORT_SCALE}× size for crisp print. Fonts are
+        open-licence (OFL / Apache 2.0), self-hosted.
+      </p>
+
+      {feedback ? (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="image-font-toast"
+          className="copy-toast-enter pointer-events-none fixed bottom-6 left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#52001F] px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white shadow-lg"
+        >
+          <Check className="h-4 w-4 text-[#F294B4]" aria-hidden="true" />
+          {feedback}
+        </div>
+      ) : null}
+    </section>
+  );
+}

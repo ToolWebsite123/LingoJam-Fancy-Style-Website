@@ -16,12 +16,12 @@ const NEW_CURSIVE_IDS = [
 ] as const;
 
 describe("cursive page (fancy-standard rebuild)", () => {
-  it("shows 20 cursive styles on the page, all in the cursive category", () => {
+  it("shows 38 cursive styles on the page, all in the cursive category", () => {
     const pageIds = MVP_TOOL_PAGES["cursive-font-generator"].styleIds;
-    expect(pageIds).toHaveLength(20);
-    expect(new Set(pageIds).size).toBe(20);
+    expect(pageIds).toHaveLength(38);
+    expect(new Set(pageIds).size).toBe(38);
     const categoryIds = getStylesByCategory("cursive-script").map((s) => s.id);
-    expect(categoryIds).toHaveLength(20);
+    expect(categoryIds).toHaveLength(38);
     for (const id of pageIds) {
       expect(categoryIds).toContain(id);
     }

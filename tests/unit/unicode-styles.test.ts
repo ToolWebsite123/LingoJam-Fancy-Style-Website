@@ -240,7 +240,7 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "lenticular-brackets": "【H】【i】 【B】【H】【R】【Z】 【e】【g】【h】【o】 【0】【1】【9】! 🔥",
   "dotted-below": "H\u0324i\u0324 B\u0324H\u0324R\u0324Z\u0324 e\u0324g\u0324h\u0324o\u0324 0\u03241\u03249\u0324! 🔥",
   "tilde-below": "H\u0330i\u0330 B\u0330H\u0330R\u0330Z\u0330 e\u0330g\u0330h\u0330o\u0330 0\u03301\u03309\u0330! 🔥",
-  // Cursive page expansion (+9 decorated script styles -> 145 total)
+  // Cursive page expansion (+9 decorated script styles -> 163 total)
   "flower-cursive": "✿ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ✿",
   "moon-cursive": "☾ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ☽",
   "starlight-cursive": "⋆｡°✩ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ✩°｡⋆",
@@ -250,13 +250,32 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "quote-cursive": "❝ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ❞",
   "signature-cursive": "— 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 —",
   "aesthetic-cursive": "♡₊˚ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ˚₊♡",
+  // Cursive v3 expansion (+18 line-mark/hybrid/framed styles -> 163 total)
+  "double-underline-cursive": "ℋ\u0333𝒾\u0333 ℬ\u0333ℋ\u0333ℛ\u0333𝒵\u0333 ℯ\u0333ℊ\u0333𝒽\u0333ℴ\u0333 0\u03331\u03339\u0333! 🔥",
+  "overline-cursive": "ℋ\u0305𝒾\u0305 ℬ\u0305ℋ\u0305ℛ\u0305𝒵\u0305 ℯ\u0305ℊ\u0305𝒽\u0305ℴ\u0305 0\u03051\u03059\u0305! 🔥",
+  "wavy-cursive": "ℋ\u0330𝒾\u0330 ℬ\u0330ℋ\u0330ℛ\u0330𝒵\u0330 ℯ\u0330ℊ\u0330𝒽\u0330ℴ\u0330 0\u03301\u03309\u0330! 🔥",
+  "dotted-cursive": "ℋ\u0324𝒾\u0324 ℬ\u0324ℋ\u0324ℛ\u0324𝒵\u0324 ℯ\u0324ℊ\u0324𝒽\u0324ℴ\u0324 0\u03241\u03249\u0324! 🔥",
+  "small-caps-cursive-mix": "ℋɪ ℬHRZ ℰɢʜᴏ 019! 🔥",
+  "bold-cursive-underline": "𝓗\u0332𝓲\u0332 𝓑\u0332𝓗\u0332𝓡\u0332𝓩\u0332 𝓮\u0332𝓰\u0332𝓱\u0332𝓸\u0332 0\u03321\u03329\u0332! 🔥",
+  "bold-cursive-strike": "𝓗\u0336𝓲\u0336 𝓑\u0336𝓗\u0336𝓡\u0336𝓩\u0336 𝓮\u0336𝓰\u0336𝓱\u0336𝓸\u0336 0\u03361\u03369\u0336! 🔥",
+  "flower-bold-cursive": "✿ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ✿",
+  "star-bold-cursive": "★ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ★",
+  "blossom-cursive": "❀ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ❀",
+  "sparkles-cursive": "✨ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ✨",
+  "red-heart-cursive": "♥ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ♥",
+  "soft-heart-cursive": "˚₊·♡ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ♡·₊˚",
+  "leaf-cursive": "❧ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ❧",
+  "music-cursive": "♪ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ♫",
+  "cloud-cursive": "☁ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ☁",
+  "brackets-cursive": "『𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥』",
+  "royal-cursive": "꧁༺ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ༻꧂",
 };
 
 describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", () => {
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
-    expect(TEXT_STYLES.length).toBe(145);
+    expect(TEXT_STYLES.length).toBe(163);
     expect(testedIds).toEqual(registeredIds);
   });
 

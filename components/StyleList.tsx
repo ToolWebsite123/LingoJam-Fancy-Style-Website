@@ -19,6 +19,12 @@ interface StyleListProps {
   liveText: string;
   toolPath: string;
   decoratorId?: string;
+  /** Decoration applier (cursive page uses its frame picker) */
+  applyDecorator?: (styledText: string, decoratorId: string) => string;
+  /** Extra output transform (cursive digits mode) */
+  postProcessOutput?: (styledText: string) => string;
+  /** Show visible character count on compact cards */
+  showCharCount?: boolean;
   viewMode: GeneratorViewMode;
   fontSize: number;
   favoriteSet: ReadonlySet<string>;
@@ -51,6 +57,9 @@ export function StyleList({
   liveText,
   toolPath,
   decoratorId = "none",
+  applyDecorator = applyQuickDecorator,
+  postProcessOutput,
+  showCharCount = false,
   viewMode,
   fontSize,
   favoriteSet,
@@ -76,9 +85,22 @@ export function StyleList({
     const slice = hasMore ? styles.slice(0, effectiveVisibleCount) : styles;
     return slice.map((style) => ({
       style,
-      output: applyQuickDecorator(style.transform(liveText), decoratorId),
+      output: applyDecorator(
+        postProcessOutput
+          ? postProcessOutput(style.transform(liveText))
+          : style.transform(liveText),
+        decoratorId,
+      ),
     }));
-  }, [styles, liveText, decoratorId, hasMore, effectiveVisibleCount]);
+  }, [
+    styles,
+    liveText,
+    decoratorId,
+    applyDecorator,
+    postProcessOutput,
+    hasMore,
+    effectiveVisibleCount,
+  ]);
 
   if (styles.length === 0) {
     const emptyTitle =
@@ -155,6 +177,7 @@ export function StyleList({
               isFavorite={favoriteSet.has(style.id)}
               isCompared={compareSet?.has(style.id) ?? false}
               deferRender={index >= INITIAL_LAZY_RENDER_COUNT}
+              showCharCount={showCharCount}
               onToggleFavorite={onToggleFavorite}
               onToggleCompare={onToggleCompare}
               onStyleCopied={onStyleCopied}

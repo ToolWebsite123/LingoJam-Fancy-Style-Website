@@ -279,7 +279,67 @@ export function toBoldStrike(input: string): string {
 }
 
 export function toUnderlinedScript(input: string): string {
-  return applyCombiningMarks(toScript(input), "\u0332");
+  return applyMarkToStyledLetters(toScript(input), "\u0332");
+}
+
+/** Apply a combining mark only to styled Latin letters/digits (math
+ * alphanumeric block, letterlike script capitals, ASCII digits) so Urdu,
+ * punctuation, spaces and emoji pass through untouched. */
+function applyMarkToStyledLetters(styled: string, mark: string): string {
+  const letterlike = new Set(["ℬ","ℰ","ℱ","ℋ","ℐ","ℒ","ℳ","ℛ","ℯ","ℊ","ℴ"]);
+  let output = "";
+  for (const cluster of splitGraphemes(styled)) {
+    const cp = cluster.codePointAt(0) ?? 0;
+    const isStyled =
+      (cp >= 0x1d400 && cp <= 0x1d7ff) ||
+      letterlike.has(cluster) ||
+      /^[0-9]$/.test(cluster);
+    output += isStyled ? `${cluster}${mark}` : cluster;
+  }
+  return output;
+}
+
+/** Cursive line-mark variants (combining marks on script alphabets). */
+export function toDoubleUnderlinedScript(input: string): string {
+  return applyMarkToStyledLetters(toScript(input), "\u0333");
+}
+
+export function toOverlinedScript(input: string): string {
+  return applyMarkToStyledLetters(toScript(input), "\u0305");
+}
+
+export function toWavyScript(input: string): string {
+  return applyMarkToStyledLetters(toScript(input), "\u0330");
+}
+
+export function toDottedScript(input: string): string {
+  return applyMarkToStyledLetters(toScript(input), "\u0324");
+}
+
+export function toUnderlinedBoldScript(input: string): string {
+  return applyMarkToStyledLetters(toBoldScript(input), "\u0332");
+}
+
+export function toStruckBoldScript(input: string): string {
+  return applyMarkToStyledLetters(toBoldScript(input), "\u0336");
+}
+
+/**
+ * Small-caps cursive mix: word-initial capitals become script capitals,
+ * remaining letters become small caps (wpcalc-style hybrid). Non-Latin
+ * text, digits, emoji and punctuation pass through unchanged.
+ */
+export function toSmallCapsCursiveMix(input: string): string {
+  const safe = clampInput(input);
+  if (!safe) {
+    return "";
+  }
+  return safe.replace(/[A-Za-z]+/g, (word) => {
+    const [first, ...rest] = Array.from(word);
+    const head = first ? applyCharMap(first.toUpperCase(), SCRIPT_MAP) : "";
+    const tail = applyCharMap(rest.join(""), SMALL_CAPS_MAP);
+    return `${head}${tail}`;
+  });
 }
 
 export function toUnderlinedGothic(input: string): string {

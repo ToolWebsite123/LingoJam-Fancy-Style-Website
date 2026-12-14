@@ -46,6 +46,10 @@ const CursiveAlphabet = dynamic(() =>
   import("@/components/CursiveAlphabet").then((mod) => mod.CursiveAlphabet),
 );
 
+const CursiveTool = dynamic(() =>
+  import("@/components/CursiveTool").then((mod) => mod.CursiveTool),
+);
+
 const InstagramBioSection = dynamic(() =>
   import("@/components/MergedToolPanels").then(
     (mod) => mod.InstagramBioSection,
@@ -93,12 +97,25 @@ const CURSIVE_FILTER_GROUPS = [
       "cherokee-fancy",
       "curvy-squiggle",
       "quote-cursive",
+      "double-underline-cursive",
+      "overline-cursive",
+      "wavy-cursive",
+      "dotted-cursive",
+      "small-caps-cursive-mix",
     ],
   },
   {
     id: "bold",
     label: "Bold Cursive",
-    styleIds: ["bold-script", "bold-script-spaced", "signature-cursive"],
+    styleIds: [
+      "bold-script",
+      "bold-script-spaced",
+      "signature-cursive",
+      "bold-cursive-underline",
+      "bold-cursive-strike",
+      "flower-bold-cursive",
+      "star-bold-cursive",
+    ],
   },
   {
     id: "decorated",
@@ -114,7 +131,25 @@ const CURSIVE_FILTER_GROUPS = [
       "crown-cursive",
       "butterfly-cursive",
       "aesthetic-cursive",
+      "flower-bold-cursive",
+      "star-bold-cursive",
+      "blossom-cursive",
+      "sparkles-cursive",
+      "red-heart-cursive",
+      "soft-heart-cursive",
+      "leaf-cursive",
+      "music-cursive",
+      "cloud-cursive",
+      "brackets-cursive",
+      "royal-cursive",
     ],
+  },
+  {
+    // Bold-script based styles use the contiguous Mathematical Bold Script
+    // block — the most widely supported cursive glyphs.
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: ["bold-script", "bold-script-spaced", "signature-cursive"],
   },
 ] as const;
 
@@ -201,7 +236,15 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
             <div className="mx-auto mt-1.5 max-w-3xl space-y-2 text-center">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
                 <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Unicode Styles · Instant Copy · No Sign-up</span>
+                <span>
+                  {config.styleIds.length}{" "}
+                  <span className="hidden min-[420px]:inline">Copy-Paste </span>
+                  Styles · 24 Image Fonts
+                  <span className="hidden min-[420px]:inline">
+                    {" "}
+                    · No Sign-up
+                  </span>
+                </span>
               </span>
               <h1
                 id="hero-heading"
@@ -213,15 +256,15 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
               <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
                 {config.intro}
               </p>
-              <div className="tabs-scroll-hidden flex items-center justify-start gap-2 overflow-x-auto pt-0.5 text-xs font-semibold sm:flex-wrap sm:justify-center">
+              <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5 text-xs font-semibold sm:gap-2">
                 {[
-                  { icon: Zap, label: "Live instant preview" },
+                  { icon: Zap, label: "Instant preview" },
                   { icon: Copy, label: "One-click copy" },
-                  { icon: ShieldCheck, label: "100% free & private" },
+                  { icon: ShieldCheck, label: "100% free" },
                 ].map(({ icon: Icon, label }) => (
                   <span
                     key={label}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 whitespace-nowrap text-white backdrop-blur-sm"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[11px] whitespace-nowrap text-white backdrop-blur-sm sm:gap-1.5 sm:px-2.5 sm:text-xs"
                   >
                     <Icon
                       className="h-3.5 w-3.5 text-[#FFD7E6]"
@@ -267,7 +310,15 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       )}
 
       {/* Live Tool Workspace — merged/differentiated pages get dedicated panels */}
-      {isFancyStandard ? (
+      {slug === "cursive-font-generator" ? (
+        <CursiveTool
+          styleIds={config.styleIds}
+          toolPath={config.url}
+          inputPlaceholder={config.inputPlaceholder}
+          curatedTitle={config.shortTitle}
+          curatedFilterGroups={CURSIVE_FILTER_GROUPS}
+        />
+      ) : isFancyStandard ? (
         <FancyGeneratorWithPreview
           styleIds={config.styleIds}
           toolPath={config.url}

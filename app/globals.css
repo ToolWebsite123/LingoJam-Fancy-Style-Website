@@ -307,6 +307,18 @@ html[data-theme="dark"] .text-slate-800 {
   -ms-overflow-style: none;
 }
 
+@media (max-width: 639px) {
+  /* Right-edge fade so cut-off chips read as "scroll for more" on mobile */
+  .tabs-scroll-hidden {
+    mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(
+      to right,
+      black calc(100% - 28px),
+      transparent
+    );
+  }
+}
+
 .tabs-scroll-hidden::-webkit-scrollbar {
   display: none;
 }

@@ -1,7 +1,8 @@
 "use client";
 
-import type { KeyboardEvent, RefObject } from "react";
-import { ClipboardPaste, Clock, Dices, Eraser, EyeOff, PenLine, X } from "lucide-react";
+import type { KeyboardEvent, ReactNode, RefObject } from "react";
+import { ClipboardPaste, Clock, Dices, Eraser, EyeOff, MoreHorizontal, PenLine, X } from "lucide-react";
+import { ControlMenu, controlMenuItemClass } from "@/components/ControlMenu";
 import { CopyButton } from "@/components/CopyButton";
 import { MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
 
@@ -25,6 +26,10 @@ interface StickyInputBarProps {
   onRandomExample?: () => void;
   onCopyInvisible?: () => void;
   onPlainText?: () => void;
+  /** Simplified 3-row control layout (fancy page): icon menus inside the input */
+  simplified?: boolean;
+  /** Extra line rendered inside the sticky card under the input (name-limit line) */
+  footer?: ReactNode;
 }
 
 /**
@@ -53,6 +58,8 @@ export function StickyInputBar({
   onRandomExample,
   onCopyInvisible,
   onPlainText,
+  simplified = false,
+  footer,
 }: StickyInputBarProps) {
   const isAtLimit = characterCount >= MAX_INPUT_LENGTH;
 
@@ -112,10 +119,132 @@ export function StickyInputBar({
               </button>
             ) : null}
 
+
+            {simplified && onPaste ? (
+              <button
+                type="button"
+                onClick={onPaste}
+                aria-label="Paste from clipboard"
+                title="Paste"
+                data-testid="paste-button"
+                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
+              >
+                <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : null}
+            {simplified ? (
+              <ControlMenu
+                testId="recent-history-menu"
+                ariaLabel="Recent texts"
+                buttonClassName="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
+                label={<Clock className="h-4 w-4" aria-hidden="true" />}
+              >
+                {(close) => (
+                  <div data-testid="recent-history-bar">
+                    {recentInputs.length > 0 ? (
+                      <>
+                        {recentInputs.slice(0, 5).map((entry, idx) => (
+                          <button
+                            key={`${entry}-${idx}`}
+                            type="button"
+                            role="menuitem"
+                            data-testid={`recent-history-item-${idx}`}
+                            onClick={() => {
+                              onSelectRecent(entry);
+                              close();
+                            }}
+                            className={controlMenuItemClass}
+                          >
+                            <Clock className="h-3.5 w-3.5 shrink-0 text-text-secondary" aria-hidden="true" />
+                            <span className="min-w-0 truncate">{entry}</span>
+                          </button>
+                        ))}
+                        <button
+                          type="button"
+                          role="menuitem"
+                          data-testid="clear-recent-history"
+                          onClick={() => {
+                            onClearRecentHistory();
+                            close();
+                          }}
+                          className="flex min-h-9 w-full cursor-pointer items-center rounded-xl px-3 text-left text-sm font-medium text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
+                        >
+                          Clear
+                        </button>
+                      </>
+                    ) : (
+                      <p className="px-3 py-2 text-sm text-text-secondary">
+                        No recent texts yet
+                      </p>
+                    )}
+                  </div>
+                )}
+              </ControlMenu>
+            ) : null}
+            {simplified ? (
+              <ControlMenu
+                testId="input-more-menu"
+                ariaLabel="More input actions"
+                buttonClassName="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
+                label={<MoreHorizontal className="h-4 w-4" aria-hidden="true" />}
+              >
+                {(close) => (
+                  <>
+                    {onRandomExample ? (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        data-testid="random-example-button"
+                        onClick={() => {
+                          onRandomExample();
+                          close();
+                        }}
+                        className={controlMenuItemClass}
+                      >
+                        <Dices className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
+                        Random example
+                      </button>
+                    ) : null}
+                    {onCopyInvisible ? (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        data-testid="copy-invisible-button"
+                        title="Copies the invisible Hangul filler character gamers use as a space in names"
+                        onClick={() => {
+                          onCopyInvisible();
+                          close();
+                        }}
+                        className={controlMenuItemClass}
+                      >
+                        <EyeOff className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
+                        Copy invisible space (gaming name)
+                      </button>
+                    ) : null}
+                    {onPlainText ? (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        data-testid="plain-text-button"
+                        title="Convert fancy Unicode text in the box back to normal plain text"
+                        onClick={() => {
+                          onPlainText();
+                          close();
+                        }}
+                        className={controlMenuItemClass}
+                      >
+                        <Eraser className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
+                        Fancy → Plain text
+                      </button>
+                    ) : null}
+                  </>
+                )}
+              </ControlMenu>
+            ) : null}
             {/* Live character counter pill inside input */}
             <span
               data-testid="character-count"
-              className={`mr-2.5 shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums sm:mr-3 sm:text-xs ${
+              className={`mr-2.5 shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums sm:mr-3 sm:text-xs ${simplified ? "hidden min-[480px]:inline-block " : ""}${
                 isAtLimit
                   ? "bg-bg-subtle text-brand-primary ring-1 ring-brand-primary/25"
                   : "bg-bg-subtle/80 text-text-secondary"
@@ -142,8 +271,10 @@ export function StickyInputBar({
         </div>
 
 
+        {footer}
+
         {/* Utility actions: paste, random example, invisible space, plain-text decode */}
-        {onPaste || onRandomExample || onCopyInvisible || onPlainText ? (
+        {!simplified && (onPaste || onRandomExample || onCopyInvisible || onPlainText) ? (
           <div
             data-testid="input-utility-bar"
             className="mt-2.5 flex min-w-0 flex-wrap items-center gap-1.5 pb-0.5"
@@ -198,7 +329,7 @@ export function StickyInputBar({
         ) : null}
 
         {/* Recent History chip strip (appears only when saved entries exist in localStorage) */}
-        {recentInputs.length > 0 ? (
+        {!simplified && recentInputs.length > 0 ? (
           <div
             data-testid="recent-history-bar"
             className="tabs-scroll-hidden mt-2.5 flex min-w-0 items-center gap-1.5 overflow-x-auto pb-0.5"

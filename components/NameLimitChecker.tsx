@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AlertTriangle, CheckCircle2, Ruler } from "lucide-react";
+import { AlertTriangle, Check, CheckCircle2, Info, Ruler, X } from "lucide-react";
 import { countUnicodeCharacters } from "@/lib/unicode/limits";
 import { cn } from "@/lib/utils/cn";
 
@@ -28,7 +28,7 @@ export function evaluateNameLimit(text: string, limit: number) {
   return { visibleCount, utf16Count, limit, fits: utf16Count <= limit };
 }
 
-export function NameLimitChecker({ text }: { text: string }) {
+export function NameLimitChecker({ text, compact = false }: { text: string; compact?: boolean }) {
   const [platformId, setPlatformId] = useState<NameLimitPlatformId>("free-fire");
   const platform =
     NAME_LIMIT_PLATFORMS.find((entry) => entry.id === platformId) ??
@@ -37,6 +37,68 @@ export function NameLimitChecker({ text }: { text: string }) {
     () => evaluateNameLimit(text, platform.limit),
     [text, platform.limit],
   );
+
+
+  if (compact) {
+    const shortLabel = platform.label.replace(/ (name|nickname|bio)$/, "");
+    const explanation = `Most fancy letters count double in games (UTF-16). Visible characters: ${result.visibleCount}. Counts as ${result.utf16Count} of ${result.limit} for ${platform.label}. Paste your styled name above to check its exact count before saving it in-game.`;
+    return (
+      <div
+        data-testid="name-limit-checker"
+        className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] text-text-secondary"
+      >
+        <span data-testid="name-limit-counts" className="tabular-nums">
+          {result.utf16Count}/{result.limit}
+        </span>
+        <span aria-hidden="true">·</span>
+        <label className="sr-only" htmlFor="name-limit-platform">
+          Platform
+        </label>
+        <select
+          id="name-limit-platform"
+          data-testid="name-limit-platform"
+          value={platformId}
+          onChange={(event) =>
+            setPlatformId(event.target.value as NameLimitPlatformId)
+          }
+          aria-label={`Name limit platform: ${shortLabel}`}
+          className="h-7 max-w-[150px] cursor-pointer rounded-md border border-transparent bg-transparent px-1 text-[13px] font-medium text-text-secondary transition-colors hover:bg-[#f5f5f5] focus:border-[#eee] focus:outline-none dark:hover:bg-white/5"
+        >
+          {NAME_LIMIT_PLATFORMS.map((entry) => (
+            <option key={entry.id} value={entry.id}>
+              {entry.label.replace(/ (name|nickname|bio)$/, "")}
+            </option>
+          ))}
+        </select>
+        <span aria-hidden="true">·</span>
+        <span
+          data-testid="name-limit-status"
+          data-fits={result.fits ? "true" : "false"}
+          className={cn(
+            "inline-flex items-center gap-1 font-medium",
+            result.fits ? "text-emerald-600" : "text-rose-600",
+          )}
+        >
+          {result.fits ? (
+            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          {result.fits ? "Fits" : "Too long"}
+        </span>
+        <span
+          tabIndex={0}
+          role="img"
+          aria-label={explanation}
+          title={explanation}
+          data-testid="name-limit-info"
+          className="inline-flex h-6 w-6 cursor-help items-center justify-center rounded-full text-text-secondary hover:bg-[#f5f5f5] dark:hover:bg-white/5"
+        >
+          <Info className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div

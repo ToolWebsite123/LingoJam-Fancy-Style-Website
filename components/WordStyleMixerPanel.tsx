@@ -14,6 +14,7 @@ import { applyQuickDecorator } from "@/lib/utils/share";
 interface WordStyleMixerPanelProps {
   liveText: string;
   decoratorId?: string;
+  applyDecorator?: (styledText: string, decoratorId: string) => string;
   onCopied?: () => void;
   onClose: () => void;
 }
@@ -28,6 +29,7 @@ const DEFAULT_CYCLE = ["bold", "script", "small-caps", "gothic", "bubble"];
 export function WordStyleMixerPanel({
   liveText,
   decoratorId = "none",
+  applyDecorator = applyQuickDecorator,
   onCopied,
   onClose,
 }: WordStyleMixerPanelProps) {
@@ -60,8 +62,8 @@ export function WordStyleMixerPanel({
 
   const mixedOutput = useMemo(() => {
     const raw = composeMixedStyleWords(words, effectiveStyles);
-    return applyQuickDecorator(raw, decoratorId);
-  }, [words, effectiveStyles, decoratorId]);
+    return applyDecorator(raw, decoratorId);
+  }, [words, effectiveStyles, decoratorId, applyDecorator]);
 
   function handleSelectWordStyle(wordIndex: number, styleId: string) {
     setWordStyles((prev) => ({

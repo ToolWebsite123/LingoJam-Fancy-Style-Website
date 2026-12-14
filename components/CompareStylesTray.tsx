@@ -14,6 +14,8 @@ interface CompareStylesTrayProps {
   liveText: string;
   toolPath: string;
   decoratorId?: string;
+  applyDecorator?: (styledText: string, decoratorId: string) => string;
+  postProcessOutput?: (styledText: string) => string;
   fontSize: number;
   onRemove: (styleId: string) => void;
   onClearAll: () => void;
@@ -30,6 +32,8 @@ export function CompareStylesTray({
   liveText,
   toolPath,
   decoratorId = "none",
+  applyDecorator = applyQuickDecorator,
+  postProcessOutput,
   fontSize,
   onRemove,
   onClearAll,
@@ -71,8 +75,10 @@ export function CompareStylesTray({
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {styles.map((styleItem) => {
-          const output = applyQuickDecorator(
-            styleItem.transform(liveText),
+          const output = applyDecorator(
+            postProcessOutput
+              ? postProcessOutput(styleItem.transform(liveText))
+              : styleItem.transform(liveText),
             decoratorId,
           );
           return (
