@@ -148,7 +148,23 @@ export function applyCursiveDigits(
   const map = Array.from(
     mode === "bold" ? BOLD_DIGITS : DOUBLE_STRUCK_DIGITS,
   );
-  return text.replace(/[0-9]/g, (digit) => map[Number(digit)] ?? digit);
+  // Also remap already-styled digits (bold/sans/double-struck) so the
+  // digits option works on bold styles whose digits are pre-styled.
+  const styledSets = [
+    BOLD_DIGITS,
+    "𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵",
+    DOUBLE_STRUCK_DIGITS,
+  ].map((set) => Array.from(set));
+  return Array.from(text)
+    .map((char) => {
+      if (/[0-9]/.test(char)) return map[Number(char)] ?? char;
+      for (const set of styledSets) {
+        const idx = set.indexOf(char);
+        if (idx >= 0) return map[idx] ?? char;
+      }
+      return char;
+    })
+    .join("");
 }
 
 export type CursiveCaseMode = "keep" | "lowercase" | "uppercase";

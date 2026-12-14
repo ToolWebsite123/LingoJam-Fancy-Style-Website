@@ -82,7 +82,74 @@ const PLATFORM_PREVIEW_BY_SLUG: Partial<
  */
 const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
   "cursive-font-generator",
+  "bold-font-generator",
 ]);
+
+const BOLD_FILTER_GROUPS = [
+  { id: "all", label: "All Bold", styleIds: [] },
+  {
+    id: "classic",
+    label: "Classic Bold",
+    styleIds: [
+      "bold",
+      "bold-sans",
+      "bold-fraktur",
+      "bold-script",
+      "bold-spaced",
+      "sans-bold-spaced",
+      "bold-script-spaced",
+      "spaced-bold-gothic",
+      "small-caps-bold-mix",
+    ],
+  },
+  {
+    id: "italic",
+    label: "Bold Italic",
+    styleIds: [
+      "bold-italic",
+      "sans-bold-italic",
+      "spaced-bold-italic",
+      "spaced-sans-bold-italic",
+      "bold-italic-frame",
+      "bold-italic-underline",
+      "quote-bold",
+    ],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "bold-underline",
+      "bold-strike",
+      "bold-sans-underline",
+      "bold-serif-strike",
+      "bold-gothic-underline",
+      "bold-cursive-underline",
+      "bold-cursive-strike",
+      "bold-double-underline",
+      "bold-overline",
+      "bold-wavy",
+      "bold-dotted",
+      "star-bold",
+      "crown-bold",
+      "sparkle-bold",
+      "heart-bold",
+      "brackets-bold",
+      "arrow-bold",
+      "wing-bold",
+      "royal-bracket-bold",
+      "flower-bold-cursive",
+      "star-bold-cursive",
+      "bold-script-hearts",
+    ],
+  },
+  {
+    // Mathematical bold alphabets — widest support (compatibility "safe").
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: ["bold", "bold-sans", "bold-italic", "sans-bold-italic"],
+  },
+] as const;
 
 const CURSIVE_FILTER_GROUPS = [
   { id: "all", label: "All Cursive", styleIds: [] },
@@ -250,7 +317,7 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                 id="hero-heading"
                 className="font-display text-[30px] leading-[1.05] font-bold tracking-[-0.025em] sm:text-[44px]"
               >
-                Cursive Font{" "}
+                {slug === "bold-font-generator" ? "Bold Font" : "Cursive Font"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
               <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
@@ -310,13 +377,18 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       )}
 
       {/* Live Tool Workspace — merged/differentiated pages get dedicated panels */}
-      {slug === "cursive-font-generator" ? (
+      {slug === "cursive-font-generator" || slug === "bold-font-generator" ? (
         <CursiveTool
           styleIds={config.styleIds}
           toolPath={config.url}
           inputPlaceholder={config.inputPlaceholder}
           curatedTitle={config.shortTitle}
-          curatedFilterGroups={CURSIVE_FILTER_GROUPS}
+          curatedFilterGroups={
+            slug === "bold-font-generator"
+              ? BOLD_FILTER_GROUPS
+              : CURSIVE_FILTER_GROUPS
+          }
+          variant={slug === "bold-font-generator" ? "bold" : "cursive"}
         />
       ) : isFancyStandard ? (
         <FancyGeneratorWithPreview
@@ -346,7 +418,11 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         />
       )}
 
-      {slug === "cursive-font-generator" ? <CursiveAlphabet /> : null}
+      {slug === "cursive-font-generator" ? (
+        <CursiveAlphabet />
+      ) : slug === "bold-font-generator" ? (
+        <CursiveAlphabet variant="bold" />
+      ) : null}
 
       {/* Small Text <-> Small Caps cross-link (differentiated pages) */}
       {slug === "small-text-generator" ? (

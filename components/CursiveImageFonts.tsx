@@ -82,6 +82,34 @@ export const FANCY_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "Black Ops One", family: "Black Ops One", slug: "black-ops-one", weight: 400, licence: "OFL" },
 ] as const;
 
+/** Bold/heavy image fonts for the bold page (OFL; Luckiest Guy Apache 2.0). */
+export const BOLD_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Archivo Black", family: "Archivo Black", slug: "archivo-black", weight: 400, licence: "OFL" },
+  { name: "Anton", family: "Anton", slug: "anton", weight: 400, licence: "OFL" },
+  { name: "Bebas Neue", family: "Bebas Neue", slug: "bebas-neue", weight: 400, licence: "OFL" },
+  { name: "Montserrat Black", family: "Montserrat", slug: "montserrat", weight: 900, licence: "OFL" },
+  { name: "Poppins ExtraBold", family: "Poppins", slug: "poppins", weight: 800, licence: "OFL" },
+  { name: "Inter Black", family: "Inter", slug: "inter", weight: 900, licence: "OFL" },
+  { name: "Roboto Black", family: "Roboto", slug: "roboto", weight: 900, licence: "OFL" },
+  { name: "Oswald Bold", family: "Oswald", slug: "oswald", weight: 700, licence: "OFL" },
+  { name: "Playfair Display Black", family: "Playfair Display", slug: "playfair-display", weight: 900, licence: "OFL" },
+  { name: "Alfa Slab One", family: "Alfa Slab One", slug: "alfa-slab-one", weight: 400, licence: "OFL" },
+  { name: "Russo One", family: "Russo One", slug: "russo-one", weight: 400, licence: "OFL" },
+  { name: "Titan One", family: "Titan One", slug: "titan-one", weight: 400, licence: "OFL" },
+  { name: "Paytone One", family: "Paytone One", slug: "paytone-one", weight: 400, licence: "OFL" },
+  { name: "Changa One", family: "Changa One", slug: "changa-one", weight: 400, licence: "OFL" },
+  { name: "Black Ops One", family: "Black Ops One", slug: "black-ops-one", weight: 400, licence: "OFL" },
+  { name: "Bungee", family: "Bungee", slug: "bungee", weight: 400, licence: "OFL" },
+  { name: "Luckiest Guy", family: "Luckiest Guy", slug: "luckiest-guy", weight: 400, licence: "Apache 2.0" },
+  { name: "Bangers", family: "Bangers", slug: "bangers", weight: 400, licence: "OFL" },
+  { name: "Righteous", family: "Righteous", slug: "righteous", weight: 400, licence: "OFL" },
+  { name: "Fredoka Bold", family: "Fredoka", slug: "fredoka", weight: 700, licence: "OFL" },
+  { name: "Nunito Black", family: "Nunito", slug: "nunito", weight: 900, licence: "OFL" },
+  { name: "Work Sans Black", family: "Work Sans", slug: "work-sans", weight: 900, licence: "OFL" },
+  { name: "Rubik Black", family: "Rubik", slug: "rubik", weight: 900, licence: "OFL" },
+  { name: "Barlow ExtraBold", family: "Barlow", slug: "barlow", weight: 800, licence: "OFL" },
+] as const;
+
 const COLOR_PRESETS = [
   { id: "black", label: "Black", value: "#1a1a1a" },
   { id: "maroon", label: "Maroon", value: "#800F3A" },

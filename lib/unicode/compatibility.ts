@@ -63,6 +63,13 @@ const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
   "gaming-pharaoh-wings",
   "heartbeat-frame",
   "wing-cursive",
+  "bold-double-underline",
+  "bold-overline",
+  "bold-wavy",
+  "bold-dotted",
+  "bold-serif-strike",
+  "bold-italic-underline",
+  "wing-bold",
 ]);
 
 const COMPATIBILITY_META: Record<

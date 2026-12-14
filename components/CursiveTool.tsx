@@ -19,7 +19,10 @@ import {
   X,
 } from "lucide-react";
 import { ControlMenu, controlMenuItemClass } from "@/components/ControlMenu";
-import { CursiveImageFonts } from "@/components/CursiveImageFonts";
+import {
+  BOLD_IMAGE_FONTS,
+  CursiveImageFonts,
+} from "@/components/CursiveImageFonts";
 import {
   GeneratorModeTabs,
   type GeneratorMode,
@@ -48,6 +51,8 @@ interface CursiveToolProps {
     label: string;
     styleIds: readonly string[];
   }[];
+  /** "bold" reuses this shell with bold presets/defaults/image fonts */
+  variant?: "cursive" | "bold";
 }
 
 
@@ -70,15 +75,32 @@ const INVISIBLE_CHARACTER = "ㅤ"; // Hangul Filler U+3164
  * a second text box. Below: controls/filters/decoration/cards (copy tab) or
  * font controls/cards (image tab), then Platform Preview.
  */
+const BOLD_PRESETS = [
+  "Breaking News",
+  "Important",
+  "Sale 50% Off",
+  "New Video",
+  "Read This",
+  "Est. 2026",
+] as const;
+
 export function CursiveTool({
   styleIds,
   toolPath,
   inputPlaceholder,
   curatedTitle,
   curatedFilterGroups,
+  variant = "cursive",
 }: CursiveToolProps) {
-  const [inputText, setInputText] = useState<string>("Hello Beautiful");
-  const [previewStyleId, setPreviewStyleId] = useState<string>("bold-script");
+  const isBold = variant === "bold";
+  const prefix = isBold ? "bold" : "cursive";
+  const presets = isBold ? BOLD_PRESETS : CURSIVE_EXAMPLE_PRESETS;
+  const [inputText, setInputText] = useState<string>(
+    isBold ? "Make It Bold" : "Hello Beautiful",
+  );
+  const [previewStyleId, setPreviewStyleId] = useState<string>(
+    isBold ? "bold" : "bold-script",
+  );
   const [tab, setTab] = useState<GeneratorMode>("copy");
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -140,12 +162,13 @@ export function CursiveTool({
   }, [showFeedback]);
 
   const handleRandom = useCallback(() => {
-    const candidates = RANDOM_EXAMPLES.filter((item) => item !== inputText);
+    const pool = isBold ? BOLD_PRESETS : RANDOM_EXAMPLES;
+    const candidates = pool.filter((item) => item !== inputText);
     const picked =
       candidates[Math.floor(Math.random() * candidates.length)] ??
-      RANDOM_EXAMPLES[0];
+      pool[0];
     setInputText(picked);
-  }, [inputText]);
+  }, [inputText, isBold]);
 
   const handleCopyInvisible = useCallback(async () => {
     const result = await copyTextToClipboard(INVISIBLE_CHARACTER);
@@ -169,7 +192,7 @@ export function CursiveTool({
       {/* Unified tool card: presets, tabs, one shared input, utilities */}
       <div className="mx-auto max-w-[1200px] px-4 pt-5 sm:px-6">
         <div
-          data-testid="cursive-tool-card"
+          data-testid={`${prefix}-tool-card`}
           className="rounded-3xl border border-border-subtle bg-bg-card p-4 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)] sm:p-5"
         >
           <div
@@ -179,11 +202,11 @@ export function CursiveTool({
             <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
               Try:
             </span>
-            {CURSIVE_EXAMPLE_PRESETS.map((preset) => (
+            {presets.map((preset) => (
               <button
                 key={preset}
                 type="button"
-                data-testid={`cursive-preset-${preset.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                data-testid={`${prefix}-preset-${preset.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                 onClick={() => setInputText(preset)}
                 className={cn(
                   "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all duration-150 hover:-translate-y-px sm:min-h-8",
@@ -201,8 +224,8 @@ export function CursiveTool({
             <GeneratorModeTabs
               mode={tab}
               onModeChange={setTab}
-              testIdPrefix="cursive"
-              ariaLabel="Cursive generator mode"
+              testIdPrefix={prefix}
+              ariaLabel={isBold ? "Bold generator mode" : "Cursive generator mode"}
             />
           </div>
 
@@ -215,12 +238,12 @@ export function CursiveTool({
               >
                 <PenLine className="h-4 w-4" aria-hidden="true" />
               </span>
-              <label htmlFor="cursive-shared-input" className="sr-only">
+              <label htmlFor={`${prefix}-shared-input`} className="sr-only">
                 Type your text
               </label>
               <input
-                id="cursive-shared-input"
-                data-testid="cursive-shared-input"
+                id={`${prefix}-shared-input`}
+                data-testid={`${prefix}-shared-input`}
                 type="text"
                 value={inputText}
                 maxLength={1000}
@@ -237,7 +260,7 @@ export function CursiveTool({
                 <button
                   type="button"
                   aria-label="Clear text"
-                  data-testid="cursive-clear-input"
+                  data-testid={`${prefix}-clear-input`}
                   onClick={() => setInputText("")}
                   className="mr-1 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary"
                 >
@@ -249,13 +272,13 @@ export function CursiveTool({
                 onClick={() => void handlePaste()}
                 aria-label="Paste from clipboard"
                 title="Paste"
-                data-testid="cursive-paste"
+                data-testid={`${prefix}-paste`}
                 className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
               >
                 <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
               </button>
               <ControlMenu
-                testId="cursive-recent-menu"
+                testId={`${prefix}-recent-menu`}
                 ariaLabel="Recent texts"
                 buttonClassName="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
                 label={<Clock className="h-4 w-4" aria-hidden="true" />}
@@ -302,7 +325,7 @@ export function CursiveTool({
                 )}
               </ControlMenu>
               <ControlMenu
-                testId="cursive-more-menu"
+                testId={`${prefix}-more-menu`}
                 ariaLabel="More input actions"
                 buttonClassName="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
                 label={<MoreHorizontal className="h-4 w-4" aria-hidden="true" />}
@@ -312,7 +335,7 @@ export function CursiveTool({
                     <button
                       type="button"
                       role="menuitem"
-                      data-testid="cursive-random"
+                      data-testid={`${prefix}-random`}
                       onClick={() => {
                         handleRandom();
                         close();
@@ -325,7 +348,7 @@ export function CursiveTool({
                     <button
                       type="button"
                       role="menuitem"
-                      data-testid="cursive-copy-invisible"
+                      data-testid={`${prefix}-copy-invisible`}
                       title="Copies the invisible Hangul filler character gamers use as a space in names"
                       onClick={() => {
                         void handleCopyInvisible();
@@ -339,7 +362,7 @@ export function CursiveTool({
                     <button
                       type="button"
                       role="menuitem"
-                      data-testid="cursive-plain-text"
+                      data-testid={`${prefix}-plain-text`}
                       title="Convert fancy Unicode text in the box back to normal plain text"
                       onClick={() => {
                         handlePlainText();
@@ -360,7 +383,7 @@ export function CursiveTool({
             {tab === "copy" ? (
               <button
                 type="button"
-                data-testid="cursive-copy-all"
+                data-testid={`${prefix}-copy-all`}
                 disabled={copyAllDisabled}
                 onClick={() => void handleCopyAll()}
                 className="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#800F3A] to-[#D94678] px-4 text-sm font-bold whitespace-nowrap text-white shadow transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50 sm:px-5"
@@ -379,7 +402,7 @@ export function CursiveTool({
           <FancyTextGenerator
             styleIds={styleIds}
             toolPath={toolPath}
-            defaultInputText="Hello Beautiful"
+            defaultInputText={isBold ? "Make It Bold" : "Hello Beautiful"}
             inputPlaceholder={inputPlaceholder}
             curatedTitle={curatedTitle}
             compactCards
@@ -406,15 +429,26 @@ export function CursiveTool({
             </div>
           </section>
         </>
-      ) : (
-        <CursiveImageFonts text={inputText} />
+      ) : isBold ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={BOLD_IMAGE_FONTS}
+            fontDir="bold"
+            filePrefix="lingojam-bold"
+            ariaLabel="Bold image fonts"
+            fallbackText="Make It Bold"
+            genericFamily="sans-serif"
+            note="Real heavyweight fonts as images — download PNG for thumbnails, posters, logos and print. For Instagram/TikTok bios use the Copy & Paste tab, because bios need text, not pictures."
+          />
+        ) : (
+          <CursiveImageFonts text={inputText} />
       )}
 
       {feedback ? (
         <div
           role="status"
           aria-live="polite"
-          data-testid="cursive-toast"
+          data-testid={`${prefix}-toast`}
           className="copy-toast-enter pointer-events-none fixed bottom-6 left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#52001F] px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white shadow-lg"
         >
           <Check className="h-4 w-4 text-[#F294B4]" aria-hidden="true" />

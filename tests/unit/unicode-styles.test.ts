@@ -269,13 +269,32 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "cloud-cursive": "☁ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ☁",
   "brackets-cursive": "『𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥』",
   "royal-cursive": "꧁༺ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ༻꧂",
+  // Bold page expansion (+18 bold styles -> 181 total)
+  "bold-double-underline": "𝐇̳𝐢̳ 𝐁̳𝐇̳𝐑̳𝐙̳ 𝐞̳𝐠̳𝐡̳𝐨̳ 𝟎̳𝟏̳𝟗̳! 🔥",
+  "bold-overline": "𝗛̅𝗶̅ 𝗕̅𝗛̅𝗥̅𝗭̅ 𝗲̅𝗴̅𝗵̅𝗼̅ 𝟬̅𝟭̅𝟵̅! 🔥",
+  "bold-wavy": "𝐇̰𝐢̰ 𝐁̰𝐇̰𝐑̰𝐙̰ 𝐞̰𝐠̰𝐡̰𝐨̰ 𝟎̰𝟏̰𝟗̰! 🔥",
+  "bold-dotted": "𝗛̤𝗶̤ 𝗕̤𝗛̤𝗥̤𝗭̤ 𝗲̤𝗴̤𝗵̤𝗼̤ 𝟬̤𝟭̤𝟵̤! 🔥",
+  "bold-serif-strike": "𝐇̶𝐢̶ 𝐁̶𝐇̶𝐑̶𝐙̶ 𝐞̶𝐠̶𝐡̶𝐨̶ 𝟎̶𝟏̶𝟗̶! 🔥",
+  "bold-italic-underline": "𝑯̲𝒊̲ 𝑩̲𝑯̲𝑹̲𝒁̲ 𝒆̲𝒈̲𝒉̲𝒐̲ 0̲1̲9̲! 🔥",
+  "spaced-bold-italic": "𝑯 𝒊   𝑩 𝑯 𝑹 𝒁   𝒆 𝒈 𝒉 𝒐   0 1 9 !   🔥",
+  "spaced-sans-bold-italic": "𝙃 𝙞   𝘽 𝙃 𝙍 𝙕   𝙚 𝙜 𝙝 𝙤   0 1 9 !   🔥",
+  "spaced-bold-gothic": "𝕳 𝖎   𝕭 𝕳 𝕽 𝖅   𝖊 𝖌 𝖍 𝖔   0 1 9 !   🔥",
+  "small-caps-bold-mix": "𝐇ɪ 𝐁HRZ 𝐄ɢʜᴏ 019! 🔥",
+  "star-bold": "★ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ★",
+  "crown-bold": "♛ 𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥 ♛",
+  "sparkle-bold": "✨ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ✨",
+  "heart-bold": "♥ 𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥 ♥",
+  "brackets-bold": "『𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥』",
+  "arrow-bold": "➤ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ➤",
+  "quote-bold": "❝ 𝑯𝒊 𝑩𝑯𝑹𝒁 𝒆𝒈𝒉𝒐 019! 🔥 ❞",
+  "wing-bold": "꧁ 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 ꧂",
 };
 
 describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", () => {
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
-    expect(TEXT_STYLES.length).toBe(163);
+    expect(TEXT_STYLES.length).toBe(181);
     expect(testedIds).toEqual(registeredIds);
   });
 

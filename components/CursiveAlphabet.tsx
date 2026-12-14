@@ -2,7 +2,12 @@
 
 import { useCallback, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { toBoldScript, toScript } from "@/lib/unicode/transforms";
+import {
+  toBold,
+  toBoldSans,
+  toBoldScript,
+  toScript,
+} from "@/lib/unicode/transforms";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { cn } from "@/lib/utils/cn";
 
@@ -10,18 +15,27 @@ const UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const LOWERCASE = "abcdefghijklmnopqrstuvwxyz";
 const BOLD_DIGITS = "𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗";
 const DOUBLE_STRUCK_DIGITS = "𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡";
+const BOLD_SANS_DIGITS = "𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵";
 
-type AlphabetTabId = "script" | "bold-script" | "numbers";
+type AlphabetTabId = "script" | "bold-script" | "bold-serif" | "bold-sans" | "numbers";
 
-const TABS: { id: AlphabetTabId; label: string }[] = [
+const CURSIVE_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "script", label: "Cursive Script" },
   { id: "bold-script", label: "Bold Cursive" },
+  { id: "numbers", label: "Numbers" },
+];
+
+const BOLD_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "bold-serif", label: "Bold Serif" },
+  { id: "bold-sans", label: "Bold Sans" },
   { id: "numbers", label: "Numbers" },
 ];
 
 const TRANSFORMS = {
   script: toScript,
   "bold-script": toBoldScript,
+  "bold-serif": toBold,
+  "bold-sans": toBoldSans,
 } as const;
 
 /**
@@ -29,8 +43,16 @@ const TRANSFORMS = {
  * (Cursive Script / Bold Cursive / Numbers) so the section stays compact
  * instead of stacking every grid. Functional tool section, not content.
  */
-export function CursiveAlphabet() {
-  const [activeTab, setActiveTab] = useState<AlphabetTabId>("script");
+export function CursiveAlphabet({
+  variant = "cursive",
+}: {
+  variant?: "cursive" | "bold";
+}) {
+  const isBold = variant === "bold";
+  const tabs = isBold ? BOLD_TABS : CURSIVE_TABS;
+  const [activeTab, setActiveTab] = useState<AlphabetTabId>(
+    isBold ? "bold-serif" : "script",
+  );
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -90,7 +112,7 @@ export function CursiveAlphabet() {
   const gridClass =
     "grid grid-cols-6 gap-1.5 min-[420px]:grid-cols-7 sm:grid-cols-9 lg:grid-cols-[repeat(13,minmax(0,1fr))]";
 
-  const renderLetterRows = (tabId: "script" | "bold-script") => {
+  const renderLetterRows = (tabId: Exclude<AlphabetTabId, "numbers">) => {
     const transform = TRANSFORMS[tabId];
     return (
       <div className="space-y-4">
@@ -110,7 +132,7 @@ export function CursiveAlphabet() {
                     `${tabId}-${letter}`,
                     transform(letter),
                     letter,
-                    `Copy cursive letter ${letter}`,
+                    `Copy ${isBold ? "bold" : "cursive"} letter ${letter}`,
                     `alphabet-letter-${tabId}-${letter}`,
                   ),
                 )}
@@ -124,7 +146,16 @@ export function CursiveAlphabet() {
   const renderNumberRows = () => (
     <div className="space-y-4">
       {[
-        { label: "Bold digits", glyphs: BOLD_DIGITS, prefix: "number" },
+        { label: isBold ? "Bold serif digits" : "Bold digits", glyphs: BOLD_DIGITS, prefix: "number" },
+        ...(isBold
+          ? [
+              {
+                label: "Bold sans digits",
+                glyphs: BOLD_SANS_DIGITS,
+                prefix: "number-sans",
+              },
+            ]
+          : []),
         {
           label: "Double-struck digits",
           glyphs: DOUBLE_STRUCK_DIGITS,
@@ -149,8 +180,9 @@ export function CursiveAlphabet() {
         </div>
       ))}
       <p className="text-xs text-text-secondary">
-        Unicode has no cursive digits, so bold and double-struck digits pair
-        best with cursive names.
+        {isBold
+          ? "Bold serif digits 𝟎–𝟗 and bold sans digits pair with bold names; double-struck is the outline alternative."
+          : "Unicode has no cursive digits, so bold and double-struck digits pair best with cursive names."}
       </p>
     </div>
   );
@@ -163,18 +195,18 @@ export function CursiveAlphabet() {
 
   return (
     <section
-      aria-labelledby="cursive-alphabet-heading"
-      data-testid="cursive-alphabet"
+      aria-labelledby={`${variant}-alphabet-heading`}
+      data-testid={`${variant}-alphabet`}
       className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6"
     >
       <div className="rounded-3xl border border-border-subtle bg-bg-card p-5 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2
-              id="cursive-alphabet-heading"
+              id={`${variant}-alphabet-heading`}
               className="font-heading text-xl font-bold tracking-[-0.02em] text-text-main sm:text-2xl"
             >
-              Cursive Alphabet
+              {isBold ? "Bold Alphabet" : "Cursive Alphabet"}
             </h2>
             <p className="mt-1 text-sm text-text-secondary">
               Tap a letter or number to copy it.
@@ -204,7 +236,7 @@ export function CursiveAlphabet() {
           aria-label="Alphabet style"
           className="mt-4 flex flex-wrap gap-1.5"
         >
-          {TABS.map((tab) => {
+          {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button

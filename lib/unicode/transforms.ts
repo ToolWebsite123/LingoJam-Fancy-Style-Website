@@ -324,6 +324,46 @@ export function toStruckBoldScript(input: string): string {
   return applyMarkToStyledLetters(toBoldScript(input), "\u0336");
 }
 
+/** Bold line-mark variants (combining marks on bold alphabets only). */
+export function toDoubleUnderlinedBold(input: string): string {
+  return applyMarkToStyledLetters(toBold(input), "\u0333");
+}
+export function toOverlinedBold(input: string): string {
+  return applyMarkToStyledLetters(toBoldSans(input), "\u0305");
+}
+export function toWavyBold(input: string): string {
+  return applyMarkToStyledLetters(toBold(input), "\u0330");
+}
+export function toDottedBold(input: string): string {
+  return applyMarkToStyledLetters(toBoldSans(input), "\u0324");
+}
+export function toStruckBoldSerif(input: string): string {
+  return applyMarkToStyledLetters(toBold(input), "\u0336");
+}
+export function toUnderlinedBoldItalic(input: string): string {
+  return applyMarkToStyledLetters(toBoldItalic(input), "\u0332");
+}
+export function toSpacedBoldItalic(input: string): string {
+  return toSpacedWithOptionalMap(input, BOLD_ITALIC_SERIF_MAP);
+}
+export function toSpacedSansBoldItalic(input: string): string {
+  return toSpacedWithOptionalMap(input, BOLD_ITALIC_SANS_MAP);
+}
+export function toSpacedBoldGothic(input: string): string {
+  return toSpacedWithOptionalMap(input, BOLD_FRAKTUR_MAP);
+}
+/** Bold capital leading into small caps (biofonts-style hybrid). */
+export function toSmallCapsBoldMix(input: string): string {
+  const safe = clampInput(input);
+  if (!safe) return "";
+  return safe.replace(/[A-Za-z]+/g, (word) => {
+    const [first, ...rest] = Array.from(word);
+    const head = first ? applyCharMap(first.toUpperCase(), BOLD_SERIF_MAP) : "";
+    const tail = applyCharMap(rest.join(""), SMALL_CAPS_MAP);
+    return `${head}${tail}`;
+  });
+}
+
 /**
  * Small-caps cursive mix: word-initial capitals become script capitals,
  * remaining letters become small caps (wpcalc-style hybrid). Non-Latin
