@@ -74,17 +74,17 @@ export function StickyInputBar({
       data-testid="sticky-input-bar"
       className="sticky top-16 z-30 border-y border-border-subtle bg-white/95 backdrop-blur-md"
     >
-      <div className="mx-auto max-w-[1200px] px-3 py-3 sm:px-6 sm:py-3.5">
+      <div className="mx-auto max-w-[1200px] px-3 py-2.5 sm:px-6 sm:py-3">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           {/* Elevated studio live input container */}
-          <div className="command-bar-surface relative flex min-w-0 flex-1 items-center rounded-2xl border-2 border-brand-primary/35 bg-bg-card transition-all duration-150 hover:border-brand-primary/60 focus-within:border-brand-primary focus-within:shadow-[0_0_0_4px_rgba(217,70,120,0.16),0_14px_30px_-14px_rgba(128,15,58,0.45)]">
+          <div className="command-bar-surface relative flex min-w-0 flex-1 items-center rounded-2xl border-2 border-brand-primary/35 bg-bg-card transition-all duration-150 hover:border-brand-primary/60 focus-within:border-brand-primary focus-within:shadow-[0_0_0_3px_rgba(217,70,120,0.12),0_6px_16px_-10px_rgba(128,15,58,0.25)]">
             <label htmlFor="fancy-text-input" className="sr-only">
               Type any name, word, or sentence
             </label>
 
             <span
               aria-hidden="true"
-              className="ml-2.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#52001F] to-[#800F3A] text-white shadow-2xs min-[480px]:flex sm:ml-3"
+              className="ml-2.5 hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#52001F] to-[#800F3A] text-white shadow-2xs min-[480px]:flex sm:ml-3"
             >
               <PenLine className="h-4 w-4" />
             </span>
@@ -100,7 +100,7 @@ export function StickyInputBar({
               placeholder={placeholder}
               spellCheck={false}
               autoComplete="off"
-              className="min-h-[52px] min-w-0 flex-1 bg-transparent py-2.5 pr-1 pl-3 text-base font-medium text-text-main placeholder:font-normal placeholder:text-text-secondary/65 focus:outline-none focus-visible:outline-none sm:min-h-[56px] sm:pr-2 sm:pl-3.5 sm:text-lg"
+              className="min-h-[48px] min-w-0 flex-1 bg-transparent py-2 pr-1 pl-3 text-base font-medium text-text-main placeholder:font-normal placeholder:text-text-secondary/65 focus:outline-none focus-visible:outline-none sm:min-h-[50px] sm:pr-2 sm:pl-3.5 sm:text-[17px]"
             />
 
             {/* Inline Clear (×) button inside input */}
@@ -113,7 +113,7 @@ export function StickyInputBar({
                 }}
                 aria-label="Clear text"
                 data-testid="clear-button"
-                className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary"
+                className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -266,7 +266,7 @@ export function StickyInputBar({
             size="md"
             onCopied={onCopyAllResult}
             testId="copy-all-button"
-            className="min-h-[52px] rounded-2xl border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] px-3.5 text-xs font-bold text-white shadow-[0_14px_28px_-12px_rgba(128,15,58,0.65)] transition-transform hover:scale-[1.03] hover:from-[#6D0B31] hover:to-[#C22A63] disabled:opacity-50 disabled:hover:scale-100 sm:min-h-[56px] sm:px-6 sm:text-sm"
+            className="min-h-[48px] rounded-2xl border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] px-3.5 text-xs font-bold text-white shadow-[0_6px_16px_-8px_rgba(128,15,58,0.45)] transition-transform hover:scale-[1.03] hover:from-[#6D0B31] hover:to-[#C22A63] disabled:opacity-50 disabled:hover:scale-100 sm:min-h-[50px] sm:px-6 sm:text-sm"
           />
         </div>
 

@@ -282,16 +282,13 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       "symbols-borders",
       "glitch-zalgo",
     ]) {
-      if (
-        ["gothic-medieval", "decorative", "small-text", "symbols-borders", "glitch-zalgo"].includes(catId)
-      ) {
-        await page.getByTestId("category-more-menu").click();
-      }
+      await page.getByTestId("category-menu").click();
       await page.getByTestId(`category-pill-${catId}`).click();
       await expect(
         page.locator('[data-testid^="style-card-"]').first(),
       ).toBeVisible();
     }
+    await page.getByTestId("category-menu").click();
     await page.getByTestId("category-pill-all").click();
 
     // Verify real-data Sorting dropdown (Popular vs Alphabetical A–Z)
@@ -568,11 +565,14 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.keyboard.press("Escape");
     await expect(page.getByTestId("style-grid")).toBeVisible();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(2);
+    await page.getByTestId("category-menu").click();
     await page.getByTestId("category-pill-all").click();
+    await page.getByTestId("category-menu").click();
     await expect(page.getByTestId("category-pill-all")).toHaveAttribute(
-      "aria-selected",
+      "aria-checked",
       "true",
     );
+    await page.keyboard.press("Escape");
   });
 
   test("guarantees ZERO horizontal page overflow across 320px, 390px, 768px, 1024px, 1440px, and 1920px viewports on homepage and generator", async ({

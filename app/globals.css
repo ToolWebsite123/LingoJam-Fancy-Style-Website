@@ -19,8 +19,8 @@
   --text-secondary: #70616a;
   --border-subtle: #f1dce5;
   --border-strong: #dfc0ce;
-  --shadow-command: 0 2px 6px rgba(36, 18, 29, 0.04),
-    0 12px 28px -10px rgba(128, 15, 58, 0.12);
+  --shadow-command: 0 1px 3px rgba(36, 18, 29, 0.03),
+    0 6px 16px -10px rgba(128, 15, 58, 0.08);
   --shadow-list: 0 1px 2px rgba(36, 18, 29, 0.03),
     0 8px 24px -12px rgba(128, 15, 58, 0.08);
   color-scheme: light;
@@ -40,8 +40,8 @@
   --text-secondary: #cbb5c0;
   --border-subtle: rgba(241, 220, 229, 0.14);
   --border-strong: rgba(241, 220, 229, 0.28);
-  --shadow-command: 0 2px 6px rgba(0, 0, 0, 0.42),
-    0 16px 36px -8px rgba(0, 0, 0, 0.58);
+  --shadow-command: 0 1px 3px rgba(0, 0, 0, 0.3),
+    0 8px 20px -10px rgba(0, 0, 0, 0.4);
   --shadow-list: 0 1px 2px rgba(0, 0, 0, 0.32),
     0 10px 24px -10px rgba(0, 0, 0, 0.48);
   color-scheme: dark;

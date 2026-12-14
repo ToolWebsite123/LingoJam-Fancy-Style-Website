@@ -34,15 +34,12 @@ export type FancyCategoryFilterId =
   | "recent"
   | "safe";
 
-const PRIMARY_TABS: readonly { id: FancyCategoryFilterId; label: string }[] = [
+const ALL_CATEGORIES: readonly { id: FancyCategoryFilterId; label: string }[] = [
   { id: "all", label: "All" },
   { id: "popular", label: "Popular" },
   { id: "gaming-names", label: "Gaming Names" },
   { id: "cursive-script", label: "Cursive" },
   { id: "bold-italic", label: "Bold & Italic" },
-];
-
-const MORE_TABS: readonly { id: FancyCategoryFilterId; label: string }[] = [
   { id: "gothic-medieval", label: "Gothic" },
   { id: "decorative", label: "Cute & Decorative" },
   { id: "small-text", label: "Small Text" },
@@ -153,10 +150,10 @@ export function StyleSearchSort(props: {
 }
 
 /**
- * Rows 2 + 3 of the simplified fancy-page controls:
- * category tabs (primary + More menu + fav/recent icons) and the
- * search / sort / decorate / customize toolbar. Every feature from the
- * old 6-row layout lives here or in one of these menus.
+ * Toolbar row of the simplified fancy-page controls (category tabs row
+ * removed at Max's request): search / category dropdown / sort / decorate,
+ * with Favorites + Recently Copied icons and Customize on the right.
+ * Every category + the Safe toggle live in the Category dropdown.
  */
 export function FancyControlRows(props: FancyControlRowsProps) {
   const {
@@ -186,89 +183,128 @@ export function FancyControlRows(props: FancyControlRowsProps) {
     onClearRecentCopied,
   } = props;
 
-  const activeMoreTab = MORE_TABS.find((tab) => tab.id === activeCategory);
+  const activeCategoryLabel =
+    ALL_CATEGORIES.find((tab) => tab.id === activeCategory)?.label ??
+    (activeCategory === "favorites"
+      ? "Favorites"
+      : activeCategory === "recent"
+        ? "Recently Copied"
+        : "Category");
   const selectedDecorator =
     QUICK_DECORATORS.find((preset) => preset.id === decoratorId) ??
     QUICK_DECORATORS[0]!;
 
+  // cn() does not merge conflicting utilities, so active state needs its
+  // own full class string (bg-white would otherwise win over bg-[#800F3A]).
+  const iconButtonClass = (active: boolean) =>
+    active
+      ? "relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-[#800F3A] px-0 text-sm font-medium whitespace-nowrap text-white transition-colors"
+      : cn(fancyToolbarButtonClass, "relative w-9 justify-center px-0");
+
   return (
-    <>
-      {/* ROW 2 — category tabs */}
-      <div className="flex items-center gap-2">
-        <div
-          role="tablist"
-          aria-label="Filter fancy text styles by category"
-          data-testid="generator-category-strip"
-          className="tabs-scroll-hidden flex min-w-0 flex-1 items-center gap-2 overflow-x-auto overflow-y-hidden py-1"
-        >
-          {PRIMARY_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={activeCategory === tab.id}
-              data-testid={`category-pill-${tab.id}`}
-              onClick={() => onCategoryChange(tab.id)}
-              className={fancyTabClass(activeCategory === tab.id)}
-            >
-              <span>{tab.label}</span>
-              {tab.id === "all" ? (
-                <span
-                  className={cn(
-                    "rounded-full px-1.5 py-0.5 text-[11px] leading-none font-semibold tabular-nums",
-                    activeCategory === "all"
-                      ? "bg-white/20 text-white"
-                      : "bg-[#f5f5f5] text-text-secondary dark:bg-white/10",
-                  )}
-                >
-                  {allCount}
+    <div data-testid="results-toolbar" className="flex flex-wrap items-center gap-2">
+      <StyleSearchSort
+        styleQuery={styleQuery}
+        onStyleQueryChange={onStyleQueryChange}
+        sortMode={sortMode}
+        onSortModeChange={onSortModeChange}
+      />
+
+      <ControlMenu
+        testId="category-menu"
+        ariaLabel="Filter by category"
+        buttonClassName={
+          activeCategory !== "all" || safeOnly
+            ? "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-transparent bg-[#800F3A] px-3 text-sm font-medium whitespace-nowrap text-white transition-colors"
+            : fancyToolbarButtonClass
+        }
+        label={
+          <>
+            <Layers className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden max-w-[130px] truncate sm:inline">
+              {activeCategory === "all" && !safeOnly
+                ? `Category · All ${allCount}`
+                : activeCategoryLabel}
+            </span>
+            <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+          </>
+        }
+      >
+        {(close) => (
+          <>
+            {ALL_CATEGORIES.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="menuitemradio"
+                aria-checked={activeCategory === tab.id}
+                data-testid={`category-pill-${tab.id}`}
+                onClick={() => {
+                  onCategoryChange(tab.id);
+                  close();
+                }}
+                className={controlMenuItemClass}
+              >
+                <span className="flex-1">
+                  {tab.label}
+                  {tab.id === "all" ? (
+                    <span className="ml-1.5 text-white/60">{allCount}</span>
+                  ) : null}
                 </span>
-              ) : null}
-            </button>
-          ))}
+                {activeCategory === tab.id ? (
+                  <Check className="h-4 w-4 text-[#f294b4]" aria-hidden="true" />
+                ) : null}
+              </button>
+            ))}
+            <div className="my-1 h-px bg-white/10" />
+            <SafeOnlyToggleItem safeOnly={safeOnly} onSafeOnlyChange={onSafeOnlyChange} />
+          </>
+        )}
+      </ControlMenu>
 
-          <ControlMenu
-            testId="category-more-menu"
-            ariaLabel="More categories"
-            buttonClassName={fancyTabClass(Boolean(activeMoreTab) || safeOnly)}
-            label={
-              <>
-                <span>{activeMoreTab ? activeMoreTab.label : "More"}</span>
-                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-              </>
-            }
-          >
-            {(close) => (
-              <>
-                {MORE_TABS.map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="menuitemradio"
-                    aria-checked={activeCategory === tab.id}
-                    data-testid={`category-pill-${tab.id}`}
-                    onClick={() => {
-                      onCategoryChange(tab.id);
-                      close();
-                    }}
-                    className={controlMenuItemClass}
-                  >
-                    <span className="flex-1">{tab.label}</span>
-                    {activeCategory === tab.id ? (
-                      <Check
-                        className="h-4 w-4 text-[#f294b4]"
-                        aria-hidden="true"
-                      />
-                    ) : null}
-                  </button>
-                ))}
-                <div className="my-1 h-px bg-white/10" />
-                <SafeOnlyToggleItem safeOnly={safeOnly} onSafeOnlyChange={onSafeOnlyChange} />
-              </>
-            )}
-          </ControlMenu>
-        </div>
+      <ControlMenu
+        testId="decorate-menu"
+        ariaLabel="Decorate styles"
+        buttonClassName={fancyToolbarButtonClass}
+        label={
+          <>
+            <span aria-hidden="true">✨</span>
+            <span className="hidden sm:inline">Decorate</span>
+            <span className="hidden max-w-[76px] truncate text-text-secondary sm:inline sm:max-w-none">
+              {selectedDecorator.id === "none"
+                ? ""
+                : selectedDecorator.label.replace(/^\S+\s/, "")}
+            </span>
+            <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+          </>
+        }
+      >
+        {(close) => (
+          <div role="radiogroup" aria-label="Wrap styles with quick symbols">
+            {QUICK_DECORATORS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                role="radio"
+                aria-checked={decoratorId === preset.id}
+                data-testid={`decorate-pill-${preset.id}`}
+                onClick={() => {
+                  onDecoratorChange(preset.id);
+                  close();
+                }}
+                className={controlMenuItemClass}
+              >
+                <span className="flex-1">{preset.label}</span>
+                {decoratorId === preset.id ? (
+                  <Check className="h-4 w-4 text-[#f294b4]" aria-hidden="true" />
+                ) : null}
+              </button>
+            ))}
+          </div>
+        )}
+      </ControlMenu>
 
+      <div className="ml-auto flex items-center gap-2">
         <button
           type="button"
           role="tab"
@@ -277,13 +313,10 @@ export function FancyControlRows(props: FancyControlRowsProps) {
           title="Favorites"
           data-testid="category-pill-favorites"
           onClick={() => onCategoryChange("favorites")}
-          className={cn(fancyTabClass(activeCategory === "favorites"), "relative w-9 justify-center px-0")}
+          className={iconButtonClass(activeCategory === "favorites")}
         >
           <Heart
-            className={cn(
-              "h-4 w-4",
-              activeCategory === "favorites" && "fill-white",
-            )}
+            className={cn("h-4 w-4", activeCategory === "favorites" && "fill-white")}
             aria-hidden="true"
           />
           {favoritesCount > 0 ? (
@@ -300,7 +333,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
           title="Recently Copied"
           data-testid="category-pill-recent"
           onClick={() => onCategoryChange("recent")}
-          className={cn(fancyTabClass(activeCategory === "recent"), "relative w-9 justify-center px-0")}
+          className={iconButtonClass(activeCategory === "recent")}
         >
           <Clock className="h-4 w-4" aria-hidden="true" />
           {recentCount > 0 ? (
@@ -309,61 +342,6 @@ export function FancyControlRows(props: FancyControlRowsProps) {
             </span>
           ) : null}
         </button>
-      </div>
-
-      {/* ROW 3 — toolbar */}
-      <div data-testid="results-toolbar" className="flex items-center gap-2">
-        <StyleSearchSort
-          styleQuery={styleQuery}
-          onStyleQueryChange={onStyleQueryChange}
-          sortMode={sortMode}
-          onSortModeChange={onSortModeChange}
-        />
-
-        <ControlMenu
-          testId="decorate-menu"
-          ariaLabel="Decorate styles"
-          buttonClassName={fancyToolbarButtonClass}
-          label={
-            <>
-              <span aria-hidden="true">✨</span>
-              <span className="hidden sm:inline">Decorate</span>
-              <span className="hidden max-w-[76px] truncate text-text-secondary sm:inline sm:max-w-none">
-                {selectedDecorator.id === "none"
-                  ? ""
-                  : selectedDecorator.label.replace(/^\S+\s/, "")}
-              </span>
-              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-            </>
-          }
-        >
-          {(close) => (
-            <div role="radiogroup" aria-label="Wrap styles with quick symbols">
-              {QUICK_DECORATORS.map((preset) => (
-                <button
-                  key={preset.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={decoratorId === preset.id}
-                  data-testid={`decorate-pill-${preset.id}`}
-                  onClick={() => {
-                    onDecoratorChange(preset.id);
-                    close();
-                  }}
-                  className={controlMenuItemClass}
-                >
-                  <span className="flex-1">{preset.label}</span>
-                  {decoratorId === preset.id ? (
-                    <Check
-                      className="h-4 w-4 text-[#f294b4]"
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                </button>
-              ))}
-            </div>
-          )}
-        </ControlMenu>
 
         <CustomizeMenu
           activeToolPanel={activeToolPanel}
@@ -379,7 +357,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
           onClearRecentCopied={onClearRecentCopied}
         />
       </div>
-    </>
+    </div>
   );
 }
 

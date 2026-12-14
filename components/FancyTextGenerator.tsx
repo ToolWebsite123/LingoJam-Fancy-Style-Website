@@ -23,7 +23,10 @@ import {
 } from "@/components/CompareStylesTray";
 import { CopyButton } from "@/components/CopyButton";
 import { CursiveControlRows } from "@/components/CursiveControlRows";
-import { CursiveImageFonts } from "@/components/CursiveImageFonts";
+import {
+  CursiveImageFonts,
+  FANCY_IMAGE_FONTS,
+} from "@/components/CursiveImageFonts";
 import { FancyControlRows } from "@/components/FancyControlRows";
 import { NameLimitChecker } from "@/components/NameLimitChecker";
 import {
@@ -794,7 +797,10 @@ export function FancyTextGenerator({
           filePrefix="lingojam-fancy"
           ariaLabel="Fancy image fonts"
           fallbackText="LingoJam"
-          note="Real handwriting fonts as images — download PNG for invitations, logos, tattoos and print. For Instagram/TikTok bios and gaming names use the Copy & Paste tab, because those need text, not pictures."
+          fonts={FANCY_IMAGE_FONTS}
+          fontDir="fancy"
+          genericFamily="sans-serif"
+          note="Real fancy display fonts as images — download PNG for logos, posters, thumbnails and print. For Instagram/TikTok bios and gaming names use the Copy & Paste tab, because those need text, not pictures."
         />
       ) : (
       <>

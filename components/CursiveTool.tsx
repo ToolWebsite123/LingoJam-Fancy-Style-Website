@@ -170,7 +170,7 @@ export function CursiveTool({
       <div className="mx-auto max-w-[1200px] px-4 pt-5 sm:px-6">
         <div
           data-testid="cursive-tool-card"
-          className="rounded-3xl border border-border-subtle bg-bg-card p-4 shadow-[0_18px_40px_-24px_rgba(82,0,31,0.35)] sm:p-5"
+          className="rounded-3xl border border-border-subtle bg-bg-card p-4 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)] sm:p-5"
         >
           <div
             className="flex flex-wrap items-center justify-center gap-1.5"
@@ -208,7 +208,7 @@ export function CursiveTool({
 
           {/* One shared input for both tabs */}
           <div className="mt-4 flex min-w-0 items-center gap-2 sm:gap-3">
-            <div className="relative flex min-w-0 flex-1 items-center rounded-2xl border-2 border-brand-primary/60 bg-bg-main transition-all duration-150 focus-within:border-brand-primary focus-within:shadow-[0_0_0_4px_rgba(217,70,120,0.16)]">
+            <div className="relative flex min-w-0 flex-1 items-center rounded-2xl border-2 border-brand-primary/60 bg-bg-main transition-all duration-150 focus-within:border-brand-primary focus-within:shadow-[0_0_0_3px_rgba(217,70,120,0.12)]">
               <span
                 aria-hidden="true"
                 className="ml-2.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#52001F] to-[#800F3A] text-white min-[480px]:flex sm:ml-3"

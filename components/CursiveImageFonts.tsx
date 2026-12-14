@@ -49,10 +49,38 @@ export const CURSIVE_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "Homemade Apple", family: "Homemade Apple", slug: "homemade-apple", weight: 400, licence: "Apache 2.0" },
 ] as const;
 
-const FONT_FACE_CSS = CURSIVE_IMAGE_FONTS.map(
-  (font) =>
-    `@font-face{font-family:"${font.family}";src:url(/fonts/cursive/${font.slug}.woff2) format("woff2");font-weight:${font.weight};font-style:normal;font-display:swap;}`,
-).join("\n");
+/**
+ * Fancy/display image fonts for the fancy page — each page's image fonts
+ * relate to that page: bold, decorative display lettering here, handwriting
+ * on the cursive page. All OFL except Luckiest Guy / Chewy (Apache 2.0),
+ * verified against the google/fonts repo licence folders.
+ */
+export const FANCY_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Playfair Display", family: "Playfair Display", slug: "playfair-display", weight: 800, licence: "OFL" },
+  { name: "Cinzel", family: "Cinzel", slug: "cinzel", weight: 700, licence: "OFL" },
+  { name: "Bebas Neue", family: "Bebas Neue", slug: "bebas-neue", weight: 400, licence: "OFL" },
+  { name: "Anton", family: "Anton", slug: "anton", weight: 400, licence: "OFL" },
+  { name: "Righteous", family: "Righteous", slug: "righteous", weight: 400, licence: "OFL" },
+  { name: "Fredoka", family: "Fredoka", slug: "fredoka", weight: 600, licence: "OFL" },
+  { name: "Luckiest Guy", family: "Luckiest Guy", slug: "luckiest-guy", weight: 400, licence: "Apache 2.0" },
+  { name: "Bungee", family: "Bungee", slug: "bungee", weight: 400, licence: "OFL" },
+  { name: "Monoton", family: "Monoton", slug: "monoton", weight: 400, licence: "OFL" },
+  { name: "Lobster", family: "Lobster", slug: "lobster", weight: 400, licence: "OFL" },
+  { name: "Alfa Slab One", family: "Alfa Slab One", slug: "alfa-slab-one", weight: 400, licence: "OFL" },
+  { name: "Archivo Black", family: "Archivo Black", slug: "archivo-black", weight: 400, licence: "OFL" },
+  { name: "Poppins ExtraBold", family: "Poppins", slug: "poppins", weight: 800, licence: "OFL" },
+  { name: "Montserrat ExtraBold", family: "Montserrat", slug: "montserrat", weight: 800, licence: "OFL" },
+  { name: "Oswald", family: "Oswald", slug: "oswald", weight: 600, licence: "OFL" },
+  { name: "Russo One", family: "Russo One", slug: "russo-one", weight: 400, licence: "OFL" },
+  { name: "Audiowide", family: "Audiowide", slug: "audiowide", weight: 400, licence: "OFL" },
+  { name: "Orbitron", family: "Orbitron", slug: "orbitron", weight: 700, licence: "OFL" },
+  { name: "Bangers", family: "Bangers", slug: "bangers", weight: 400, licence: "OFL" },
+  { name: "Chewy", family: "Chewy", slug: "chewy", weight: 400, licence: "Apache 2.0" },
+  { name: "Titan One", family: "Titan One", slug: "titan-one", weight: 400, licence: "OFL" },
+  { name: "Paytone One", family: "Paytone One", slug: "paytone-one", weight: 400, licence: "OFL" },
+  { name: "Changa One", family: "Changa One", slug: "changa-one", weight: 400, licence: "OFL" },
+  { name: "Black Ops One", family: "Black Ops One", slug: "black-ops-one", weight: 400, licence: "OFL" },
+] as const;
 
 const COLOR_PRESETS = [
   { id: "black", label: "Black", value: "#1a1a1a" },
@@ -83,6 +111,12 @@ interface CursiveImageFontsProps {
   fallbackText?: string;
   /** Explainer line above the font cards */
   note?: string;
+  /** Font list for this page (default: cursive handwriting fonts) */
+  fonts?: readonly CursiveImageFont[];
+  /** Public folder holding the woff2 files, e.g. "fancy" */
+  fontDir?: string;
+  /** CSS generic fallback family */
+  genericFamily?: string;
 }
 
 export function CursiveImageFonts({
@@ -91,7 +125,16 @@ export function CursiveImageFonts({
   ariaLabel = "Cursive image fonts",
   fallbackText = "Hello Beautiful",
   note = "Real handwriting fonts as images — for invitations, logos, tattoos and print. For Instagram/TikTok bios use the Copy & Paste tab, because bios need text, not pictures.",
+  fonts = CURSIVE_IMAGE_FONTS,
+  fontDir = "cursive",
+  genericFamily = "cursive",
 }: CursiveImageFontsProps) {
+  const fontFaceCss = fonts
+    .map(
+      (font) =>
+        `@font-face{font-family:"${font.family}";src:url(/fonts/${fontDir}/${font.slug}.woff2) format("woff2");font-weight:${font.weight};font-style:normal;font-display:swap;}`,
+    )
+    .join("\n");
   const [color, setColor] = useState<string>("#800F3A");
   const [size, setSize] = useState<number>(48);
   const [backgroundId, setBackgroundId] =
@@ -104,7 +147,7 @@ export function CursiveImageFonts({
   // fetched when this tab renders the previews that use them.
   useEffect(() => {
     let cancelled = false;
-    const loads = CURSIVE_IMAGE_FONTS.map((font) =>
+    const loads = fonts.map((font) =>
       document.fonts
         .load(`${font.weight} 48px "${font.family}"`, text || "Hello")
         .catch(() => []),
@@ -149,7 +192,7 @@ export function CursiveImageFonts({
       }
       let fontSize = size * EXPORT_SCALE;
       const setMeasureFont = () => {
-        measure.font = `${font.weight} ${fontSize}px "${font.family}", cursive`;
+        measure.font = `${font.weight} ${fontSize}px "${font.family}", ${genericFamily}`;
       };
       setMeasureFont();
       const padding = Math.round(fontSize * 0.6);
@@ -171,14 +214,14 @@ export function CursiveImageFonts({
         ctx.fillStyle = background.value;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
-      ctx.font = `${font.weight} ${fontSize}px "${font.family}", cursive`;
+      ctx.font = `${font.weight} ${fontSize}px "${font.family}", ${genericFamily}`;
       ctx.fillStyle = color;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(value, canvas.width / 2, canvas.height / 2);
       return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     },
-    [text, size, color, backgroundId],
+    [text, size, color, backgroundId, genericFamily],
   );
 
   const handleDownload = useCallback(
@@ -239,9 +282,9 @@ export function CursiveImageFonts({
       data-testid="cursive-image-fonts"
       className="mx-auto max-w-[1200px] space-y-4 px-4 pt-4 pb-12 sm:px-6 sm:pb-14"
     >
-      <style>{FONT_FACE_CSS}</style>
+      <style>{fontFaceCss}</style>
       {/* Controls card — text comes from the one shared input above the tabs */}
-      <div className="rounded-3xl border border-border-subtle bg-bg-card p-4 shadow-[0_18px_40px_-24px_rgba(82,0,31,0.35)] sm:p-5">
+      <div className="rounded-3xl border border-border-subtle bg-bg-card p-4 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)] sm:p-5">
 
         {/* Controls: colour, size, background */}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -329,7 +372,7 @@ export function CursiveImageFonts({
       </p>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {CURSIVE_IMAGE_FONTS.map((font) => (
+        {fonts.map((font) => (
           <article
             key={font.name}
             data-testid={`image-font-card-${font.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
@@ -342,7 +385,7 @@ export function CursiveImageFonts({
               <span
                 data-testid="image-font-preview"
                 style={{
-                  fontFamily: `"${font.family}", cursive`,
+                  fontFamily: `"${font.family}", ${genericFamily}`,
                   fontWeight: font.weight,
                   fontSize: `${size}px`,
                   color,

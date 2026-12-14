@@ -14,7 +14,7 @@ import {
 const STYLE_COUNT = TEXT_STYLES.length;
 
 const PAGE_TITLE = `Fancy Text Generator – Copy & Paste ${STYLE_COUNT} Unicode Fonts + PNG Image Fonts`;
-const PAGE_DESCRIPTION = `Transform ordinary text into ${STYLE_COUNT} genuine Unicode fancy text styles for Instagram, TikTok, Discord, gaming, and more — instant live preview, compatibility badges, name-limit checker and one-click copy — or switch to Image Fonts and download 24 real handwriting fonts as PNG.`;
+const PAGE_DESCRIPTION = `Transform ordinary text into ${STYLE_COUNT} genuine Unicode fancy text styles for Instagram, TikTok, Discord, gaming, and more — instant live preview, compatibility badges, name-limit checker and one-click copy — or switch to Image Fonts and download 24 real fancy display fonts as PNG.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -81,7 +81,7 @@ export default function FancyTextGeneratorPage() {
             <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
               Type once, get stylish Unicode fonts for Instagram,
               TikTok, Discord, gaming tags, and creative bios — copy in one
-              click, or download real handwriting fonts as PNG images.
+              click, or download real fancy display fonts as PNG images.
             </p>
 
             <div className="tabs-scroll-hidden flex items-center justify-start gap-2 overflow-x-auto pt-0.5 text-xs font-semibold sm:flex-wrap sm:justify-center">
