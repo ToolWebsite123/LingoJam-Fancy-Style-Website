@@ -2,6 +2,10 @@
 
 import { useCallback, useState } from "react";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
+import {
+  GeneratorModeTabs,
+  type GeneratorMode,
+} from "@/components/GeneratorModeTabs";
 import { PlatformPreview } from "@/components/PlatformPreview";
 import type { TextStyle } from "@/types/style";
 
@@ -21,6 +25,8 @@ interface FancyGeneratorWithPreviewProps {
     styleIds: readonly string[];
   }[];
   initialVisibleCount?: number;
+  /** Show Copy & Paste | Image Fonts (PNG) tabs (fancy page) */
+  withImageFonts?: boolean;
 }
 
 /**
@@ -41,7 +47,9 @@ export function FancyGeneratorWithPreview({
   showSearch = false,
   curatedFilterGroups,
   initialVisibleCount,
+  withImageFonts = false,
 }: FancyGeneratorWithPreviewProps = {}) {
+  const [mode, setMode] = useState<GeneratorMode>("copy");
   const [inputText, setInputText] = useState<string>(defaultInputText);
   const [previewStyleId, setPreviewStyleId] =
     useState<string>(initialPreviewStyleId);
@@ -52,6 +60,16 @@ export function FancyGeneratorWithPreview({
 
   return (
     <>
+      {withImageFonts ? (
+        <div className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-6">
+          <GeneratorModeTabs
+            mode={mode}
+            onModeChange={setMode}
+            testIdPrefix="fancy"
+            ariaLabel="Fancy text generator mode"
+          />
+        </div>
+      ) : null}
       <FancyTextGenerator
         styleIds={styleIds}
         toolPath={toolPath}
@@ -66,8 +84,10 @@ export function FancyGeneratorWithPreview({
         inputText={inputText}
         onInputTextChange={setInputText}
         onStyleCardClick={handleStyleCardClick}
+        imageMode={withImageFonts && mode === "image"}
       />
 
+      {withImageFonts && mode === "image" ? null : (
       <section aria-label="Platform preview" className="fancy-band-preview mt-2">
         <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
           <PlatformPreview
@@ -78,6 +98,7 @@ export function FancyGeneratorWithPreview({
           />
         </div>
       </section>
+      )}
     </>
   );
 }

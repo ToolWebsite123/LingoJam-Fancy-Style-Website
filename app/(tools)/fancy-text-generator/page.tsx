@@ -13,8 +13,8 @@ import {
 
 const STYLE_COUNT = TEXT_STYLES.length;
 
-const PAGE_TITLE = `Fancy Text Generator – Copy & Paste ${STYLE_COUNT} Unicode Fonts`;
-const PAGE_DESCRIPTION = `Transform ordinary text into ${STYLE_COUNT} genuine Unicode fancy text styles for Instagram, TikTok, Discord, gaming, and more — instant live preview, compatibility badges, name-limit checker and one-click copy in your browser.`;
+const PAGE_TITLE = `Fancy Text Generator – Copy & Paste ${STYLE_COUNT} Unicode Fonts + PNG Image Fonts`;
+const PAGE_DESCRIPTION = `Transform ordinary text into ${STYLE_COUNT} genuine Unicode fancy text styles for Instagram, TikTok, Discord, gaming, and more — instant live preview, compatibility badges, name-limit checker and one-click copy — or switch to Image Fonts and download 24 real handwriting fonts as PNG.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -68,7 +68,7 @@ export default function FancyTextGeneratorPage() {
           <div className="mx-auto mt-1.5 max-w-3xl space-y-2 text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Unicode Styles · Instant Copy · No Sign-up</span>
+              <span>{STYLE_COUNT} Styles · 24 Image Fonts · No Sign-up</span>
             </span>
 
             <h1
@@ -80,7 +80,8 @@ export default function FancyTextGeneratorPage() {
 
             <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
               Type once, get stylish Unicode fonts for Instagram,
-              TikTok, Discord, gaming tags, and creative bios — copy in one click.
+              TikTok, Discord, gaming tags, and creative bios — copy in one
+              click, or download real handwriting fonts as PNG images.
             </p>
 
             <div className="tabs-scroll-hidden flex items-center justify-start gap-2 overflow-x-auto pt-0.5 text-xs font-semibold sm:flex-wrap sm:justify-center">
@@ -104,7 +105,7 @@ export default function FancyTextGeneratorPage() {
       </section>
 
       {/* Live generator + synced platform preview (shared lifted state) */}
-      <FancyGeneratorWithPreview />
+      <FancyGeneratorWithPreview withImageFonts />
     </div>
   );
 }

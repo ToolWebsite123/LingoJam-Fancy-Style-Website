@@ -22,6 +22,8 @@ import {
   MAX_COMPARE_STYLES,
 } from "@/components/CompareStylesTray";
 import { CopyButton } from "@/components/CopyButton";
+import { CursiveControlRows } from "@/components/CursiveControlRows";
+import { CursiveImageFonts } from "@/components/CursiveImageFonts";
 import { FancyControlRows } from "@/components/FancyControlRows";
 import { NameLimitChecker } from "@/components/NameLimitChecker";
 import {
@@ -82,7 +84,6 @@ import {
   applyCursiveCase,
   applyCursiveDecoration,
   applyCursiveDigits,
-  CURSIVE_DECORATION_CATEGORIES,
   type CursiveCaseMode,
   type CursiveDigitsMode,
 } from "@/lib/cursive/cursiveOptions";
@@ -160,6 +161,8 @@ interface FancyTextGeneratorProps {
   hideStickyInput?: boolean;
   /** Register Copy All payload getter + disabled state with a parent shell */
   onCopyAllRegister?: (getter: () => string, disabled: boolean) => void;
+  /** Image Fonts (PNG) mode: same input row, font cards instead of styles */
+  imageMode?: boolean;
 }
 
 /**
@@ -188,6 +191,7 @@ export function FancyTextGenerator({
   cursiveOptions = false,
   hideStickyInput = false,
   onCopyAllRegister,
+  imageMode = false,
 }: FancyTextGeneratorProps) {
   const [internalInputText, setInternalInputText] =
     useState<string>(defaultInputText);
@@ -220,7 +224,6 @@ export function FancyTextGenerator({
     useState<string>("popular");
   const [digitsMode, setDigitsMode] = useState<CursiveDigitsMode>("plain");
   const [caseMode, setCaseMode] = useState<CursiveCaseMode>("keep");
-  const [decorationOpen, setDecorationOpen] = useState<boolean>(true);
   const [spotlightStyleId, setSpotlightStyleId] = useState<string | null>(null);
   const [spotlightSource, setSpotlightSource] = useState<"surprise" | "shared">(
     "surprise",
@@ -394,13 +397,20 @@ export function FancyTextGenerator({
   const filteredStyles = useMemo(() => {
     let base: readonly TextStyle[];
     if (curatedStyles) {
-      const group = curatedFilterGroups?.find(
-        (g) => g.id === activeCuratedGroup,
-      );
-      base =
-        group && activeCuratedGroup !== "all"
-          ? curatedStyles.filter((style) => group.styleIds.includes(style.id))
-          : curatedStyles;
+      if (activeCategory === "favorites") {
+        base = curatedStyles.filter((style) => favoriteSet.has(style.id));
+      } else if (activeCategory === "recent") {
+        const curatedIds = new Set(curatedStyles.map((style) => style.id));
+        base = recentlyCopiedStyles.filter((style) => curatedIds.has(style.id));
+      } else {
+        const group = curatedFilterGroups?.find(
+          (g) => g.id === activeCuratedGroup,
+        );
+        base =
+          group && activeCuratedGroup !== "all"
+            ? curatedStyles.filter((style) => group.styleIds.includes(style.id))
+            : curatedStyles;
+      }
     } else if (activeCategory === "favorites") {
       base = TEXT_STYLES.filter((style) => favoriteSet.has(style.id));
     } else if (activeCategory === "recent") {
@@ -416,7 +426,14 @@ export function FancyTextGenerator({
     }
 
     if (safeOnly && activeCategory !== "safe") {
-      base = base.filter(isSafeStyle);
+      // Cursive safe set = bold-script based styles (its "safe" filter group);
+      // generic safe mapping has no cursive styles.
+      const safeGroup = cursiveOptions
+        ? curatedFilterGroups?.find((g) => g.id === "safe")
+        : undefined;
+      base = safeGroup
+        ? base.filter((style) => safeGroup.styleIds.includes(style.id))
+        : base.filter(isSafeStyle);
     }
 
     const q = styleQuery.trim().toLowerCase();
@@ -453,6 +470,7 @@ export function FancyTextGenerator({
     safeOnly,
     styleQuery,
     sortMode,
+    cursiveOptions,
   ]);
 
   const getCopyAllPayload = useCallback(() => {
@@ -770,8 +788,18 @@ export function FancyTextGenerator({
       />
       )}
 
+      {imageMode ? (
+        <CursiveImageFonts
+          text={inputText}
+          filePrefix="lingojam-fancy"
+          ariaLabel="Fancy image fonts"
+          fallbackText="LingoJam"
+          note="Real handwriting fonts as images — download PNG for invitations, logos, tattoos and print. For Instagram/TikTok bios and gaming names use the Copy & Paste tab, because those need text, not pictures."
+        />
+      ) : (
+      <>
       {/* Generated Styles Workspace */}
-      <div className={cn("mx-auto max-w-[1200px] px-4 pb-12 sm:px-6 sm:pb-14", cursiveOptions ? "space-y-4 pt-4" : isFullCatalog ? "space-y-3 pt-3" : "space-y-5 pt-6 sm:pt-7")}>
+      <div className={cn("mx-auto max-w-[1200px] px-4 pb-12 sm:px-6 sm:pb-14", cursiveOptions ? "space-y-3 pt-3" : isFullCatalog ? "space-y-3 pt-3" : "space-y-5 pt-6 sm:pt-7")}>
         {!hasInput ? (
           /* Editorial Maroon/Blush Studio Empty-State Showcase */
           <section
@@ -895,8 +923,73 @@ export function FancyTextGenerator({
               />
             ) : null}
 
-            {/* Curated filter chips (e.g. cursive: Classic / Bold / Decorated) */}
-            {curatedStyles && curatedFilterGroups ? (
+            {/* Cursive rows 2+3 in fancy design */}
+            {cursiveOptions && curatedStyles && curatedFilterGroups ? (
+              <CursiveControlRows
+                groups={curatedFilterGroups
+                  .filter((group) => group.id !== "safe")
+                  .map((group) => ({
+                    id: group.id,
+                    label: group.id === "all" ? "All" : group.label,
+                  }))}
+                allCount={curatedStyles.length}
+                activeTab={
+                  activeCategory === "favorites" || activeCategory === "recent"
+                    ? activeCategory
+                    : activeCuratedGroup
+                }
+                onTabChange={(id) => {
+                  if (id === "favorites" || id === "recent") {
+                    setActiveCategory(id);
+                  } else {
+                    setActiveCategory("all");
+                    setActiveCuratedGroup(id);
+                  }
+                }}
+                safeOnly={safeOnly}
+                onSafeOnlyChange={setSafeOnly}
+                favoritesCount={
+                  curatedStyles.filter((style) => favoriteSet.has(style.id))
+                    .length
+                }
+                recentCount={
+                  recentlyCopiedStyles.filter((style) =>
+                    curatedStyles.some((curated) => curated.id === style.id),
+                  ).length
+                }
+                styleQuery={styleQuery}
+                onStyleQueryChange={setStyleQuery}
+                sortMode={sortMode}
+                onSortModeChange={setSortMode}
+                decoratorId={decoratorId}
+                onDecoratorChange={setDecoratorId}
+                decorationCategory={decorationCategory}
+                onDecorationCategoryChange={setDecorationCategory}
+                digitsMode={digitsMode}
+                onDigitsModeChange={setDigitsMode}
+                caseMode={caseMode}
+                onCaseModeChange={setCaseMode}
+                activeToolPanel={activeToolPanel}
+                onToggleToolPanel={(panel) =>
+                  setActiveToolPanel((prev) => (prev === panel ? null : panel))
+                }
+                fontSize={fontSize}
+                onFontSizeChange={handleFontSizeChange}
+                onShuffleStyle={handleShuffleStyle}
+                onExportTxt={handleExportTxt}
+                exportDisabled={filteredStyles.length === 0}
+                viewMode={viewMode}
+                onViewModeChange={handleViewModeChange}
+                showClearRecentCopied={
+                  activeCategory === "recent" &&
+                  recentlyCopiedStyles.length > 0
+                }
+                onClearRecentCopied={clearRecentlyCopiedStyles}
+              />
+            ) : null}
+
+            {/* Curated filter chips (non-cursive curated pages) */}
+            {curatedStyles && curatedFilterGroups && !cursiveOptions ? (
               <div
                 role="tablist"
                 aria-label="Filter styles"
@@ -944,7 +1037,7 @@ export function FancyTextGenerator({
             ) : null}
 
             {/* Compact Utility Tools + Quick Decorate Wrapper Strip */}
-            {showUtilityStrip ? (
+            {showUtilityStrip && !cursiveOptions ? (
               <div
                 data-testid="quick-decorate-strip"
                 className="tabs-scroll-hidden flex items-center gap-1.5 overflow-x-auto pb-0.5"
@@ -1056,131 +1149,6 @@ export function FancyTextGenerator({
               </div>
             ) : null}
 
-            {/* Cursive global decoration picker + digits/case (competitor pattern) */}
-            {cursiveOptions ? (
-              <div
-                data-testid="cursive-decoration-picker"
-                className="space-y-2 rounded-2xl border border-border-subtle bg-bg-card p-3"
-              >
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    data-testid="decoration-toggle"
-                    aria-expanded={decorationOpen}
-                    onClick={() => setDecorationOpen((prev) => !prev)}
-                    className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-1 text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase hover:text-brand-primary"
-                  >
-                    <Wand2
-                      className="h-3.5 w-3.5 text-brand-primary"
-                      aria-hidden="true"
-                    />
-                    <span>Decorate all {decorationOpen ? "▾" : "▸"}</span>
-                  </button>
-                  {CURSIVE_DECORATION_CATEGORIES.map((category) => (
-                    <button
-                      key={category.id}
-                      type="button"
-                      data-testid={`decoration-category-${category.id}`}
-                      aria-pressed={decorationCategory === category.id}
-                      onClick={() => setDecorationCategory(category.id)}
-                      className={cn(
-                        "inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold whitespace-nowrap transition-colors sm:min-h-8",
-                        decorationCategory === category.id
-                          ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white"
-                          : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/40 hover:text-brand-primary",
-                      )}
-                    >
-                      {category.label}
-                    </button>
-                  ))}
-                  <span className="mx-1 hidden h-4 w-px bg-border-subtle sm:block" />
-                  <label className="inline-flex min-w-[132px] flex-1 items-center gap-1.5 text-xs font-semibold text-text-secondary sm:flex-none">
-                    Digits
-                    <select
-                      data-testid="cursive-digits-select"
-                      value={digitsMode}
-                      onChange={(event) =>
-                        setDigitsMode(event.target.value as CursiveDigitsMode)
-                      }
-                      className="min-h-9 min-w-0 flex-1 cursor-pointer rounded-full border border-border-subtle bg-bg-card px-2 text-xs font-semibold text-text-main sm:min-h-8 sm:flex-none"
-                    >
-                      <option value="plain">Keep plain 123</option>
-                      <option value="bold">Bold 𝟏𝟐𝟑</option>
-                      <option value="double-struck">Double-struck 𝟙𝟚𝟛</option>
-                    </select>
-                  </label>
-                  <label className="inline-flex min-w-[118px] flex-1 items-center gap-1.5 text-xs font-semibold text-text-secondary sm:flex-none">
-                    Case
-                    <select
-                      data-testid="cursive-case-select"
-                      value={caseMode}
-                      onChange={(event) =>
-                        setCaseMode(event.target.value as CursiveCaseMode)
-                      }
-                      className="min-h-9 min-w-0 flex-1 cursor-pointer rounded-full border border-border-subtle bg-bg-card px-2 text-xs font-semibold text-text-main sm:min-h-8 sm:flex-none"
-                    >
-                      <option value="keep">Keep case</option>
-                      <option value="lowercase">lowercase</option>
-                      <option value="uppercase">UPPERCASE</option>
-                    </select>
-                  </label>
-                </div>
-                {decorationOpen ? (
-                <div
-                  role="radiogroup"
-                  aria-label="Wrap every style with a decoration frame"
-                  className="tabs-scroll-hidden flex items-center gap-1.5 overflow-x-auto pb-0.5"
-                >
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked={decoratorId === "none"}
-                    data-testid="decorate-pill-none"
-                    onClick={() => setDecoratorId("none")}
-                    className={cn(
-                      "inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-full border px-3 text-xs whitespace-nowrap transition-colors sm:min-h-8",
-                      decoratorId === "none"
-                        ? "border-brand-primary bg-bg-subtle font-semibold text-brand-primary"
-                        : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/40 hover:text-brand-primary",
-                    )}
-                  >
-                    None
-                  </button>
-                  {(
-                    CURSIVE_DECORATION_CATEGORIES.find(
-                      (category) => category.id === decorationCategory,
-                    )?.decorations ?? []
-                  ).map((decoration) => {
-                    const isSelected = decoratorId === decoration.id;
-                    return (
-                      <button
-                        key={decoration.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={isSelected}
-                        data-testid={`decorate-pill-${decoration.id}`}
-                        title={decoration.label}
-                        onClick={() => setDecoratorId(decoration.id)}
-                        className={cn(
-                          "inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs whitespace-nowrap transition-colors sm:min-h-8",
-                          isSelected
-                            ? "border-brand-primary bg-bg-subtle font-semibold text-brand-primary"
-                            : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/40 hover:text-brand-primary",
-                        )}
-                      >
-                        <span aria-hidden="true">
-                          {decoration.prefix.trim()} 𝒜{" "}
-                          {decoration.suffix.trim()}
-                        </span>
-                        <span>{decoration.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-                ) : null}
-              </div>
-            ) : null}
-
             {/* Active Optional Utility Panel (Symbols / Text Tools & Cleaner / Word Mixer) */}
             {activeToolPanel === "symbols" ? (
               <SymbolsPickerPanel
@@ -1204,7 +1172,7 @@ export function FancyTextGenerator({
               />
             ) : null}
 
-            {!isFullCatalog ? (
+            {!isFullCatalog && !cursiveOptions ? (
             <ResultsToolbar
               title={activeHeading}
               count={filteredStyles.length}
@@ -1358,6 +1326,7 @@ export function FancyTextGenerator({
                 activeCategory !== "all" || styleQuery.trim().length > 0
                   ? () => {
                       setActiveCategory("all");
+                      setActiveCuratedGroup("all");
                       setStyleQuery("");
                     }
                   : undefined
@@ -1377,6 +1346,8 @@ export function FancyTextGenerator({
           </section>
         )}
       </div>
+      </>
+      )}
 
       {/* Bottom-center "Copied ✓" floating toast */}
       {toastMessage ? (

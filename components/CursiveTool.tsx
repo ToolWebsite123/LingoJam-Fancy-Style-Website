@@ -1,22 +1,40 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import {
+  useCallback,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import {
   Check,
   ClipboardPaste,
+  Clock,
   Copy,
   Dices,
+  Eraser,
   EyeOff,
-  ImageDown,
+  MoreHorizontal,
   PenLine,
-  Type,
   X,
 } from "lucide-react";
+import { ControlMenu, controlMenuItemClass } from "@/components/ControlMenu";
 import { CursiveImageFonts } from "@/components/CursiveImageFonts";
+import {
+  GeneratorModeTabs,
+  type GeneratorMode,
+} from "@/components/GeneratorModeTabs";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { PlatformPreview } from "@/components/PlatformPreview";
 import { CURSIVE_EXAMPLE_PRESETS } from "@/lib/cursive/cursiveOptions";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
+import {
+  clearRecentInputs,
+  getPreferencesSnapshot,
+  getServerPreferencesSnapshot,
+  recordRecentInput,
+  subscribePreferences,
+} from "@/lib/utils/preferences";
 import { cn } from "@/lib/utils/cn";
 import type { TextStyle } from "@/types/style";
 
@@ -32,7 +50,7 @@ interface CursiveToolProps {
   }[];
 }
 
-type CursiveTab = "copy" | "image";
+
 
 const RANDOM_EXAMPLES = [
   "Hello Beautiful",
@@ -61,7 +79,7 @@ export function CursiveTool({
 }: CursiveToolProps) {
   const [inputText, setInputText] = useState<string>("Hello Beautiful");
   const [previewStyleId, setPreviewStyleId] = useState<string>("bold-script");
-  const [tab, setTab] = useState<CursiveTab>("copy");
+  const [tab, setTab] = useState<GeneratorMode>("copy");
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const copyAllRef = useRef<{ getter: () => string; disabled: boolean }>({
@@ -69,6 +87,11 @@ export function CursiveTool({
     disabled: true,
   });
   const [copyAllDisabled, setCopyAllDisabled] = useState<boolean>(true);
+  const { recentInputs } = useSyncExternalStore(
+    subscribePreferences,
+    getPreferencesSnapshot,
+    getServerPreferencesSnapshot,
+  );
 
   const showFeedback = useCallback((message: string) => {
     if (feedbackTimerRef.current) {
@@ -96,8 +119,11 @@ export function CursiveTool({
       return;
     }
     const result = await copyTextToClipboard(payload);
+    if (result.ok && inputText.trim().length > 0) {
+      recordRecentInput(inputText);
+    }
     showFeedback(result.ok ? "Copied all ✓" : "Copy blocked in this browser");
-  }, [showFeedback]);
+  }, [showFeedback, inputText]);
 
   const handlePaste = useCallback(async () => {
     try {
@@ -138,9 +164,6 @@ export function CursiveTool({
     showFeedback("Converted to plain text ✓");
   }, [showFeedback]);
 
-  const utilityButtonClass =
-    "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold whitespace-nowrap text-text-secondary transition-colors hover:border-brand-primary/50 hover:text-brand-primary sm:min-h-8";
-
   return (
     <>
       {/* Unified tool card: presets, tabs, one shared input, utilities */}
@@ -174,43 +197,13 @@ export function CursiveTool({
             ))}
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Cursive generator mode"
-            className="mx-auto mt-4 flex max-w-md rounded-full border border-border-subtle bg-bg-main p-1"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "copy"}
-              data-testid="cursive-tab-copy"
-              onClick={() => setTab("copy")}
-              className={cn(
-                "inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors",
-                tab === "copy"
-                  ? "bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
-                  : "text-text-secondary hover:text-brand-primary",
-              )}
-            >
-              <Type className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Copy &amp; Paste Text
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "image"}
-              data-testid="cursive-tab-image"
-              onClick={() => setTab("image")}
-              className={cn(
-                "inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors",
-                tab === "image"
-                  ? "bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
-                  : "text-text-secondary hover:text-brand-primary",
-              )}
-            >
-              <ImageDown className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Image Fonts (PNG)
-            </button>
+          <div className="mt-4">
+            <GeneratorModeTabs
+              mode={tab}
+              onModeChange={setTab}
+              testIdPrefix="cursive"
+              ariaLabel="Cursive generator mode"
+            />
           </div>
 
           {/* One shared input for both tabs */}
@@ -232,6 +225,11 @@ export function CursiveTool({
                 value={inputText}
                 maxLength={1000}
                 onChange={(event) => setInputText(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && inputText.trim().length > 0) {
+                    recordRecentInput(inputText);
+                  }
+                }}
                 placeholder={inputPlaceholder}
                 className="min-h-12 min-w-0 flex-1 bg-transparent px-3 text-base text-text-main outline-none"
               />
@@ -246,6 +244,115 @@ export function CursiveTool({
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               ) : null}
+              <button
+                type="button"
+                onClick={() => void handlePaste()}
+                aria-label="Paste from clipboard"
+                title="Paste"
+                data-testid="cursive-paste"
+                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
+              >
+                <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <ControlMenu
+                testId="cursive-recent-menu"
+                ariaLabel="Recent texts"
+                buttonClassName="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
+                label={<Clock className="h-4 w-4" aria-hidden="true" />}
+              >
+                {(close) => (
+                  <div data-testid="recent-history-bar">
+                    {recentInputs.length > 0 ? (
+                      <>
+                        {recentInputs.slice(0, 5).map((entry, idx) => (
+                          <button
+                            key={`${entry}-${idx}`}
+                            type="button"
+                            role="menuitem"
+                            data-testid={`recent-history-item-${idx}`}
+                            onClick={() => {
+                              setInputText(entry);
+                              close();
+                            }}
+                            className={controlMenuItemClass}
+                          >
+                            <Clock className="h-3.5 w-3.5 shrink-0 text-white/70" aria-hidden="true" />
+                            <span className="min-w-0 truncate">{entry}</span>
+                          </button>
+                        ))}
+                        <button
+                          type="button"
+                          role="menuitem"
+                          data-testid="clear-recent-history"
+                          onClick={() => {
+                            clearRecentInputs();
+                            close();
+                          }}
+                          className="flex min-h-9 w-full cursor-pointer items-center rounded-xl px-3 text-left text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                        >
+                          Clear
+                        </button>
+                      </>
+                    ) : (
+                      <p className="px-3 py-2 text-sm text-white/70">
+                        No recent texts yet
+                      </p>
+                    )}
+                  </div>
+                )}
+              </ControlMenu>
+              <ControlMenu
+                testId="cursive-more-menu"
+                ariaLabel="More input actions"
+                buttonClassName="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
+                label={<MoreHorizontal className="h-4 w-4" aria-hidden="true" />}
+              >
+                {(close) => (
+                  <>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-testid="cursive-random"
+                      onClick={() => {
+                        handleRandom();
+                        close();
+                      }}
+                      className={controlMenuItemClass}
+                    >
+                      <Dices className="h-4 w-4 shrink-0 text-white/70" aria-hidden="true" />
+                      Random example
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-testid="cursive-copy-invisible"
+                      title="Copies the invisible Hangul filler character gamers use as a space in names"
+                      onClick={() => {
+                        void handleCopyInvisible();
+                        close();
+                      }}
+                      className={controlMenuItemClass}
+                    >
+                      <EyeOff className="h-4 w-4 shrink-0 text-white/70" aria-hidden="true" />
+                      Copy invisible space (gaming name)
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-testid="cursive-plain-text"
+                      title="Convert fancy Unicode text in the box back to normal plain text"
+                      onClick={() => {
+                        handlePlainText();
+                        close();
+                      }}
+                      className={controlMenuItemClass}
+                    >
+                      <Eraser className="h-4 w-4 shrink-0 text-white/70" aria-hidden="true" />
+                      Fancy → Plain text
+                    </button>
+                  </>
+                )}
+              </ControlMenu>
               <span className="mr-3 hidden shrink-0 text-xs font-medium text-text-secondary tabular-nums min-[480px]:block">
                 {inputText.length} / 1,000
               </span>
@@ -264,44 +371,6 @@ export function CursiveTool({
             ) : null}
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              data-testid="cursive-paste"
-              onClick={() => void handlePaste()}
-              className={utilityButtonClass}
-            >
-              <ClipboardPaste className="h-3.5 w-3.5" aria-hidden="true" />
-              Paste
-            </button>
-            <button
-              type="button"
-              data-testid="cursive-random"
-              onClick={handleRandom}
-              className={utilityButtonClass}
-            >
-              <Dices className="h-3.5 w-3.5" aria-hidden="true" />
-              Random<span className="hidden sm:inline">&nbsp;example</span>
-            </button>
-            <button
-              type="button"
-              data-testid="cursive-copy-invisible"
-              onClick={() => void handleCopyInvisible()}
-              className={utilityButtonClass}
-            >
-              <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-              Copy invisible space<span className="hidden sm:inline">&nbsp;(gaming name)</span>
-            </button>
-            <button
-              type="button"
-              data-testid="cursive-plain-text"
-              onClick={handlePlainText}
-              className={utilityButtonClass}
-            >
-              <Type className="h-3.5 w-3.5" aria-hidden="true" />
-              Fancy → Plain text
-            </button>
-          </div>
         </div>
       </div>
 

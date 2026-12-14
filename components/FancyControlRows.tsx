@@ -50,7 +50,7 @@ const MORE_TABS: readonly { id: FancyCategoryFilterId; label: string }[] = [
   { id: "glitch-zalgo", label: "Glitch & Zalgo" },
 ];
 
-const tabClass = (active: boolean) =>
+export const fancyTabClass = (active: boolean) =>
   cn(
     "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-sm font-medium whitespace-nowrap transition-colors",
     active
@@ -58,7 +58,7 @@ const tabClass = (active: boolean) =>
       : "bg-transparent text-text-secondary hover:bg-[#f5f5f5] hover:text-text-main dark:hover:bg-white/5",
   );
 
-const toolbarButtonClass =
+export const fancyToolbarButtonClass =
   "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#eee] bg-white px-3 text-sm font-medium whitespace-nowrap text-text-main transition-colors hover:bg-[#f5f5f5] dark:border-white/10 dark:bg-transparent dark:hover:bg-white/5";
 
 interface FancyControlRowsProps {
@@ -86,6 +86,70 @@ interface FancyControlRowsProps {
   onViewModeChange: (next: GeneratorViewMode) => void;
   showClearRecentCopied: boolean;
   onClearRecentCopied: () => void;
+}
+
+export function StyleSearchSort(props: {
+  styleQuery: string;
+  onStyleQueryChange: (next: string) => void;
+  sortMode: StyleSortOption;
+  onSortModeChange: (next: StyleSortOption) => void;
+}) {
+  const { styleQuery, onStyleQueryChange, sortMode, onSortModeChange } = props;
+  return (
+    <>
+      <div className="flex h-9 min-w-0 flex-1 items-center rounded-full border border-[#eee] bg-white transition-colors focus-within:border-brand-primary/50 sm:max-w-[260px] dark:border-white/10 dark:bg-transparent">
+        <Search
+          className="ml-3 h-4 w-4 shrink-0 text-text-secondary"
+          aria-hidden="true"
+        />
+        <label htmlFor="filter-styles-input" className="sr-only">
+          Search styles by name or category
+        </label>
+        <input
+          id="filter-styles-input"
+          type="text"
+          data-testid="style-search-input"
+          value={styleQuery}
+          onChange={(event) => onStyleQueryChange(event.target.value)}
+          placeholder="Search styles…"
+          className="h-9 min-w-0 flex-1 bg-transparent px-2 text-sm text-text-main placeholder:text-text-secondary/70 focus:outline-none"
+        />
+        {styleQuery.length > 0 ? (
+          <button
+            type="button"
+            onClick={() => onStyleQueryChange("")}
+            aria-label="Clear style search"
+            data-testid="clear-style-search"
+            className="mr-1 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        ) : null}
+      </div>
+
+      <div className="flex h-9 shrink-0 items-center rounded-full border border-[#eee] bg-white dark:border-white/10 dark:bg-transparent">
+        <ArrowUpDown
+          className="pointer-events-none ml-2.5 h-3.5 w-3.5 shrink-0 text-text-secondary"
+          aria-hidden="true"
+        />
+        <label htmlFor="style-sort-select" className="sr-only">
+          Sort styles
+        </label>
+        <select
+          id="style-sort-select"
+          value={sortMode}
+          onChange={(event) =>
+            onSortModeChange(event.target.value as StyleSortOption)
+          }
+          aria-label="Sort styles"
+          data-testid="style-sort-select"
+          className="h-9 max-w-[78px] cursor-pointer bg-transparent pr-1.5 pl-1 text-sm font-medium text-text-main focus:outline-none sm:max-w-none sm:pr-2.5"
+        >
+          <option value="popular">Popular</option>
+          <option value="az">Alphabetical (A–Z)</option>
+        </select>
+      </div>    </>
+  );
 }
 
 /**
@@ -145,7 +209,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
               aria-selected={activeCategory === tab.id}
               data-testid={`category-pill-${tab.id}`}
               onClick={() => onCategoryChange(tab.id)}
-              className={tabClass(activeCategory === tab.id)}
+              className={fancyTabClass(activeCategory === tab.id)}
             >
               <span>{tab.label}</span>
               {tab.id === "all" ? (
@@ -166,7 +230,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
           <ControlMenu
             testId="category-more-menu"
             ariaLabel="More categories"
-            buttonClassName={tabClass(Boolean(activeMoreTab) || safeOnly)}
+            buttonClassName={fancyTabClass(Boolean(activeMoreTab) || safeOnly)}
             label={
               <>
                 <span>{activeMoreTab ? activeMoreTab.label : "More"}</span>
@@ -199,30 +263,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                   </button>
                 ))}
                 <div className="my-1 h-px bg-white/10" />
-                <button
-                  type="button"
-                  role="menuitemcheckbox"
-                  aria-checked={safeOnly}
-                  data-testid="safe-styles-toggle"
-                  onClick={() => onSafeOnlyChange(!safeOnly)}
-                  className={controlMenuItemClass}
-                >
-                  <span className="flex-1">Safe styles only</span>
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "relative h-5 w-9 shrink-0 rounded-full transition-colors",
-                      safeOnly ? "bg-[#800F3A]" : "bg-white/20",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all",
-                        safeOnly ? "left-[18px]" : "left-0.5",
-                      )}
-                    />
-                  </span>
-                </button>
+                <SafeOnlyToggleItem safeOnly={safeOnly} onSafeOnlyChange={onSafeOnlyChange} />
               </>
             )}
           </ControlMenu>
@@ -236,7 +277,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
           title="Favorites"
           data-testid="category-pill-favorites"
           onClick={() => onCategoryChange("favorites")}
-          className={cn(tabClass(activeCategory === "favorites"), "relative w-9 justify-center px-0")}
+          className={cn(fancyTabClass(activeCategory === "favorites"), "relative w-9 justify-center px-0")}
         >
           <Heart
             className={cn(
@@ -259,7 +300,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
           title="Recently Copied"
           data-testid="category-pill-recent"
           onClick={() => onCategoryChange("recent")}
-          className={cn(tabClass(activeCategory === "recent"), "relative w-9 justify-center px-0")}
+          className={cn(fancyTabClass(activeCategory === "recent"), "relative w-9 justify-center px-0")}
         >
           <Clock className="h-4 w-4" aria-hidden="true" />
           {recentCount > 0 ? (
@@ -272,63 +313,17 @@ export function FancyControlRows(props: FancyControlRowsProps) {
 
       {/* ROW 3 — toolbar */}
       <div data-testid="results-toolbar" className="flex items-center gap-2">
-        <div className="flex h-9 min-w-0 flex-1 items-center rounded-full border border-[#eee] bg-white transition-colors focus-within:border-brand-primary/50 sm:max-w-[260px] dark:border-white/10 dark:bg-transparent">
-          <Search
-            className="ml-3 h-4 w-4 shrink-0 text-text-secondary"
-            aria-hidden="true"
-          />
-          <label htmlFor="filter-styles-input" className="sr-only">
-            Search styles by name or category
-          </label>
-          <input
-            id="filter-styles-input"
-            type="text"
-            data-testid="style-search-input"
-            value={styleQuery}
-            onChange={(event) => onStyleQueryChange(event.target.value)}
-            placeholder="Search styles…"
-            className="h-9 min-w-0 flex-1 bg-transparent px-2 text-sm text-text-main placeholder:text-text-secondary/70 focus:outline-none"
-          />
-          {styleQuery.length > 0 ? (
-            <button
-              type="button"
-              onClick={() => onStyleQueryChange("")}
-              aria-label="Clear style search"
-              data-testid="clear-style-search"
-              className="mr-1 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
-            >
-              <X className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          ) : null}
-        </div>
-
-        <div className="flex h-9 shrink-0 items-center rounded-full border border-[#eee] bg-white dark:border-white/10 dark:bg-transparent">
-          <ArrowUpDown
-            className="pointer-events-none ml-2.5 h-3.5 w-3.5 shrink-0 text-text-secondary"
-            aria-hidden="true"
-          />
-          <label htmlFor="style-sort-select" className="sr-only">
-            Sort styles
-          </label>
-          <select
-            id="style-sort-select"
-            value={sortMode}
-            onChange={(event) =>
-              onSortModeChange(event.target.value as StyleSortOption)
-            }
-            aria-label="Sort styles"
-            data-testid="style-sort-select"
-            className="h-9 max-w-[78px] cursor-pointer bg-transparent pr-1.5 pl-1 text-sm font-medium text-text-main focus:outline-none sm:max-w-none sm:pr-2.5"
-          >
-            <option value="popular">Popular</option>
-            <option value="az">Alphabetical (A–Z)</option>
-          </select>
-        </div>
+        <StyleSearchSort
+          styleQuery={styleQuery}
+          onStyleQueryChange={onStyleQueryChange}
+          sortMode={sortMode}
+          onSortModeChange={onSortModeChange}
+        />
 
         <ControlMenu
           testId="decorate-menu"
           ariaLabel="Decorate styles"
-          buttonClassName={toolbarButtonClass}
+          buttonClassName={fancyToolbarButtonClass}
           label={
             <>
               <span aria-hidden="true">✨</span>
@@ -370,206 +365,278 @@ export function FancyControlRows(props: FancyControlRowsProps) {
           )}
         </ControlMenu>
 
-        <div className="ml-auto">
-          <ControlMenu
-            testId="customize-menu"
-            ariaLabel="Customize"
-            panelClassName="w-[280px] max-w-[calc(100vw-24px)] p-2"
-            buttonClassName={toolbarButtonClass}
-            label={
-              <>
-                <Settings2 className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">Customize</span>
-              </>
-            }
-          >
-            {(close) => (
-              <>
-                <button
-                  type="button"
-                  role="menuitem"
-                  aria-expanded={activeToolPanel === "symbols"}
-                  data-testid="toggle-symbols-picker"
-                  onClick={() => {
-                    onToggleToolPanel("symbols");
-                    close();
-                  }}
-                  className={cn(
-                    controlMenuItemClass,
-                    activeToolPanel === "symbols" && "bg-white/10",
-                  )}
-                >
-                  <Sparkles className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
-                  <span className="flex-1">Add Symbols</span>
-                  {activeToolPanel === "symbols" ? (
-                    <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
-                  ) : null}
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  aria-expanded={activeToolPanel === "text-tools"}
-                  data-testid="toggle-text-tools"
-                  onClick={() => {
-                    onToggleToolPanel("text-tools");
-                    close();
-                  }}
-                  className={cn(
-                    controlMenuItemClass,
-                    activeToolPanel === "text-tools" && "bg-white/10",
-                  )}
-                >
-                  <SlidersHorizontal className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
-                  <span className="flex-1">Text Tools</span>
-                  {activeToolPanel === "text-tools" ? (
-                    <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
-                  ) : null}
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  aria-expanded={activeToolPanel === "mixer"}
-                  data-testid="toggle-word-mixer"
-                  onClick={() => {
-                    onToggleToolPanel("mixer");
-                    close();
-                  }}
-                  className={cn(
-                    controlMenuItemClass,
-                    activeToolPanel === "mixer" && "bg-white/10",
-                  )}
-                >
-                  <Layers className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
-                  <span className="flex-1">Mix Words</span>
-                  {activeToolPanel === "mixer" ? (
-                    <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
-                  ) : null}
-                </button>
-
-                <div className="my-1.5 h-px bg-white/15" />
-
-                <div className="flex items-center gap-2 px-3 py-1.5">
-                  <label
-                    htmlFor="preview-font-size-slider"
-                    className="text-sm font-bold text-white select-none"
-                  >
-                    Aa
-                  </label>
-                  <input
-                    id="preview-font-size-slider"
-                    type="range"
-                    min={MIN_PREVIEW_FONT_SIZE}
-                    max={MAX_PREVIEW_FONT_SIZE}
-                    step={1}
-                    value={fontSize}
-                    onChange={(event) =>
-                      onFontSizeChange(Number(event.target.value))
-                    }
-                    aria-label="Preview font size"
-                    data-testid="font-size-slider"
-                    className="h-2 min-w-0 flex-1 cursor-pointer accent-[#e8628f]"
-                  />
-                  <span
-                    data-testid="font-size-value"
-                    className="w-9 text-right text-sm font-medium tabular-nums text-white/85"
-                  >
-                    {fontSize}px
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  role="menuitem"
-                  data-testid="shuffle-style-button"
-                  onClick={() => {
-                    onShuffleStyle();
-                    close();
-                  }}
-                  className={controlMenuItemClass}
-                >
-                  <Shuffle className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
-                  Shuffle
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  data-testid="export-txt-button"
-                  disabled={exportDisabled}
-                  onClick={() => {
-                    onExportTxt();
-                    close();
-                  }}
-                  className={cn(
-                    controlMenuItemClass,
-                    exportDisabled && "cursor-not-allowed opacity-45",
-                  )}
-                >
-                  <Download className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
-                  Download
-                </button>
-
-                <div className="flex items-center justify-between gap-2 px-3 py-1.5">
-                  <span className="text-sm font-medium text-white">
-                    View
-                  </span>
-                  <div
-                    role="group"
-                    aria-label="Results view layout"
-                    className="inline-flex items-center rounded-full bg-white/10 p-0.5"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onViewModeChange("grid")}
-                      aria-label="Grid view"
-                      aria-pressed={viewMode === "grid"}
-                      data-testid="view-toggle-grid"
-                      className={cn(
-                        "inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full transition-colors",
-                        viewMode === "grid"
-                          ? "bg-[#800F3A] text-white"
-                          : "text-white/85 hover:text-white",
-                      )}
-                    >
-                      <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onViewModeChange("list")}
-                      aria-label="List view"
-                      aria-pressed={viewMode === "list"}
-                      data-testid="view-toggle-list"
-                      className={cn(
-                        "inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full transition-colors",
-                        viewMode === "list"
-                          ? "bg-[#800F3A] text-white"
-                          : "text-white/85 hover:text-white",
-                      )}
-                    >
-                      <List className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-
-                {showClearRecentCopied ? (
-                  <button
-                    type="button"
-                    role="menuitem"
-                    data-testid="clear-recently-copied"
-                    onClick={() => {
-                      onClearRecentCopied();
-                      close();
-                    }}
-                    className={controlMenuItemClass}
-                  >
-                    <Clock className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
-                    Clear recently copied
-                  </button>
-                ) : null}
-              </>
-            )}
-          </ControlMenu>
-        </div>
+        <CustomizeMenu
+          activeToolPanel={activeToolPanel}
+          onToggleToolPanel={onToggleToolPanel}
+          fontSize={fontSize}
+          onFontSizeChange={onFontSizeChange}
+          onShuffleStyle={onShuffleStyle}
+          onExportTxt={onExportTxt}
+          exportDisabled={exportDisabled}
+          viewMode={viewMode}
+          onViewModeChange={onViewModeChange}
+          showClearRecentCopied={showClearRecentCopied}
+          onClearRecentCopied={onClearRecentCopied}
+        />
       </div>
     </>
+  );
+}
+
+export interface CustomizeMenuProps {
+  activeToolPanel: "symbols" | "text-tools" | "mixer" | null;
+  onToggleToolPanel: (panel: "symbols" | "text-tools" | "mixer") => void;
+  fontSize: number;
+  onFontSizeChange: (next: number) => void;
+  onShuffleStyle: () => void;
+  onExportTxt: () => void;
+  exportDisabled: boolean;
+  viewMode: GeneratorViewMode;
+  onViewModeChange: (next: GeneratorViewMode) => void;
+  showClearRecentCopied: boolean;
+  onClearRecentCopied: () => void;
+}
+
+/** ⚙ Customize panel shared by fancy + cursive control rows. */
+export function CustomizeMenu(props: CustomizeMenuProps) {
+  const {
+    activeToolPanel, onToggleToolPanel, fontSize, onFontSizeChange,
+    onShuffleStyle, onExportTxt, exportDisabled, viewMode,
+    onViewModeChange, showClearRecentCopied, onClearRecentCopied,
+  } = props;
+  return (
+  <div className="ml-auto">
+    <ControlMenu
+      testId="customize-menu"
+      ariaLabel="Customize"
+      panelClassName="w-[280px] max-w-[calc(100vw-24px)] p-2"
+      buttonClassName={fancyToolbarButtonClass}
+      label={
+        <>
+          <Settings2 className="h-4 w-4" aria-hidden="true" />
+          <span className="hidden sm:inline">Customize</span>
+        </>
+      }
+    >
+      {(close) => (
+        <>
+          <button
+            type="button"
+            role="menuitem"
+            aria-expanded={activeToolPanel === "symbols"}
+            data-testid="toggle-symbols-picker"
+            onClick={() => {
+              onToggleToolPanel("symbols");
+              close();
+            }}
+            className={cn(
+              controlMenuItemClass,
+              activeToolPanel === "symbols" && "bg-white/10",
+            )}
+          >
+            <Sparkles className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+            <span className="flex-1">Add Symbols</span>
+            {activeToolPanel === "symbols" ? (
+              <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
+            ) : null}
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            aria-expanded={activeToolPanel === "text-tools"}
+            data-testid="toggle-text-tools"
+            onClick={() => {
+              onToggleToolPanel("text-tools");
+              close();
+            }}
+            className={cn(
+              controlMenuItemClass,
+              activeToolPanel === "text-tools" && "bg-white/10",
+            )}
+          >
+            <SlidersHorizontal className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+            <span className="flex-1">Text Tools</span>
+            {activeToolPanel === "text-tools" ? (
+              <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
+            ) : null}
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            aria-expanded={activeToolPanel === "mixer"}
+            data-testid="toggle-word-mixer"
+            onClick={() => {
+              onToggleToolPanel("mixer");
+              close();
+            }}
+            className={cn(
+              controlMenuItemClass,
+              activeToolPanel === "mixer" && "bg-white/10",
+            )}
+          >
+            <Layers className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+            <span className="flex-1">Mix Words</span>
+            {activeToolPanel === "mixer" ? (
+              <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
+            ) : null}
+          </button>
+
+          <div className="my-1.5 h-px bg-white/15" />
+
+          <div className="flex items-center gap-2 px-3 py-1.5">
+            <label
+              htmlFor="preview-font-size-slider"
+              className="text-sm font-bold text-white select-none"
+            >
+              Aa
+            </label>
+            <input
+              id="preview-font-size-slider"
+              type="range"
+              min={MIN_PREVIEW_FONT_SIZE}
+              max={MAX_PREVIEW_FONT_SIZE}
+              step={1}
+              value={fontSize}
+              onChange={(event) =>
+                onFontSizeChange(Number(event.target.value))
+              }
+              aria-label="Preview font size"
+              data-testid="font-size-slider"
+              className="h-2 min-w-0 flex-1 cursor-pointer accent-[#e8628f]"
+            />
+            <span
+              data-testid="font-size-value"
+              className="w-9 text-right text-sm font-medium tabular-nums text-white/85"
+            >
+              {fontSize}px
+            </span>
+          </div>
+
+          <button
+            type="button"
+            role="menuitem"
+            data-testid="shuffle-style-button"
+            onClick={() => {
+              onShuffleStyle();
+              close();
+            }}
+            className={controlMenuItemClass}
+          >
+            <Shuffle className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+            Shuffle
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            data-testid="export-txt-button"
+            disabled={exportDisabled}
+            onClick={() => {
+              onExportTxt();
+              close();
+            }}
+            className={cn(
+              controlMenuItemClass,
+              exportDisabled && "cursor-not-allowed opacity-45",
+            )}
+          >
+            <Download className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+            Download
+          </button>
+
+          <div className="flex items-center justify-between gap-2 px-3 py-1.5">
+            <span className="text-sm font-medium text-white">
+              View
+            </span>
+            <div
+              role="group"
+              aria-label="Results view layout"
+              className="inline-flex items-center rounded-full bg-white/10 p-0.5"
+            >
+              <button
+                type="button"
+                onClick={() => onViewModeChange("grid")}
+                aria-label="Grid view"
+                aria-pressed={viewMode === "grid"}
+                data-testid="view-toggle-grid"
+                className={cn(
+                  "inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full transition-colors",
+                  viewMode === "grid"
+                    ? "bg-[#800F3A] text-white"
+                    : "text-white/85 hover:text-white",
+                )}
+              >
+                <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onViewModeChange("list")}
+                aria-label="List view"
+                aria-pressed={viewMode === "list"}
+                data-testid="view-toggle-list"
+                className={cn(
+                  "inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full transition-colors",
+                  viewMode === "list"
+                    ? "bg-[#800F3A] text-white"
+                    : "text-white/85 hover:text-white",
+                )}
+              >
+                <List className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {showClearRecentCopied ? (
+            <button
+              type="button"
+              role="menuitem"
+              data-testid="clear-recently-copied"
+              onClick={() => {
+                onClearRecentCopied();
+                close();
+              }}
+              className={controlMenuItemClass}
+            >
+              <Clock className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+              Clear recently copied
+            </button>
+          ) : null}
+        </>
+      )}
+    </ControlMenu>
+  </div>
+  );
+}
+
+/** "Safe styles only" switch row used inside More menus (dark panel). */
+export function SafeOnlyToggleItem(props: {
+  safeOnly: boolean;
+  onSafeOnlyChange: (next: boolean) => void;
+}) {
+  const { safeOnly, onSafeOnlyChange } = props;
+  return (
+    <button
+      type="button"
+      role="menuitemcheckbox"
+      aria-checked={safeOnly}
+      data-testid="safe-styles-toggle"
+      onClick={() => onSafeOnlyChange(!safeOnly)}
+      className={controlMenuItemClass}
+    >
+      <span className="flex-1">Safe styles only</span>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "relative h-5 w-9 shrink-0 rounded-full transition-colors",
+          safeOnly ? "bg-[#800F3A]" : "bg-white/20",
+        )}
+      >
+        <span
+          className={cn(
+            "absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all",
+            safeOnly ? "left-[18px]" : "left-0.5",
+          )}
+        />
+      </span>
+    </button>
   );
 }

@@ -76,9 +76,22 @@ const MAX_EXPORT_WIDTH = 3000;
 
 interface CursiveImageFontsProps {
   text: string;
+  /** Download filename prefix, e.g. "lingojam-fancy" */
+  filePrefix?: string;
+  ariaLabel?: string;
+  /** Preview text shown when the shared input is empty */
+  fallbackText?: string;
+  /** Explainer line above the font cards */
+  note?: string;
 }
 
-export function CursiveImageFonts({ text }: CursiveImageFontsProps) {
+export function CursiveImageFonts({
+  text,
+  filePrefix = "lingojam-cursive",
+  ariaLabel = "Cursive image fonts",
+  fallbackText = "Hello Beautiful",
+  note = "Real handwriting fonts as images — for invitations, logos, tattoos and print. For Instagram/TikTok bios use the Copy & Paste tab, because bios need text, not pictures.",
+}: CursiveImageFontsProps) {
   const [color, setColor] = useState<string>("#800F3A");
   const [size, setSize] = useState<number>(48);
   const [backgroundId, setBackgroundId] =
@@ -177,7 +190,7 @@ export function CursiveImageFonts({ text }: CursiveImageFontsProps) {
       }
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.download = `lingojam-cursive-${font.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+      link.download = `${filePrefix}-${font.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
       link.href = url;
       document.body.appendChild(link);
       link.click();
@@ -185,7 +198,7 @@ export function CursiveImageFonts({ text }: CursiveImageFontsProps) {
       window.setTimeout(() => URL.revokeObjectURL(url), 4000);
       showFeedback(`Downloaded ${font.name} PNG ✓`);
     },
-    [renderPngBlob, showFeedback],
+    [renderPngBlob, showFeedback, filePrefix],
   );
 
   const handleCopyImage = useCallback(
@@ -213,7 +226,7 @@ export function CursiveImageFonts({ text }: CursiveImageFontsProps) {
     [renderPngBlob, showFeedback],
   );
 
-  const previewText = text.trim() || "Hello Beautiful";
+  const previewText = text.trim() || fallbackText;
   const background = BACKGROUNDS.find((bg) => bg.id === backgroundId);
   const previewBg =
     backgroundId === "transparent"
@@ -222,7 +235,7 @@ export function CursiveImageFonts({ text }: CursiveImageFontsProps) {
 
   return (
     <section
-      aria-label="Cursive image fonts"
+      aria-label={ariaLabel}
       data-testid="cursive-image-fonts"
       className="mx-auto max-w-[1200px] space-y-4 px-4 pt-4 pb-12 sm:px-6 sm:pb-14"
     >
@@ -311,9 +324,7 @@ export function CursiveImageFonts({ text }: CursiveImageFontsProps) {
       </div>
 
       <p className="text-center text-sm text-text-secondary">
-        Real handwriting fonts as images — for invitations, logos, tattoos and
-        print. For Instagram/TikTok bios use the Copy &amp; Paste tab, because
-        bios need text, not pictures.
+        {note}
         {!fontsReady ? " Loading fonts…" : ""}
       </p>
 
