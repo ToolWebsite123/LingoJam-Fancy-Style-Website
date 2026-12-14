@@ -173,7 +173,7 @@ export function DesktopCategorySidebar({
       data-testid="category-sidebar"
       className="hidden w-[232px] shrink-0 lg:block"
     >
-      <div className="results-list-surface sticky top-[152px] flex max-h-[calc(100vh-10.75rem)] flex-col overflow-hidden rounded-2xl border border-[#E6E4EE] bg-white">
+      <div className="results-list-surface relative flex flex-col overflow-hidden rounded-2xl border border-[#E6E4EE] bg-white">
         {/* Non-scrolling sidebar header */}
         <div className="flex shrink-0 items-center justify-between border-b border-border-subtle px-4 py-3">
           <h2 className="font-heading text-xs font-bold tracking-[0.07em] text-text-secondary uppercase">

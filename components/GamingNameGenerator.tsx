@@ -113,8 +113,8 @@ export function GamingNameGenerator({
 
   return (
     <div className="w-full">
-      {/* Sticky Live Input Bar */}
-      <div className="sticky top-16 z-30 border-b border-border-subtle/85 bg-[#FAFAF7]">
+      {/* Live Input Bar (scrolls with page; only navbar stays sticky) */}
+      <div className="relative border-b border-border-subtle/85 bg-[#FAFAF7]">
         <div className="mx-auto max-w-[1280px] px-3 py-2.5 sm:px-6 sm:py-3">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <div className="command-bar-surface relative flex min-w-0 flex-1 items-center rounded-2xl border border-[#0F0F14]/[0.1] bg-white transition-colors focus-within:border-[#0F0F14]/[0.24]">

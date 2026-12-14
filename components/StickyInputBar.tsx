@@ -72,7 +72,7 @@ export function StickyInputBar({
   return (
     <div
       data-testid="sticky-input-bar"
-      className="sticky top-16 z-30 border-y border-border-subtle bg-white/95 backdrop-blur-md"
+      className="relative border-y border-border-subtle bg-white/95"
     >
       <div className="mx-auto max-w-[1200px] px-3 py-2.5 sm:px-6 sm:py-3">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
