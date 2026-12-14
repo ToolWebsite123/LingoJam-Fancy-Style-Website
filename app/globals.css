@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Site theme is driven by data-theme (ThemeToggle), not the OS setting.
+   Without this, Tailwind dark: follows prefers-color-scheme and mixes
+   dark backgrounds/borders into the light site on dark-OS machines. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* LingoJam.online Clean Maroon, Soft Pink & White Theme Tokens (WCAG AA+) */
 :root {
   --bg-main: #ffffff;

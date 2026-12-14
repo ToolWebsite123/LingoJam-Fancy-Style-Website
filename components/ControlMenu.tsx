@@ -78,7 +78,7 @@ export function ControlMenu({
           role="menu"
           data-testid={`${testId}-panel`}
           className={cn(
-            "absolute top-[calc(100%+8px)] z-50 min-w-[220px] rounded-2xl border border-[#eee] bg-white p-1.5 shadow-[0_18px_40px_-16px_rgba(82,0,31,0.35)] dark:border-white/10 dark:bg-[#241016]",
+            "absolute top-[calc(100%+8px)] z-50 min-w-[220px] rounded-2xl border border-white/15 bg-[#241016] p-1.5 text-white shadow-[0_18px_40px_-16px_rgba(82,0,31,0.35)] [color-scheme:dark]",
             align === "right" ? "right-0" : "left-0",
             panelClassName,
           )}
@@ -91,4 +91,4 @@ export function ControlMenu({
 }
 
 export const controlMenuItemClass =
-  "flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-xl px-3 text-left text-sm font-medium text-text-main transition-colors hover:bg-[#f5f5f5] dark:hover:bg-white/5";
+  "flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-xl px-3 text-left text-sm font-medium text-white transition-colors hover:bg-white/10";

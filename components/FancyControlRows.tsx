@@ -192,13 +192,13 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                     <span className="flex-1">{tab.label}</span>
                     {activeCategory === tab.id ? (
                       <Check
-                        className="h-4 w-4 text-brand-primary"
+                        className="h-4 w-4 text-[#f294b4]"
                         aria-hidden="true"
                       />
                     ) : null}
                   </button>
                 ))}
-                <div className="my-1 h-px bg-[#eee] dark:bg-white/10" />
+                <div className="my-1 h-px bg-white/10" />
                 <button
                   type="button"
                   role="menuitemcheckbox"
@@ -212,7 +212,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                     aria-hidden="true"
                     className={cn(
                       "relative h-5 w-9 shrink-0 rounded-full transition-colors",
-                      safeOnly ? "bg-[#800F3A]" : "bg-[#e5e5e5] dark:bg-white/15",
+                      safeOnly ? "bg-[#800F3A]" : "bg-white/20",
                     )}
                   >
                     <span
@@ -360,7 +360,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                   <span className="flex-1">{preset.label}</span>
                   {decoratorId === preset.id ? (
                     <Check
-                      className="h-4 w-4 text-brand-primary"
+                      className="h-4 w-4 text-[#f294b4]"
                       aria-hidden="true"
                     />
                   ) : null}
@@ -394,10 +394,16 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                     onToggleToolPanel("symbols");
                     close();
                   }}
-                  className={controlMenuItemClass}
+                  className={cn(
+                    controlMenuItemClass,
+                    activeToolPanel === "symbols" && "bg-white/10",
+                  )}
                 >
-                  <Sparkles className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
-                  Add Symbols
+                  <Sparkles className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+                  <span className="flex-1">Add Symbols</span>
+                  {activeToolPanel === "symbols" ? (
+                    <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
+                  ) : null}
                 </button>
                 <button
                   type="button"
@@ -408,10 +414,16 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                     onToggleToolPanel("text-tools");
                     close();
                   }}
-                  className={controlMenuItemClass}
+                  className={cn(
+                    controlMenuItemClass,
+                    activeToolPanel === "text-tools" && "bg-white/10",
+                  )}
                 >
-                  <SlidersHorizontal className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
-                  Text Tools
+                  <SlidersHorizontal className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+                  <span className="flex-1">Text Tools</span>
+                  {activeToolPanel === "text-tools" ? (
+                    <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
+                  ) : null}
                 </button>
                 <button
                   type="button"
@@ -422,18 +434,24 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                     onToggleToolPanel("mixer");
                     close();
                   }}
-                  className={controlMenuItemClass}
+                  className={cn(
+                    controlMenuItemClass,
+                    activeToolPanel === "mixer" && "bg-white/10",
+                  )}
                 >
-                  <Layers className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
-                  Mix Words
+                  <Layers className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+                  <span className="flex-1">Mix Words</span>
+                  {activeToolPanel === "mixer" ? (
+                    <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
+                  ) : null}
                 </button>
 
-                <div className="my-1.5 h-px bg-[#eee] dark:bg-white/10" />
+                <div className="my-1.5 h-px bg-white/15" />
 
                 <div className="flex items-center gap-2 px-3 py-1.5">
                   <label
                     htmlFor="preview-font-size-slider"
-                    className="text-sm font-bold text-text-main select-none"
+                    className="text-sm font-bold text-white select-none"
                   >
                     Aa
                   </label>
@@ -449,11 +467,11 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                     }
                     aria-label="Preview font size"
                     data-testid="font-size-slider"
-                    className="h-2 min-w-0 flex-1 cursor-pointer accent-[#800F3A]"
+                    className="h-2 min-w-0 flex-1 cursor-pointer accent-[#e8628f]"
                   />
                   <span
                     data-testid="font-size-value"
-                    className="w-9 text-right text-sm font-medium tabular-nums text-text-secondary"
+                    className="w-9 text-right text-sm font-medium tabular-nums text-white/85"
                   >
                     {fontSize}px
                   </span>
@@ -469,7 +487,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                   }}
                   className={controlMenuItemClass}
                 >
-                  <Shuffle className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
+                  <Shuffle className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
                   Shuffle
                 </button>
                 <button
@@ -486,18 +504,18 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                     exportDisabled && "cursor-not-allowed opacity-45",
                   )}
                 >
-                  <Download className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
+                  <Download className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
                   Download
                 </button>
 
                 <div className="flex items-center justify-between gap-2 px-3 py-1.5">
-                  <span className="text-sm font-medium text-text-main">
+                  <span className="text-sm font-medium text-white">
                     View
                   </span>
                   <div
                     role="group"
                     aria-label="Results view layout"
-                    className="inline-flex items-center rounded-full bg-[#f5f5f5] p-0.5 dark:bg-white/5"
+                    className="inline-flex items-center rounded-full bg-white/10 p-0.5"
                   >
                     <button
                       type="button"
@@ -509,7 +527,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                         "inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full transition-colors",
                         viewMode === "grid"
                           ? "bg-[#800F3A] text-white"
-                          : "text-text-secondary hover:text-text-main",
+                          : "text-white/85 hover:text-white",
                       )}
                     >
                       <LayoutGrid className="h-4 w-4" aria-hidden="true" />
@@ -524,7 +542,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                         "inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full transition-colors",
                         viewMode === "list"
                           ? "bg-[#800F3A] text-white"
-                          : "text-text-secondary hover:text-text-main",
+                          : "text-white/85 hover:text-white",
                       )}
                     >
                       <List className="h-4 w-4" aria-hidden="true" />
@@ -543,7 +561,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                     }}
                     className={controlMenuItemClass}
                   >
-                    <Clock className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
+                    <Clock className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
                     Clear recently copied
                   </button>
                 ) : null}
