@@ -57,20 +57,24 @@ export function loadSavedConsent(): ConsentPreferences | null {
   if (!raw) return null;
 
   try {
-    const parsed = JSON.parse(raw) as Partial<ConsentPreferences>;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return null;
+    }
+    const prefs = parsed as Partial<ConsentPreferences>;
     if (
-      isConsentGrant(parsed.analyticsStorage) &&
-      isConsentGrant(parsed.adStorage) &&
-      isConsentGrant(parsed.adUserData) &&
-      isConsentGrant(parsed.adPersonalization)
+      isConsentGrant(prefs.analyticsStorage) &&
+      isConsentGrant(prefs.adStorage) &&
+      isConsentGrant(prefs.adUserData) &&
+      isConsentGrant(prefs.adPersonalization)
     ) {
       return {
-        analyticsStorage: parsed.analyticsStorage,
-        adStorage: parsed.adStorage,
-        adUserData: parsed.adUserData,
-        adPersonalization: parsed.adPersonalization,
+        analyticsStorage: prefs.analyticsStorage,
+        adStorage: prefs.adStorage,
+        adUserData: prefs.adUserData,
+        adPersonalization: prefs.adPersonalization,
         updatedAt:
-          typeof parsed.updatedAt === "string" ? parsed.updatedAt : "",
+          typeof prefs.updatedAt === "string" ? prefs.updatedAt : "",
       };
     }
   } catch {

@@ -1,6 +1,7 @@
 "use client";
 
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Check,
   Columns2,
@@ -61,8 +62,48 @@ export const CompactStyleCard = memo(function CompactStyleCard({
     "idle",
   );
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuPos, setMenuPos] = useState<{
+    top: number;
+    left: number;
+    flipped: boolean;
+  } | null>(null);
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const menuPanelRef = useRef<HTMLDivElement | null>(null);
+
+  /**
+   * The menu is portaled to <body> with fixed positioning: cards use
+   * content-visibility (paint containment), which clips any absolutely
+   * positioned descendant to the 68px card. Flip up when space below is
+   * tight and clamp inside the viewport.
+   */
+  const positionMenu = useCallback(() => {
+    const button = menuButtonRef.current;
+    if (!button) return;
+    const rect = button.getBoundingClientRect();
+    const menuWidth = 208;
+    const menuHeight = onToggleCompare ? 168 : 132;
+    const gap = 6;
+    const margin = 8;
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const flipped = spaceBelow < menuHeight + gap + margin && rect.top > spaceBelow;
+    const top = flipped
+      ? Math.max(margin, rect.top - menuHeight - gap)
+      : Math.min(rect.bottom + gap, window.innerHeight - menuHeight - margin);
+    const left = Math.min(
+      Math.max(margin, rect.right - menuWidth),
+      window.innerWidth - menuWidth - margin,
+    );
+    setMenuPos({ top, left, flipped });
+  }, [onToggleCompare]);
+
+  const toggleMenu = useCallback(() => {
+    setMenuOpen((prev) => {
+      if (!prev) positionMenu();
+      return !prev;
+    });
+  }, [positionMenu]);
   const compatibility = getStyleCompatibility(styleItem);
   const isRisky = compatibility.level === "risky";
 
@@ -84,17 +125,26 @@ export const CompactStyleCard = memo(function CompactStyleCard({
       }
     };
     const handlePointerDown = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(target) &&
+        !(menuPanelRef.current && menuPanelRef.current.contains(target))
+      ) {
         setMenuOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     document.addEventListener("mousedown", handlePointerDown);
+    window.addEventListener("scroll", positionMenu, true);
+    window.addEventListener("resize", positionMenu);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handlePointerDown);
+      window.removeEventListener("scroll", positionMenu, true);
+      window.removeEventListener("resize", positionMenu);
     };
-  }, [menuOpen]);
+  }, [menuOpen, positionMenu]);
 
   async function triggerCopy() {
     if (!output) {
@@ -185,8 +235,9 @@ export const CompactStyleCard = memo(function CompactStyleCard({
       >
         <div ref={menuRef} className="relative inline-flex shrink-0">
           <button
+            ref={menuButtonRef}
             type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
+            onClick={toggleMenu}
             aria-label={`More actions for ${styleItem.name}`}
             aria-expanded={menuOpen}
             aria-haspopup="menu"
@@ -201,13 +252,18 @@ export const CompactStyleCard = memo(function CompactStyleCard({
             <MoreHorizontal className="h-4.5 w-4.5" aria-hidden="true" />
           </button>
 
-          {menuOpen ? (
-            <div
-              role="menu"
-              aria-label={`Actions for ${styleItem.name}`}
-              data-testid={`style-menu-${styleItem.id}`}
-              className="absolute top-full right-0 z-40 mt-1.5 w-52 max-w-[calc(100vw-2rem)] rounded-xl border border-border-strong bg-bg-card p-1.5 shadow-lg"
-            >
+          {menuOpen && menuPos
+            ? createPortal(
+                <div
+                  ref={menuPanelRef}
+                  role="menu"
+                  aria-label={`Actions for ${styleItem.name}`}
+                  data-testid={`style-menu-${styleItem.id}`}
+                  data-flipped={menuPos.flipped ? "true" : "false"}
+                  style={{ top: menuPos.top, left: menuPos.left }}
+                  onClick={(event) => event.stopPropagation()}
+                  className="fixed z-[100] w-52 max-w-[calc(100vw-1rem)] rounded-xl border border-border-strong bg-bg-card p-1.5 shadow-xl"
+                >
               <button
                 type="button"
                 role="menuitemcheckbox"
@@ -239,6 +295,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
                 decoratorId={decoratorId}
                 onShareFeedback={onShareFeedback}
                 triggerLabel="Share"
+                placement={menuPos?.flipped ? "up" : "down"}
                 buttonClassName={cn(menuItemClass, "h-auto w-full justify-start")}
               />
 
@@ -279,8 +336,10 @@ export const CompactStyleCard = memo(function CompactStyleCard({
                 />
                 <span>Download PNG</span>
               </button>
-            </div>
-          ) : null}
+                </div>,
+                document.body,
+              )
+            : null}
         </div>
 
         <button

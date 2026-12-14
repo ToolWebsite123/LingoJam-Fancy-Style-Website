@@ -24,6 +24,9 @@ export const DEFAULT_VIEW_MODE: GeneratorViewMode = "grid";
 export const MAX_RECENTLY_COPIED_STYLES = 20;
 export const MAX_RECENT_HISTORY_ITEMS = 6;
 const MAX_RECENT_ENTRY_CHARS = 120;
+/** Cap how much stored data we scan so corrupt/huge values can never stall render. */
+const MAX_STORED_SCAN_ITEMS = 1000;
+const MAX_FAVORITE_STYLES = 200;
 
 const SERVER_PREFERENCES_SNAPSHOT: UserPreferencesSnapshot = Object.freeze({
   favoriteIds: Object.freeze([]),
@@ -69,7 +72,7 @@ export function loadFavoriteStyleIds(): string[] {
     }
     const valid: string[] = [];
     const seen = new Set<string>();
-    for (const item of parsed) {
+    for (const item of parsed.slice(0, MAX_STORED_SCAN_ITEMS)) {
       if (
         typeof item === "string" &&
         !seen.has(item) &&
@@ -77,6 +80,9 @@ export function loadFavoriteStyleIds(): string[] {
       ) {
         seen.add(item);
         valid.push(item);
+        if (valid.length >= MAX_FAVORITE_STYLES) {
+          break;
+        }
       }
     }
     return valid;
@@ -113,7 +119,7 @@ export function loadRecentlyCopiedStyleIds(): string[] {
     }
     const valid: string[] = [];
     const seen = new Set<string>();
-    for (const item of parsed) {
+    for (const item of parsed.slice(0, MAX_STORED_SCAN_ITEMS)) {
       if (
         typeof item === "string" &&
         !seen.has(item) &&
@@ -181,7 +187,7 @@ export function loadRecentInputs(): string[] {
     }
     const valid: string[] = [];
     const seen = new Set<string>();
-    for (const item of parsed) {
+    for (const item of parsed.slice(0, MAX_STORED_SCAN_ITEMS)) {
       if (typeof item === "string") {
         const trimmed = item.trim().slice(0, MAX_RECENT_ENTRY_CHARS);
         if (trimmed.length > 0 && !seen.has(trimmed)) {

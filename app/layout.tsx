@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { ChunkErrorReloader } from "@/components/ChunkErrorReloader";
 import { ConsentManager } from "@/components/ConsentManager";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -118,6 +119,7 @@ export default function RootLayout({
 
         <Footer />
         <ConsentManager />
+        <ChunkErrorReloader />
       </body>
     </html>
   );
