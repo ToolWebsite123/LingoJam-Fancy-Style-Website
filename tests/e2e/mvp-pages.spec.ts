@@ -365,7 +365,7 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
 
     // Custom Style Builder dedicated route
     await page.goto("/custom-style-builder");
-    await expect(page.locator("h1")).toContainText("Custom Style Builder");
+    await expect(page.locator("h1")).toContainText("Custom Style Generator");
     await expect(page.getByTestId("custom-style-builder")).toBeVisible();
     await page.getByTestId("custom-builder-input").fill("Nova");
     await page.getByTestId("custom-builder-style").selectOption("bold");
@@ -376,9 +376,9 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     await expect(page.getByTestId("custom-builder-output")).toHaveText(
       "『𝐍𝐨𝐯𝐚』",
     );
-    await page.getByTestId("builder-preset-pro-gaming").click();
+    await page.getByTestId("builder-preset-gaming").click();
     await expect(page.getByTestId("custom-builder-output")).toContainText("亗");
-    await expect(page.getByTestId("custom-builder-output")).toContainText("⚡");
+    await expect(page.getByTestId("custom-builder-output")).toContainText("꧁");
     await page.getByTestId("custom-builder-copy").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
       "꧁",

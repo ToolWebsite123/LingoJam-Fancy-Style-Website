@@ -112,6 +112,12 @@ interface PlatformPreviewProps {
   /** Controlled selected style id (e.g. set by clicking a style card) */
   selectedStyleId?: string;
   onSelectedStyleIdChange?: (styleId: string) => void;
+  /**
+   * Exact styled output to preview (Custom Style Builder): shown as-is
+   * instead of transforming the input with a registry style, and the
+   * style picker is hidden. The preview input still edits the raw text.
+   */
+  exactText?: string;
 }
 
 /**
@@ -125,6 +131,7 @@ export function PlatformPreview({
   onTextChange,
   selectedStyleId: controlledStyleId,
   onSelectedStyleIdChange,
+  exactText,
 }: PlatformPreviewProps) {
   const [platform, setPlatform] =
     useState<PlatformPreviewMode>(defaultPlatform);
@@ -154,8 +161,13 @@ export function PlatformPreview({
   const activeStyle =
     availableStyles.find((s) => s.id === selectedStyleId) ?? availableStyles[0]!;
   const styledOutput = useMemo(
-    () => (rawText.trim().length > 0 ? activeStyle.transform(rawText) : ""),
-    [activeStyle, rawText],
+    () =>
+      exactText !== undefined
+        ? exactText
+        : rawText.trim().length > 0
+          ? activeStyle.transform(rawText)
+          : "",
+    [activeStyle, rawText, exactText],
   );
 
   const activeMode =
@@ -271,6 +283,7 @@ export function PlatformPreview({
           />
         </div>
 
+        {exactText === undefined ? (
         <div>
           <label
             htmlFor="platform-preview-style"
@@ -298,6 +311,7 @@ export function PlatformPreview({
             ))}
           </select>
         </div>
+        ) : null}
       </div>
 
       {/* Simulated Platform Card */}
