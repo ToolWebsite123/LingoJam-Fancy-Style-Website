@@ -111,6 +111,13 @@ const DISCORD_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "numbers", label: "Numbers" },
 ];
 
+const TIKTOK_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "script", label: "Script" },
+  { id: "bold-sans", label: "Bold Sans" },
+  { id: "bubble", label: "Bubble" },
+  { id: "numbers", label: "Numbers" },
+];
+
 const FANCY_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "bold-serif", label: "Bold" },
   { id: "script", label: "Cursive Script" },
@@ -145,7 +152,7 @@ const TRANSFORMS = {
 export function CursiveAlphabet({
   variant = "cursive",
 }: {
-  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram" | "discord";
+  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram" | "discord" | "tiktok";
 }) {
   const isBold = variant === "bold";
   const isItalic = variant === "italic";
@@ -157,7 +164,10 @@ export function CursiveAlphabet({
   const isMonospace = variant === "monospace";
   const isInstagram = variant === "instagram";
   const isDiscord = variant === "discord";
-  const tabs = isDiscord
+  const isTikTok = variant === "tiktok";
+  const tabs = isTikTok
+    ? TIKTOK_TABS
+    : isDiscord
     ? DISCORD_TABS
     : isInstagram
     ? INSTAGRAM_TABS

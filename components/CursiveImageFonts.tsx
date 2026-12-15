@@ -350,6 +350,36 @@ export const DISCORD_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "Rye", family: "Rye", slug: "rye", weight: 400, licence: "OFL" },
 ] as const;
 
+/** Bold/aesthetic/display image fonts for the TikTok page — video
+ * overlays, cover text, logos. Same verified OFL/Apache files as the
+ * instagram/discord sets. */
+export const TIKTOK_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Anton", family: "Anton", slug: "anton", weight: 400, licence: "OFL" },
+  { name: "Bebas Neue", family: "Bebas Neue", slug: "bebas-neue", weight: 400, licence: "OFL" },
+  { name: "Bangers", family: "Bangers", slug: "bangers", weight: 400, licence: "OFL" },
+  { name: "Titan One", family: "Titan One", slug: "titan-one", weight: 400, licence: "OFL" },
+  { name: "Paytone One", family: "Paytone One", slug: "paytone-one", weight: 400, licence: "OFL" },
+  { name: "Righteous", family: "Righteous", slug: "righteous", weight: 400, licence: "OFL" },
+  { name: "Fredoka", family: "Fredoka", slug: "fredoka", weight: 600, licence: "OFL" },
+  { name: "Oswald", family: "Oswald", slug: "oswald", weight: 600, licence: "OFL" },
+  { name: "Montserrat ExtraBold", family: "Montserrat", slug: "montserrat", weight: 800, licence: "OFL" },
+  { name: "Poppins ExtraBold", family: "Poppins", slug: "poppins", weight: 800, licence: "OFL" },
+  { name: "Luckiest Guy", family: "Luckiest Guy", slug: "luckiest-guy", weight: 400, licence: "Apache 2.0" },
+  { name: "Chewy", family: "Chewy", slug: "chewy", weight: 400, licence: "Apache 2.0" },
+  { name: "Great Vibes", family: "Great Vibes", slug: "great-vibes", weight: 400, licence: "OFL" },
+  { name: "Dancing Script", family: "Dancing Script", slug: "dancing-script", weight: 600, licence: "OFL" },
+  { name: "Pacifico", family: "Pacifico", slug: "pacifico", weight: 400, licence: "OFL" },
+  { name: "Caveat", family: "Caveat", slug: "caveat", weight: 600, licence: "OFL" },
+  { name: "Lobster", family: "Lobster", slug: "lobster", weight: 400, licence: "OFL" },
+  { name: "Playfair Display", family: "Playfair Display", slug: "playfair-display", weight: 800, licence: "OFL" },
+  { name: "Cinzel", family: "Cinzel", slug: "cinzel", weight: 700, licence: "OFL" },
+  { name: "Black Ops One", family: "Black Ops One", slug: "black-ops-one", weight: 400, licence: "OFL" },
+  { name: "Russo One", family: "Russo One", slug: "russo-one", weight: 400, licence: "OFL" },
+  { name: "Bungee", family: "Bungee", slug: "bungee", weight: 400, licence: "OFL" },
+  { name: "Archivo Black", family: "Archivo Black", slug: "archivo-black", weight: 400, licence: "OFL" },
+  { name: "Alfa Slab One", family: "Alfa Slab One", slug: "alfa-slab-one", weight: 400, licence: "OFL" },
+] as const;
+
 const COLOR_PRESETS = [
   { id: "black", label: "Black", value: "#1a1a1a" },
   { id: "maroon", label: "Maroon", value: "#800F3A" },

@@ -26,6 +26,7 @@ import {
   GOTHIC_IMAGE_FONTS,
   DISCORD_IMAGE_FONTS,
   INSTAGRAM_IMAGE_FONTS,
+  TIKTOK_IMAGE_FONTS,
   ITALIC_IMAGE_FONTS,
   MONOSPACE_IMAGE_FONTS,
   SMALL_CAPS_IMAGE_FONTS,
@@ -39,6 +40,7 @@ import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { DiscordPanel } from "@/components/DiscordPanel";
 import { InstagramBioBuilder } from "@/components/InstagramBioBuilder";
 import { MonospaceMarkupPanel } from "@/components/MonospaceMarkupPanel";
+import { TikTokPanel } from "@/components/TikTokPanel";
 import { NameLimitChecker } from "@/components/NameLimitChecker";
 import { PlatformPreview } from "@/components/PlatformPreview";
 import { CURSIVE_EXAMPLE_PRESETS } from "@/lib/cursive/cursiveOptions";
@@ -65,7 +67,7 @@ interface CursiveToolProps {
     styleIds: readonly string[];
   }[];
   /** "bold"/"italic" reuse this shell with own presets/defaults/image fonts */
-  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram" | "discord";
+  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram" | "discord" | "tiktok";
 }
 
 
@@ -210,6 +212,25 @@ const DISCORD_RECIPES = [
   { id: "aesthetic-bio", label: "Aesthetic Bio", text: "soft heart, loud dreams", decorationId: "sparkles", groupId: "aesthetic" },
 ] as const;
 
+const TIKTOK_PRESETS = [
+  "new video live",
+  "daily edits",
+  "soft heart loud dreams",
+  "pov: it worked",
+  "gg only",
+  "Est. 2026",
+] as const;
+
+/** TikTok recipes: context presets that set text + decoration + category. */
+const TIKTOK_RECIPES = [
+  { id: "bio-heading", label: "Bio Heading", text: "daily videos", decorationId: "sparkles", groupId: "script" },
+  { id: "aesthetic-bio", label: "Aesthetic Bio", text: "soft heart loud dreams", decorationId: "soft-heart", groupId: "aesthetic" },
+  { id: "cute-name", label: "Cute Name", text: "hello cuties", decorationId: "flower", groupId: "cute" },
+  { id: "gaming-name", label: "Gaming Name", text: "Shadow Fox 07", decorationId: "warrior", groupId: "gaming" },
+  { id: "caption-hook", label: "Caption Hook", text: "new video live", decorationId: "hearts", groupId: "decorated" },
+  { id: "bold-name", label: "Bold Name", text: "born to stand out", decorationId: "crown", groupId: "bold" },
+] as const;
+
 const BOLD_PRESETS = [
   "Breaking News",
   "Important",
@@ -236,6 +257,7 @@ export function CursiveTool({
   const isMonospace = variant === "monospace";
   const isInstagram = variant === "instagram";
   const isDiscord = variant === "discord";
+  const isTikTok = variant === "tiktok";
   const prefix = variant;
   const presets = isBold
     ? BOLD_PRESETS
@@ -255,12 +277,14 @@ export function CursiveTool({
                   ? INSTAGRAM_PRESETS
                   : isDiscord
                     ? DISCORD_PRESETS
-                  : CURSIVE_EXAMPLE_PRESETS;
+                    : isTikTok
+                      ? TIKTOK_PRESETS
+                      : CURSIVE_EXAMPLE_PRESETS;
   const [inputText, setInputText] = useState<string>(
-    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : "Hello Beautiful",
+    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : "Hello Beautiful",
   );
   const [previewStyleId, setPreviewStyleId] = useState<string>(
-    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : isSmallCaps ? "small-text" : isMonospace ? "monospace" : isInstagram ? "bold-script" : isDiscord ? "bold-sans" : "bold-script",
+    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : isSmallCaps ? "small-text" : isMonospace ? "monospace" : isInstagram ? "bold-script" : isDiscord ? "bold-sans" : isTikTok ? "bold-sans" : "bold-script",
   );
   const [tab, setTab] = useState<GeneratorMode>("copy");
   const [activeRecipeId, setActiveRecipeId] = useState<string | null>(null);
@@ -329,13 +353,13 @@ export function CursiveTool({
   }, [showFeedback]);
 
   const handleRandom = useCallback(() => {
-    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : isSmallCaps ? SMALL_CAPS_PRESETS : isMonospace ? MONOSPACE_PRESETS : isInstagram ? INSTAGRAM_PRESETS : isDiscord ? DISCORD_PRESETS : RANDOM_EXAMPLES;
+    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : isSmallCaps ? SMALL_CAPS_PRESETS : isMonospace ? MONOSPACE_PRESETS : isInstagram ? INSTAGRAM_PRESETS : isDiscord ? DISCORD_PRESETS : isTikTok ? TIKTOK_PRESETS : RANDOM_EXAMPLES;
     const candidates = pool.filter((item) => item !== inputText);
     const picked =
       candidates[Math.floor(Math.random() * candidates.length)] ??
       pool[0];
     setInputText(picked);
-  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall, isSmallCaps, isMonospace, isInstagram, isDiscord]);
+  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall, isSmallCaps, isMonospace, isInstagram, isDiscord, isTikTok]);
 
   const handleCopyInvisible = useCallback(async () => {
     const result = await copyTextToClipboard(INVISIBLE_CHARACTER);
@@ -386,7 +410,7 @@ export function CursiveTool({
             ))}
           </div>
 
-          {variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" ? (
+          {variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" ? (
             <div
               className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5"
               aria-label={`${variant} recipes`}
@@ -395,7 +419,7 @@ export function CursiveTool({
               <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
                 Recipes:
               </span>
-              {(isDiscord ? DISCORD_RECIPES : isInstagram ? INSTAGRAM_RECIPES : isMonospace ? MONOSPACE_RECIPES : isSmallCaps ? SMALL_CAPS_RECIPES : CURSIVE_RECIPES).map((recipe) => (
+              {(isTikTok ? TIKTOK_RECIPES : isDiscord ? DISCORD_RECIPES : isInstagram ? INSTAGRAM_RECIPES : isMonospace ? MONOSPACE_RECIPES : isSmallCaps ? SMALL_CAPS_RECIPES : CURSIVE_RECIPES).map((recipe) => (
                 <button
                   key={recipe.id}
                   type="button"
@@ -608,7 +632,7 @@ export function CursiveTool({
           <FancyTextGenerator
             styleIds={styleIds}
             toolPath={toolPath}
-            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : "Hello Beautiful"}
+            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : "Hello Beautiful"}
             inputPlaceholder={inputPlaceholder}
             curatedTitle={curatedTitle}
             compactCards
@@ -622,12 +646,17 @@ export function CursiveTool({
             cursiveOptions
             hideStickyInput
             onCopyAllRegister={handleCopyAllRegister}
-            recipeSignal={variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" ? recipeSignal : null}
+            recipeSignal={variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" ? recipeSignal : null}
           />
 
           {isMonospace ? <MonospaceMarkupPanel text={inputText} /> : null}
 
-          {isDiscord ? (
+          {isTikTok ? (
+            <TikTokPanel
+              inputText={inputText}
+              selectedStyleId={previewStyleId}
+            />
+          ) : isDiscord ? (
             <DiscordPanel
               inputText={inputText}
               selectedStyleId={previewStyleId}
@@ -650,7 +679,20 @@ export function CursiveTool({
           </section>
           )}
         </>
-      ) : isDiscord ? (
+      ) : isTikTok ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={TIKTOK_IMAGE_FONTS}
+            fontDir="tiktok"
+            filePrefix="lingojam-tiktok"
+            ariaLabel="TikTok image fonts"
+            fallbackText="new video live"
+            genericFamily="sans-serif"
+            initialColor="#ffffff"
+            initialBackgroundId="dark"
+            note="Real bold, aesthetic and display fonts as images — white on dark by default for video overlays, cover text and logos. Download PNG or SVG. For your name, bio, captions and comments use the Copy & Paste tab, because TikTok fields need text, not pictures."
+          />
+        ) : isDiscord ? (
           <CursiveImageFonts
             text={inputText}
             fonts={DISCORD_IMAGE_FONTS}

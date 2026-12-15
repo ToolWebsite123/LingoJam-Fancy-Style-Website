@@ -279,24 +279,24 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     expect(overflow).toBe(false);
   });
 
-  test("Phase 4 Platform Preview, Compatibility Checker, and Gaming Name Generator (/free-fire-stylish-name) work end-to-end", async ({
+  test("Phase 4 TikTok Bio Builder and Gaming Name Generator (/free-fire-stylish-name) work end-to-end", async ({
     page,
     context,
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
-    // Platform Preview & Compatibility Checker on /tiktok-fonts
+    // TikTok bio builder + live previews on /tiktok-fonts
     await page.goto("/tiktok-fonts");
-    await expect(page.getByTestId("platform-preview")).toBeVisible();
-    await page.getByTestId("preview-tab-discord-profile").click();
-    await page.getByTestId("platform-preview-input").fill("Pro Gamer");
-    await expect(page.getByTestId("platform-preview-output")).toContainText(
+    await expect(page.getByTestId("tiktok-bio-builder")).toBeVisible();
+    await page.getByTestId("tiktok-shared-input").fill("Pro Gamer");
+    await page.getByTestId("style-card-bold-sans").click();
+    await expect(page.getByTestId("tiktok-preview-name")).toContainText(
       "𝗣𝗿𝗼 𝗚𝗮𝗺𝗲𝗿",
     );
-
-    await expect(page.getByTestId("compatibility-checker")).toBeVisible();
-    await page.getByTestId("compat-target-free-fire").click();
-    await expect(page.getByTestId("compat-status-badge")).toBeVisible();
+    await expect(page.getByTestId("tiktok-video-preview")).toBeVisible();
+    await expect(page.getByTestId("tiktok-bio-counter")).toContainText(
+      "UTF-16 / 80",
+    );
 
     // Gaming Name Generator (/free-fire-stylish-name)
     await page.goto("/free-fire-stylish-name");
