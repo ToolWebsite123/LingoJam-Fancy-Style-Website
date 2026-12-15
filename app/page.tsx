@@ -272,6 +272,14 @@ export default function HomePage() {
                 />
               </Link>
 
+              <Link
+                href="/create-translator"
+                data-testid="hero-create-translator"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[#800F3A] px-6 py-3 text-sm font-semibold text-[#800F3A] transition-colors hover:bg-[#800F3A] hover:text-white sm:text-[15px]"
+              >
+                <span>Create a Translator</span>
+              </Link>
+
               <HomeHeroWatchDemo />
             </div>
           </div>

@@ -12,6 +12,7 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      DB: bindings.d1({ name: "lingojam-translators", id: "61f4aa46-8069-4b35-8522-fc38a9fbfc7b" }),
     },
   }),
 });

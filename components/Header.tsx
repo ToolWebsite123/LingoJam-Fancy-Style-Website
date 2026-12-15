@@ -254,6 +254,22 @@ export function Header() {
               />
             </button>
 
+            <Link
+              href="/create-translator"
+              data-nav-item="true"
+              data-testid="nav-link-create-translator"
+              aria-current={pathname === "/create-translator" ? "page" : undefined}
+              onClick={() => setToolsMenuOpen(false)}
+              className={cn(
+                desktopNavLinkBase,
+                pathname === "/create-translator"
+                  ? "bg-brand-primary font-semibold text-white"
+                  : "bg-brand-primary/10 font-semibold text-brand-primary hover:bg-brand-primary hover:text-white",
+              )}
+            >
+              Create a Translator
+            </Link>
+
             {IS_BLOG_LIVE ? (
               <Link
                 href="/blog"
@@ -702,6 +718,16 @@ export function Header() {
                     );
                   })}
                 </div>
+
+                {/* Create Translator CTA */}
+                <Link
+                  href="/create-translator"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border-2 border-brand-primary px-4 text-sm font-bold text-brand-primary transition-colors hover:bg-brand-primary hover:text-white"
+                >
+                  <span>Create a Translator</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
 
                 {/* Single Primary CTA */}
                 <Link

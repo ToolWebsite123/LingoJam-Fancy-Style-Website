@@ -238,13 +238,13 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     }
   });
 
-  it("generates an accurate sitemap containing all 37 live routes, static pages, and published blog posts", () => {
-    const entries = sitemap();
+  it("generates an accurate sitemap containing all live routes, static pages, and published blog posts", async () => {
+    const entries = await sitemap();
     const urls = entries.map((entry) => entry.url);
     const posts = getAllBlogPosts();
 
     expect(entries).toHaveLength(
-      getLiveTools().length + LIVE_STATIC_PAGES.length + 1 + posts.length,
+      getLiveTools().length + LIVE_STATIC_PAGES.length + 1 + posts.length + 2, // + /create-translator, /translators
     );
     expect(urls).toContain(buildCanonicalUrl("/"));
     expect(urls).toContain(buildCanonicalUrl("/fancy-text-generator"));
@@ -253,6 +253,8 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     expect(urls).toContain(buildCanonicalUrl("/tiktok-fonts"));
     expect(urls).toContain(buildCanonicalUrl("/free-fire-stylish-name"));
     expect(urls).toContain(buildCanonicalUrl("/clan-name-generator"));
+    expect(urls).toContain(buildCanonicalUrl("/create-translator"));
+    expect(urls).toContain(buildCanonicalUrl("/translators"));
     expect(urls).toContain(buildCanonicalUrl("/morse-code-translator"));
     expect(urls).toContain(buildCanonicalUrl("/binary-text-converter"));
     expect(urls).toContain(buildCanonicalUrl("/text-repeater"));
