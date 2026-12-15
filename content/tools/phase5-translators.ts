@@ -32,12 +32,12 @@ export const PHASE5_TRANSLATOR_PAGES: Readonly<
     slug: "morse-code-translator",
     url: "/morse-code-translator",
     shortTitle: "Morse Code Translator",
-    seoTitle: "Morse Code Translator – Text to Morse & Morse to Text",
+    seoTitle: "Morse Code Translator – Audio, Flash, WAV Download + 22 Styles",
     seoDescription:
-      "Translate English text into International ITU Morse Code dots and dashes—or decode Morse Code back into plain text instantly in your browser.",
-    h1: "Morse Code Translator – Encode & Decode Instantly",
+      "Translate text to Morse code and back with audio playback, flashing light, WAV/TXT/PNG downloads, 22 copy-paste styles, alphabet chart and practice quiz.",
+    h1: "Morse Code Translator",
     intro:
-      "Convert letters, numbers, and punctuation into International Morse Code (`.-`) or switch directions to decode Morse signals back into readable English text.",
+      "Encode text to Morse or decode dots and dashes back — hear it, flash it, download WAV, and practice with the quiz.",
     inputPlaceholder: "Type text (e.g. SOS Hello 2026) or Morse code...",
     ogImage: "/og/morse-code-translator.png",
     examples: [
@@ -74,9 +74,10 @@ export const PHASE5_TRANSLATOR_PAGES: Readonly<
     relatedToolUrls: [
       "/binary-text-converter",
       "/pig-latin-translator",
+      "/text-repeater",
+      "/monospace-font-generator",
       "/fancy-text-generator",
-      "/mirror-text-generator",
-      "/",
+      "/discord-fonts",
     ],
   },
 
@@ -84,12 +85,12 @@ export const PHASE5_TRANSLATOR_PAGES: Readonly<
     slug: "pig-latin-translator",
     url: "/pig-latin-translator",
     shortTitle: "Pig Latin Translator",
-    seoTitle: "Pig Latin Translator – Convert English to Pig Latin Live",
+    seoTitle: "Pig Latin Translator – Listen, Decode + 4 Dialects",
     seoDescription:
-      "Translate words and full sentences into Pig Latin instantly in your browser—handling vowel rules, consonant clusters, capitalization, and punctuation cleanly.",
-    h1: "Pig Latin Translator – Instant English to Pig Latin",
+      "Translate English to Pig Latin and back with correct qu/cluster/capitalization rules, 4 dialects, listen-aloud speech, TXT/PNG download, share links and a practice quiz.",
+    h1: "Pig Latin Translator",
     intro:
-      "Convert English words, jokes, and full sentences into Pig Latin automatically while preserving capitalization, punctuation, and emoji.",
+      "Convert English to Pig Latin — or decode it back with honest ambiguity alternatives — then listen, download, or share your secret-language message.",
     inputPlaceholder: "Type a sentence (e.g. Hello world, quick brown fox!)...",
     ogImage: "/og/pig-latin-translator.png",
     examples: [
@@ -125,10 +126,11 @@ export const PHASE5_TRANSLATOR_PAGES: Readonly<
     ],
     relatedToolUrls: [
       "/morse-code-translator",
-      "/mirror-text-generator",
       "/binary-text-converter",
+      "/text-repeater",
+      "/mirror-text-generator",
       "/upside-down-text",
-      "/",
+      "/fancy-text-generator",
     ],
   },
 
@@ -136,12 +138,12 @@ export const PHASE5_TRANSLATOR_PAGES: Readonly<
     slug: "binary-text-converter",
     url: "/binary-text-converter",
     shortTitle: "Binary Text Converter",
-    seoTitle: "Binary Text Converter – UTF-8 Text to Binary & Binary to Text",
+    seoTitle: "Binary Text Converter – UTF-8, Hex, Base64 + File Upload",
     seoDescription:
-      "Encode UTF-8 text into 8-bit binary 0s and 1s or decode binary sequences back into plain text cleanly in your browser.",
-    h1: "Binary Text Converter – Encode & Decode UTF-8 Binary",
+      "Convert text to binary and back with true UTF-8 (emoji and Urdu included), hex/octal/decimal/Base64 formats, byte breakdown, file upload and TXT/.bin/PNG downloads.",
+    h1: "Binary Text Converter",
     intro:
-      "Convert any UTF-8 text (including letters, digits, symbols, and emoji) into clean space-separated 8-bit binary bytes—or decode binary back to readable text.",
+      "Encode any UTF-8 text — emoji and Urdu included — to binary, hex, octal, decimal or Base64, or decode binary back with exact error positions.",
     inputPlaceholder: "Type text (e.g. Hi!) or paste 8-bit binary bytes...",
     ogImage: "/og/binary-text-converter.png",
     examples: [
@@ -176,11 +178,12 @@ export const PHASE5_TRANSLATOR_PAGES: Readonly<
       },
     ],
     relatedToolUrls: [
-      "/fancy-text-generator",
       "/morse-code-translator",
+      "/pig-latin-translator",
+      "/text-repeater",
       "/monospace-font-generator",
-      "/mirror-text-generator",
-      "/",
+      "/fancy-text-generator",
+      "/discord-fonts",
     ],
   },
 
@@ -188,12 +191,12 @@ export const PHASE5_TRANSLATOR_PAGES: Readonly<
     slug: "text-repeater",
     url: "/text-repeater",
     shortTitle: "Text Repeater",
-    seoTitle: "Text Repeater – Repeat Text Safely with Custom Separators",
+    seoTitle: "Text Repeater – Repeat Text up to 50,000 Times + Fit Checker",
     seoDescription:
-      "Repeat any word, emoji, or phrase up to 200 times with custom separators (new line, space, comma, or custom) and built-in browser safety caps. Copy in one click.",
-    h1: "Text Repeater – Repeat Text with Custom Separators",
+      "Repeat any word, emoji or phrase up to 50,000 times live, with numbering, prefix/suffix, custom separators, each-line/word/character modes, fit-to-limit, platform fit checker, copy, TXT download and share links.",
+    h1: "Text Repeater",
     intro:
-      "Quickly repeat any word, phrase, or styled Unicode string with your choice of separator—protected by safe repetition limits so your browser stays fast.",
+      "Repeat any word, emoji or phrase up to 50,000 times — live, with numbering, prefix/suffix and custom separators — then copy, download or share it.",
     inputPlaceholder: "Type text or emoji to repeat (e.g. Happy Birthday! 🎉)...",
     ogImage: "/og/text-repeater.png",
     examples: [
@@ -202,37 +205,38 @@ export const PHASE5_TRANSLATOR_PAGES: Readonly<
       { input: "GG (×3, newline)", output: "GG / GG / GG" },
     ],
     howItWorks: [
-      "Enter a short phrase, select how many times to repeat it (1–200), choose a separator (New line, Space, Comma, None, or Custom), and copy the generated output in one click.",
-      "To prevent browser freezes and clipboard crashes, output is safely capped at 200 repetitions and 20,000 total characters.",
+      "Enter a phrase, choose up to 50,000 repeats, pick a separator (new line, space, comma, blank line, none, or custom with \\n/\\t escapes), and copy or download the full output in one click. The on-screen preview truncates safely; copy and download always contain everything.",
+      "Numbering, prefix and suffix combine with any separator, and fit-to-limit mode finds the largest repeat count that fits a character budget.",
     ],
     faqs: [
       {
-        question: "Why is Text Repeater capped at 200 repetitions / 20,000 characters?",
+        question: "How many times can I repeat text?",
         answer:
-          "Unbounded text repeaters can freeze mobile browsers or hang messaging apps when pasting megabytes of text. Our safe caps keep every repetition fast and reliable.",
+          "Up to 50,000 repeats (and 5,000,000 output characters). The preview truncates for speed, but Copy All and Download TXT always include the complete output.",
       },
       {
-        question: "Can I repeat fancy Unicode text or emoji?",
+        question: "Can I number each repetition and add a prefix/suffix?",
         answer:
-          "Yes—paste any styled Unicode text or emoji into the input field and choose your preferred separator.",
+          "Yes—numbering (1. / 1) / #1 / suffix), prefix and suffix all combine with your chosen separator, live.",
       },
       {
-        question: "How do I put each repeated line on its own row?",
+        question: "Can I repeat each line, word or character separately?",
         answer:
-          "Choose 'New line' in the Separator selector—each repetition is separated cleanly by a line break.",
+          "Yes—whole text, each line, each word and each character modes are built in.",
       },
       {
         question: "Does Text Repeater work offline in the browser?",
         answer:
-          "Yes—all repetition runs locally in JavaScript with zero server requests.",
+          "Yes—all repetition runs locally in JavaScript with zero server requests. Please don't spam chats; apps may limit or block flooding accounts.",
       },
     ],
     relatedToolUrls: [
-      "/mirror-text-generator",
-      "/fancy-symbols",
-      "/decorated-text-generator",
+      "/morse-code-translator",
+      "/pig-latin-translator",
+      "/binary-text-converter",
       "/whatsapp-fonts",
-      "/",
+      "/decorated-text-generator",
+      "/fancy-text-generator",
     ],
   },
 };

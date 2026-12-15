@@ -298,6 +298,11 @@ import {
   wrapWithDecoration,
 } from "@/lib/unicode/transforms";
 import type { StyleCategoryId, TextStyle } from "@/types/style";
+import { UPSIDE_DOWN_STYLES } from "@/lib/upsidedown/styles";
+import { ZALGO_STYLES } from "@/lib/zalgo/styles";
+import { VAPORWAVE_STYLES } from "@/lib/vaporwave/styles";
+import { MIRROR_STYLES } from "@/lib/mirror/styles";
+import { DECORATED_STYLES } from "@/lib/decorated/styles";
 
 const EXAMPLE_INPUT = "Fancy Text";
 
@@ -12679,6 +12684,16 @@ export const TEXT_STYLES: readonly TextStyle[] = [
     transform: (input: string) => wrapWithDecoration(toBubble(input), "🎧 ", " 🎧"),
     supportsNonLatinDecoration: true,
   }),
+  // Upside Down page expansion (+129 flip styles -> registry 1193)
+  ...UPSIDE_DOWN_STYLES.map((style) => createStyle(style)),
+  // Zalgo & Glitch page expansion (+123 variants -> registry 1316)
+  ...ZALGO_STYLES.map((style) => createStyle(style)),
+  // Vaporwave page expansion (+101 variants -> registry 1417)
+  ...VAPORWAVE_STYLES.map((style) => createStyle(style)),
+  // Mirror & Reverse page expansion (+88 word/line/sentence/decorated -> registry 1505)
+  ...MIRROR_STYLES.map((style) => createStyle(style)),
+  // Decorated page expansion (+121 royal/cute/dark/gaming/aesthetic/framed -> registry 1626)
+  ...DECORATED_STYLES.map((style) => createStyle(style)),
 ];
 
 /**

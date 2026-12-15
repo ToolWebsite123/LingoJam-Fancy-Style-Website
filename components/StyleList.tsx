@@ -25,6 +25,11 @@ interface StyleListProps {
   postProcessOutput?: (styledText: string) => string;
   /** Show visible character count on compact cards */
   showCharCount?: boolean;
+  /** Show X weighted count /280 on compact cards */
+  xWeightedCount?: boolean;
+  /** Free Fire budget badge on compact cards */
+  ffBudget?: number;
+ ffBudgetLabel?: string;
   viewMode: GeneratorViewMode;
   fontSize: number;
   favoriteSet: ReadonlySet<string>;
@@ -60,6 +65,9 @@ export function StyleList({
   applyDecorator = applyQuickDecorator,
   postProcessOutput,
   showCharCount = false,
+  xWeightedCount = false,
+  ffBudget,
+ ffBudgetLabel,
   viewMode,
   fontSize,
   favoriteSet,
@@ -178,6 +186,9 @@ export function StyleList({
               isCompared={compareSet?.has(style.id) ?? false}
               deferRender={index >= INITIAL_LAZY_RENDER_COUNT}
               showCharCount={showCharCount}
+              xWeightedCount={xWeightedCount}
+              ffBudget={ffBudget}
+ ffBudgetLabel={ffBudgetLabel}
               onToggleFavorite={onToggleFavorite}
               onToggleCompare={onToggleCompare}
               onStyleCopied={onStyleCopied}

@@ -27,6 +27,19 @@ import {
   DISCORD_IMAGE_FONTS,
   INSTAGRAM_IMAGE_FONTS,
   TIKTOK_IMAGE_FONTS,
+  WHATSAPP_IMAGE_FONTS,
+  FACEBOOK_IMAGE_FONTS,
+  X_IMAGE_FONTS,
+  FREEFIRE_IMAGE_FONTS,
+  PUBG_IMAGE_FONTS,
+  ROBLOX_IMAGE_FONTS,
+  GAMINGNICK_IMAGE_FONTS,
+  CLAN_IMAGE_FONTS,
+  UPSIDE_DOWN_IMAGE_FONTS,
+  ZALGO_IMAGE_FONTS,
+  VAPORWAVE_IMAGE_FONTS,
+  MIRROR_IMAGE_FONTS,
+  DECORATED_IMAGE_FONTS,
   ITALIC_IMAGE_FONTS,
   MONOSPACE_IMAGE_FONTS,
   SMALL_CAPS_IMAGE_FONTS,
@@ -41,6 +54,21 @@ import { DiscordPanel } from "@/components/DiscordPanel";
 import { InstagramBioBuilder } from "@/components/InstagramBioBuilder";
 import { MonospaceMarkupPanel } from "@/components/MonospaceMarkupPanel";
 import { TikTokPanel } from "@/components/TikTokPanel";
+import { WhatsAppPanel } from "@/components/WhatsAppPanel";
+import { FacebookPanel } from "@/components/FacebookPanel";
+import { XPanel } from "@/components/XPanel";
+import { FreeFirePanel } from "@/components/FreeFirePanel";
+import { PubgPanel } from "@/components/PubgPanel";
+import { RobloxPanel } from "@/components/RobloxPanel";
+import { GamingNicknamePanel } from "@/components/GamingNicknamePanel";
+import { ClanPanel } from "@/components/ClanPanel";
+import { UpsideDownPanel } from "@/components/UpsideDownPanel";
+import { ZalgoPanel } from "@/components/ZalgoPanel";
+import { VaporwavePanel } from "@/components/VaporwavePanel";
+import { MirrorPanel } from "@/components/MirrorPanel";
+import { DecoratedPanel } from "@/components/DecoratedPanel";
+import { getClanGame, CLAN_GAMES, type ClanGameId } from "@/lib/clan/clan";
+import { getGnGame, GN_GAMES, type GnGameId } from "@/lib/gamingnick/gamingnick";
 import { NameLimitChecker } from "@/components/NameLimitChecker";
 import { PlatformPreview } from "@/components/PlatformPreview";
 import { CURSIVE_EXAMPLE_PRESETS } from "@/lib/cursive/cursiveOptions";
@@ -67,7 +95,7 @@ interface CursiveToolProps {
     styleIds: readonly string[];
   }[];
   /** "bold"/"italic" reuse this shell with own presets/defaults/image fonts */
-  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram" | "discord" | "tiktok";
+  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram" | "discord" | "tiktok" | "whatsapp" | "facebook" | "x" | "freefire" | "pubg" | "roblox" | "gamingnick" | "clan" | "upsidedown" | "zalgo" | "vaporwave" | "mirror" | "decorated";
 }
 
 
@@ -231,6 +259,253 @@ const TIKTOK_RECIPES = [
   { id: "bold-name", label: "Bold Name", text: "born to stand out", decorationId: "crown", groupId: "bold" },
 ] as const;
 
+const WHATSAPP_PRESETS = [
+  "Good Morning",
+  "Available",
+  "Family Group",
+  "Alhamdulillah",
+  "Busy Right Now",
+  "Est. 2026",
+] as const;
+
+/** WhatsApp recipes: context presets that set text + decoration + category. */
+const WHATSAPP_RECIPES = [
+  { id: "profile-name", label: "Profile Name", text: "Ayesha Khan", decorationId: "soft-heart", groupId: "script" },
+  { id: "about-line", label: "About Line", text: "Alhamdulillah for everything", decorationId: "sparkles", groupId: "aesthetic" },
+  { id: "status-text", label: "Status Text", text: "Good Morning", decorationId: "flower", groupId: "cute" },
+  { id: "group-name", label: "Group Name", text: "Family Group", decorationId: "crown", groupId: "bold" },
+  { id: "birthday-wish", label: "Birthday Wish", text: "Happy Birthday", decorationId: "hearts", groupId: "decorated" },
+  { id: "gothic-name", label: "Gothic Name", text: "Dark Knight", decorationId: "none", groupId: "gothic" },
+] as const;
+
+const FACEBOOK_PRESETS = [
+  "Big Announcement",
+  "Happy Birthday",
+  "Weekend Sale Live",
+  "Community Update",
+  "Good Morning Friends",
+  "Est. 2026",
+] as const;
+
+/** Facebook recipes: context presets that set text + decoration + category. */
+const FACEBOOK_RECIPES = [
+  { id: "announcement", label: "Announcement", text: "Big Announcement", decorationId: "crown", groupId: "bold" },
+  { id: "birthday-post", label: "Birthday Post", text: "Happy Birthday", decorationId: "hearts", groupId: "script" },
+  { id: "sale-post", label: "Sale Post", text: "Weekend Sale Live", decorationId: "sparkles", groupId: "decorated" },
+  { id: "group-name", label: "Group Name", text: "Fancy Text Lovers", decorationId: "brackets", groupId: "bold" },
+  { id: "cute-bio", label: "Cute Bio", text: "soft heart, loud dreams", decorationId: "flower", groupId: "cute" },
+  { id: "gothic-name", label: "Gothic Name", text: "Dark Knight", decorationId: "none", groupId: "gothic" },
+] as const;
+
+const X_PRESETS = [
+  "Building in Public",
+  "Thread: 5 Lessons",
+  "Design & Code",
+  "Ship It Daily",
+  "Hot Take",
+  "Est. 2026",
+] as const;
+
+/** X recipes: context presets that set text + decoration + category. */
+const X_RECIPES = [
+  { id: "thread-hook", label: "Thread Hook", text: "5 lessons from building in public", decorationId: "none", groupId: "bold" },
+  { id: "display-name", label: "Display Name", text: "Alex Builds", decorationId: "sparkles", groupId: "aesthetic" },
+  { id: "bio-line", label: "Bio Line", text: "designer & developer", decorationId: "none", groupId: "aesthetic" },
+  { id: "announcement", label: "Announcement", text: "We just shipped v2", decorationId: "crown", groupId: "bold" },
+  { id: "gothic-name", label: "Gothic Name", text: "Dark Knight", decorationId: "none", groupId: "gothic" },
+  { id: "cute-name", label: "Cute Name", text: "hello cuties", decorationId: "flower", groupId: "cute" },
+] as const;
+
+const FREEFIRE_PRESETS = [
+  "Shadow",
+  "Headshot King",
+  "Raistar",
+  "Sniper",
+  "Legend",
+  "Booyah",
+] as const;
+
+/** Free Fire recipes: context presets that set text + decoration + category. */
+const FREEFIRE_RECIPES = [
+  { id: "pro-name", label: "Pro Name", text: "Shadow", decorationId: "warrior", groupId: "pro" },
+  { id: "gothic-clan", label: "Gothic Clan", text: "Dark Legion", decorationId: "none", groupId: "gothic" },
+  { id: "cute-name", label: "Cute Name", text: "Mochi", decorationId: "soft-heart", groupId: "cute" },
+  { id: "guild-name", label: "Guild Name", text: "Legends", decorationId: "crown", groupId: "framed" },
+  { id: "aesthetic-name", label: "Aesthetic Name", text: "soft killer", decorationId: "sparkles", groupId: "aesthetic" },
+  { id: "bold-name", label: "Bold Name", text: "HEADSHOT", decorationId: "none", groupId: "bold" },
+] as const;
+
+const PUBG_PRESETS = [
+  "Shadow OP",
+  "Headshot",
+  "Sniper OP",
+  "Viper",
+  "Legend",
+  "Chicken Dinner",
+] as const;
+
+/** PUBG/BGMI recipes: context presets that set text + decoration + category. */
+const PUBG_RECIPES = [
+  { id: "pro-name", label: "Pro Name", text: "Shadow OP", decorationId: "warrior", groupId: "pro" },
+  { id: "clan-name", label: "Clan Name", text: "Legends", decorationId: "crown", groupId: "framed" },
+  { id: "gothic-clan", label: "Gothic Clan", text: "Dark Legion", decorationId: "none", groupId: "gothic" },
+  { id: "cute-name", label: "Cute Name", text: "Mochi", decorationId: "soft-heart", groupId: "cute" },
+  { id: "aesthetic-name", label: "Aesthetic Name", text: "soft killer", decorationId: "sparkles", groupId: "aesthetic" },
+  { id: "bold-name", label: "Bold Name", text: "HEADSHOT", decorationId: "none", groupId: "bold" },
+] as const;
+
+const ROBLOX_PRESETS = [
+  "Shadow Blox",
+  "Pixel Queen",
+  "Bloxburg Star",
+  "Obby Master",
+  "Cute Avatar",
+  "Est. 2026",
+] as const;
+
+/** Roblox recipes: context presets that set text + decoration + category. */
+const ROBLOX_RECIPES = [
+  { id: "display-name", label: "Display Name", text: "Shadow Blox", decorationId: "warrior", groupId: "pro" },
+  { id: "cute-avatar", label: "Cute Avatar", text: "Mochi", decorationId: "soft-heart", groupId: "cute" },
+  { id: "gothic-name", label: "Gothic Name", text: "Dark Raven", decorationId: "none", groupId: "gothic" },
+  { id: "group-name", label: "Group Name", text: "Blox Legends", decorationId: "crown", groupId: "framed" },
+  { id: "aesthetic-bio", label: "Aesthetic Bio", text: "soft heart loud dreams", decorationId: "sparkles", groupId: "aesthetic" },
+  { id: "bold-name", label: "Bold Name", text: "OBBY KING", decorationId: "none", groupId: "bold" },
+] as const;
+
+const GAMINGNICK_PRESETS = [
+  "Shadow Wolf",
+  "Viper OP",
+  "Dark Knight",
+  "Mochi",
+  "Sniper Queen",
+  "Legend",
+] as const;
+
+/** Gaming nickname recipes: context presets that set text + decoration + category. */
+const GAMINGNICK_RECIPES = [
+  { id: "pro-name", label: "Pro Name", text: "Shadow Wolf", decorationId: "warrior", groupId: "pro" },
+  { id: "clan-name", label: "Clan Name", text: "Dark Legion", decorationId: "crown", groupId: "framed" },
+  { id: "gothic-name", label: "Gothic Name", text: "Dark Raven", decorationId: "none", groupId: "gothic" },
+  { id: "cute-name", label: "Cute Name", text: "Mochi", decorationId: "soft-heart", groupId: "cute" },
+  { id: "aesthetic-name", label: "Aesthetic Name", text: "soft killer", decorationId: "sparkles", groupId: "aesthetic" },
+  { id: "bold-name", label: "Bold Name", text: "HEADSHOT", decorationId: "none", groupId: "bold" },
+] as const;
+
+const CLAN_PRESETS = [
+  "Shadow Wolves",
+  "Dark Legion",
+  "Royal Empire",
+  "Mochi Club",
+  "Alpha Squad",
+  "Est. 2026",
+] as const;
+
+/** Clan recipes: context presets that set text + decoration + category. */
+const CLAN_RECIPES = [
+  { id: "elite-clan", label: "Elite Clan", text: "Shadow Wolves", decorationId: "warrior", groupId: "pro" },
+  { id: "gothic-clan", label: "Gothic Clan", text: "Dark Legion", decorationId: "none", groupId: "gothic" },
+  { id: "royal-clan", label: "Royal Clan", text: "Royal Empire", decorationId: "crown", groupId: "framed" },
+  { id: "cute-clan", label: "Cute Clan", text: "Mochi Club", decorationId: "soft-heart", groupId: "cute" },
+  { id: "aesthetic-clan", label: "Aesthetic Clan", text: "soft killers", decorationId: "sparkles", groupId: "aesthetic" },
+  { id: "bold-clan", label: "Bold Clan", text: "HEADSHOT SQUAD", decorationId: "none", groupId: "bold" },
+] as const;
+
+const UPSIDE_PRESETS = [
+  "Hello World 123",
+  "Plot Twist?",
+  "Turn Me Over",
+  "Good Morning",
+  "Secret Message",
+  "Est. 2026",
+] as const;
+
+/** Upside down recipes: context presets that set text + decoration + category. */
+const UPSIDE_RECIPES = [
+  { id: "joke-comment", label: "Joke Comment", text: "Plot Twist?", decorationId: "none", groupId: "true-flip" },
+  { id: "secret-message", label: "Secret Message", text: "Meet me at 9", decorationId: "none", groupId: "backwards" },
+  { id: "mirror-name", label: "Mirror Name", text: "Shadow Fox", decorationId: "brackets", groupId: "mirror" },
+  { id: "cute-bio", label: "Cute Bio", text: "hello cuties", decorationId: "soft-heart", groupId: "decorated" },
+  { id: "framed-name", label: "Framed Name", text: "Dark Knight", decorationId: "crown", groupId: "framed" },
+  { id: "fancy-flip", label: "Fancy Flip", text: "Stay Weird", decorationId: "sparkles", groupId: "fancy-flip" },
+] as const;
+
+const ZALGO_PRESETS = [
+  "Glitch Text 123",
+  "System Error",
+  "Beware",
+  "He Comes",
+  "Dark Mode",
+  "Est. 2026",
+] as const;
+
+/** Zalgo recipes: context presets that set text + decoration + category. */
+const ZALGO_RECIPES = [
+  { id: "creepy-name", label: "Creepy Name", text: "Shadow Fox", decorationId: "none", groupId: "light" },
+  { id: "horror-post", label: "Horror Post", text: "He Comes", decorationId: "warrior", groupId: "heavy" },
+  { id: "creeping-caption", label: "Creeping Caption", text: "it is getting closer", decorationId: "none", groupId: "creeping" },
+  { id: "cursed-bio", label: "Cursed Bio", text: "Dark Raven", decorationId: "none", groupId: "cursed" },
+  { id: "meme-glitch", label: "Meme Glitch", text: "System Error 404", decorationId: "sparkles", groupId: "decorated" },
+  { id: "framed-name", label: "Framed Name", text: "Void King", decorationId: "warrior", groupId: "framed" },
+] as const;
+
+const VAPORWAVE_PRESETS = [
+  "Aesthetic Dream 123",
+  "Midnight Drive",
+  "Lo-Fi 1995",
+  "Neon Paradise",
+  "Sunset City",
+  "Est. 1984",
+] as const;
+
+/** Vaporwave recipes: context presets that set text + decoration + category. */
+const VAPORWAVE_RECIPES = [
+  { id: "playlist-title", label: "Playlist Title", text: "Midnight Drive", decorationId: "none", groupId: "fullwidth" },
+  { id: "aesthetic-bio", label: "Aesthetic Bio", text: "soft dreams", decorationId: "sparkles", groupId: "spaced" },
+  { id: "japanese-name", label: "Japanese Name", text: "Neon Girl", decorationId: "none", groupId: "japanese" },
+  { id: "cute-aesthetic", label: "Cute Aesthetic", text: "mochi club", decorationId: "soft-heart", groupId: "aesthetic" },
+  { id: "retro-post", label: "Retro Post", text: "Sunset City 84", decorationId: "none", groupId: "decorated" },
+  { id: "framed-header", label: "Framed Header", text: "Paradise Hotel", decorationId: "brackets", groupId: "framed" },
+] as const;
+
+const MIRROR_PRESETS = [
+  "Mirror Text 123",
+  "AMBULANCE",
+  "Race Car",
+  "Never Odd Or Even",
+  "Hello World",
+  "Est. 2026",
+] as const;
+
+/** Mirror recipes: context presets that set text + decoration + category. */
+const MIRROR_RECIPES = [
+  { id: "ambulance", label: "Ambulance", text: "AMBULANCE", decorationId: "none", groupId: "mirror" },
+  { id: "riddle", label: "Riddle Answer", text: "Secret Code", decorationId: "none", groupId: "backwards" },
+  { id: "word-game", label: "Word Game", text: "Never Odd Or Even", decorationId: "none", groupId: "word" },
+  { id: "poem-lines", label: "Poem Lines", text: "Roses are red", decorationId: "none", groupId: "line" },
+  { id: "story-flip", label: "Story Flip", text: "The End. Once upon a time", decorationId: "none", groupId: "sentence" },
+  { id: "cute-mirror", label: "Cute Mirror", text: "Mirror Girl", decorationId: "sparkles", groupId: "decorated" },
+] as const;
+
+const DECORATED_PRESETS = [
+  "Decorated Text",
+  "Welcome",
+  "VIP Member",
+  "Shadow Fox",
+  "Good Morning",
+  "Est. 2026",
+] as const;
+
+/** Decorated recipes: context presets that set text + decoration + category. */
+const DECORATED_RECIPES = [
+  { id: "royal-name", label: "Royal Name", text: "Shadow King", decorationId: "none", groupId: "royal" },
+  { id: "cute-bio", label: "Cute Bio", text: "hello cuties", decorationId: "none", groupId: "cute" },
+  { id: "dark-name", label: "Dark Name", text: "Dark Raven", decorationId: "none", groupId: "dark" },
+  { id: "gaming-name", label: "Gaming Name", text: "Shadow OP", decorationId: "none", groupId: "gaming" },
+  { id: "aesthetic-bio", label: "Aesthetic Bio", text: "soft dreams", decorationId: "none", groupId: "aesthetic" },
+  { id: "channel-header", label: "Channel Header", text: "Announcements", decorationId: "none", groupId: "framed" },
+] as const;
+
 const BOLD_PRESETS = [
   "Breaking News",
   "Important",
@@ -258,8 +533,35 @@ export function CursiveTool({
   const isInstagram = variant === "instagram";
   const isDiscord = variant === "discord";
   const isTikTok = variant === "tiktok";
+  const isWhatsApp = variant === "whatsapp";
+  const isFacebook = variant === "facebook";
+  const isX = variant === "x";
+  const isFreeFire = variant === "freefire";
+  const isPubg = variant === "pubg";
+  const isRoblox = variant === "roblox";
+  const isGamingNick = variant === "gamingnick";
+  const isClan = variant === "clan";
+  const isUpside = variant === "upsidedown";
+  const isZalgo = variant === "zalgo";
+  const isVaporwave = variant === "vaporwave";
+  const isMirror = variant === "mirror";
+  const isDecorated = variant === "decorated";
+  const [clanGameId, setClanGameId] = useState<ClanGameId>("free-fire-guild");
+  const clanGame = getClanGame(clanGameId);
+  const [gnGameId, setGnGameId] = useState<GnGameId>("free-fire");
+  const gnGame = getGnGame(gnGameId);
   const prefix = variant;
-  const presets = isBold
+  const presets = isDecorated
+    ? DECORATED_PRESETS
+    : isMirror
+    ? MIRROR_PRESETS
+    : isVaporwave
+    ? VAPORWAVE_PRESETS
+    : isZalgo
+    ? ZALGO_PRESETS
+    : isUpside
+    ? UPSIDE_PRESETS
+    : isBold
     ? BOLD_PRESETS
     : isItalic
       ? ITALIC_PRESETS
@@ -279,12 +581,28 @@ export function CursiveTool({
                     ? DISCORD_PRESETS
                     : isTikTok
                       ? TIKTOK_PRESETS
-                      : CURSIVE_EXAMPLE_PRESETS;
+                      : isWhatsApp
+                        ? WHATSAPP_PRESETS
+                        : isFacebook
+                          ? FACEBOOK_PRESETS
+                          : isX
+                            ? X_PRESETS
+                            : isClan
+                              ? CLAN_PRESETS
+                            : isGamingNick
+                              ? GAMINGNICK_PRESETS
+                            : isRoblox
+                              ? ROBLOX_PRESETS
+                              : isPubg
+                                ? PUBG_PRESETS
+                              : isFreeFire
+                                ? FREEFIRE_PRESETS
+                              : CURSIVE_EXAMPLE_PRESETS;
   const [inputText, setInputText] = useState<string>(
-    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : "Hello Beautiful",
+    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : isWhatsApp ? "Good Morning" : isFacebook ? "Big Announcement" : isX ? "Building in Public" : isDecorated ? "Decorated Text" : isMirror ? "Mirror Text 123" : isVaporwave ? "Aesthetic Dream 123" : isZalgo ? "Glitch Text 123" : isUpside ? "Hello World 123" : isClan ? "Shadow Wolves" : isGamingNick ? "Shadow Wolf" : isRoblox ? "Shadow Blox" : isPubg ? "Shadow OP" : isFreeFire ? "Shadow" : "Hello Beautiful",
   );
   const [previewStyleId, setPreviewStyleId] = useState<string>(
-    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : isSmallCaps ? "small-text" : isMonospace ? "monospace" : isInstagram ? "bold-script" : isDiscord ? "bold-sans" : isTikTok ? "bold-sans" : "bold-script",
+    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : isSmallCaps ? "small-text" : isMonospace ? "monospace" : isInstagram ? "bold-script" : isDiscord ? "bold-sans" : isTikTok ? "bold-sans" : isWhatsApp ? "bold-script" : isFacebook ? "bold-sans" : isX ? "bold-sans" : isDecorated ? "decor-royal-wings" : isMirror ? "mirror-text" : isVaporwave ? "vapor-spaced-1" : isZalgo ? "zalgo-light-pair" : isUpside ? "flip-safe" : isPubg || isFreeFire || isRoblox || isGamingNick || isClan ? "bold-sans" : "bold-script",
   );
   const [tab, setTab] = useState<GeneratorMode>("copy");
   const [activeRecipeId, setActiveRecipeId] = useState<string | null>(null);
@@ -353,13 +671,13 @@ export function CursiveTool({
   }, [showFeedback]);
 
   const handleRandom = useCallback(() => {
-    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : isSmallCaps ? SMALL_CAPS_PRESETS : isMonospace ? MONOSPACE_PRESETS : isInstagram ? INSTAGRAM_PRESETS : isDiscord ? DISCORD_PRESETS : isTikTok ? TIKTOK_PRESETS : RANDOM_EXAMPLES;
+    const pool = isDecorated ? DECORATED_PRESETS : isMirror ? MIRROR_PRESETS : isVaporwave ? VAPORWAVE_PRESETS : isZalgo ? ZALGO_PRESETS : isUpside ? UPSIDE_PRESETS : isClan ? CLAN_PRESETS : isGamingNick ? GAMINGNICK_PRESETS : isRoblox ? ROBLOX_PRESETS : isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : isSmallCaps ? SMALL_CAPS_PRESETS : isMonospace ? MONOSPACE_PRESETS : isInstagram ? INSTAGRAM_PRESETS : isDiscord ? DISCORD_PRESETS : isTikTok ? TIKTOK_PRESETS : isWhatsApp ? WHATSAPP_PRESETS : isFacebook ? FACEBOOK_PRESETS : isX ? X_PRESETS : isPubg ? PUBG_PRESETS : isFreeFire ? FREEFIRE_PRESETS : RANDOM_EXAMPLES;
     const candidates = pool.filter((item) => item !== inputText);
     const picked =
       candidates[Math.floor(Math.random() * candidates.length)] ??
       pool[0];
     setInputText(picked);
-  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall, isSmallCaps, isMonospace, isInstagram, isDiscord, isTikTok]);
+  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall, isSmallCaps, isMonospace, isInstagram, isDiscord, isTikTok, isWhatsApp, isFacebook, isX, isFreeFire, isPubg, isRoblox, isGamingNick, isClan, isUpside, isZalgo, isVaporwave, isMirror, isDecorated]);
 
   const handleCopyInvisible = useCallback(async () => {
     const result = await copyTextToClipboard(INVISIBLE_CHARACTER);
@@ -410,7 +728,7 @@ export function CursiveTool({
             ))}
           </div>
 
-          {variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" ? (
+          {variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" || variant === "whatsapp" || variant === "facebook" || variant === "x" || variant === "freefire" || variant === "pubg" || variant === "roblox" || variant === "gamingnick" || variant === "clan" || variant === "upsidedown" || variant === "zalgo" || variant === "vaporwave" || variant === "mirror" || variant === "decorated" ? (
             <div
               className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5"
               aria-label={`${variant} recipes`}
@@ -419,7 +737,7 @@ export function CursiveTool({
               <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
                 Recipes:
               </span>
-              {(isTikTok ? TIKTOK_RECIPES : isDiscord ? DISCORD_RECIPES : isInstagram ? INSTAGRAM_RECIPES : isMonospace ? MONOSPACE_RECIPES : isSmallCaps ? SMALL_CAPS_RECIPES : CURSIVE_RECIPES).map((recipe) => (
+              {(isDecorated ? DECORATED_RECIPES : isMirror ? MIRROR_RECIPES : isVaporwave ? VAPORWAVE_RECIPES : isZalgo ? ZALGO_RECIPES : isUpside ? UPSIDE_RECIPES : isClan ? CLAN_RECIPES : isGamingNick ? GAMINGNICK_RECIPES : isRoblox ? ROBLOX_RECIPES : isPubg ? PUBG_RECIPES : isFreeFire ? FREEFIRE_RECIPES : isX ? X_RECIPES : isFacebook ? FACEBOOK_RECIPES : isWhatsApp ? WHATSAPP_RECIPES : isTikTok ? TIKTOK_RECIPES : isDiscord ? DISCORD_RECIPES : isInstagram ? INSTAGRAM_RECIPES : isMonospace ? MONOSPACE_RECIPES : isSmallCaps ? SMALL_CAPS_RECIPES : CURSIVE_RECIPES).map((recipe) => (
                 <button
                   key={recipe.id}
                   type="button"
@@ -623,16 +941,71 @@ export function CursiveTool({
           </div>
 
           {/* Compact name-limit line (same as Fancy page, under the input) */}
-          <NameLimitChecker text={inputText} compact />
+          <NameLimitChecker text={inputText} compact defaultPlatform={isRoblox ? "roblox-display" : isPubg ? "pubg-bgmi" : "free-fire"} />
         </div>
       </div>
 
       {tab === "copy" ? (
         <>
+          {isGamingNick ? (
+            <div className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-6">
+              <div
+                data-testid="gn-game-selector"
+                role="tablist"
+                aria-label="Your game — card badges judge against this budget"
+                className="flex flex-wrap items-center justify-center gap-1.5 rounded-3xl border border-border-subtle bg-bg-card px-4 py-3 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)]"
+              >
+                <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
+                  Your game:
+                </span>
+                {GN_GAMES.map((g) => (
+                  <button
+                    key={g.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={gnGameId === g.id}
+                    data-testid={`gn-game-${g.id}`}
+                    onClick={() => setGnGameId(g.id)}
+                    className={cn(
+                      "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all",
+                      gnGameId === g.id
+                        ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                        : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/50 hover:text-brand-primary",
+                    )}
+                  >
+                    {g.label} /{g.limit}
+                  </button>
+                ))}
+                <span data-testid="gn-game-note" className="w-full text-center text-[11px] text-text-secondary">
+                  Every card badge + the fits filter now judge against {gnGame.label} /{gnGame.limit} (budget unverified in-game — counters show visible + UTF-16).
+                </span>
+              </div>
+            </div>
+          ) : null}
+          {isClan ? (
+            <div className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-6">
+              <div data-testid="clan-game-selector" role="tablist" aria-label="Your clan game — card badges judge against this budget"
+                className="flex flex-wrap items-center justify-center gap-1.5 rounded-3xl border border-border-subtle bg-bg-card px-4 py-3 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)]">
+                <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">Your clan:</span>
+                {CLAN_GAMES.map((g) => (
+                  <button key={g.id} type="button" role="tab" aria-selected={clanGameId === g.id} data-testid={`clan-game-${g.id}`}
+                    onClick={() => setClanGameId(g.id)}
+                    className={cn("inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all",
+                      clanGameId === g.id ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                        : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/50 hover:text-brand-primary")}>
+                    {g.label} /{g.limit}
+                  </button>
+                ))}
+                <span data-testid="clan-game-note" className="w-full text-center text-[11px] text-text-secondary">
+                  Every card badge + the fits filter now judge against {clanGame.label} /{clanGame.limit} (budget unverified in-game — counters show visible + UTF-16).
+                </span>
+              </div>
+            </div>
+          ) : null}
           <FancyTextGenerator
             styleIds={styleIds}
             toolPath={toolPath}
-            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : "Hello Beautiful"}
+            defaultInputText={isDecorated ? "Decorated Text" : isMirror ? "Mirror Text 123" : isVaporwave ? "Aesthetic Dream 123" : isZalgo ? "Glitch Text 123" : isUpside ? "Hello World 123" : isClan ? "Shadow Wolves" : isGamingNick ? "Shadow Wolf" : isRoblox ? "Shadow Blox" : isPubg ? "Shadow OP" : isFreeFire ? "Shadow" : isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : isWhatsApp ? "Good Morning" : isFacebook ? "Big Announcement" : isX ? "Building in Public" : "Hello Beautiful"}
             inputPlaceholder={inputPlaceholder}
             curatedTitle={curatedTitle}
             compactCards
@@ -644,14 +1017,78 @@ export function CursiveTool({
             onInputTextChange={setInputText}
             onStyleCardClick={handleStyleCardClick}
             cursiveOptions
+            xWeightedCounts={isX}
+            ffBudget={isClan ? clanGame.limit : isGamingNick ? gnGame.limit : isRoblox ? 20 : isPubg ? 14 : isFreeFire ? 12 : undefined}
+            ffBudgetLabel={isClan ? clanGame.short : isGamingNick ? gnGame.short : isPubg || isRoblox ? "" : undefined}
             hideStickyInput
             onCopyAllRegister={handleCopyAllRegister}
-            recipeSignal={variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" ? recipeSignal : null}
+            recipeSignal={variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" || variant === "whatsapp" || variant === "facebook" || variant === "x" || variant === "freefire" || variant === "pubg" || variant === "roblox" || variant === "gamingnick" || variant === "clan" || variant === "upsidedown" || variant === "zalgo" || variant === "vaporwave" || variant === "mirror" || variant === "decorated" ? recipeSignal : null}
           />
 
           {isMonospace ? <MonospaceMarkupPanel text={inputText} /> : null}
 
-          {isTikTok ? (
+          {isDecorated ? (
+            <DecoratedPanel inputText={inputText} selectedStyleId={previewStyleId} />
+          ) : isMirror ? (
+            <MirrorPanel
+              inputText={inputText}
+              selectedStyleId={previewStyleId}
+              onUseText={setInputText}
+            />
+          ) : isVaporwave ? (
+            <VaporwavePanel inputText={inputText} selectedStyleId={previewStyleId} />
+          ) : isZalgo ? (
+            <ZalgoPanel
+              inputText={inputText}
+              selectedStyleId={previewStyleId}
+              onUseText={setInputText}
+            />
+          ) : isUpside ? (
+            <UpsideDownPanel
+              inputText={inputText}
+              selectedStyleId={previewStyleId}
+              onUseText={setInputText}
+            />
+          ) : isClan ? (
+            <ClanPanel inputText={inputText} selectedStyleId={previewStyleId} gameId={clanGameId} onGameChange={setClanGameId} />
+          ) : isGamingNick ? (
+            <GamingNicknamePanel
+              inputText={inputText}
+              selectedStyleId={previewStyleId}
+              gameId={gnGameId}
+              onGameChange={setGnGameId}
+            />
+          ) : isRoblox ? (
+            <RobloxPanel
+              inputText={inputText}
+              selectedStyleId={previewStyleId}
+            />
+          ) : isPubg ? (
+            <PubgPanel
+              inputText={inputText}
+              selectedStyleId={previewStyleId}
+            />
+          ) : isFreeFire ? (
+            <FreeFirePanel
+              inputText={inputText}
+              selectedStyleId={previewStyleId}
+            />
+          ) : isX ? (
+            <XPanel
+              inputText={inputText}
+              selectedStyleId={previewStyleId}
+            />
+          ) : isFacebook ? (
+            <FacebookPanel
+              inputText={inputText}
+              selectedStyleId={previewStyleId}
+            />
+          ) : isWhatsApp ? (
+            <WhatsAppPanel
+              inputText={inputText}
+              selectedStyleId={previewStyleId}
+            />
+          ) : isTikTok ? (
             <TikTokPanel
               inputText={inputText}
               selectedStyleId={previewStyleId}
@@ -679,7 +1116,168 @@ export function CursiveTool({
           </section>
           )}
         </>
-      ) : isTikTok ? (
+      ) : isDecorated ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={DECORATED_IMAGE_FONTS}
+            fontDir="decorated"
+            filePrefix="lingojam-decorated"
+            ariaLabel="Decorated image fonts"
+            fallbackText="Decorated Text"
+            genericFamily="sans-serif"
+            allowFrame
+            note="Real display fonts as images with a frame wrapped around your text — pick Royal Wings, crowns, stars or brackets and download PNG or SVG for banners, logos, thumbnails and stickers. For names and bios use the Copy & Paste tab."
+          />
+        ) : isMirror ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={MIRROR_IMAGE_FONTS}
+            fontDir="mirror"
+            filePrefix="lingojam-mirror"
+            ariaLabel="Mirror image fonts"
+            fallbackText="Mirror Text 123"
+            genericFamily="sans-serif"
+            allowFlip
+            note="Real display fonts as images, flipped horizontally by default — the exact mirror image, digits included. Download PNG or SVG for ambulance-style lettering, logos, stickers and prank posts. Toggle Flip off for normal text. For chats and bios use the Copy & Paste tab."
+          />
+        ) : isVaporwave ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={VAPORWAVE_IMAGE_FONTS}
+            fontDir="vaporwave"
+            filePrefix="lingojam-vaporwave"
+            ariaLabel="Vaporwave retro image fonts"
+            fallbackText="Aesthetic Dream 123"
+            genericFamily="sans-serif"
+            initialColor="#ffffff"
+            initialBackgroundId="sunset-gradient"
+            allowGradient
+            note="Real retro display fonts as images with vaporwave gradient backgrounds and gradient text — download PNG or SVG for playlist covers, posters, thumbnails and stickers. For bios and names use the Copy & Paste tab, because those fields need text, not pictures."
+          />
+        ) : isZalgo ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={ZALGO_IMAGE_FONTS}
+            fontDir="zalgo"
+            filePrefix="lingojam-zalgo"
+            ariaLabel="Zalgo horror image fonts"
+            fallbackText="Glitch Text 123"
+            genericFamily="serif"
+            initialColor="#ffffff"
+            initialBackgroundId="dark"
+            note="Real horror and blackletter fonts as images — white on dark by default for Halloween posts, band logos, thumbnails and stickers. Download PNG or SVG, or use the Copy & Paste tab for animated GIF export and copy-paste zalgo text for chats and bios."
+          />
+        ) : isUpside ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={UPSIDE_DOWN_IMAGE_FONTS}
+            fontDir="upsidedown"
+            filePrefix="lingojam-upside-down"
+            ariaLabel="Upside down image fonts"
+            fallbackText="Hello World 123"
+            genericFamily="sans-serif"
+            allowRotate
+            note="Real fun display fonts as images, rotated 180° by default — download PNG or SVG for memes, stickers, prank posts and logos. Toggle Rotate off for normal text. For chats and bios use the Copy & Paste tab, because messages need text, not pictures."
+          />
+        ) : isClan ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={CLAN_IMAGE_FONTS}
+            fontDir="clan"
+            filePrefix="lingojam-clan-logo"
+            ariaLabel="Clan logo image fonts"
+            fallbackText="Shadow Wolves"
+            genericFamily="sans-serif"
+            initialColor="#ffffff"
+            initialBackgroundId="dark"
+            note="Real gaming fonts as images — white on dark by default for clan logos, guild banners, Discord server icons and stream overlays. Download PNG or SVG. For your in-game clan name and member tags use the Copy & Paste tab, because game fields need text, not pictures."
+          />
+        ) : isGamingNick ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={GAMINGNICK_IMAGE_FONTS}
+            fontDir="gamingnick"
+            filePrefix="lingojam-gaming-nickname"
+            ariaLabel="Gaming nickname image fonts"
+            fallbackText="Shadow Wolf"
+            genericFamily="sans-serif"
+            initialColor="#ffffff"
+            initialBackgroundId="dark"
+            note="Real gaming fonts as images — white on dark by default for clan banners, thumbnails, stream overlays and logos. Download PNG or SVG. For your in-game nickname use the Copy & Paste tab, because game name fields need text, not pictures."
+          />
+        ) : isRoblox ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={ROBLOX_IMAGE_FONTS}
+            fontDir="roblox"
+            filePrefix="lingojam-roblox"
+            ariaLabel="Roblox image fonts"
+            fallbackText="Shadow Blox"
+            genericFamily="sans-serif"
+            note="Real blocky and gaming fonts as images — download PNG or SVG for group logos, game thumbnails, profile banners and stream overlays. For your display name, bio and group text use the Copy & Paste tab, because Roblox fields need text, not pictures."
+          />
+        ) : isPubg ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={PUBG_IMAGE_FONTS}
+            fontDir="pubg"
+            filePrefix="lingojam-pubg-bgmi"
+            ariaLabel="PUBG and BGMI image fonts"
+            fallbackText="Shadow OP"
+            genericFamily="sans-serif"
+            initialColor="#ffffff"
+            initialBackgroundId="dark"
+            note="Real gaming fonts as images — white on dark by default for clan banners, thumbnails, stream overlays and logos. Download PNG or SVG. For your in-game nickname use the Copy & Paste tab, because PUBG/BGMI name fields need text, not pictures."
+          />
+        ) : isFreeFire ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={FREEFIRE_IMAGE_FONTS}
+            fontDir="freefire"
+            filePrefix="lingojam-free-fire"
+            ariaLabel="Free Fire image fonts"
+            fallbackText="Shadow"
+            genericFamily="sans-serif"
+            initialColor="#ffffff"
+            initialBackgroundId="dark"
+            note="Real gaming fonts as images — white on dark by default for guild banners, thumbnails, stream overlays and logos. Download PNG or SVG. For your in-game nickname use the Copy & Paste tab, because Free Fire name fields need text, not pictures."
+          />
+        ) : isX ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={X_IMAGE_FONTS}
+            fontDir="x"
+            filePrefix="lingojam-x"
+            ariaLabel="X image fonts"
+            fallbackText="Building in Public"
+            genericFamily="sans-serif"
+            initialColor="#ffffff"
+            initialBackgroundId="dark"
+            note="Real bold and display fonts as images — white on dark by default for post images, profile headers and logos. Download PNG or SVG. For your display name, bio and posts use the Copy & Paste tab, because X fields need text, not pictures."
+          />
+        ) : isFacebook ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={FACEBOOK_IMAGE_FONTS}
+            fontDir="facebook"
+            filePrefix="lingojam-facebook"
+            ariaLabel="Facebook image fonts"
+            fallbackText="Big Announcement"
+            genericFamily="cursive"
+            note="Real display and script fonts as images — download PNG or SVG for post images, cover photos, greetings and Page logos. For your bio, posts and comments use the Copy & Paste tab, because Facebook fields need text, not pictures."
+          />
+        ) : isWhatsApp ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={WHATSAPP_IMAGE_FONTS}
+            fontDir="whatsapp"
+            filePrefix="lingojam-whatsapp"
+            ariaLabel="WhatsApp status image fonts"
+            fallbackText="Good Morning"
+            genericFamily="cursive"
+            note="Real status-friendly script and display fonts as images — download PNG or SVG for status slides, greetings and group icons. For your profile name, About and chats use the Copy & Paste tab, because WhatsApp fields need text, not pictures."
+          />
+        ) : isTikTok ? (
           <CursiveImageFonts
             text={inputText}
             fonts={TIKTOK_IMAGE_FONTS}

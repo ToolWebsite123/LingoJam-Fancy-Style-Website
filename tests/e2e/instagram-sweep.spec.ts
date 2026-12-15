@@ -172,7 +172,7 @@ test.describe("instagram font generator sweep", () => {
 
   test("regression: built pages still load with counts", async ({ page }) => {
     const pages: [string, RegExp][] = [
-      ["/fancy-text-generator", /1064|Fancy/],
+      ["/fancy-text-generator", /1626|Fancy/],
       ["/cursive-font-generator", /128/],
       ["/bold-font-generator", /132/],
       ["/italic-font-generator", /126/],

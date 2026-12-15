@@ -13,28 +13,12 @@ const CompatibilityChecker = dynamic(() =>
   ),
 );
 
-const CustomStyleBuilder = dynamic(() =>
-  import("@/components/CustomStyleBuilder").then(
-    (mod) => mod.CustomStyleBuilder,
-  ),
-);
-
 const PlatformPreview = dynamic(() =>
   import("@/components/PlatformPreview").then((mod) => mod.PlatformPreview),
 );
 
-const ZalgoGlitchTool = dynamic(() =>
-  import("@/components/MergedToolPanels").then((mod) => mod.ZalgoGlitchTool),
-);
-
-const MirrorReverseTool = dynamic(() =>
-  import("@/components/MergedToolPanels").then(
-    (mod) => mod.MirrorReverseTool,
-  ),
-);
-
-const SymbolLibrary = dynamic(() =>
-  import("@/components/MergedToolPanels").then((mod) => mod.SymbolLibrary),
+const SymbolsTool = dynamic(() =>
+  import("@/components/SymbolsTool").then((mod) => mod.SymbolsTool),
 );
 
 const FancyGeneratorWithPreview = dynamic(() =>
@@ -56,17 +40,19 @@ import {
   type LiveStyleToolSlug,
 } from "@/content/tools";
 import type { CompatibilityTargetId } from "@/types/compatibility";
+import { UPSIDE_DOWN_FILTER_GROUPS } from "@/lib/upsidedown/groups";
+import { ZALGO_FILTER_GROUPS } from "@/lib/zalgo/groups";
+import { VAPORWAVE_FILTER_GROUPS } from "@/lib/vaporwave/groups";
+import { MIRROR_FILTER_GROUPS } from "@/lib/mirror/groups";
+import { DECORATED_FILTER_GROUPS } from "@/lib/decorated/groups";
+import { SYMBOL_COUNT } from "@/lib/symbols/count";
 
 const PLATFORM_PREVIEW_BY_SLUG: Partial<
   Record<
     LiveStyleToolSlug,
     { mode: PlatformPreviewMode; compatTarget: CompatibilityTargetId }
   >
-> = {
-  "whatsapp-fonts": { mode: "whatsapp", compatTarget: "android" },
-  "facebook-fonts": { mode: "facebook", compatTarget: "windows" },
-  "x-fonts": { mode: "x-profile", compatTarget: "iphone" },
-};
+> = {};
 /**
  * Fancy-standard tool pages: built with the same method as the Fancy Text
  * Generator page (compact gradient hero, compact cards, prefilled demo,
@@ -85,6 +71,15 @@ const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
   "instagram-fonts",
   "discord-fonts",
   "tiktok-fonts",
+  "whatsapp-fonts",
+  "facebook-fonts",
+  "x-fonts",
+  "upside-down-text",
+  "fancy-symbols",
+  "zalgo-text-generator",
+  "vaporwave-text-generator",
+  "mirror-text-generator",
+  "decorated-text-generator",
 ]);
 
 const ITALIC_FILTER_GROUPS = [
@@ -1793,6 +1788,576 @@ const TIKTOK_FILTER_GROUPS = [
   },
 ] as const;
 
+const WHATSAPP_FILTER_GROUPS = [
+  { id: "all", label: "All WhatsApp", styleIds: [] },
+  {
+    id: "bold",
+    label: "Bold",
+    styleIds: [
+      "bold",
+      "bold-sans",
+      "italic",
+      "bold-italic",
+      "sans-italic",
+      "sans-bold-italic",
+      "clean-sans",
+      "bold-spaced",
+      "sans-bold-spaced",
+      "italic-spaced",
+      "bold-caps",
+      "bold-sans-caps",
+      "bold-italic-caps",
+      "star-bold",
+      "crown-bold",
+      "sparkle-bold",
+      "heart-bold",
+      "brackets-bold",
+      "quote-bold",
+      "flower-bold-sans",
+      "music-bold",
+      "diamond-bold",
+    ],
+  },
+  {
+    id: "script",
+    label: "Script",
+    styleIds: [
+      "script",
+      "bold-script",
+      "cursive-sparkle",
+      "spaced-script",
+      "bold-script-spaced",
+      "swash-cursive",
+      "signature-cursive",
+      "flower-cursive",
+      "moon-cursive",
+      "starlight-cursive",
+      "butterfly-cursive",
+      "cursive-ribbon",
+      "blossom-cursive",
+      "sparkles-cursive",
+      "soft-heart-cursive",
+      "leaf-cursive",
+      "music-cursive",
+      "cloud-cursive",
+      "quote-cursive",
+      "heart-cursive",
+      "star-cursive",
+      "diamond-cursive",
+    ],
+  },
+  {
+    id: "aesthetic",
+    label: "Aesthetic",
+    styleIds: [
+      "aesthetic-spaced",
+      "vaporwave",
+      "spaced-text",
+      "small-text",
+      "small-caps",
+      "superscript",
+      "tiny-text",
+      "monospace",
+      "fullwidth",
+      "greek-aesthetic",
+      "zen-brush",
+      "aesthetic-cursive",
+      "aesthetic-bow",
+      "aesthetic-hearts",
+      "cloud-dream",
+      "butterfly-dream",
+      "soft-frame",
+      "moon-stars",
+      "cherry-ribbon",
+      "angel-wings",
+      "starlight-frame",
+      "blossom-frame",
+    ],
+  },
+  {
+    id: "cute",
+    label: "Cute",
+    styleIds: [
+      "bubble",
+      "bubble-spaced",
+      "wide-spaced-bubble",
+      "bubble-caps",
+      "bubble-lowercase",
+      "parenthesized",
+      "halo-circled",
+      "sparkle-bubble",
+      "heart-bubble",
+      "star-bubble",
+      "flower-bubble",
+      "moon-bubble",
+      "butterfly-bubble",
+      "quote-bubble",
+      "music-bubble",
+      "tiny-sparkles",
+      "flower-tiny",
+      "moon-tiny",
+      "butterfly-tiny",
+      "heart-superscript",
+      "star-superscript",
+      "flower-small-caps",
+    ],
+  },
+  {
+    id: "gothic",
+    label: "Gothic",
+    styleIds: [
+      "gothic",
+      "bold-fraktur",
+      "gothic-spaced",
+      "spaced-bold-gothic",
+      "wide-spaced-gothic",
+      "wide-spaced-bold-gothic",
+      "gothic-caps",
+      "bold-gothic-caps",
+      "gothic-lowercase",
+      "bold-gothic-lowercase",
+      "small-caps-gothic-mix",
+      "small-caps-bold-gothic-mix",
+      "superscript-gothic-mix",
+      "superscript-bold-gothic-mix",
+      "alternating-gothic",
+      "alternating-bold-gothic",
+      "nordic-runic",
+      "spaced-runic",
+      "gothic-mixed",
+      "blackletter-outline-mix",
+      "runic-gothic-mix",
+      "gothic-angle-brackets",
+    ],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "symbol-hearts",
+      "symbol-stars",
+      "symbol-crown",
+      "symbol-corner-brackets",
+      "symbol-ornate",
+      "flower-decorated",
+      "heart-decorated",
+      "star-decorated",
+      "crown-decorated",
+      "bracket-decorated",
+      "arrow-decorated",
+      "border-sparkle",
+      "border-ribbon",
+      "border-music",
+      "border-diamond",
+      "squared",
+      "negative-circle",
+      "negative-squared",
+      "regional-indicator",
+      "zalgo",
+      "upside-down",
+      "double-struck",
+    ],
+  },
+  {
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: [
+      "bold",
+      "bold-sans",
+      "italic",
+      "bold-italic",
+      "sans-italic",
+      "sans-bold-italic",
+      "clean-sans",
+      "small-caps",
+      "small-text",
+      "aesthetic-spaced",
+      "monospace",
+      "fullwidth",
+    ],
+  },
+] as const;
+
+const FACEBOOK_FILTER_GROUPS = [
+  { id: "all", label: "All Facebook", styleIds: [] },
+  {
+    id: "bold",
+    label: "Bold",
+    styleIds: [
+      "bold",
+      "bold-sans",
+      "italic",
+      "bold-italic",
+      "sans-italic",
+      "sans-bold-italic",
+      "clean-sans",
+      "bold-spaced",
+      "sans-bold-spaced",
+      "italic-spaced",
+      "bold-caps",
+      "bold-sans-caps",
+      "bold-italic-caps",
+      "star-bold",
+      "crown-bold",
+      "sparkle-bold",
+      "heart-bold",
+      "brackets-bold",
+      "quote-bold",
+      "flower-bold-sans",
+      "music-bold",
+      "diamond-bold",
+    ],
+  },
+  {
+    id: "script",
+    label: "Script",
+    styleIds: [
+      "script",
+      "bold-script",
+      "cursive-sparkle",
+      "spaced-script",
+      "bold-script-spaced",
+      "swash-cursive",
+      "signature-cursive",
+      "flower-cursive",
+      "moon-cursive",
+      "starlight-cursive",
+      "butterfly-cursive",
+      "cursive-ribbon",
+      "blossom-cursive",
+      "sparkles-cursive",
+      "soft-heart-cursive",
+      "leaf-cursive",
+      "music-cursive",
+      "cloud-cursive",
+      "quote-cursive",
+      "heart-cursive",
+      "star-cursive",
+      "diamond-cursive",
+    ],
+  },
+  {
+    id: "gothic",
+    label: "Gothic",
+    styleIds: [
+      "gothic",
+      "bold-fraktur",
+      "gothic-spaced",
+      "spaced-bold-gothic",
+      "wide-spaced-gothic",
+      "wide-spaced-bold-gothic",
+      "gothic-caps",
+      "bold-gothic-caps",
+      "gothic-lowercase",
+      "bold-gothic-lowercase",
+      "small-caps-gothic-mix",
+      "small-caps-bold-gothic-mix",
+      "superscript-gothic-mix",
+      "superscript-bold-gothic-mix",
+      "alternating-gothic",
+      "alternating-bold-gothic",
+      "nordic-runic",
+      "spaced-runic",
+      "gothic-mixed",
+      "blackletter-outline-mix",
+      "runic-gothic-mix",
+      "gothic-angle-brackets",
+    ],
+  },
+  {
+    id: "cute",
+    label: "Cute",
+    styleIds: [
+      "bubble",
+      "bubble-spaced",
+      "wide-spaced-bubble",
+      "bubble-caps",
+      "bubble-lowercase",
+      "parenthesized",
+      "halo-circled",
+      "sparkle-bubble",
+      "heart-bubble",
+      "star-bubble",
+      "flower-bubble",
+      "moon-bubble",
+      "butterfly-bubble",
+      "quote-bubble",
+      "music-bubble",
+      "tiny-sparkles",
+      "flower-tiny",
+      "moon-tiny",
+      "butterfly-tiny",
+      "heart-superscript",
+      "star-superscript",
+      "flower-small-caps",
+    ],
+  },
+  {
+    id: "aesthetic",
+    label: "Aesthetic",
+    styleIds: [
+      "aesthetic-spaced",
+      "vaporwave",
+      "spaced-text",
+      "small-text",
+      "small-caps",
+      "superscript",
+      "tiny-text",
+      "monospace",
+      "fullwidth",
+      "greek-aesthetic",
+      "zen-brush",
+      "aesthetic-cursive",
+      "aesthetic-bow",
+      "aesthetic-hearts",
+      "cloud-dream",
+      "butterfly-dream",
+      "soft-frame",
+      "moon-stars",
+      "cherry-ribbon",
+      "angel-wings",
+      "starlight-frame",
+      "blossom-frame",
+    ],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "symbol-hearts",
+      "symbol-stars",
+      "symbol-crown",
+      "symbol-corner-brackets",
+      "symbol-ornate",
+      "flower-decorated",
+      "heart-decorated",
+      "star-decorated",
+      "crown-decorated",
+      "bracket-decorated",
+      "arrow-decorated",
+      "border-sparkle",
+      "border-ribbon",
+      "border-music",
+      "border-diamond",
+      "squared",
+      "negative-circle",
+      "negative-squared",
+      "regional-indicator",
+      "zalgo",
+      "upside-down",
+      "double-struck",
+    ],
+  },
+  {
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: [
+      "bold",
+      "bold-sans",
+      "italic",
+      "bold-italic",
+      "sans-italic",
+      "sans-bold-italic",
+      "clean-sans",
+      "small-caps",
+      "small-text",
+      "aesthetic-spaced",
+      "monospace",
+      "fullwidth",
+    ],
+  },
+] as const;
+
+const X_FILTER_GROUPS = [
+  { id: "all", label: "All X", styleIds: [] },
+  {
+    id: "bold",
+    label: "Bold",
+    styleIds: [
+      "bold",
+      "bold-sans",
+      "italic",
+      "bold-italic",
+      "sans-italic",
+      "sans-bold-italic",
+      "clean-sans",
+      "bold-spaced",
+      "sans-bold-spaced",
+      "italic-spaced",
+      "bold-caps",
+      "bold-sans-caps",
+      "bold-italic-caps",
+      "star-bold",
+      "crown-bold",
+      "sparkle-bold",
+      "heart-bold",
+      "brackets-bold",
+      "quote-bold",
+      "flower-bold-sans",
+      "music-bold",
+      "diamond-bold",
+    ],
+  },
+  {
+    id: "script",
+    label: "Script",
+    styleIds: [
+      "script",
+      "bold-script",
+      "cursive-sparkle",
+      "spaced-script",
+      "bold-script-spaced",
+      "swash-cursive",
+      "signature-cursive",
+      "flower-cursive",
+      "moon-cursive",
+      "starlight-cursive",
+      "butterfly-cursive",
+      "cursive-ribbon",
+      "blossom-cursive",
+      "sparkles-cursive",
+      "soft-heart-cursive",
+      "leaf-cursive",
+      "music-cursive",
+      "cloud-cursive",
+      "quote-cursive",
+      "heart-cursive",
+      "star-cursive",
+      "diamond-cursive",
+    ],
+  },
+  {
+    id: "gothic",
+    label: "Gothic",
+    styleIds: [
+      "gothic",
+      "bold-fraktur",
+      "gothic-spaced",
+      "spaced-bold-gothic",
+      "wide-spaced-gothic",
+      "wide-spaced-bold-gothic",
+      "gothic-caps",
+      "bold-gothic-caps",
+      "gothic-lowercase",
+      "bold-gothic-lowercase",
+      "small-caps-gothic-mix",
+      "small-caps-bold-gothic-mix",
+      "superscript-gothic-mix",
+      "superscript-bold-gothic-mix",
+      "alternating-gothic",
+      "alternating-bold-gothic",
+      "nordic-runic",
+      "spaced-runic",
+      "gothic-mixed",
+      "blackletter-outline-mix",
+      "runic-gothic-mix",
+      "gothic-angle-brackets",
+    ],
+  },
+  {
+    id: "aesthetic",
+    label: "Aesthetic",
+    styleIds: [
+      "aesthetic-spaced",
+      "vaporwave",
+      "spaced-text",
+      "small-text",
+      "small-caps",
+      "superscript",
+      "tiny-text",
+      "monospace",
+      "fullwidth",
+      "greek-aesthetic",
+      "zen-brush",
+      "aesthetic-cursive",
+      "aesthetic-bow",
+      "aesthetic-hearts",
+      "cloud-dream",
+      "butterfly-dream",
+      "soft-frame",
+      "moon-stars",
+      "cherry-ribbon",
+      "angel-wings",
+      "starlight-frame",
+      "blossom-frame",
+    ],
+  },
+  {
+    id: "cute",
+    label: "Cute",
+    styleIds: [
+      "bubble",
+      "bubble-spaced",
+      "wide-spaced-bubble",
+      "bubble-caps",
+      "bubble-lowercase",
+      "parenthesized",
+      "halo-circled",
+      "sparkle-bubble",
+      "heart-bubble",
+      "star-bubble",
+      "flower-bubble",
+      "moon-bubble",
+      "butterfly-bubble",
+      "quote-bubble",
+      "music-bubble",
+      "tiny-sparkles",
+      "flower-tiny",
+      "moon-tiny",
+      "butterfly-tiny",
+      "heart-superscript",
+      "star-superscript",
+      "flower-small-caps",
+    ],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "symbol-hearts",
+      "symbol-stars",
+      "symbol-crown",
+      "symbol-corner-brackets",
+      "symbol-ornate",
+      "flower-decorated",
+      "heart-decorated",
+      "star-decorated",
+      "crown-decorated",
+      "bracket-decorated",
+      "arrow-decorated",
+      "border-sparkle",
+      "border-ribbon",
+      "border-music",
+      "border-diamond",
+      "squared",
+      "negative-circle",
+      "negative-squared",
+      "regional-indicator",
+      "zalgo",
+      "upside-down",
+      "double-struck",
+    ],
+  },
+  {
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: [
+      "bold",
+      "bold-sans",
+      "italic",
+      "bold-italic",
+      "sans-italic",
+      "sans-bold-italic",
+      "clean-sans",
+      "small-caps",
+      "small-text",
+      "aesthetic-spaced",
+      "monospace",
+      "fullwidth",
+    ],
+  },
+] as const;
+
 const INSTAGRAM_FILTER_GROUPS = [
   { id: "all", label: "All Instagram", styleIds: [] },
   {
@@ -2053,9 +2618,15 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
                 <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
-                  {config.styleIds.length}{" "}
-                  <span className="hidden min-[420px]:inline">Copy-Paste </span>
-                  Styles · 24 Image Fonts
+                  {slug === "fancy-symbols" ? (
+                    <>{SYMBOL_COUNT} Unique Symbols · 24 Image Fonts</>
+                  ) : (
+                    <>
+                      {config.styleIds.length}{" "}
+                      <span className="hidden min-[420px]:inline">Copy-Paste </span>
+                      Styles · 24 Image Fonts
+                    </>
+                  )}
                   <span className="hidden min-[420px]:inline">
                     {" "}
                     · No Sign-up
@@ -2086,6 +2657,24 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                                   ? "Discord Font"
                                   : slug === "tiktok-fonts"
                                     ? "TikTok Font"
+                                    : slug === "whatsapp-fonts"
+                                      ? "WhatsApp Font"
+                                      : slug === "facebook-fonts"
+                                        ? "Facebook Font"
+                                        : slug === "x-fonts"
+                                          ? "X Font"
+                                          : slug === "upside-down-text"
+                                            ? "Upside Down Text"
+                                            : slug === "fancy-symbols"
+                                              ? "Fancy Symbols"
+                                              : slug === "zalgo-text-generator"
+                                                ? "Zalgo & Glitch Text"
+                                                : slug === "vaporwave-text-generator"
+                                                  ? "Vaporwave Text"
+                                                  : slug === "mirror-text-generator"
+                                                    ? "Mirror & Reverse Text"
+                                                    : slug === "decorated-text-generator"
+                                                      ? "Decorated Text"
                                     : "Cursive Font"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
@@ -2146,7 +2735,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       )}
 
       {/* Live Tool Workspace — merged/differentiated pages get dedicated panels */}
-      {slug === "cursive-font-generator" ||
+      {slug === "fancy-symbols" ? (
+        <SymbolsTool />
+      ) : slug === "cursive-font-generator" ||
       slug === "bold-font-generator" ||
       slug === "italic-font-generator" ||
       slug === "gothic-font-generator" ||
@@ -2156,7 +2747,15 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       slug === "monospace-font-generator" ||
       slug === "instagram-fonts" ||
       slug === "discord-fonts" ||
-      slug === "tiktok-fonts" ? (
+      slug === "tiktok-fonts" ||
+      slug === "whatsapp-fonts" ||
+      slug === "facebook-fonts" ||
+      slug === "x-fonts" ||
+      slug === "upside-down-text" ||
+      slug === "zalgo-text-generator" ||
+      slug === "vaporwave-text-generator" ||
+      slug === "mirror-text-generator" ||
+      slug === "decorated-text-generator" ? (
         <CursiveTool
           styleIds={config.styleIds}
           toolPath={config.url}
@@ -2183,6 +2782,22 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                               ? DISCORD_FILTER_GROUPS
                               : slug === "tiktok-fonts"
                                 ? TIKTOK_FILTER_GROUPS
+                                : slug === "whatsapp-fonts"
+                                  ? WHATSAPP_FILTER_GROUPS
+                                  : slug === "facebook-fonts"
+                                    ? FACEBOOK_FILTER_GROUPS
+                                    : slug === "x-fonts"
+                                      ? X_FILTER_GROUPS
+                                      : slug === "upside-down-text"
+                                        ? UPSIDE_DOWN_FILTER_GROUPS
+                                        : slug === "zalgo-text-generator"
+                                          ? ZALGO_FILTER_GROUPS
+                                          : slug === "vaporwave-text-generator"
+                                            ? VAPORWAVE_FILTER_GROUPS
+                                            : slug === "mirror-text-generator"
+                                              ? MIRROR_FILTER_GROUPS
+                                              : slug === "decorated-text-generator"
+                                                ? DECORATED_FILTER_GROUPS
                                 : CURSIVE_FILTER_GROUPS
           }
           variant={
@@ -2206,6 +2821,22 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                               ? "discord"
                               : slug === "tiktok-fonts"
                                 ? "tiktok"
+                                : slug === "whatsapp-fonts"
+                                  ? "whatsapp"
+                                  : slug === "facebook-fonts"
+                                    ? "facebook"
+                                    : slug === "x-fonts"
+                                      ? "x"
+                                      : slug === "upside-down-text"
+                                        ? "upsidedown"
+                                        : slug === "zalgo-text-generator"
+                                          ? "zalgo"
+                                          : slug === "vaporwave-text-generator"
+                                            ? "vaporwave"
+                                            : slug === "mirror-text-generator"
+                                              ? "mirror"
+                                              : slug === "decorated-text-generator"
+                                                ? "decorated"
                                 : "cursive"
           }
         />
@@ -2222,12 +2853,6 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
           curatedFilterGroups={CURSIVE_FILTER_GROUPS}
           initialVisibleCount={20}
         />
-      ) : slug === "zalgo-text-generator" ? (
-        <ZalgoGlitchTool placeholder={config.inputPlaceholder} />
-      ) : slug === "mirror-text-generator" ? (
-        <MirrorReverseTool placeholder={config.inputPlaceholder} />
-      ) : slug === "fancy-symbols" ? (
-        <SymbolLibrary />
       ) : (
         <FancyTextGenerator
           styleIds={config.styleIds}
@@ -2259,6 +2884,22 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         <CursiveAlphabet variant="discord" />
       ) : slug === "tiktok-fonts" ? (
         <CursiveAlphabet variant="tiktok" />
+      ) : slug === "whatsapp-fonts" ? (
+        <CursiveAlphabet variant="whatsapp" />
+      ) : slug === "facebook-fonts" ? (
+        <CursiveAlphabet variant="facebook" />
+      ) : slug === "x-fonts" ? (
+        <CursiveAlphabet variant="x" />
+      ) : slug === "upside-down-text" ? (
+        <CursiveAlphabet variant="upsidedown" />
+      ) : slug === "zalgo-text-generator" ? (
+        <CursiveAlphabet variant="zalgo" />
+      ) : slug === "vaporwave-text-generator" ? (
+        <CursiveAlphabet variant="vaporwave" />
+      ) : slug === "mirror-text-generator" ? (
+        <CursiveAlphabet variant="mirror" />
+      ) : slug === "decorated-text-generator" ? (
+        <CursiveAlphabet variant="decorated" />
       ) : null}
 
       {/* Small Text <-> Small Caps cross-link (differentiated pages) */}
@@ -2297,12 +2938,6 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
               initialText={realExamples[0]?.output ?? "𝐋𝐢𝐧𝐠𝐨𝐉𝐚𝐦"}
             />
           </div>
-        </div>
-      ) : null}
-
-      {slug === "decorated-text-generator" ? (
-        <div className="mx-auto max-w-[1000px] px-3 pb-10 sm:px-6">
-          <CustomStyleBuilder />
         </div>
       ) : null}
 

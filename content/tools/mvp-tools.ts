@@ -1,4 +1,5 @@
 import type { FaqEntry } from "@/lib/seo/schema";
+import { UPSIDE_DOWN_STYLE_IDS } from "@/lib/upsidedown/groups";
 
 export type MvpToolSlug =
   | "cursive-font-generator"
@@ -1232,19 +1233,14 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     url: "/upside-down-text",
     shortTitle: "Upside Down Text Generator",
     categoryLabel: "Text Styles",
-    seoTitle: "Upside Down Text Generator – Flip Text Backwards & Inverted",
+    seoTitle: "Upside Down Text Generator – 132 Flip, Mirror & Backwards Styles + 24 PNG Image Fonts",
     seoDescription:
-      "Flip words upside down, mirror letters horizontally, or reverse strings cleanly with emoji-safe Unicode grapheme handling. Copy in one click.",
-    h1: "Upside Down Text – Flip Your Text Instantly",
+      "Flip text upside down with 132 copy-paste styles — true 180° flip, mirror and backwards, safe and closest character sets, a flip-back decoder, alphabet chart and 24 image fonts as PNG/SVG.",
+    h1: "Upside Down Text Generator",
     intro:
-      "Turn words, jokes, and playful bios upside down with grapheme-safe Unicode flipping—plus Mirror Text and Reversed Text right alongside it.",
+      "Type anything and flip it upside down, mirror it or reverse it — 132 styles with correct digits and punctuation, plus a decoder that flips text back to normal.",
     inputPlaceholder: "Type a fun phrase to flip upside down...",
-    styleIds: [
-      "upside-down",
-      "mirror-text",
-      "reversed-text",
-      "stroked-latin",
-    ],
+    styleIds: UPSIDE_DOWN_STYLE_IDS,
     ogImage: "/og/upside-down-text.png",
     examplePhrases: ["Hello World!", "Plot Twist?", "Turn me over"],
     howItWorks: [
@@ -1292,11 +1288,12 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
       },
     ],
     relatedToolUrls: [
-      "/",
+      "/mirror-text-generator",
+      "/zalgo-text-generator",
       "/fancy-symbols",
-      "/small-text-generator",
-      "/discord-fonts",
-      "/bubble-text-generator",
+      "/decorated-text-generator",
+      "/fancy-text-generator",
+      "/vaporwave-text-generator",
     ],
   },
 
@@ -1305,12 +1302,12 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     url: "/fancy-symbols",
     shortTitle: "Fancy Symbols Generator",
     categoryLabel: "Symbols",
-    seoTitle: "Fancy Symbols Generator – Copy Hearts, Stars, Arrows & Crowns",
+    seoTitle: "Fancy Symbols Generator – 1722 Copy & Paste Symbols + 24 PNG Image Fonts",
     seoDescription:
-      "Copy aesthetic Unicode symbols in one click — hearts, stars, arrows, crowns, frames, dividers, and kaomoji grouped for bios, names, and chats.",
-    h1: "Fancy Symbols Generator – Copy Hearts, Stars & Crowns",
+      "Search and copy 1722 unique Unicode symbols — hearts, stars, crowns, arrows, frames, dividers and kaomoji — with names, codepoints, risk labels, composer, favorites and PNG/SVG download.",
+    h1: "Fancy Symbols Generator",
     intro:
-      "A pure symbol library: browse hearts, stars, arrows, crowns, frames, and kaomoji, then click any symbol to copy it instantly.",
+      "1722 unique symbols, deduplicated: search by name (try crown), click to copy + add to the composer, favorite your picks, and download PNG or SVG.",
     inputPlaceholder: "Type a name or phrase (English, Urdu, Arabic, or any script)...",
     styleIds: [
       "symbol-wings",
@@ -1379,11 +1376,12 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
       },
     ],
     relatedToolUrls: [
-      "/",
-      "/instagram-fonts",
-      "/discord-fonts",
-      "/gothic-font-generator",
-      "/cursive-font-generator",
+      "/decorated-text-generator",
+      "/upside-down-text",
+      "/zalgo-text-generator",
+      "/vaporwave-text-generator",
+      "/mirror-text-generator",
+      "/fancy-text-generator",
     ],
   },
 

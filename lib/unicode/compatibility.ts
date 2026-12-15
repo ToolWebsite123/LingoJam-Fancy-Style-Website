@@ -52,6 +52,50 @@ const SAFE_STYLE_IDS: ReadonlySet<string> = new Set([
   "monospace-sentence",
   "monospace-title",
   "fullwidth",
+  // Upside Down page safe set: safe flip glyphs + plain backwards text.
+  "flip-safe",
+  "flip-in-place-safe",
+  "flip-each-word-safe",
+  "flip-caps-safe",
+  "flip-lower-safe",
+  "flip-spaced-safe",
+  "reversed-text",
+  "backwards-each-word",
+  "backwards-word-order",
+  "backwards-caps",
+  "backwards-lower",
+  "backwards-spaced",
+  // Vaporwave page safe set: plain fullwidth alphabets + plain spaced.
+  "fullwidth-caps",
+  "fullwidth-lowercase",
+  "fullwidth-sentence",
+  "fullwidth-title",
+  "fullwidth-first-word",
+  "fullwidth-last-word",
+  "fullwidth-initial",
+  "vapor-spaced-1",
+  "vapor-spaced-caps",
+  "vapor-spaced-lower",
+  // Mirror & Reverse page safe set: plain reversed word/line/sentence text.
+  "backwards-words-comma",
+  "backwards-words-numbered",
+  "backwards-words-title",
+  "backwards-lines-numbered",
+  "backwards-sentence-order",
+  "backwards-sentence-words",
+  // Decorated page safe set: plain text in widely supported frames.
+  "bracket-decorated",
+  "star-decorated",
+  "heart-decorated",
+  "arrow-decorated",
+  "decor-frame-corner",
+  "decor-frame-angle",
+  "decor-frame-soft",
+  "decor-frame-dash",
+  "decor-frame-dots",
+  "decor-frame-pipe",
+  "decor-aes-music",
+  "decor-frame-quote",
 ]);
 
 /** Plain circled styles: bubble page "Safe only" set (not risky). */
@@ -140,6 +184,9 @@ const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
   "royal-keep-capitals",
   // Instagram audit: upside-down/exotic lookalikes often tofu on phones.
   "upside-down",
+  // Vaporwave exotic frames some game fonts lack.
+  "vapor-frame-crown",
+  "vapor-frame-cross",
 ]);
 
 const COMPATIBILITY_META: Record<

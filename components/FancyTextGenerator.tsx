@@ -50,7 +50,11 @@ import {
   getStyleCategoryLabel,
 } from "@/lib/constants/categories";
 import { isSafeStyle } from "@/lib/unicode/compatibility";
-import { enforceInputLimit, MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
+import {
+  countUnicodeCharacters,
+  enforceInputLimit,
+  MAX_INPUT_LENGTH,
+} from "@/lib/unicode/limits";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import {
   getStyleById,
@@ -161,6 +165,11 @@ interface FancyTextGeneratorProps {
    * per-card character count. Scoped so other pages are unchanged.
    */
   cursiveOptions?: boolean;
+  /** Per-card X weighted count /280 (X page) */
+  xWeightedCounts?: boolean;
+  /** Free Fire visible-char budget: per-card badge + fits-only filter */
+  ffBudget?: number;
+ ffBudgetLabel?: string;
   /** Hide the sticky input when a parent renders one unified shared input */
   hideStickyInput?: boolean;
   /** Register Copy All payload getter + disabled state with a parent shell */
@@ -199,6 +208,9 @@ export function FancyTextGenerator({
   curatedFilterGroups,
   initialVisibleCount,
   cursiveOptions = false,
+  xWeightedCounts = false,
+  ffBudget,
+ ffBudgetLabel,
   hideStickyInput = false,
   onCopyAllRegister,
   imageMode = false,
@@ -227,6 +239,7 @@ export function FancyTextGenerator({
   const [wasTruncated, setWasTruncated] = useState<boolean>(false);
   const [activeCategory, setActiveCategory] = useState<CategoryFilterId>("all");
   const [safeOnly, setSafeOnly] = useState<boolean>(false);
+  const [fitsOnly, setFitsOnly] = useState<boolean>(false);
   const [activeCuratedGroup, setActiveCuratedGroup] = useState<string>("all");
   const [styleQuery, setStyleQuery] = useState<string>("");
   const [sortMode, setSortMode] = useState<StyleSortOption>("popular");
@@ -458,6 +471,18 @@ export function FancyTextGenerator({
         : base.filter(isSafeStyle);
     }
 
+    if (ffBudget && fitsOnly) {
+      base = base.filter(
+        (style) =>
+          countUnicodeCharacters(
+            applyDecoration(
+              postProcessOutput(style.transform(effectiveInputText)),
+              decoratorId,
+            ),
+          ) <= ffBudget,
+      );
+    }
+
     const q = styleQuery.trim().toLowerCase();
     const matched =
       q.length === 0
@@ -493,6 +518,12 @@ export function FancyTextGenerator({
     styleQuery,
     sortMode,
     cursiveOptions,
+    ffBudget,
+    fitsOnly,
+    effectiveInputText,
+    decoratorId,
+    applyDecoration,
+    postProcessOutput,
   ]);
 
   const getCopyAllPayload = useCallback(() => {
@@ -1342,8 +1373,29 @@ export function FancyTextGenerator({
               onShareFeedback={showCopyToast}
             />
 
+            {ffBudget ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-testid="ff-fits-only-toggle"
+                  aria-pressed={fitsOnly}
+                  onClick={() => setFitsOnly((prev) => !prev)}
+                  className={
+                    fitsOnly
+                      ? "inline-flex min-h-9 cursor-pointer items-center rounded-full border border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] px-3.5 text-xs font-bold text-white shadow"
+                      : "inline-flex min-h-9 cursor-pointer items-center rounded-full border border-border-subtle bg-bg-card px-3.5 text-xs font-bold text-text-secondary transition-colors hover:border-brand-primary/50 hover:text-brand-primary"
+                  }
+                >
+                  ✓ Fits {ffBudget} only
+                </button>
+                <span data-testid="ff-fits-count" className="text-xs text-text-secondary tabular-nums">
+                  {filteredStyles.length} styles shown · visible-char budget, UTF-16 shown per card
+                </span>
+              </div>
+            ) : null}
+
             <StyleList
-              key={`${curatedStyles ? toolPath : activeCategory}-${styleQuery}-${sortMode}`}
+              key={`${curatedStyles ? toolPath : activeCategory}-${styleQuery}-${sortMode}-${fitsOnly}`}
               styles={filteredStyles}
               liveText={effectiveInputText}
               toolPath={toolPath}
@@ -1351,6 +1403,9 @@ export function FancyTextGenerator({
               applyDecorator={applyDecoration}
               postProcessOutput={postProcessOutput}
               showCharCount={cursiveOptions || isFullCatalog}
+              xWeightedCount={xWeightedCounts}
+              ffBudget={ffBudget}
+ ffBudgetLabel={ffBudgetLabel}
               viewMode={viewMode}
               fontSize={fontSize}
               favoriteSet={favoriteSet}

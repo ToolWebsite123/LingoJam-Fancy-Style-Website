@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils/cn";
 export const NAME_LIMIT_PLATFORMS = [
   { id: "free-fire", label: "Free Fire name", limit: 12 },
   { id: "pubg-bgmi", label: "PUBG / BGMI name", limit: 14 },
+  { id: "roblox-display", label: "Roblox display name", limit: 20 },
   { id: "discord", label: "Discord nickname", limit: 32 },
   { id: "whatsapp", label: "WhatsApp name", limit: 25 },
   { id: "instagram-bio", label: "Instagram bio", limit: 150 },
@@ -28,8 +29,8 @@ export function evaluateNameLimit(text: string, limit: number) {
   return { visibleCount, utf16Count, limit, fits: utf16Count <= limit };
 }
 
-export function NameLimitChecker({ text, compact = false }: { text: string; compact?: boolean }) {
-  const [platformId, setPlatformId] = useState<NameLimitPlatformId>("free-fire");
+export function NameLimitChecker({ text, compact = false, defaultPlatform = "free-fire" }: { text: string; compact?: boolean; defaultPlatform?: NameLimitPlatformId }) {
+  const [platformId, setPlatformId] = useState<NameLimitPlatformId>(defaultPlatform);
   const platform =
     NAME_LIMIT_PLATFORMS.find((entry) => entry.id === platformId) ??
     NAME_LIMIT_PLATFORMS[0];

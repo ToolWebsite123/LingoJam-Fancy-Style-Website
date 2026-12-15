@@ -13,6 +13,7 @@ import {
 import { ShareStyleMenu } from "@/components/ShareStyleMenu";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 import { countUnicodeCharacters } from "@/lib/unicode/limits";
+import { xWeightedLength, X_POST_LIMIT } from "@/lib/x/x";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { downloadStylePng } from "@/lib/utils/pngExport";
 import { cn } from "@/lib/utils/cn";
@@ -29,6 +30,12 @@ interface CompactStyleCardProps {
   deferRender?: boolean;
   /** Show visible grapheme count under the style name (cursive page) */
   showCharCount?: boolean;
+  /** Show X weighted count /280 instead of visible chars (X page) */
+  xWeightedCount?: boolean;
+  /** Free Fire budget: show visible/UTF-16 count + Fits/Too long badge */
+  ffBudget?: number;
+ /** Badge label after Fits (default FF; empty for plain Fits 14) */
+ ffBudgetLabel?: string;
   onToggleFavorite: (styleId: string) => void;
   onToggleCompare?: (styleId: string) => void;
   onStyleCopied?: (styleItem: TextStyle) => void;
@@ -53,6 +60,9 @@ export const CompactStyleCard = memo(function CompactStyleCard({
   isCompared = false,
   deferRender = false,
   showCharCount = false,
+  xWeightedCount = false,
+  ffBudget,
+ ffBudgetLabel = "FF",
   onToggleFavorite,
   onToggleCompare,
   onStyleCopied,
@@ -214,7 +224,26 @@ export const CompactStyleCard = memo(function CompactStyleCard({
             data-testid={`char-count-${styleItem.id}`}
             className="text-[11px] leading-none text-[#9ca3af] tabular-nums dark:text-text-secondary"
           >
-            {countUnicodeCharacters(output)} chars
+            {ffBudget
+              ? `${countUnicodeCharacters(output)} vis · ${output.length} UTF-16`
+              : xWeightedCount
+                ? `${xWeightedLength(output)} / ${X_POST_LIMIT} weighted`
+                : `${countUnicodeCharacters(output)} chars`}
+          </span>
+        ) : null}
+        {ffBudget ? (
+          <span
+            data-testid={`ff-fits-${styleItem.id}`}
+            className={cn(
+              "text-[10px] leading-none font-bold",
+              countUnicodeCharacters(output) <= ffBudget
+                ? "text-emerald-600"
+                : "text-[#DC2626]",
+            )}
+          >
+            {countUnicodeCharacters(output) <= ffBudget
+              ? ffBudgetLabel? `✓ Fits ${ffBudgetLabel} ${ffBudget}`: `✓ Fits ${ffBudget}`
+              : "Too long"}
           </span>
         ) : null}
       </div>

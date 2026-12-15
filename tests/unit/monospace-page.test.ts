@@ -7,14 +7,14 @@ import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 import { normalizeFancyUnicodeToPlain } from "@/lib/unicode/utilities";
 
 describe("monospace font generator page", () => {
-  it("lists 130 monospace/fullwidth styles, registry 1064, unique outputs", () => {
+  it("lists 130 monospace/fullwidth styles, registry 1626, unique outputs", () => {
     const config = getStyleToolConfig("monospace-font-generator");
     expect(config.styleIds).toHaveLength(130);
     expect(new Set(config.styleIds).size).toBe(130);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(1064);
+    expect(TEXT_STYLES.length).toBe(1626);
     expect(config.seoTitle).toContain("130 Copy & Paste");
     expect(config.relatedToolUrls).toContain("/discord-fonts");
     for (const sample of ["Hello World 2026", "Hi BHRZ egho 019! 🔥"]) {

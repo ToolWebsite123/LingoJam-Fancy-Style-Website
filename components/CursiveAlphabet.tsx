@@ -23,6 +23,15 @@ import {
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { formatCodePoints } from "@/lib/image/svgExport";
 import { cn } from "@/lib/utils/cn";
+import {
+  FLIP_CLOSEST_MAP,
+  FLIP_SAFE_MAP,
+  flipAlphabet,
+  mirrorAlphabet,
+} from "@/lib/upsidedown/upsidedown";
+import { MIRROR_MAP } from "@/lib/unicode/maps";
+import { zalgoText } from "@/lib/zalgo/zalgo";
+import { vaporwaveText } from "@/lib/vaporwave/vaporwave";
 
 const UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const LOWERCASE = "abcdefghijklmnopqrstuvwxyz";
@@ -47,6 +56,12 @@ type AlphabetTabId =
   | "keep-capitals"
   | "monospace"
   | "fullwidth"
+  | "flip-safe"
+  | "flip-closest"
+  | "mirror-flip"
+  | "zalgo-light"
+  | "zalgo-heavy"
+  | "vapor-spaced"
   | "numbers";
 
 const CURSIVE_TABS: { id: AlphabetTabId; label: string }[] = [
@@ -118,6 +133,61 @@ const TIKTOK_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "numbers", label: "Numbers" },
 ];
 
+const WHATSAPP_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "script", label: "Script" },
+  { id: "bold-sans", label: "Bold Sans" },
+  { id: "small-caps", label: "Small Caps" },
+  { id: "numbers", label: "Numbers" },
+];
+
+const FACEBOOK_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "script", label: "Script" },
+  { id: "bold-sans", label: "Bold Sans" },
+  { id: "small-caps", label: "Small Caps" },
+  { id: "numbers", label: "Numbers" },
+];
+
+const X_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "bold-sans", label: "Bold Sans" },
+  { id: "script", label: "Script" },
+  { id: "small-caps", label: "Small Caps" },
+  { id: "numbers", label: "Numbers" },
+];
+
+const UPSIDE_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "flip-safe", label: "Flip Safe" },
+  { id: "flip-closest", label: "Flip Closest ⚠️" },
+  { id: "mirror-flip", label: "Mirror" },
+  { id: "numbers", label: "Numbers" },
+];
+
+const ZALGO_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "zalgo-light", label: "Light Zalgo" },
+  { id: "zalgo-heavy", label: "Heavy Zalgo" },
+  { id: "fraktur", label: "Fraktur" },
+  { id: "numbers", label: "Numbers" },
+];
+
+const VAPORWAVE_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "fullwidth", label: "Fullwidth" },
+  { id: "vapor-spaced", label: "Vaporwave Spaced" },
+  { id: "small-caps", label: "Small Caps" },
+  { id: "numbers", label: "Numbers" },
+];
+
+const MIRROR_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "mirror-flip", label: "Mirror" },
+  { id: "flip-safe", label: "Upside Down" },
+  { id: "numbers", label: "Numbers" },
+];
+
+const DECORATED_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "script", label: "Script" },
+  { id: "bold-sans", label: "Bold Sans" },
+  { id: "small-caps", label: "Small Caps" },
+  { id: "numbers", label: "Numbers" },
+];
+
 const FANCY_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "bold-serif", label: "Bold" },
   { id: "script", label: "Cursive Script" },
@@ -142,6 +212,15 @@ const TRANSFORMS = {
   "keep-capitals": toSmallCaps,
   monospace: toMonospace,
   fullwidth: toFullwidth,
+  "flip-safe": (letter: string) => FLIP_SAFE_MAP[letter] ?? letter,
+  "flip-closest": (letter: string) => FLIP_CLOSEST_MAP[letter] ?? letter,
+  "mirror-flip": (letter: string) => MIRROR_MAP[letter] ?? letter,
+  "zalgo-light": (letter: string) =>
+    zalgoText(letter, { above: 1, below: 1, seed: 42 }),
+  "zalgo-heavy": (letter: string) =>
+    zalgoText(letter, { above: 4, mid: 1, below: 4, seed: 42 }),
+  "vapor-spaced": (letter: string) =>
+    letter.length === 1 ? vaporwaveText(letter, { spacing: 1 }) + " " : vaporwaveText(letter, { spacing: 1 }),
 } as const;
 
 /**
@@ -152,7 +231,7 @@ const TRANSFORMS = {
 export function CursiveAlphabet({
   variant = "cursive",
 }: {
-  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram" | "discord" | "tiktok";
+  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram" | "discord" | "tiktok" | "whatsapp" | "facebook" | "x" | "freefire" | "pubg" | "roblox" | "gamingnick" | "clan" | "upsidedown" | "zalgo" | "vaporwave" | "mirror" | "decorated";
 }) {
   const isBold = variant === "bold";
   const isItalic = variant === "italic";
@@ -165,7 +244,34 @@ export function CursiveAlphabet({
   const isInstagram = variant === "instagram";
   const isDiscord = variant === "discord";
   const isTikTok = variant === "tiktok";
-  const tabs = isTikTok
+  const isWhatsApp = variant === "whatsapp";
+  const isFacebook = variant === "facebook";
+  const isX = variant === "x";
+  const isUpside = variant === "upsidedown";
+  const isZalgo = variant === "zalgo";
+  const isVaporwave = variant === "vaporwave";
+  const isMirror = variant === "mirror";
+  const isDecorated = variant === "decorated";
+  const isFreeFire = variant === "freefire" || variant === "pubg" || variant === "roblox" || variant === "gamingnick" || variant === "clan";
+  const tabs = isDecorated
+    ? DECORATED_TABS
+    : isMirror
+    ? MIRROR_TABS
+    : isVaporwave
+    ? VAPORWAVE_TABS
+    : isZalgo
+    ? ZALGO_TABS
+    : isUpside
+    ? UPSIDE_TABS
+    : isFreeFire
+    ? DISCORD_TABS
+    : isX
+    ? X_TABS
+    : isFacebook
+    ? FACEBOOK_TABS
+    : isWhatsApp
+    ? WHATSAPP_TABS
+    : isTikTok
     ? TIKTOK_TABS
     : isDiscord
     ? DISCORD_TABS
@@ -189,7 +295,7 @@ export function CursiveAlphabet({
           ? GOTHIC_TABS
           : CURSIVE_TABS;
   const [activeTab, setActiveTab] = useState<AlphabetTabId>(
-    isDiscord ? "bold-sans" : isMonospace ? "monospace" : isSmallCaps ? "small-caps" : isSmall ? "superscript" : isBubble ? "bubble" : isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
+    isDecorated ? "script" : isMirror ? "mirror-flip" : isVaporwave ? "fullwidth" : isZalgo ? "zalgo-light" : isUpside ? "flip-safe" : isDiscord || isX || isFreeFire ? "bold-sans" : isMonospace ? "monospace" : isSmallCaps ? "small-caps" : isSmall ? "superscript" : isBubble ? "bubble" : isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
   );
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -231,7 +337,7 @@ export function CursiveAlphabet({
             : "border-border-subtle bg-bg-main text-text-main hover:border-brand-primary/50 hover:bg-bg-subtle",
         )}
       >
-        <span className="text-xl leading-none" aria-hidden="true">
+        <span className={isZalgo ? "py-2 text-xl leading-[1.7]" : "text-xl leading-none"} aria-hidden="true">
           {isCopied ? "✓" : glyph}
         </span>
         <span
@@ -320,7 +426,54 @@ export function CursiveAlphabet({
 
   const renderNumberRows = () => (
     <div className="space-y-4">
-      {(isMonospace
+      {(isZalgo
+        ? [
+            {
+              label: "Zalgo digits (digits get marks too)",
+              glyphs: zalgoText("0123456789", { above: 2, below: 2, seed: 42 }),
+              prefix: "number-zalgo",
+            },
+          ]
+        : isUpside
+        ? [
+            {
+              label: "Flipped digits (safe set)",
+              glyphs: flipAlphabet("safe").digits,
+              prefix: "number-flip-safe",
+            },
+            {
+              label: "Flipped digits (closest set ⚠️)",
+              glyphs: flipAlphabet("closest").digits,
+              prefix: "number-flip-closest",
+            },
+          ]
+        : isMirror
+        ? [
+            {
+              label: "Mirror digits (only 1 2 3 5 have glyphs — 0 4 6 7 8 9 stay plain)",
+              glyphs: mirrorAlphabet().digits,
+              prefix: "number-mirror",
+            },
+            {
+              label: "Plain digits (backwards styles keep these)",
+              glyphs: "0123456789",
+              prefix: "number-plain",
+            },
+          ]
+        : isVaporwave
+        ? [
+            {
+              label: "Fullwidth digits",
+              glyphs: toFullwidth("0123456789"),
+              prefix: "number-fullwidth",
+            },
+            {
+              label: "Vaporwave spaced digits",
+              glyphs: vaporwaveText("0123456789", { spacing: 1 }),
+              prefix: "number-vapor-spaced",
+            },
+          ]
+        : isMonospace
         ? [
             {
               label: "Monospace digits",
@@ -411,7 +564,12 @@ export function CursiveAlphabet({
             {label}
           </h3>
           <div className="grid grid-cols-5 gap-1.5 min-[420px]:grid-cols-10">
-            {Array.from(glyphs).map((glyph, index) =>
+            {(prefix === "number-zalgo"
+              ? (glyphs.match(/[^\u0300-\u036F][\u0300-\u036F]*/g) ?? [])
+              : prefix === "number-vapor-spaced"
+                ? Array.from(glyphs).filter((g) => g !== " ").map((g) => g + " ")
+                : Array.from(glyphs)
+            ).map((glyph, index) =>
               renderTile(
                 `${prefix}-${index}`,
                 glyph,
@@ -424,7 +582,15 @@ export function CursiveAlphabet({
         </div>
       ))}
       <p className="text-xs text-text-secondary">
-        {isMonospace
+        {isMirror
+          ? "Mirror digits are honest: only 1 2 3 5 have approximate glyphs (Ɩ Ƨ Ɛ Ƽ); 0 4 6 7 8 9 stay plain. Use the Image Fonts flip for an exact mirror of every digit."
+          : isVaporwave
+          ? "Fullwidth converts digits too (０–９) — every letter, number and punctuation mark gets a wide form, unlike most fancy alphabets."
+          : isZalgo
+          ? "Digits get zalgo marks too — they are never dropped. Punctuation, spaces and emoji stay clean. Every mark counts toward platform character limits."
+          : isUpside
+          ? "Digits flip too: 6 and 9 swap, 0 and 8 stay. Closest-set digits ↊ ↋ may show boxes on some phones."
+          : isMonospace
           ? "Monospace and fullwidth both convert digits — every letter and number is the same fixed width, so columns and tables line up in plain text."
           : isSmallCaps
           ? "Small caps never converts digits, so numbers stay plain in the styles — superscript and subscript digits pair best, or pick them in the Decorate digits menu. x stays plain and q uses ǫ because Unicode has no small-capital x or q."
@@ -446,8 +612,22 @@ export function CursiveAlphabet({
   );
 
   const copyAllText =
-    activeTab === "numbers"
-      ? isMonospace
+    activeTab === "flip-safe"
+      ? `${flipAlphabet("safe").upper} ${flipAlphabet("safe").lower}`
+      : activeTab === "flip-closest"
+        ? `${flipAlphabet("closest").upper} ${flipAlphabet("closest").lower}`
+        : activeTab === "mirror-flip"
+          ? `${mirrorAlphabet().upper} ${mirrorAlphabet().lower}`
+          : activeTab === "numbers"
+            ? isMirror
+              ? mirrorAlphabet().digits
+              : isVaporwave
+              ? toFullwidth("0123456789")
+              : isZalgo
+              ? zalgoText("0123456789", { above: 2, below: 2, seed: 42 })
+              : isUpside
+              ? flipAlphabet("safe").digits
+              : isMonospace
         ? toMonospace("0123456789")
         : isSmall || isSmallCaps
         ? toSuperscript("0123456789")
@@ -472,7 +652,15 @@ export function CursiveAlphabet({
               id={`${variant}-alphabet-heading`}
               className="font-heading text-xl font-bold tracking-[-0.02em] text-text-main sm:text-2xl"
             >
-              {isMonospace
+              {isMirror
+                ? "Mirror Alphabet"
+                : isVaporwave
+                ? "Vaporwave Alphabet"
+                : isZalgo
+                ? "Zalgo Alphabet"
+                : isUpside
+                ? "Upside Down Alphabet"
+                : isMonospace
                 ? "Monospace Alphabet"
                 : isSmallCaps
                 ? "Small Caps Alphabet"

@@ -17,6 +17,14 @@ export interface SvgExportOptions {
   fontBase64: string;
   /** Measured text width at fontSize, for a tight viewBox */
   textWidth: number;
+  /** Rotate the text 180° around the centre (upside-down page) */
+  rotate180?: boolean;
+  /** Flip the text horizontally, exact mirror (mirror page) */
+  flipHorizontal?: boolean;
+  /** Two-stop linear gradient background (vaporwave page) */
+  backgroundGradient?: readonly [string, string];
+  /** Two-stop linear gradient text fill (vaporwave page) */
+  textGradient?: readonly [string, string];
 }
 
 export function escapeXml(value: string): string {
@@ -39,18 +47,32 @@ export function buildSvg(options: SvgExportOptions): string {
     background,
     fontBase64,
     textWidth,
+    rotate180 = false,
+    flipHorizontal = false,
+    backgroundGradient,
+    textGradient,
   } = options;
   const padding = Math.round(fontSize * 0.6);
   const width = Math.ceil(textWidth + padding * 2);
   const height = Math.ceil(fontSize * 1.9);
-  const rect = background
-    ? `<rect width="${width}" height="${height}" fill="${escapeXml(background)}"/>`
-    : "";
+  const rect = backgroundGradient
+    ? `<rect width="${width}" height="${height}" fill="url(#bg-gradient)"/>`
+    : background
+      ? `<rect width="${width}" height="${height}" fill="${escapeXml(background)}"/>`
+      : "";
+  const gradients = [
+    backgroundGradient
+      ? `<linearGradient id="bg-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${escapeXml(backgroundGradient[0])}"/><stop offset="1" stop-color="${escapeXml(backgroundGradient[1])}"/></linearGradient>`
+      : "",
+    textGradient
+      ? `<linearGradient id="text-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${escapeXml(textGradient[0])}"/><stop offset="1" stop-color="${escapeXml(textGradient[1])}"/></linearGradient>`
+      : "",
+  ].join("");
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
-    `<defs><style>@font-face{font-family:"${escapeXml(fontFamily)}";src:url(data:font/woff2;base64,${fontBase64}) format("woff2");font-weight:${fontWeight};font-style:${fontStyle};}</style></defs>`,
+    `<defs>${gradients}<style>@font-face{font-family:"${escapeXml(fontFamily)}";src:url(data:font/woff2;base64,${fontBase64}) format("woff2");font-weight:${fontWeight};font-style:${fontStyle};}</style></defs>`,
     rect,
-    `<text x="${width / 2}" y="${height / 2}" text-anchor="middle" dominant-baseline="central" font-family="${escapeXml(fontFamily)}" font-weight="${fontWeight}" font-style="${fontStyle}" font-size="${fontSize}" fill="${escapeXml(color)}">${escapeXml(text)}</text>`,
+    `<text ${flipHorizontal ? `transform="translate(${width} 0) scale(-1 1)" ` : rotate180 ? `transform="rotate(180 ${width / 2} ${height / 2})" ` : ""}x="${width / 2}" y="${height / 2}" text-anchor="middle" dominant-baseline="central" font-family="${escapeXml(fontFamily)}" font-weight="${fontWeight}" font-style="${fontStyle}" font-size="${fontSize}" fill="${textGradient ? "url(#text-gradient)" : escapeXml(color)}">${escapeXml(text)}</text>`,
     `</svg>`,
   ]
     .filter(Boolean)

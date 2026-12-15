@@ -18,14 +18,14 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("tiktok font generator page", () => {
-  it("lists 132 curated styles, registry unchanged 1064, unique outputs", () => {
+  it("lists 132 curated styles, registry unchanged 1626, unique outputs", () => {
     const config = getStyleToolConfig("tiktok-fonts");
     expect(config.styleIds).toHaveLength(132);
     expect(new Set(config.styleIds).size).toBe(132);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(1064);
+    expect(TEXT_STYLES.length).toBe(1626);
     expect(config.seoTitle).toContain("132 Copy & Paste");
     expect(config.relatedToolUrls).toContain("/instagram-fonts");
     expect(config.relatedToolUrls).toContain("/discord-fonts");

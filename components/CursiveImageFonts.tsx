@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy, Download, ImageDown } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import { arrayBufferToBase64, buildSvg } from "@/lib/image/svgExport";
+import { buildDecorated, DECOR_FRAMES } from "@/lib/decorated/decorated";
 
 /**
  * Real-font "Image Fonts" mode for the cursive page — the biggest feature
@@ -320,6 +321,93 @@ export const INSTAGRAM_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "Luckiest Guy", family: "Luckiest Guy", slug: "luckiest-guy", weight: 400, licence: "Apache 2.0" },
 ] as const;
 
+/** Status-friendly display/script image fonts for the WhatsApp page —
+ * same verified OFL/Apache files as the Instagram set. */
+export const WHATSAPP_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Great Vibes", family: "Great Vibes", slug: "great-vibes", weight: 400, licence: "OFL" },
+  { name: "Dancing Script", family: "Dancing Script", slug: "dancing-script", weight: 600, licence: "OFL" },
+  { name: "Pacifico", family: "Pacifico", slug: "pacifico", weight: 400, licence: "OFL" },
+  { name: "Allura", family: "Allura", slug: "allura", weight: 400, licence: "OFL" },
+  { name: "Parisienne", family: "Parisienne", slug: "parisienne", weight: 400, licence: "OFL" },
+  { name: "Sacramento", family: "Sacramento", slug: "sacramento", weight: 400, licence: "OFL" },
+  { name: "Caveat", family: "Caveat", slug: "caveat", weight: 600, licence: "OFL" },
+  { name: "Kaushan Script", family: "Kaushan Script", slug: "kaushan-script", weight: 400, licence: "OFL" },
+  { name: "Cookie", family: "Cookie", slug: "cookie", weight: 400, licence: "OFL" },
+  { name: "Lobster", family: "Lobster", slug: "lobster", weight: 400, licence: "OFL" },
+  { name: "Playfair Display", family: "Playfair Display", slug: "playfair-display", weight: 800, licence: "OFL" },
+  { name: "Cinzel", family: "Cinzel", slug: "cinzel", weight: 700, licence: "OFL" },
+  { name: "Bebas Neue", family: "Bebas Neue", slug: "bebas-neue", weight: 400, licence: "OFL" },
+  { name: "Anton", family: "Anton", slug: "anton", weight: 400, licence: "OFL" },
+  { name: "Righteous", family: "Righteous", slug: "righteous", weight: 400, licence: "OFL" },
+  { name: "Fredoka", family: "Fredoka", slug: "fredoka", weight: 600, licence: "OFL" },
+  { name: "Poppins ExtraBold", family: "Poppins", slug: "poppins", weight: 800, licence: "OFL" },
+  { name: "Montserrat ExtraBold", family: "Montserrat", slug: "montserrat", weight: 800, licence: "OFL" },
+  { name: "Oswald", family: "Oswald", slug: "oswald", weight: 600, licence: "OFL" },
+  { name: "Bangers", family: "Bangers", slug: "bangers", weight: 400, licence: "OFL" },
+  { name: "Chewy", family: "Chewy", slug: "chewy", weight: 400, licence: "Apache 2.0" },
+  { name: "Titan One", family: "Titan One", slug: "titan-one", weight: 400, licence: "OFL" },
+  { name: "Paytone One", family: "Paytone One", slug: "paytone-one", weight: 400, licence: "OFL" },
+  { name: "Luckiest Guy", family: "Luckiest Guy", slug: "luckiest-guy", weight: 400, licence: "Apache 2.0" },
+] as const;
+
+/** Display/script image fonts for the Facebook page — post images,
+ * covers and greetings. Same verified OFL/Apache files as Instagram. */
+export const FACEBOOK_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Great Vibes", family: "Great Vibes", slug: "great-vibes", weight: 400, licence: "OFL" },
+  { name: "Dancing Script", family: "Dancing Script", slug: "dancing-script", weight: 600, licence: "OFL" },
+  { name: "Pacifico", family: "Pacifico", slug: "pacifico", weight: 400, licence: "OFL" },
+  { name: "Allura", family: "Allura", slug: "allura", weight: 400, licence: "OFL" },
+  { name: "Parisienne", family: "Parisienne", slug: "parisienne", weight: 400, licence: "OFL" },
+  { name: "Sacramento", family: "Sacramento", slug: "sacramento", weight: 400, licence: "OFL" },
+  { name: "Caveat", family: "Caveat", slug: "caveat", weight: 600, licence: "OFL" },
+  { name: "Kaushan Script", family: "Kaushan Script", slug: "kaushan-script", weight: 400, licence: "OFL" },
+  { name: "Cookie", family: "Cookie", slug: "cookie", weight: 400, licence: "OFL" },
+  { name: "Lobster", family: "Lobster", slug: "lobster", weight: 400, licence: "OFL" },
+  { name: "Playfair Display", family: "Playfair Display", slug: "playfair-display", weight: 800, licence: "OFL" },
+  { name: "Cinzel", family: "Cinzel", slug: "cinzel", weight: 700, licence: "OFL" },
+  { name: "Bebas Neue", family: "Bebas Neue", slug: "bebas-neue", weight: 400, licence: "OFL" },
+  { name: "Anton", family: "Anton", slug: "anton", weight: 400, licence: "OFL" },
+  { name: "Righteous", family: "Righteous", slug: "righteous", weight: 400, licence: "OFL" },
+  { name: "Fredoka", family: "Fredoka", slug: "fredoka", weight: 600, licence: "OFL" },
+  { name: "Poppins ExtraBold", family: "Poppins", slug: "poppins", weight: 800, licence: "OFL" },
+  { name: "Montserrat ExtraBold", family: "Montserrat", slug: "montserrat", weight: 800, licence: "OFL" },
+  { name: "Oswald", family: "Oswald", slug: "oswald", weight: 600, licence: "OFL" },
+  { name: "Bangers", family: "Bangers", slug: "bangers", weight: 400, licence: "OFL" },
+  { name: "Chewy", family: "Chewy", slug: "chewy", weight: 400, licence: "Apache 2.0" },
+  { name: "Titan One", family: "Titan One", slug: "titan-one", weight: 400, licence: "OFL" },
+  { name: "Paytone One", family: "Paytone One", slug: "paytone-one", weight: 400, licence: "OFL" },
+  { name: "Luckiest Guy", family: "Luckiest Guy", slug: "luckiest-guy", weight: 400, licence: "Apache 2.0" },
+] as const;
+
+/** Bold/display image fonts for the X page — post images, headers
+ * and logos. Same verified OFL/Apache files as the Discord set. */
+export const X_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Black Ops One", family: "Black Ops One", slug: "black-ops-one", weight: 400, licence: "OFL" },
+  { name: "Russo One", family: "Russo One", slug: "russo-one", weight: 400, licence: "OFL" },
+  { name: "Bungee", family: "Bungee", slug: "bungee", weight: 400, licence: "OFL" },
+  { name: "Changa One", family: "Changa One", slug: "changa-one", weight: 400, licence: "OFL" },
+  { name: "Alfa Slab One", family: "Alfa Slab One", slug: "alfa-slab-one", weight: 400, licence: "OFL" },
+  { name: "Archivo Black", family: "Archivo Black", slug: "archivo-black", weight: 400, licence: "OFL" },
+  { name: "Anton", family: "Anton", slug: "anton", weight: 400, licence: "OFL" },
+  { name: "Bebas Neue", family: "Bebas Neue", slug: "bebas-neue", weight: 400, licence: "OFL" },
+  { name: "Bangers", family: "Bangers", slug: "bangers", weight: 400, licence: "OFL" },
+  { name: "Titan One", family: "Titan One", slug: "titan-one", weight: 400, licence: "OFL" },
+  { name: "Paytone One", family: "Paytone One", slug: "paytone-one", weight: 400, licence: "OFL" },
+  { name: "Righteous", family: "Righteous", slug: "righteous", weight: 400, licence: "OFL" },
+  { name: "Luckiest Guy", family: "Luckiest Guy", slug: "luckiest-guy", weight: 400, licence: "Apache 2.0" },
+  { name: "Fredoka Bold", family: "Fredoka", slug: "fredoka", weight: 700, licence: "OFL" },
+  { name: "Oswald Bold", family: "Oswald", slug: "oswald", weight: 700, licence: "OFL" },
+  { name: "Montserrat Black", family: "Montserrat", slug: "montserrat", weight: 900, licence: "OFL" },
+  { name: "Poppins ExtraBold", family: "Poppins", slug: "poppins", weight: 800, licence: "OFL" },
+  { name: "Metal Mania", family: "Metal Mania", slug: "metal-mania", weight: 400, licence: "OFL" },
+  { name: "New Rocker", family: "New Rocker", slug: "new-rocker", weight: 400, licence: "OFL" },
+  { name: "Pirata One", family: "Pirata One", slug: "pirata-one", weight: 400, licence: "OFL" },
+  { name: "Creepster", family: "Creepster", slug: "creepster", weight: 400, licence: "OFL" },
+  { name: "Frijole", family: "Frijole", slug: "frijole", weight: 400, licence: "OFL" },
+  { name: "Trade Winds", family: "Trade Winds", slug: "trade-winds", weight: 400, licence: "OFL" },
+  { name: "Rye", family: "Rye", slug: "rye", weight: 400, licence: "OFL" },
+] as const;
+
 /** Gaming/bold/display image fonts for the Discord page — server
  * banners, role icons, stream overlays. Same verified OFL/Apache
  * files as the bold/gothic sets. */
@@ -349,6 +437,88 @@ export const DISCORD_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "Trade Winds", family: "Trade Winds", slug: "trade-winds", weight: 400, licence: "OFL" },
   { name: "Rye", family: "Rye", slug: "rye", weight: 400, licence: "OFL" },
 ] as const;
+
+/** Gaming image fonts for the Free Fire page — same verified
+ * OFL/Apache files as the discord set. */
+/** Gaming/blocky image fonts for the Roblox page — same verified
+ * OFL/Apache files as the bubble set, self-hosted in fonts/roblox. */
+export const ROBLOX_IMAGE_FONTS: readonly CursiveImageFont[] = BUBBLE_IMAGE_FONTS;
+
+/** Fun/display image fonts for the Pig Latin page (same verified OFL/Apache
+ * bubble set, self-hosted under public/fonts/piglatin/). */
+export const PIGLATIN_IMAGE_FONTS: readonly CursiveImageFont[] = BUBBLE_IMAGE_FONTS;
+
+/** Fun/display image fonts for the Upside Down page (same verified
+ * OFL/Apache bubble set, self-hosted under public/fonts/upsidedown/). */
+export const UPSIDE_DOWN_IMAGE_FONTS: readonly CursiveImageFont[] = BUBBLE_IMAGE_FONTS;
+
+/** Horror/display image fonts for the Zalgo page (same verified OFL/Apache
+ * blackletter+horror set as gothic, self-hosted under public/fonts/zalgo/). */
+export const ZALGO_IMAGE_FONTS: readonly CursiveImageFont[] = GOTHIC_IMAGE_FONTS;
+
+/** Fun/display image fonts for the Text Repeater page (same verified
+ * OFL/Apache bubble set, self-hosted under public/fonts/repeater/). */
+export const REPEATER_IMAGE_FONTS: readonly CursiveImageFont[] = BUBBLE_IMAGE_FONTS;
+
+/** Display image fonts for the Fancy Symbols page (same verified
+ * OFL/Apache bubble set, self-hosted under public/fonts/symbols/). */
+export const SYMBOLS_IMAGE_FONTS: readonly CursiveImageFont[] = BUBBLE_IMAGE_FONTS;
+
+/** Mono/tech image fonts for the Binary page (same verified OFL monospace
+ * set, self-hosted under public/fonts/binary/). */
+export const BINARY_IMAGE_FONTS: readonly CursiveImageFont[] = MONOSPACE_IMAGE_FONTS;
+
+/** Retro/display image fonts for the Vaporwave page (same verified
+ * OFL/Apache set as fancy — Monoton/Audiowide/Orbitron included —
+ * self-hosted under public/fonts/vaporwave/). */
+export const VAPORWAVE_IMAGE_FONTS: readonly CursiveImageFont[] = FANCY_IMAGE_FONTS;
+
+/** Display image fonts for the Mirror page (same verified OFL/Apache
+ * set as fancy, self-hosted under public/fonts/mirror/). */
+export const MIRROR_IMAGE_FONTS: readonly CursiveImageFont[] = FANCY_IMAGE_FONTS;
+
+/** Display image fonts for the Decorated page (same verified OFL/Apache
+ * set as fancy, self-hosted under public/fonts/decorated/). */
+export const DECORATED_IMAGE_FONTS: readonly CursiveImageFont[] = FANCY_IMAGE_FONTS;
+
+export const FREEFIRE_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Black Ops One", family: "Black Ops One", slug: "black-ops-one", weight: 400, licence: "OFL" },
+  { name: "Russo One", family: "Russo One", slug: "russo-one", weight: 400, licence: "OFL" },
+  { name: "Bungee", family: "Bungee", slug: "bungee", weight: 400, licence: "OFL" },
+  { name: "Changa One", family: "Changa One", slug: "changa-one", weight: 400, licence: "OFL" },
+  { name: "Alfa Slab One", family: "Alfa Slab One", slug: "alfa-slab-one", weight: 400, licence: "OFL" },
+  { name: "Archivo Black", family: "Archivo Black", slug: "archivo-black", weight: 400, licence: "OFL" },
+  { name: "Anton", family: "Anton", slug: "anton", weight: 400, licence: "OFL" },
+  { name: "Bebas Neue", family: "Bebas Neue", slug: "bebas-neue", weight: 400, licence: "OFL" },
+  { name: "Bangers", family: "Bangers", slug: "bangers", weight: 400, licence: "OFL" },
+  { name: "Titan One", family: "Titan One", slug: "titan-one", weight: 400, licence: "OFL" },
+  { name: "Paytone One", family: "Paytone One", slug: "paytone-one", weight: 400, licence: "OFL" },
+  { name: "Righteous", family: "Righteous", slug: "righteous", weight: 400, licence: "OFL" },
+  { name: "Luckiest Guy", family: "Luckiest Guy", slug: "luckiest-guy", weight: 400, licence: "Apache 2.0" },
+  { name: "Fredoka Bold", family: "Fredoka", slug: "fredoka", weight: 700, licence: "OFL" },
+  { name: "Oswald Bold", family: "Oswald", slug: "oswald", weight: 700, licence: "OFL" },
+  { name: "Montserrat Black", family: "Montserrat", slug: "montserrat", weight: 900, licence: "OFL" },
+  { name: "Poppins ExtraBold", family: "Poppins", slug: "poppins", weight: 800, licence: "OFL" },
+  { name: "Metal Mania", family: "Metal Mania", slug: "metal-mania", weight: 400, licence: "OFL" },
+  { name: "New Rocker", family: "New Rocker", slug: "new-rocker", weight: 400, licence: "OFL" },
+  { name: "Pirata One", family: "Pirata One", slug: "pirata-one", weight: 400, licence: "OFL" },
+  { name: "Creepster", family: "Creepster", slug: "creepster", weight: 400, licence: "OFL" },
+  { name: "Frijole", family: "Frijole", slug: "frijole", weight: 400, licence: "OFL" },
+  { name: "Trade Winds", family: "Trade Winds", slug: "trade-winds", weight: 400, licence: "OFL" },
+  { name: "Rye", family: "Rye", slug: "rye", weight: 400, licence: "OFL" },
+] as const;
+
+/** Gaming image fonts for the PUBG & BGMI page — same verified
+* OFL/Apache files as the Free Fire set, self-hosted in fonts/pubg. */
+export const PUBG_IMAGE_FONTS: readonly CursiveImageFont[] = FREEFIRE_IMAGE_FONTS;
+
+/** Gaming image fonts for the Gaming Nickname page — same verified
+ * OFL/Apache files as the Free Fire set, self-hosted in fonts/gamingnick. */
+export const GAMINGNICK_IMAGE_FONTS: readonly CursiveImageFont[] = FREEFIRE_IMAGE_FONTS;
+
+/** Gaming logo image fonts for the Clan page — same verified
+ * OFL/Apache files as the Free Fire set, self-hosted in fonts/clan. */
+export const CLAN_IMAGE_FONTS: readonly CursiveImageFont[] = FREEFIRE_IMAGE_FONTS;
 
 /** Bold/aesthetic/display image fonts for the TikTok page — video
  * overlays, cover text, logos. Same verified OFL/Apache files as the
@@ -396,7 +566,14 @@ const BACKGROUNDS = [
   { id: "dark", label: "Dark", value: "#1f1220" },
 ] as const;
 
-type BackgroundId = (typeof BACKGROUNDS)[number]["id"];
+type BackgroundId = (typeof BACKGROUNDS)[number]["id"] | "sunset-gradient" | "neon-gradient";
+
+const GRADIENT_BACKGROUNDS = [
+  { id: "sunset-gradient", label: "Sunset Gradient", value: null, gradient: ["#2b1055", "#ff9a9e"] as const, css: "linear-gradient(135deg,#2b1055,#7597de,#ff9a9e)" },
+  { id: "neon-gradient", label: "Neon Gradient", value: null, gradient: ["#0f2027", "#ff71ce"] as const, css: "linear-gradient(135deg,#0f2027,#01cdfe,#ff71ce)" },
+] as const;
+
+const TEXT_GRADIENT = ["#ff71ce", "#01cdfe"] as const;
 
 const EXPORT_SCALE = 3;
 const MAX_EXPORT_WIDTH = 3000;
@@ -424,6 +601,14 @@ interface CursiveImageFontsProps {
   initialColor?: string;
   /** Initial background (monospace page: terminal dark) */
   initialBackgroundId?: BackgroundId;
+  /** Show a rotate-180 toggle (upside-down page), starting rotated */
+  allowRotate?: boolean;
+  /** Vaporwave gradient backgrounds + gradient text (vaporwave page) */
+  allowGradient?: boolean;
+  /** Show a flip-horizontal toggle (mirror page), starting flipped */
+  allowFlip?: boolean;
+  /** Show a frame picker wrapping the image text (decorated page) */
+  allowFrame?: boolean;
 }
 
 export function CursiveImageFonts({
@@ -439,6 +624,10 @@ export function CursiveImageFonts({
   defaultSize = 48,
   initialColor = "#800F3A",
   initialBackgroundId = "transparent",
+  allowRotate = false,
+  allowGradient = false,
+  allowFlip = false,
+  allowFrame = false,
 }: CursiveImageFontsProps) {
   const fontFaceCss = fonts
     .map(
@@ -451,6 +640,19 @@ export function CursiveImageFonts({
   const [backgroundId, setBackgroundId] =
     useState<BackgroundId>(initialBackgroundId);
   const [fontsReady, setFontsReady] = useState<boolean>(false);
+  const [rotated, setRotated] = useState<boolean>(allowRotate);
+  const [textGradient, setTextGradient] = useState<boolean>(allowGradient);
+  const [flipped, setFlipped] = useState<boolean>(allowFlip);
+  const [frameId, setFrameId] = useState<string>("royal-wings");
+  const frame = DECOR_FRAMES.find((f) => f.id === frameId);
+  const framedText = useMemo(
+    () =>
+      allowFrame && frame
+        ? buildDecorated(text.trim(), frame.prefix, frame.suffix)
+        : text,
+    [allowFrame, frame, text],
+  );
+  const gradientBg = GRADIENT_BACKGROUNDS.find((bg) => bg.id === backgroundId);
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -485,7 +687,7 @@ export function CursiveImageFonts({
 
   const renderPngBlob = useCallback(
     async (font: CursiveImageFont): Promise<Blob | null> => {
-      const value = text.trim();
+      const value = framedText.trim();
       if (!value) {
         return null;
       }
@@ -521,18 +723,42 @@ export function CursiveImageFonts({
         return null;
       }
       const background = BACKGROUNDS.find((bg) => bg.id === backgroundId);
-      if (background?.value) {
+      const gradBg = GRADIENT_BACKGROUNDS.find((bg) => bg.id === backgroundId);
+      if (gradBg) {
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, gradBg.gradient[0]);
+        grad.addColorStop(1, gradBg.gradient[1]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      } else if (background?.value) {
         ctx.fillStyle = background.value;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
       ctx.font = `${font.style ?? "normal"} ${font.weight} ${fontSize}px "${font.family}", ${genericFamily}`;
-      ctx.fillStyle = color;
+      if (textGradient) {
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+        grad.addColorStop(0, TEXT_GRADIENT[0]);
+        grad.addColorStop(1, TEXT_GRADIENT[1]);
+        ctx.fillStyle = grad;
+      } else {
+        ctx.fillStyle = color;
+      }
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(value, canvas.width / 2, canvas.height / 2);
+      if (flipped) {
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.scale(-1, 1);
+        ctx.fillText(value, 0, 0);
+      } else if (rotated) {
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(Math.PI);
+        ctx.fillText(value, 0, 0);
+      } else {
+        ctx.fillText(value, canvas.width / 2, canvas.height / 2);
+      }
       return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     },
-    [text, size, color, backgroundId, genericFamily],
+    [framedText, size, color, backgroundId, genericFamily, rotated, textGradient, flipped],
   );
 
   const handleDownload = useCallback(
@@ -559,7 +785,7 @@ export function CursiveImageFonts({
 
   const handleDownloadSvg = useCallback(
     async (font: CursiveImageFont) => {
-      const value = text.trim();
+      const value = framedText.trim();
       if (!value) {
         showFeedback("Type some text first");
         return;
@@ -597,8 +823,12 @@ export function CursiveImageFonts({
         color,
         fontSize: size,
         background: background?.value ?? null,
+        backgroundGradient: GRADIENT_BACKGROUNDS.find((bg) => bg.id === backgroundId)?.gradient,
+        textGradient: textGradient ? TEXT_GRADIENT : undefined,
         fontBase64,
         textWidth,
+        rotate180: rotated,
+        flipHorizontal: flipped,
       });
       const url = URL.createObjectURL(
         new Blob([svg], { type: "image/svg+xml" }),
@@ -612,7 +842,7 @@ export function CursiveImageFonts({
       window.setTimeout(() => URL.revokeObjectURL(url), 4000);
       showFeedback(`Downloaded ${font.name} SVG ✓`);
     },
-    [text, size, color, backgroundId, genericFamily, fontDir, filePrefix, showFeedback],
+    [framedText, size, color, backgroundId, genericFamily, fontDir, filePrefix, showFeedback, rotated, textGradient, flipped],
   );
 
   const handleCopyImage = useCallback(
@@ -640,10 +870,11 @@ export function CursiveImageFonts({
     [renderPngBlob, showFeedback],
   );
 
-  const previewText = text.trim() || fallbackText;
+  const previewText = framedText.trim() || (allowFrame && frame ? buildDecorated(fallbackText, frame.prefix, frame.suffix) : fallbackText);
   const background = BACKGROUNDS.find((bg) => bg.id === backgroundId);
-  const previewBg =
-    backgroundId === "transparent"
+  const previewBg = gradientBg
+    ? gradientBg.css
+    : backgroundId === "transparent"
       ? "repeating-conic-gradient(#f3f4f6 0% 25%, #ffffff 0% 50%) 0 0 / 18px 18px"
       : (background?.value ?? "#ffffff");
 
@@ -715,7 +946,7 @@ export function CursiveImageFonts({
             <span className="text-xs font-bold text-text-secondary uppercase">
               Background
             </span>
-            {BACKGROUNDS.map((bg) => (
+            {(allowGradient ? [...BACKGROUNDS, ...GRADIENT_BACKGROUNDS] : BACKGROUNDS).map((bg) => (
               <button
                 key={bg.id}
                 type="button"
@@ -734,6 +965,73 @@ export function CursiveImageFonts({
               </button>
             ))}
           </div>
+
+          {allowGradient ? (
+            <button
+              type="button"
+              data-testid="image-gradient-toggle"
+              aria-pressed={textGradient}
+              onClick={() => setTextGradient((v) => !v)}
+              className={cn(
+                "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors sm:min-h-8",
+                textGradient
+                  ? "border-transparent bg-gradient-to-r from-[#ff71ce] to-[#01cdfe] text-white shadow"
+                  : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/40 hover:text-brand-primary",
+              )}
+            >
+              Gradient Text {textGradient ? "On" : "Off"}
+            </button>
+          ) : null}
+          {allowFlip ? (
+            <button
+              type="button"
+              data-testid="image-flip-toggle"
+              aria-pressed={flipped}
+              onClick={() => setFlipped((v) => !v)}
+              className={cn(
+                "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors sm:min-h-8",
+                flipped
+                  ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                  : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/40 hover:text-brand-primary",
+              )}
+            >
+              Flip Horizontal {flipped ? "On" : "Off"}
+            </button>
+          ) : null}
+          {allowRotate ? (
+            <button
+              type="button"
+              data-testid="image-rotate-toggle"
+              aria-pressed={rotated}
+              onClick={() => setRotated((v) => !v)}
+              className={cn(
+                "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors sm:min-h-8",
+                rotated
+                  ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                  : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/40 hover:text-brand-primary",
+              )}
+            >
+              Rotate 180° {rotated ? "On" : "Off"}
+            </button>
+          ) : null}
+          {allowFrame ? (
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-text-secondary">
+              Frame
+              <select
+                data-testid="image-frame-select"
+                aria-label="Image frame"
+                value={frameId}
+                onChange={(e) => setFrameId(e.target.value)}
+                className="min-h-9 cursor-pointer rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main outline-none focus:border-brand-primary/60 sm:min-h-8"
+              >
+                {DECOR_FRAMES.map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.prefix.trim() || "—"} {f.label} {f.suffix.trim()}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
         </div>
       </div>
 
@@ -760,8 +1058,15 @@ export function CursiveImageFonts({
                   fontWeight: font.weight,
                   fontStyle: font.style ?? "normal",
                   fontSize: `${size}px`,
-                  color,
+                  color: textGradient ? "transparent" : color,
+                  backgroundImage: textGradient
+                    ? `linear-gradient(90deg, ${TEXT_GRADIENT[0]}, ${TEXT_GRADIENT[1]})`
+                    : undefined,
+                  backgroundClip: textGradient ? "text" : undefined,
+                  WebkitBackgroundClip: textGradient ? "text" : undefined,
                   lineHeight: 1.25,
+                  transform: flipped ? "scaleX(-1)" : rotated ? "rotate(180deg)" : undefined,
+                  display: "inline-block",
                 }}
                 className="max-w-full truncate text-center"
               >
