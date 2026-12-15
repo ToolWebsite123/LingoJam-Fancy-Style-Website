@@ -95,6 +95,22 @@ const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
   "skull-gothic",
   "sword-bold-gothic",
   "cursed-gothic",
+  // Subscript is a partial Unicode alphabet — missing letters stay
+  // full-size, so these are never "safe" (filled mix included).
+  "subscript",
+  "subscript-spaced",
+  "wide-spaced-subscript",
+  "subscript-lowercase",
+  "subscript-sentence",
+  "subscript-initial",
+  "subscript-title-filled",
+  "subscript-filled",
+  "subscript-filled-spaced",
+  "tiny-subscript-mix",
+  "subscript-plain-digits",
+  "subscript-dotted-space",
+  "subscript-alternating",
+  "royal-superscript",
 ]);
 
 const COMPATIBILITY_META: Record<

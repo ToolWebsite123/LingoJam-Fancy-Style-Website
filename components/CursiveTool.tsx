@@ -25,6 +25,7 @@ import {
   CursiveImageFonts,
   GOTHIC_IMAGE_FONTS,
   ITALIC_IMAGE_FONTS,
+  SMALL_IMAGE_FONTS,
 } from "@/components/CursiveImageFonts";
 import {
   GeneratorModeTabs,
@@ -57,7 +58,7 @@ interface CursiveToolProps {
     styleIds: readonly string[];
   }[];
   /** "bold"/"italic" reuse this shell with own presets/defaults/image fonts */
-  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble";
+  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small";
 }
 
 
@@ -107,6 +108,15 @@ const BUBBLE_PRESETS = [
   "Est. 2026",
 ] as const;
 
+const SMALL_PRESETS = [
+  "tiny name",
+  "aesthetic",
+  "cute bio",
+  "footnote",
+  "Est. 2026",
+  "mini note",
+] as const;
+
 const BOLD_PRESETS = [
   "Breaking News",
   "Important",
@@ -128,6 +138,7 @@ export function CursiveTool({
   const isItalic = variant === "italic";
   const isGothic = variant === "gothic";
   const isBubble = variant === "bubble";
+  const isSmall = variant === "small";
   const prefix = variant;
   const presets = isBold
     ? BOLD_PRESETS
@@ -137,12 +148,14 @@ export function CursiveTool({
         ? GOTHIC_PRESETS
         : isBubble
           ? BUBBLE_PRESETS
-          : CURSIVE_EXAMPLE_PRESETS;
+          : isSmall
+            ? SMALL_PRESETS
+            : CURSIVE_EXAMPLE_PRESETS;
   const [inputText, setInputText] = useState<string>(
-    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : "Hello Beautiful",
+    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : "Hello Beautiful",
   );
   const [previewStyleId, setPreviewStyleId] = useState<string>(
-    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : "bold-script",
+    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : "bold-script",
   );
   const [tab, setTab] = useState<GeneratorMode>("copy");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -205,13 +218,13 @@ export function CursiveTool({
   }, [showFeedback]);
 
   const handleRandom = useCallback(() => {
-    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : RANDOM_EXAMPLES;
+    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : RANDOM_EXAMPLES;
     const candidates = pool.filter((item) => item !== inputText);
     const picked =
       candidates[Math.floor(Math.random() * candidates.length)] ??
       pool[0];
     setInputText(picked);
-  }, [inputText, isBold, isItalic, isGothic, isBubble]);
+  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall]);
 
   const handleCopyInvisible = useCallback(async () => {
     const result = await copyTextToClipboard(INVISIBLE_CHARACTER);
@@ -446,7 +459,7 @@ export function CursiveTool({
           <FancyTextGenerator
             styleIds={styleIds}
             toolPath={toolPath}
-            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : "Hello Beautiful"}
+            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : "Hello Beautiful"}
             inputPlaceholder={inputPlaceholder}
             curatedTitle={curatedTitle}
             compactCards
@@ -473,7 +486,20 @@ export function CursiveTool({
             </div>
           </section>
         </>
-      ) : isBubble ? (
+      ) : isSmall ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={SMALL_IMAGE_FONTS}
+            fontDir="small"
+            filePrefix="lingojam-small"
+            ariaLabel="Small image fonts"
+            fallbackText="tiny name"
+            genericFamily="sans-serif"
+            minSize={12}
+            defaultSize={36}
+            note="Real clean minimal fonts as images — drag Size down to 12px for truly small PNG labels, watermarks and footnotes. For Instagram/TikTok bios use the Copy & Paste tab, because bios need text, not pictures."
+          />
+        ) : isBubble ? (
           <CursiveImageFonts
             text={inputText}
             fonts={BUBBLE_IMAGE_FONTS}

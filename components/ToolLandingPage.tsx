@@ -87,6 +87,7 @@ const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
   "italic-font-generator",
   "gothic-font-generator",
   "bubble-text-generator",
+  "small-text-generator",
 ]);
 
 const ITALIC_FILTER_GROUPS = [
@@ -583,6 +584,108 @@ const BUBBLE_FILTER_GROUPS = [
   },
 ] as const;
 
+const SMALL_FILTER_GROUPS = [
+  { id: "all", label: "All Small", styleIds: [] },
+  {
+    id: "superscript",
+    label: "Superscript",
+    styleIds: [
+      "superscript",
+      "tiny-text",
+      "superscript-spaced",
+      "wide-spaced-superscript",
+      "superscript-caps",
+      "superscript-lowercase",
+      "superscript-alternating",
+      "superscript-sentence",
+      "superscript-first-letter",
+      "tiny-spaced",
+      "wide-spaced-tiny",
+      "tiny-sentence",
+      "tiny-first-letter",
+      "tiny-alternating",
+      "keep-capitals-superscript",
+      "superscript-digits",
+      "superscript-plain-digits",
+      "super-sub-alternating",
+      "sub-super-alternating",
+      "superscript-wave",
+      "tiny-dotted-space",
+      "mini-superscript-mix",
+    ],
+  },
+  {
+    id: "subscript",
+    label: "Subscript",
+    styleIds: [
+      "subscript",
+      "subscript-spaced",
+      "wide-spaced-subscript",
+      "subscript-lowercase",
+      "subscript-sentence",
+      "subscript-initial",
+      "subscript-title-filled",
+      "subscript-filled",
+      "subscript-filled-spaced",
+      "tiny-subscript-mix",
+      "subscript-tiny-mix",
+      "subscript-digits",
+      "subscript-plain-digits",
+      "subscript-wave",
+      "subscript-dotted-space",
+      "subscript-alternating",
+    ],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "tiny-sparkles",
+      "superscript-underline",
+      "superscript-strike",
+      "superscript-double-underline",
+      "superscript-wavy",
+      "superscript-dotted",
+      "superscript-overline",
+      "superscript-slash",
+      "tiny-underline",
+      "tiny-strike",
+      "tiny-wavy",
+      "subscript-underline",
+      "subscript-strike",
+      "subscript-wavy",
+      "sparkle-superscript",
+      "heart-superscript",
+      "star-superscript",
+      "crown-superscript",
+      "royal-superscript",
+      "brackets-superscript",
+      "flower-tiny",
+      "moon-tiny",
+      "butterfly-tiny",
+      "quote-tiny",
+      "music-tiny",
+      "superscript-bold-mix",
+      "superscript-italic-mix",
+      "superscript-cursive-mix",
+    ],
+  },
+  {
+    // Most complete superscript styles — widest tiny-glyph support.
+    // Subscript is a partial alphabet, so it is never "safe".
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: [
+      "superscript",
+      "superscript-spaced",
+      "wide-spaced-superscript",
+      "superscript-caps",
+      "superscript-lowercase",
+      "superscript-sentence",
+    ],
+  },
+] as const;
+
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildWebApplicationSchema } from "@/lib/seo/schema";
 import { getStyleById } from "@/lib/unicode/registry";
@@ -680,7 +783,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                       ? "Gothic & Old English Font"
                       : slug === "bubble-text-generator"
                         ? "Bubble Text"
-                        : "Cursive Font"}{" "}
+                        : slug === "small-text-generator"
+                          ? "Small Text"
+                          : "Cursive Font"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
               <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
@@ -744,7 +849,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       slug === "bold-font-generator" ||
       slug === "italic-font-generator" ||
       slug === "gothic-font-generator" ||
-      slug === "bubble-text-generator" ? (
+      slug === "bubble-text-generator" ||
+      slug === "small-text-generator" ? (
         <CursiveTool
           styleIds={config.styleIds}
           toolPath={config.url}
@@ -759,7 +865,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                   ? GOTHIC_FILTER_GROUPS
                   : slug === "bubble-text-generator"
                     ? BUBBLE_FILTER_GROUPS
-                    : CURSIVE_FILTER_GROUPS
+                    : slug === "small-text-generator"
+                      ? SMALL_FILTER_GROUPS
+                      : CURSIVE_FILTER_GROUPS
           }
           variant={
             slug === "bold-font-generator"
@@ -770,7 +878,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                   ? "gothic"
                   : slug === "bubble-text-generator"
                     ? "bubble"
-                    : "cursive"
+                    : slug === "small-text-generator"
+                      ? "small"
+                      : "cursive"
           }
         />
       ) : isFancyStandard ? (
@@ -811,6 +921,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         <CursiveAlphabet variant="gothic" />
       ) : slug === "bubble-text-generator" ? (
         <CursiveAlphabet variant="bubble" />
+      ) : slug === "small-text-generator" ? (
+        <CursiveAlphabet variant="small" />
       ) : null}
 
       {/* Small Text <-> Small Caps cross-link (differentiated pages) */}

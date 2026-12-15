@@ -486,7 +486,9 @@ export const SUPERSCRIPT_MAP: CharMap = {
   N: "ᴺ",
   O: "ᴼ",
   P: "ᴾ",
-  Q: "Q",
+  // Unicode has no superscript q — ᑫ (Canadian syllabics) is the
+  // consistent tiny lookalike competitors use; never leave plain q.
+  Q: "ᑫ",
   R: "ᴿ",
   S: "ˢ",
   T: "ᵀ",
@@ -512,7 +514,7 @@ export const SUPERSCRIPT_MAP: CharMap = {
   n: "ⁿ",
   o: "ᵒ",
   p: "ᵖ",
-  q: "q",
+  q: "ᑫ",
   r: "ʳ",
   s: "ˢ",
   t: "ᵗ",
@@ -574,6 +576,29 @@ export const SUBSCRIPT_MAP: CharMap = {
   "(": "₍",
   ")": "₎",
 };
+
+/**
+ * "Filled" subscript: genuine subscript glyphs where Unicode defines them,
+ * tiny modifier lookalikes for the missing letters (b c d f g q w y z) so a
+ * whole word stays small instead of leaking full-size letters. Capitals fold
+ * to the same small glyphs. Honest label: this is a mix, not true subscript.
+ */
+export const SUBSCRIPT_FILLED_MAP: CharMap = (() => {
+  const lower: CharMap = {
+    a: "ₐ", b: "ᵇ", c: "ᶜ", d: "ᵈ", e: "ₑ", f: "ᶠ", g: "ᵍ", h: "ₕ",
+    i: "ᵢ", j: "ⱼ", k: "ₖ", l: "ₗ", m: "ₘ", n: "ₙ", o: "ₒ", p: "ₚ",
+    q: "ᑫ", r: "ᵣ", s: "ₛ", t: "ₜ", u: "ᵤ", v: "ᵥ", w: "ʷ", x: "ₓ",
+    y: "ʸ", z: "ᶻ",
+    "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄",
+    "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉",
+    "+": "₊", "-": "₋", "=": "₌", "(": "₍", ")": "₎",
+  };
+  const map: Record<string, string> = { ...lower };
+  for (const [ch, glyph] of Object.entries(lower)) {
+    if (/^[a-z]$/.test(ch)) map[ch.toUpperCase()] = glyph;
+  }
+  return map;
+})();
 
 export const TINY_TEXT_MAP: CharMap = {
   A: "ᴀ",

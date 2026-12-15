@@ -199,6 +199,36 @@ export const BUBBLE_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "Caprasimo", family: "Caprasimo", slug: "caprasimo", weight: 400, licence: "OFL" },
 ] as const;
 
+/** Small/minimal/clean image fonts for the small text page — regular and
+ * medium weights that stay legible at truly small PNG sizes (all OFL,
+ * verified against google/fonts METADATA.pb licence fields). */
+export const SMALL_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Inter", family: "Inter", slug: "inter", weight: 400, licence: "OFL" },
+  { name: "Roboto", family: "Roboto", slug: "roboto", weight: 400, licence: "OFL" },
+  { name: "Open Sans", family: "Open Sans", slug: "open-sans", weight: 400, licence: "OFL" },
+  { name: "Lato", family: "Lato", slug: "lato", weight: 400, licence: "OFL" },
+  { name: "Montserrat Medium", family: "Montserrat", slug: "montserrat", weight: 500, licence: "OFL" },
+  { name: "Poppins", family: "Poppins", slug: "poppins", weight: 400, licence: "OFL" },
+  { name: "Nunito SemiBold", family: "Nunito", slug: "nunito", weight: 600, licence: "OFL" },
+  { name: "Quicksand Medium", family: "Quicksand", slug: "quicksand", weight: 500, licence: "OFL" },
+  { name: "Comfortaa Medium", family: "Comfortaa", slug: "comfortaa", weight: 500, licence: "OFL" },
+  { name: "Work Sans", family: "Work Sans", slug: "work-sans", weight: 400, licence: "OFL" },
+  { name: "Rubik", family: "Rubik", slug: "rubik", weight: 400, licence: "OFL" },
+  { name: "Barlow", family: "Barlow", slug: "barlow", weight: 400, licence: "OFL" },
+  { name: "Archivo", family: "Archivo", slug: "archivo", weight: 400, licence: "OFL" },
+  { name: "Fira Sans", family: "Fira Sans", slug: "fira-sans", weight: 400, licence: "OFL" },
+  { name: "PT Sans", family: "PT Sans", slug: "pt-sans", weight: 400, licence: "OFL" },
+  { name: "DM Sans", family: "DM Sans", slug: "dm-sans", weight: 400, licence: "OFL" },
+  { name: "Source Sans 3", family: "Source Sans 3", slug: "source-sans-3", weight: 400, licence: "OFL" },
+  { name: "IBM Plex Sans", family: "IBM Plex Sans", slug: "ibm-plex-sans", weight: 400, licence: "OFL" },
+  { name: "Karla", family: "Karla", slug: "karla", weight: 400, licence: "OFL" },
+  { name: "Mulish", family: "Mulish", slug: "mulish", weight: 400, licence: "OFL" },
+  { name: "Manrope Medium", family: "Manrope", slug: "manrope", weight: 500, licence: "OFL" },
+  { name: "Public Sans", family: "Public Sans", slug: "public-sans", weight: 400, licence: "OFL" },
+  { name: "Outfit", family: "Outfit", slug: "outfit", weight: 400, licence: "OFL" },
+  { name: "Plus Jakarta Sans", family: "Plus Jakarta Sans", slug: "plus-jakarta-sans", weight: 400, licence: "OFL" },
+] as const;
+
 const COLOR_PRESETS = [
   { id: "black", label: "Black", value: "#1a1a1a" },
   { id: "maroon", label: "Maroon", value: "#800F3A" },
@@ -234,6 +264,10 @@ interface CursiveImageFontsProps {
   fontDir?: string;
   /** CSS generic fallback family */
   genericFamily?: string;
+  /** Smallest PNG size the slider allows (small page: truly small) */
+  minSize?: number;
+  /** Initial slider size */
+  defaultSize?: number;
 }
 
 export function CursiveImageFonts({
@@ -245,6 +279,8 @@ export function CursiveImageFonts({
   fonts = CURSIVE_IMAGE_FONTS,
   fontDir = "cursive",
   genericFamily = "cursive",
+  minSize = 28,
+  defaultSize = 48,
 }: CursiveImageFontsProps) {
   const fontFaceCss = fonts
     .map(
@@ -253,7 +289,7 @@ export function CursiveImageFonts({
     )
     .join("\n");
   const [color, setColor] = useState<string>("#800F3A");
-  const [size, setSize] = useState<number>(48);
+  const [size, setSize] = useState<number>(defaultSize);
   const [backgroundId, setBackgroundId] =
     useState<BackgroundId>("transparent");
   const [fontsReady, setFontsReady] = useState<boolean>(false);
@@ -441,7 +477,7 @@ export function CursiveImageFonts({
             <input
               type="range"
               data-testid="image-size-slider"
-              min={28}
+              min={minSize}
               max={84}
               step={2}
               value={size}

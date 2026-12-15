@@ -13,6 +13,8 @@ import {
   toNegativeCircle,
   toSansItalic,
   toScript,
+  toSubscript,
+  toSuperscript,
 } from "@/lib/unicode/transforms";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { cn } from "@/lib/utils/cn";
@@ -34,6 +36,8 @@ type AlphabetTabId =
   | "black-bubble"
   | "fraktur"
   | "bold-fraktur"
+  | "superscript"
+  | "subscript"
   | "numbers";
 
 const CURSIVE_TABS: { id: AlphabetTabId; label: string }[] = [
@@ -66,6 +70,12 @@ const BUBBLE_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "numbers", label: "Numbers" },
 ];
 
+const SMALL_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "superscript", label: "Superscript" },
+  { id: "subscript", label: "Subscript" },
+  { id: "numbers", label: "Numbers" },
+];
+
 const FANCY_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "bold-serif", label: "Bold" },
   { id: "script", label: "Cursive Script" },
@@ -84,6 +94,8 @@ const TRANSFORMS = {
   "black-bubble": toNegativeCircle,
   fraktur: toFraktur,
   "bold-fraktur": toBoldFraktur,
+  superscript: toSuperscript,
+  subscript: toSubscript,
 } as const;
 
 /**
@@ -94,14 +106,17 @@ const TRANSFORMS = {
 export function CursiveAlphabet({
   variant = "cursive",
 }: {
-  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble";
+  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small";
 }) {
   const isBold = variant === "bold";
   const isItalic = variant === "italic";
   const isFancy = variant === "fancy";
   const isGothic = variant === "gothic";
   const isBubble = variant === "bubble";
-  const tabs = isBubble
+  const isSmall = variant === "small";
+  const tabs = isSmall
+    ? SMALL_TABS
+    : isBubble
     ? BUBBLE_TABS
     : isFancy
     ? FANCY_TABS
@@ -113,7 +128,7 @@ export function CursiveAlphabet({
           ? GOTHIC_TABS
           : CURSIVE_TABS;
   const [activeTab, setActiveTab] = useState<AlphabetTabId>(
-    isBubble ? "bubble" : isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
+    isSmall ? "superscript" : isBubble ? "bubble" : isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
   );
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -186,7 +201,15 @@ export function CursiveAlphabet({
                 letters: UPPERCASE,
               },
             ]
-          : [
+          : tabId === "subscript"
+            ? [
+                {
+                  label:
+                    "Small letters (partial alphabet — b c d f g q w y z stay full-size, Unicode has no subscript for them)",
+                  letters: LOWERCASE,
+                },
+              ]
+            : [
               { label: "Capital letters", letters: UPPERCASE },
               { label: "Small letters", letters: LOWERCASE },
             ]
@@ -216,7 +239,20 @@ export function CursiveAlphabet({
 
   const renderNumberRows = () => (
     <div className="space-y-4">
-      {(isBubble
+      {(isSmall
+        ? [
+            {
+              label: "Superscript digits",
+              glyphs: toSuperscript("0123456789"),
+              prefix: "number-superscript",
+            },
+            {
+              label: "Subscript digits",
+              glyphs: toSubscript("0123456789"),
+              prefix: "number-subscript",
+            },
+          ]
+        : isBubble
         ? [
             {
               label: "Circled digits",
@@ -294,7 +330,9 @@ export function CursiveAlphabet({
         </div>
       ))}
       <p className="text-xs text-text-secondary">
-        {isBubble
+        {isSmall
+          ? "Superscript q uses the tiny lookalike ᑫ (Unicode has no superscript q). Subscript letters are partial — use Subscript Filled in the tool for whole words."
+          : isBubble
           ? "Whole numbers ⑩–⑳ are single glyphs — pick Whole numbers in the Decorate digits menu to use them automatically."
           : isFancy
           ? "Bold, bold sans, bubble and double-struck digits pair with fancy names and bios."
@@ -311,11 +349,13 @@ export function CursiveAlphabet({
 
   const copyAllText =
     activeTab === "numbers"
-      ? isBubble
-        ? toBubble("0123456789")
-        : BOLD_DIGITS
-      : activeTab === "black-bubble"
-        ? TRANSFORMS[activeTab](UPPERCASE)
+      ? isSmall
+        ? toSuperscript("0123456789")
+        : isBubble
+          ? toBubble("0123456789")
+          : BOLD_DIGITS
+      : activeTab === "black-bubble" || activeTab === "subscript"
+        ? TRANSFORMS[activeTab](LOWERCASE)
         : `${TRANSFORMS[activeTab](UPPERCASE)} ${TRANSFORMS[activeTab](LOWERCASE)}`;
   const copyAllKey = `${activeTab}-all`;
 
@@ -332,7 +372,9 @@ export function CursiveAlphabet({
               id={`${variant}-alphabet-heading`}
               className="font-heading text-xl font-bold tracking-[-0.02em] text-text-main sm:text-2xl"
             >
-              {isBubble
+              {isSmall
+                ? "Small Alphabet"
+                : isBubble
                 ? "Bubble Alphabet"
                 : isFancy
                   ? "Fancy Alphabet"

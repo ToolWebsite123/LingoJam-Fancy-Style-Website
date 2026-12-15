@@ -986,6 +986,7 @@ export function FancyTextGenerator({
                 caseMode={caseMode}
                 onCaseModeChange={setCaseMode}
                 enclosedDigitModes={toolPath === "/bubble-text-generator"}
+                tinyDigitModes={toolPath === "/small-text-generator"}
                 activeToolPanel={activeToolPanel}
                 onToggleToolPanel={(panel) =>
                   setActiveToolPanel((prev) => (prev === panel ? null : panel))

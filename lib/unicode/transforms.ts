@@ -35,6 +35,7 @@ import {
   SMALL_TEXT_MAP,
   SQUARED_MAP,
   STROKED_LATIN_MAP,
+  SUBSCRIPT_FILLED_MAP,
   SUBSCRIPT_MAP,
   SUPERSCRIPT_MAP,
   TINY_TEXT_MAP,
@@ -1448,4 +1449,322 @@ export function toLenticular(input: string): string {
       ASCII_ALNUM_REGEX.test(cluster) ? `【${cluster}】` : cluster,
     )
     .join("");
+}
+
+/**
+ * Small Text page variants — true tiny only (superscript / subscript /
+ * miniature mixes; small caps lives on its own page). Superscript q uses
+ * the ᑫ lookalike (Unicode has no superscript q); subscript is honestly
+ * partial (Unicode defines only a e h i j k l m n o p r s t u v x), with a
+ * clearly-labelled "filled" mix for whole-word smallness. Combining line
+ * marks attach only to tiny glyphs / plain Latin letters+digits so Urdu,
+ * emoji, spaces and punctuation pass through untouched.
+ */
+const TINY_GLYPHS: ReadonlySet<string> = new Set([
+  ...Object.values(SUPERSCRIPT_MAP),
+  ...Object.values(SUBSCRIPT_MAP),
+  ...Object.values(SUBSCRIPT_FILLED_MAP),
+  ...Object.values(TINY_TEXT_MAP),
+]);
+
+function applyMarkToTiny(styled: string, mark: string): string {
+  let output = "";
+  for (const cluster of splitGraphemes(styled)) {
+    const isTiny = TINY_GLYPHS.has(cluster) || ASCII_ALNUM_REGEX.test(cluster);
+    output += isTiny ? `${cluster}${mark}` : cluster;
+  }
+  return output;
+}
+
+function toSentenceWith(input: string, map: CharMap): string {
+  const safe = clampInput(input);
+  let seenLetter = false;
+  return safe.replace(/[A-Za-z0-9]/g, (ch) => {
+    if (/[0-9]/.test(ch)) return applyCharMap(ch, map);
+    const cased = seenLetter ? ch.toLowerCase() : ch.toUpperCase();
+    seenLetter = true;
+    return applyCharMap(cased, map);
+  });
+}
+
+function toAlternatingCaseWith(input: string, map: CharMap): string {
+  const safe = clampInput(input);
+  let letterIndex = 0;
+  return safe.replace(/[A-Za-z0-9]/g, (ch) => {
+    if (/[0-9]/.test(ch)) return applyCharMap(ch, map);
+    const cased =
+      letterIndex % 2 === 0 ? ch.toUpperCase() : ch.toLowerCase();
+    letterIndex += 1;
+    return applyCharMap(cased, map);
+  });
+}
+
+/** Capitals stay full-size; lowercase + digits shrink (MuxGen toggle). */
+function toKeepCapitalsWith(input: string, map: CharMap): string {
+  const safe = clampInput(input);
+  return safe.replace(/[A-Za-z0-9]/g, (ch) =>
+    /[A-Z]/.test(ch) ? ch : applyCharMap(ch, map),
+  );
+}
+
+function toDigitsOnlyWith(input: string, map: CharMap): string {
+  const safe = clampInput(input);
+  return safe.replace(/[0-9]/g, (ch) => applyCharMap(ch, map));
+}
+
+function toPlainDigitsWith(input: string, map: CharMap): string {
+  const safe = clampInput(input);
+  return safe.replace(/[A-Za-z]/g, (ch) => applyCharMap(ch, map));
+}
+
+function toAlternatingSuperSub(input: string, startSuper: boolean): string {
+  const safe = clampInput(input);
+  let index = 0;
+  return safe.replace(/[A-Za-z0-9]/g, (ch) => {
+    const useSuper = index % 2 === 0 ? startSuper : !startSuper;
+    index += 1;
+    return applyCharMap(ch, useSuper ? SUPERSCRIPT_MAP : SUBSCRIPT_FILLED_MAP);
+  });
+}
+
+function toWordWave(input: string, startSuper: boolean): string {
+  const safe = clampInput(input);
+  let wordIndex = 0;
+  return safe.replace(/[A-Za-z0-9]+/g, (word) => {
+    const useSuper = wordIndex % 2 === 0 ? startSuper : !startSuper;
+    wordIndex += 1;
+    return applyCharMap(
+      word,
+      useSuper ? SUPERSCRIPT_MAP : SUBSCRIPT_FILLED_MAP,
+    );
+  });
+}
+
+export function toSpacedSuperscript(input: string): string {
+  return toSpacedWithOptionalMap(input, SUPERSCRIPT_MAP);
+}
+export function toWideSpacedSuperscript(input: string): string {
+  return toWideSpacedWithMap(input, SUPERSCRIPT_MAP);
+}
+export function toSuperscriptCaps(input: string): string {
+  return toCaseWith(input, SUPERSCRIPT_MAP, true);
+}
+export function toSuperscriptLowercase(input: string): string {
+  return toCaseWith(input, SUPERSCRIPT_MAP, false);
+}
+export function toAlternatingSuperscript(input: string): string {
+  return toAlternatingCaseWith(input, SUPERSCRIPT_MAP);
+}
+export function toSentenceSuperscript(input: string): string {
+  return toSentenceWith(input, SUPERSCRIPT_MAP);
+}
+export function toSuperscriptFirstLetter(input: string): string {
+  // First letter stays full-size, everything after shrinks to superscript.
+  const safe = clampInput(input);
+  const chars = Array.from(safe);
+  const idx = chars.findIndex((ch) => /[A-Za-z]/.test(ch));
+  if (idx === -1) return toSuperscript(safe);
+  return (
+    chars.slice(0, idx).join("") +
+    chars[idx] +
+    toSuperscript(chars.slice(idx + 1).join(""))
+  );
+}
+export function toSpacedTiny(input: string): string {
+  return toSpacedWithOptionalMap(input, TINY_TEXT_MAP);
+}
+export function toWideSpacedTiny(input: string): string {
+  return toWideSpacedWithMap(input, TINY_TEXT_MAP);
+}
+export function toSentenceTiny(input: string): string {
+  return toSentenceWith(input, TINY_TEXT_MAP);
+}
+export function toTinyFirstLetter(input: string): string {
+  // First letter stays full-size, everything after shrinks to tiny.
+  const safe = clampInput(input);
+  const chars = Array.from(safe);
+  const idx = chars.findIndex((ch) => /[A-Za-z]/.test(ch));
+  if (idx === -1) return toTinyText(safe);
+  return (
+    chars.slice(0, idx).join("") +
+    chars[idx] +
+    toTinyText(chars.slice(idx + 1).join(""))
+  );
+}
+export function toAlternatingTiny(input: string): string {
+  return toAlternatingCaseWith(input, TINY_TEXT_MAP);
+}
+export function toKeepCapitalsSuperscript(input: string): string {
+  return toKeepCapitalsWith(input, SUPERSCRIPT_MAP);
+}
+export function toSuperscriptDigitsOnly(input: string): string {
+  return toDigitsOnlyWith(input, SUPERSCRIPT_MAP);
+}
+export function toSuperscriptPlainDigits(input: string): string {
+  return toPlainDigitsWith(input, SUPERSCRIPT_MAP);
+}
+export function toSuperSubAlternating(input: string): string {
+  return toAlternatingSuperSub(input, true);
+}
+export function toSubSuperAlternating(input: string): string {
+  return toAlternatingSuperSub(input, false);
+}
+export function toSuperscriptWave(input: string): string {
+  return toWordWave(input, true);
+}
+function joinTinyWith(styled: string, separator: string): string {
+  const clusters = splitGraphemes(styled);
+  let output = "";
+  clusters.forEach((cluster, index) => {
+    const prev = clusters[index - 1];
+    if (
+      index > 0 &&
+      prev !== undefined &&
+      TINY_GLYPHS.has(cluster) &&
+      TINY_GLYPHS.has(prev)
+    ) {
+      output += separator;
+    }
+    output += cluster;
+  });
+  return output;
+}
+export function toTinyDottedSpace(input: string): string {
+  return joinTinyWith(toTinyText(input), "·");
+}
+export function toMiniSuperscriptMix(input: string): string {
+  return toHeadMix(input, SMALL_CAPS_MAP, SUPERSCRIPT_MAP);
+}
+export function toSpacedSubscript(input: string): string {
+  return toSpacedWithOptionalMap(input, SUBSCRIPT_MAP);
+}
+export function toWideSpacedSubscript(input: string): string {
+  return toWideSpacedWithMap(input, SUBSCRIPT_MAP);
+}
+export function toSubscriptLowercase(input: string): string {
+  return toCaseWith(input, SUBSCRIPT_MAP, false);
+}
+/** Plain capital first letter, subscript rest (digits subscript). */
+export function toSentenceSubscript(input: string): string {
+  const safe = clampInput(input);
+  let seenLetter = false;
+  return safe.replace(/[A-Za-z0-9]/g, (ch) => {
+    if (/[0-9]/.test(ch)) return applyCharMap(ch, SUBSCRIPT_MAP);
+    if (!seenLetter) {
+      seenLetter = true;
+      return ch.toUpperCase();
+    }
+    return applyCharMap(ch.toLowerCase(), SUBSCRIPT_MAP);
+  });
+}
+export function toSubscriptInitial(input: string): string {
+  const safe = clampInput(input);
+  return safe
+    .replace(/[0-9]/g, (ch) => applyCharMap(ch, SUBSCRIPT_MAP))
+    .replace(/[A-Za-z]+/g, (word) => {
+    const [first, ...rest] = Array.from(word);
+    const head = first ? applyCharMap(first.toUpperCase(), TINY_TEXT_MAP) : "";
+    const tail = applyCharMap(rest.join("").toLowerCase(), SUBSCRIPT_MAP);
+    return `${head}${tail}`;
+    });
+}
+/** Plain capital initials, filled-subscript rest (whole word stays small). */
+export function toSubscriptTitleFilled(input: string): string {
+  const safe = clampInput(input);
+  return safe
+    .replace(/[0-9]/g, (ch) => applyCharMap(ch, SUBSCRIPT_MAP))
+    .replace(/[A-Za-z]+/g, (word) => {
+      const [first, ...rest] = Array.from(word);
+      const head = first ? first.toUpperCase() : "";
+      const tail = applyCharMap(
+        rest.join("").toLowerCase(),
+        SUBSCRIPT_FILLED_MAP,
+      );
+      return `${head}${tail}`;
+    });
+}
+export function toKeepCapitalsSubscript(input: string): string {
+  return toKeepCapitalsWith(input, SUBSCRIPT_MAP);
+}
+export function toSubscriptFilled(input: string): string {
+  return applyCharMap(clampInput(input), SUBSCRIPT_FILLED_MAP);
+}
+export function toSpacedSubscriptFilled(input: string): string {
+  return toSpacedWithOptionalMap(input, SUBSCRIPT_FILLED_MAP);
+}
+export function toTinySubscriptMix(input: string): string {
+  return toHeadMix(input, TINY_TEXT_MAP, SUBSCRIPT_MAP);
+}
+export function toSubscriptTinyMix(input: string): string {
+  const safe = clampInput(input);
+  return safe.replace(/[A-Za-z]+/g, (word) => {
+    const [first, ...rest] = Array.from(word);
+    const head = first
+      ? applyCharMap(first.toLowerCase(), SUBSCRIPT_FILLED_MAP)
+      : "";
+    const tail = applyCharMap(rest.join("").toLowerCase(), SUPERSCRIPT_MAP);
+    return `${head}${tail}`;
+  });
+}
+export function toSubscriptDigitsOnly(input: string): string {
+  return toDigitsOnlyWith(input, SUBSCRIPT_MAP);
+}
+export function toSubscriptPlainDigits(input: string): string {
+  return toPlainDigitsWith(input, SUBSCRIPT_MAP);
+}
+export function toSubscriptWave(input: string): string {
+  return toWordWave(input, false);
+}
+export function toSubscriptDottedSpace(input: string): string {
+  return joinTinyWith(toSubscript(input), "·");
+}
+/** Alternate plain capitals with subscript lowercase letters. */
+export function toAlternatingSubscript(input: string): string {
+  const safe = clampInput(input);
+  let letterIndex = 0;
+  return safe.replace(/[A-Za-z0-9]/g, (ch) => {
+    if (/[0-9]/.test(ch)) return applyCharMap(ch, SUBSCRIPT_MAP);
+    const upper = letterIndex % 2 === 0;
+    letterIndex += 1;
+    return upper ? ch.toUpperCase() : applyCharMap(ch.toLowerCase(), SUBSCRIPT_MAP);
+  });
+}
+export function toUnderlinedSuperscript(input: string): string {
+  return applyMarkToTiny(toSuperscript(input), "\u0332");
+}
+export function toStruckSuperscript(input: string): string {
+  return applyMarkToTiny(toSuperscript(input), "\u0336");
+}
+export function toDoubleUnderlinedSuperscript(input: string): string {
+  return applyMarkToTiny(toSuperscript(input), "\u0333");
+}
+export function toWavySuperscript(input: string): string {
+  return applyMarkToTiny(toSuperscript(input), "\u0330");
+}
+export function toDottedSuperscript(input: string): string {
+  return applyMarkToTiny(toSuperscript(input), "\u0324");
+}
+export function toOverlinedSuperscript(input: string): string {
+  return applyMarkToTiny(toSuperscript(input), "\u0305");
+}
+export function toSlashedSuperscript(input: string): string {
+  return applyMarkToTiny(toSuperscript(input), "\u0338");
+}
+export function toUnderlinedTiny(input: string): string {
+  return applyMarkToTiny(toTinyText(input), "\u0332");
+}
+export function toStruckTiny(input: string): string {
+  return applyMarkToTiny(toTinyText(input), "\u0336");
+}
+export function toWavyTiny(input: string): string {
+  return applyMarkToTiny(toTinyText(input), "\u0330");
+}
+export function toUnderlinedSubscript(input: string): string {
+  return applyMarkToTiny(toSubscript(input), "\u0332");
+}
+export function toStruckSubscript(input: string): string {
+  return applyMarkToTiny(toSubscript(input), "\u0336");
+}
+export function toWavySubscript(input: string): string {
+  return applyMarkToTiny(toSubscript(input), "\u0330");
 }

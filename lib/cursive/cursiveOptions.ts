@@ -133,11 +133,15 @@ export type CursiveDigitsMode =
   | "plain"
   | "bold"
   | "double-struck"
+  | "superscript"
+  | "subscript"
   | "digit-by-digit"
   | "whole-numbers";
 
 const BOLD_DIGITS = "𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗";
 const DOUBLE_STRUCK_DIGITS = "𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡";
+const SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const SUBSCRIPT_DIGITS = "₀₁₂₃₄₅₆₇₈₉";
 
 /**
  * Unicode has no cursive digits, so competitors offer bold / double-struck
@@ -154,7 +158,13 @@ export function applyCursiveDigits(
     return applyEnclosedDigits(text, mode);
   }
   const map = Array.from(
-    mode === "bold" ? BOLD_DIGITS : DOUBLE_STRUCK_DIGITS,
+    mode === "bold"
+      ? BOLD_DIGITS
+      : mode === "superscript"
+        ? SUPERSCRIPT_DIGITS
+        : mode === "subscript"
+          ? SUBSCRIPT_DIGITS
+          : DOUBLE_STRUCK_DIGITS,
   );
   // Also remap already-styled digits (bold/sans/double-struck) so the
   // digits option works on bold styles whose digits are pre-styled.
@@ -162,6 +172,8 @@ export function applyCursiveDigits(
     BOLD_DIGITS,
     "𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵",
     DOUBLE_STRUCK_DIGITS,
+    SUPERSCRIPT_DIGITS,
+    SUBSCRIPT_DIGITS,
   ].map((set) => Array.from(set));
   return Array.from(text)
     .map((char) => {
