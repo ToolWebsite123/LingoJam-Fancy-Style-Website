@@ -7,14 +7,14 @@ import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 import { normalizeFancyUnicodeToPlain } from "@/lib/unicode/utilities";
 
 describe("small caps generator page", () => {
-  it("lists 128 small caps styles, registry 924, all ids resolve, outputs unique", () => {
+  it("lists 128 small caps styles, registry 1052, all ids resolve, outputs unique", () => {
     const config = getStyleToolConfig("small-caps-generator");
     expect(config.styleIds).toHaveLength(128);
     expect(new Set(config.styleIds).size).toBe(128);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(924);
+    expect(TEXT_STYLES.length).toBe(1052);
     expect(config.seoTitle).toContain("128 Copy & Paste Small Capital Styles");
     expect(config.relatedToolUrls).toContain("/small-text-generator");
     for (const sample of ["Hello World 2026", "Hi BHRZ egho 019! 🔥"]) {

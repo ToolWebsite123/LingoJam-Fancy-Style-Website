@@ -9,7 +9,9 @@ import {
   toBubble,
   toBoldScript,
   toFraktur,
+  toFullwidth,
   toItalic,
+  toMonospace,
   toNegativeCircle,
   toSansItalic,
   toScript,
@@ -43,6 +45,8 @@ type AlphabetTabId =
   | "subscript"
   | "small-caps"
   | "keep-capitals"
+  | "monospace"
+  | "fullwidth"
   | "numbers";
 
 const CURSIVE_TABS: { id: AlphabetTabId; label: string }[] = [
@@ -87,6 +91,12 @@ const SMALL_CAPS_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "numbers", label: "Numbers" },
 ];
 
+const MONOSPACE_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "monospace", label: "Monospace" },
+  { id: "fullwidth", label: "Fullwidth" },
+  { id: "numbers", label: "Numbers" },
+];
+
 const FANCY_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "bold-serif", label: "Bold" },
   { id: "script", label: "Cursive Script" },
@@ -109,6 +119,8 @@ const TRANSFORMS = {
   subscript: toSubscript,
   "small-caps": toSmallText,
   "keep-capitals": toSmallCaps,
+  monospace: toMonospace,
+  fullwidth: toFullwidth,
 } as const;
 
 /**
@@ -119,7 +131,7 @@ const TRANSFORMS = {
 export function CursiveAlphabet({
   variant = "cursive",
 }: {
-  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small" | "small-caps";
+  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small" | "small-caps" | "monospace";
 }) {
   const isBold = variant === "bold";
   const isItalic = variant === "italic";
@@ -128,7 +140,10 @@ export function CursiveAlphabet({
   const isBubble = variant === "bubble";
   const isSmall = variant === "small";
   const isSmallCaps = variant === "small-caps";
-  const tabs = isSmallCaps
+  const isMonospace = variant === "monospace";
+  const tabs = isMonospace
+    ? MONOSPACE_TABS
+    : isSmallCaps
     ? SMALL_CAPS_TABS
     : isSmall
     ? SMALL_TABS
@@ -144,7 +159,7 @@ export function CursiveAlphabet({
           ? GOTHIC_TABS
           : CURSIVE_TABS;
   const [activeTab, setActiveTab] = useState<AlphabetTabId>(
-    isSmallCaps ? "small-caps" : isSmall ? "superscript" : isBubble ? "bubble" : isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
+    isMonospace ? "monospace" : isSmallCaps ? "small-caps" : isSmall ? "superscript" : isBubble ? "bubble" : isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
   );
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -275,7 +290,20 @@ export function CursiveAlphabet({
 
   const renderNumberRows = () => (
     <div className="space-y-4">
-      {(isSmall || isSmallCaps
+      {(isMonospace
+        ? [
+            {
+              label: "Monospace digits",
+              glyphs: toMonospace("0123456789"),
+              prefix: "number-monospace",
+            },
+            {
+              label: "Fullwidth digits",
+              glyphs: toFullwidth("0123456789"),
+              prefix: "number-fullwidth",
+            },
+          ]
+        : isSmall || isSmallCaps
         ? [
             {
               label: "Superscript digits",
@@ -366,7 +394,9 @@ export function CursiveAlphabet({
         </div>
       ))}
       <p className="text-xs text-text-secondary">
-        {isSmallCaps
+        {isMonospace
+          ? "Monospace and fullwidth both convert digits — every letter and number is the same fixed width, so columns and tables line up in plain text."
+          : isSmallCaps
           ? "Small caps never converts digits, so numbers stay plain in the styles — superscript and subscript digits pair best, or pick them in the Decorate digits menu. x stays plain and q uses ǫ because Unicode has no small-capital x or q."
           : isSmall
           ? "Superscript q uses the tiny lookalike ᑫ (Unicode has no superscript q). Subscript letters are partial — use Subscript Filled in the tool for whole words."
@@ -387,7 +417,9 @@ export function CursiveAlphabet({
 
   const copyAllText =
     activeTab === "numbers"
-      ? isSmall || isSmallCaps
+      ? isMonospace
+        ? toMonospace("0123456789")
+        : isSmall || isSmallCaps
         ? toSuperscript("0123456789")
         : isBubble
           ? toBubble("0123456789")
@@ -410,7 +442,9 @@ export function CursiveAlphabet({
               id={`${variant}-alphabet-heading`}
               className="font-heading text-xl font-bold tracking-[-0.02em] text-text-main sm:text-2xl"
             >
-              {isSmallCaps
+              {isMonospace
+                ? "Monospace Alphabet"
+                : isSmallCaps
                 ? "Small Caps Alphabet"
                 : isSmall
                 ? "Small Alphabet"

@@ -260,12 +260,43 @@ export const SMALL_CAPS_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "IM Fell English", family: "IM Fell English", slug: "im-fell-english", weight: 400, licence: "OFL" },
 ] as const;
 
+/** Real monospace image fonts for the monospace page — genuine fixed-width
+ * typefaces (all OFL, verified against google/fonts METADATA.pb licence
+ * fields; Ubuntu Mono UFL deliberately excluded). */
+export const MONOSPACE_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "JetBrains Mono", family: "JetBrains Mono", slug: "jetbrains-mono", weight: 400, licence: "OFL" },
+  { name: "Fira Code", family: "Fira Code", slug: "fira-code", weight: 400, licence: "OFL" },
+  { name: "Source Code Pro", family: "Source Code Pro", slug: "source-code-pro", weight: 400, licence: "OFL" },
+  { name: "IBM Plex Mono", family: "IBM Plex Mono", slug: "ibm-plex-mono", weight: 400, licence: "OFL" },
+  { name: "Roboto Mono", family: "Roboto Mono", slug: "roboto-mono", weight: 400, licence: "OFL" },
+  { name: "Space Mono", family: "Space Mono", slug: "space-mono", weight: 400, licence: "OFL" },
+  { name: "PT Mono", family: "PT Mono", slug: "pt-mono", weight: 400, licence: "OFL" },
+  { name: "DM Mono", family: "DM Mono", slug: "dm-mono", weight: 400, licence: "OFL" },
+  { name: "Inconsolata", family: "Inconsolata", slug: "inconsolata", weight: 400, licence: "OFL" },
+  { name: "Courier Prime", family: "Courier Prime", slug: "courier-prime", weight: 400, licence: "OFL" },
+  { name: "Cutive Mono", family: "Cutive Mono", slug: "cutive-mono", weight: 400, licence: "OFL" },
+  { name: "Anonymous Pro", family: "Anonymous Pro", slug: "anonymous-pro", weight: 400, licence: "OFL" },
+  { name: "Cousine", family: "Cousine", slug: "cousine", weight: 400, licence: "OFL" },
+  { name: "Noto Sans Mono", family: "Noto Sans Mono", slug: "noto-sans-mono", weight: 400, licence: "OFL" },
+  { name: "Overpass Mono", family: "Overpass Mono", slug: "overpass-mono", weight: 400, licence: "OFL" },
+  { name: "Red Hat Mono", family: "Red Hat Mono", slug: "red-hat-mono", weight: 400, licence: "OFL" },
+  { name: "Victor Mono", family: "Victor Mono", slug: "victor-mono", weight: 400, licence: "OFL" },
+  { name: "Share Tech Mono", family: "Share Tech Mono", slug: "share-tech-mono", weight: 400, licence: "OFL" },
+  { name: "VT323", family: "VT323", slug: "vt323", weight: 400, licence: "OFL" },
+  { name: "Major Mono Display", family: "Major Mono Display", slug: "major-mono-display", weight: 400, licence: "OFL" },
+  { name: "Nova Mono", family: "Nova Mono", slug: "nova-mono", weight: 400, licence: "OFL" },
+  { name: "Kode Mono", family: "Kode Mono", slug: "kode-mono", weight: 400, licence: "OFL" },
+  { name: "Azeret Mono", family: "Azeret Mono", slug: "azeret-mono", weight: 400, licence: "OFL" },
+  { name: "Chivo Mono", family: "Chivo Mono", slug: "chivo-mono", weight: 400, licence: "OFL" },
+] as const;
+
 const COLOR_PRESETS = [
   { id: "black", label: "Black", value: "#1a1a1a" },
   { id: "maroon", label: "Maroon", value: "#800F3A" },
   { id: "rose", label: "Rose", value: "#D94678" },
   { id: "gold", label: "Gold", value: "#B8860B" },
   { id: "blue", label: "Blue", value: "#1D4ED8" },
+  { id: "terminal", label: "Terminal Green", value: "#4ADE80" },
 ] as const;
 
 const BACKGROUNDS = [
@@ -299,6 +330,10 @@ interface CursiveImageFontsProps {
   minSize?: number;
   /** Initial slider size */
   defaultSize?: number;
+  /** Initial text colour (monospace page: terminal green) */
+  initialColor?: string;
+  /** Initial background (monospace page: terminal dark) */
+  initialBackgroundId?: BackgroundId;
 }
 
 export function CursiveImageFonts({
@@ -312,6 +347,8 @@ export function CursiveImageFonts({
   genericFamily = "cursive",
   minSize = 28,
   defaultSize = 48,
+  initialColor = "#800F3A",
+  initialBackgroundId = "transparent",
 }: CursiveImageFontsProps) {
   const fontFaceCss = fonts
     .map(
@@ -319,10 +356,10 @@ export function CursiveImageFonts({
         `@font-face{font-family:"${font.family}";src:url(/fonts/${fontDir}/${font.slug}.woff2) format("woff2");font-weight:${font.weight};font-style:${font.style ?? "normal"};font-display:swap;}`,
     )
     .join("\n");
-  const [color, setColor] = useState<string>("#800F3A");
+  const [color, setColor] = useState<string>(initialColor);
   const [size, setSize] = useState<number>(defaultSize);
   const [backgroundId, setBackgroundId] =
-    useState<BackgroundId>("transparent");
+    useState<BackgroundId>(initialBackgroundId);
   const [fontsReady, setFontsReady] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);

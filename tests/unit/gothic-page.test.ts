@@ -5,14 +5,14 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("gothic & old english font generator page", () => {
-  it("lists 126 gothic styles, registry 924, all ids resolve", () => {
+  it("lists 126 gothic styles, registry 1052, all ids resolve", () => {
     const config = getStyleToolConfig("gothic-font-generator");
     expect(config.styleIds).toHaveLength(126);
     expect(new Set(config.styleIds).size).toBe(126);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(924);
+    expect(TEXT_STYLES.length).toBe(1052);
     expect(config.seoTitle).toContain("126 Old English Text Styles");
     expect(config.seoTitle).toContain("Old English");
   });

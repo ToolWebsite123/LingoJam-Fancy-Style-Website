@@ -25,6 +25,7 @@ import {
   CursiveImageFonts,
   GOTHIC_IMAGE_FONTS,
   ITALIC_IMAGE_FONTS,
+  MONOSPACE_IMAGE_FONTS,
   SMALL_CAPS_IMAGE_FONTS,
   SMALL_IMAGE_FONTS,
 } from "@/components/CursiveImageFonts";
@@ -33,6 +34,7 @@ import {
   type GeneratorMode,
 } from "@/components/GeneratorModeTabs";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
+import { MonospaceMarkupPanel } from "@/components/MonospaceMarkupPanel";
 import { NameLimitChecker } from "@/components/NameLimitChecker";
 import { PlatformPreview } from "@/components/PlatformPreview";
 import { CURSIVE_EXAMPLE_PRESETS } from "@/lib/cursive/cursiveOptions";
@@ -59,7 +61,7 @@ interface CursiveToolProps {
     styleIds: readonly string[];
   }[];
   /** "bold"/"italic" reuse this shell with own presets/defaults/image fonts */
-  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small" | "small-caps";
+  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small" | "small-caps" | "monospace";
 }
 
 
@@ -147,6 +149,25 @@ const SMALL_CAPS_RECIPES = [
   { id: "wedding", label: "Wedding", text: "Emma & Liam", decorationId: "soft-heart", groupId: "framed" },
 ] as const;
 
+const MONOSPACE_PRESETS = [
+  "dev.mode 2026",
+  "Hello World",
+  "Typewriter",
+  "v1.0.4",
+  "Hacker Name",
+  "Est. 2026",
+] as const;
+
+/** Monospace recipes: context presets that set text + decoration + category. */
+const MONOSPACE_RECIPES = [
+  { id: "terminal", label: "Terminal", text: "user@lingojam:~$ hello", decorationId: "none", groupId: "classic" },
+  { id: "code-comment", label: "Code Comment", text: "TODO: ship it", decorationId: "none", groupId: "framed" },
+  { id: "typewriter", label: "Typewriter", text: "Dear Diary 2026", decorationId: "signature-line", groupId: "classic" },
+  { id: "hacker-name", label: "Hacker Name", text: "Shadow Fox 07", decorationId: "brackets", groupId: "decorated" },
+  { id: "discord-code", label: "Discord Code", text: "server-info", decorationId: "none", groupId: "framed" },
+  { id: "retro", label: "Retro", text: "Retro Wave 84", decorationId: "retro-wave", groupId: "fullwidth" },
+] as const;
+
 const BOLD_PRESETS = [
   "Breaking News",
   "Important",
@@ -170,6 +191,7 @@ export function CursiveTool({
   const isBubble = variant === "bubble";
   const isSmall = variant === "small";
   const isSmallCaps = variant === "small-caps";
+  const isMonospace = variant === "monospace";
   const prefix = variant;
   const presets = isBold
     ? BOLD_PRESETS
@@ -183,12 +205,14 @@ export function CursiveTool({
             ? SMALL_PRESETS
             : isSmallCaps
               ? SMALL_CAPS_PRESETS
-              : CURSIVE_EXAMPLE_PRESETS;
+              : isMonospace
+                ? MONOSPACE_PRESETS
+                : CURSIVE_EXAMPLE_PRESETS;
   const [inputText, setInputText] = useState<string>(
-    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : "Hello Beautiful",
+    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : "Hello Beautiful",
   );
   const [previewStyleId, setPreviewStyleId] = useState<string>(
-    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : isSmallCaps ? "small-text" : "bold-script",
+    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : isSmallCaps ? "small-text" : isMonospace ? "monospace" : "bold-script",
   );
   const [tab, setTab] = useState<GeneratorMode>("copy");
   const [activeRecipeId, setActiveRecipeId] = useState<string | null>(null);
@@ -257,13 +281,13 @@ export function CursiveTool({
   }, [showFeedback]);
 
   const handleRandom = useCallback(() => {
-    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : isSmallCaps ? SMALL_CAPS_PRESETS : RANDOM_EXAMPLES;
+    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : isSmallCaps ? SMALL_CAPS_PRESETS : isMonospace ? MONOSPACE_PRESETS : RANDOM_EXAMPLES;
     const candidates = pool.filter((item) => item !== inputText);
     const picked =
       candidates[Math.floor(Math.random() * candidates.length)] ??
       pool[0];
     setInputText(picked);
-  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall, isSmallCaps]);
+  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall, isSmallCaps, isMonospace]);
 
   const handleCopyInvisible = useCallback(async () => {
     const result = await copyTextToClipboard(INVISIBLE_CHARACTER);
@@ -314,7 +338,7 @@ export function CursiveTool({
             ))}
           </div>
 
-          {variant === "cursive" || variant === "small-caps" ? (
+          {variant === "cursive" || variant === "small-caps" || variant === "monospace" ? (
             <div
               className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5"
               aria-label={`${variant} recipes`}
@@ -323,7 +347,7 @@ export function CursiveTool({
               <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
                 Recipes:
               </span>
-              {(isSmallCaps ? SMALL_CAPS_RECIPES : CURSIVE_RECIPES).map((recipe) => (
+              {(isMonospace ? MONOSPACE_RECIPES : isSmallCaps ? SMALL_CAPS_RECIPES : CURSIVE_RECIPES).map((recipe) => (
                 <button
                   key={recipe.id}
                   type="button"
@@ -536,7 +560,7 @@ export function CursiveTool({
           <FancyTextGenerator
             styleIds={styleIds}
             toolPath={toolPath}
-            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : "Hello Beautiful"}
+            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : "Hello Beautiful"}
             inputPlaceholder={inputPlaceholder}
             curatedTitle={curatedTitle}
             compactCards
@@ -550,8 +574,10 @@ export function CursiveTool({
             cursiveOptions
             hideStickyInput
             onCopyAllRegister={handleCopyAllRegister}
-            recipeSignal={variant === "cursive" || variant === "small-caps" ? recipeSignal : null}
+            recipeSignal={variant === "cursive" || variant === "small-caps" || variant === "monospace" ? recipeSignal : null}
           />
+
+          {isMonospace ? <MonospaceMarkupPanel text={inputText} /> : null}
 
           <section aria-label="Platform preview" className="fancy-band-preview mt-2">
             <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
@@ -564,7 +590,20 @@ export function CursiveTool({
             </div>
           </section>
         </>
-      ) : isSmallCaps ? (
+      ) : isMonospace ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={MONOSPACE_IMAGE_FONTS}
+            fontDir="monospace"
+            filePrefix="lingojam-monospace"
+            ariaLabel="Monospace image fonts"
+            fallbackText="dev.mode 2026"
+            genericFamily="monospace"
+            initialColor="#4ADE80"
+            initialBackgroundId="dark"
+            note="Real monospace typefaces as images — terminal green on dark by default; download PNG or SVG for code screenshots, dev logos, stream overlays and print. For Instagram/TikTok bios use the Copy & Paste tab, because bios need text, not pictures."
+          />
+        ) : isSmallCaps ? (
           <CursiveImageFonts
             text={inputText}
             fonts={SMALL_CAPS_IMAGE_FONTS}

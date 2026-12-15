@@ -89,6 +89,7 @@ const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
   "bubble-text-generator",
   "small-text-generator",
   "small-caps-generator",
+  "monospace-font-generator",
 ]);
 
 const ITALIC_FILTER_GROUPS = [
@@ -1246,6 +1247,177 @@ const SMALL_CAPS_FILTER_GROUPS = [
   },
 ] as const;
 
+const MONOSPACE_FILTER_GROUPS = [
+  { id: "all", label: "All Monospace", styleIds: [] },
+  {
+    id: "classic",
+    label: "Classic Monospace",
+    styleIds: [
+      "monospace",
+      "monospace-caps",
+      "monospace-lowercase",
+      "monospace-spaced",
+      "monospace-wide-spaced",
+      "monospace-sentence",
+      "monospace-title",
+      "monospace-first-word",
+      "monospace-last-word",
+      "monospace-alternating-case",
+      "monospace-reverse-alternating",
+      "monospace-word-alternating",
+      "monospace-initial",
+      "monospace-dot-join",
+      "monospace-star-join",
+      "monospace-heart-join",
+      "monospace-dash-join",
+      "monospace-bullet-join",
+      "monospace-wave-join",
+      "monospace-spark-join",
+      "monospace-slash-join",
+      "monospace-pipe-join",
+      "monospace-underscore-join",
+      "monospace-colon-join",
+      "monospace-angle-brackets",
+      "monospace-round-brackets",
+      "monospace-square-brackets",
+      "monospace-curly-brackets",
+      "monospace-quote-words",
+      "monospace-code-words",
+      "monospace-bracket-words",
+      "monospace-angle-words",
+      "monospace-spaced-dot-join",
+      "monospace-wide-join",
+      "monospace-caps-spaced",
+      "monospace-lower-spaced",
+    ],
+  },
+  {
+    id: "fullwidth",
+    label: "Fullwidth",
+    styleIds: [
+      "fullwidth",
+      "fullwidth-caps",
+      "fullwidth-lowercase",
+      "fullwidth-spaced",
+      "fullwidth-wide-spaced",
+      "fullwidth-sentence",
+      "fullwidth-title",
+      "fullwidth-first-word",
+      "fullwidth-last-word",
+      "fullwidth-alternating-case",
+      "fullwidth-reverse-alternating",
+      "fullwidth-word-alternating",
+      "fullwidth-initial",
+      "fullwidth-dot-join",
+      "fullwidth-star-join",
+      "fullwidth-dash-join",
+      "fullwidth-pipe-join",
+      "fullwidth-slash-join",
+      "fullwidth-angle-brackets",
+      "fullwidth-round-brackets",
+      "fullwidth-square-brackets",
+      "fullwidth-quote-words",
+      "fullwidth-bracket-words",
+      "mono-fullwidth-alternating",
+      "fullwidth-mono-alternating",
+      "mono-fullwidth-word-alternating",
+      "fullwidth-mono-initial",
+      "mono-fullwidth-initial",
+    ],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "monospace-underline",
+      "monospace-strike",
+      "monospace-double-underline",
+      "monospace-wavy",
+      "monospace-dotted",
+      "monospace-overline",
+      "monospace-slash",
+      "monospace-seagull",
+      "monospace-tilde-top",
+      "monospace-dot-top",
+      "monospace-breve-top",
+      "monospace-hat-top",
+      "monospace-ring-top",
+      "monospace-macron-top",
+      "monospace-boxed-square",
+      "monospace-circled",
+      "monospace-boxed-diamond",
+      "monospace-boxed-triangle",
+      "fullwidth-underline",
+      "fullwidth-strike",
+      "fullwidth-double-underline",
+      "fullwidth-wavy",
+      "fullwidth-dotted",
+      "fullwidth-overline",
+      "fullwidth-slash",
+      "fullwidth-seagull",
+      "fullwidth-tilde-top",
+      "fullwidth-dot-top",
+      "monospace-caps-underline",
+      "fullwidth-caps-underline",
+      "monospace-caps-strike",
+      "fullwidth-caps-strike",
+      "monospace-caps-overline",
+      "fullwidth-caps-overline",
+      "monospace-caps-boxed-square",
+      "fullwidth-caps-boxed-square",
+      "monospace-caps-circled",
+      "fullwidth-caps-circled",
+    ],
+  },
+  {
+    id: "framed",
+    label: "Framed Terminal",
+    styleIds: [
+      "monospace-terminal-prompt",
+      "monospace-code-comment",
+      "monospace-hash-frame",
+      "monospace-shell-dollar",
+      "monospace-double-arrow",
+      "monospace-code-brackets",
+      "monospace-curly-code",
+      "monospace-angle-code",
+      "monospace-block-comment",
+      "monospace-html-comment",
+      "monospace-equals-frame",
+      "monospace-dash-frame",
+      "monospace-underscore-frame",
+      "monospace-star-code",
+      "monospace-backtick-code",
+      "monospace-pipe-frame",
+      "monospace-colon-frame",
+      "monospace-semicolon-frame",
+      "monospace-at-frame",
+      "monospace-percent-frame",
+      "monospace-ampersand-frame",
+      "monospace-plus-frame",
+      "monospace-tilde-frame",
+      "monospace-caret-frame",
+      "monospace-slash-frame",
+      "monospace-double-paren",
+      "monospace-double-square",
+      "monospace-double-curly",
+    ],
+  },
+  {
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: [
+      "monospace",
+      "monospace-caps",
+      "monospace-lowercase",
+      "monospace-spaced",
+      "monospace-sentence",
+      "monospace-title",
+      "fullwidth",
+    ],
+  },
+] as const;
+
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildWebApplicationSchema } from "@/lib/seo/schema";
 import { getStyleById } from "@/lib/unicode/registry";
@@ -1347,7 +1519,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                           ? "Small Text"
                           : slug === "small-caps-generator"
                             ? "Small Caps"
-                            : "Cursive Font"}{" "}
+                            : slug === "monospace-font-generator"
+                              ? "Monospace Font"
+                              : "Cursive Font"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
               <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
@@ -1413,7 +1587,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       slug === "gothic-font-generator" ||
       slug === "bubble-text-generator" ||
       slug === "small-text-generator" ||
-      slug === "small-caps-generator" ? (
+      slug === "small-caps-generator" ||
+      slug === "monospace-font-generator" ? (
         <CursiveTool
           styleIds={config.styleIds}
           toolPath={config.url}
@@ -1432,7 +1607,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                       ? SMALL_FILTER_GROUPS
                       : slug === "small-caps-generator"
                         ? SMALL_CAPS_FILTER_GROUPS
-                        : CURSIVE_FILTER_GROUPS
+                        : slug === "monospace-font-generator"
+                          ? MONOSPACE_FILTER_GROUPS
+                          : CURSIVE_FILTER_GROUPS
           }
           variant={
             slug === "bold-font-generator"
@@ -1447,7 +1624,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                       ? "small"
                       : slug === "small-caps-generator"
                         ? "small-caps"
-                        : "cursive"
+                        : slug === "monospace-font-generator"
+                          ? "monospace"
+                          : "cursive"
           }
         />
       ) : isFancyStandard ? (
@@ -1492,6 +1671,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         <CursiveAlphabet variant="small" />
       ) : slug === "small-caps-generator" ? (
         <CursiveAlphabet variant="small-caps" />
+      ) : slug === "monospace-font-generator" ? (
+        <CursiveAlphabet variant="monospace" />
       ) : null}
 
       {/* Small Text <-> Small Caps cross-link (differentiated pages) */}

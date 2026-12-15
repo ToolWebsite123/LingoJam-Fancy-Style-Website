@@ -44,6 +44,14 @@ const SAFE_STYLE_IDS: ReadonlySet<string> = new Set([
   "small-caps-sentence",
   "small-caps-title",
   "monospace",
+  // Monospace page safe set: plain mathematical monospace alphabets
+  // (complete A-Z/a-z/0-9, no holes) + plain fullwidth (BMP since decades).
+  "monospace-caps",
+  "monospace-lowercase",
+  "monospace-spaced",
+  "monospace-sentence",
+  "monospace-title",
+  "fullwidth",
 ]);
 
 /** Plain circled styles: bubble page "Safe only" set (not risky). */

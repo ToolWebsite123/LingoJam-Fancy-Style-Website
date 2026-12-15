@@ -308,6 +308,7 @@ export function isStyledGlyph(cluster: string): boolean {
     (cp >= 0x1f100 && cp <= 0x1f1ff) || // squared / negative / regional
     (cp >= 0x2070 && cp <= 0x209c) || // superscript / subscript
     (cp >= 0x1d00 && cp <= 0x1d6a) || // small caps / modifier letters
+    (cp >= 0xff01 && cp <= 0xff5e) || // fullwidth forms
     cp === 0x00b2 || cp === 0x00b3 || cp === 0x00b9 || // ² ³ ¹
     LETTERLIKE_GLYPHS.has(cluster) ||
     SMALL_CAPS_GLYPHS.has(cluster) ||
@@ -1953,4 +1954,68 @@ export function lastWordStyled(
     index += 1;
     return fn(word);
   });
+}
+
+/** Monospace page variants. Mathematical monospace (U+1D670–U+1D6A3,
+ * digits U+1D7F6–U+1D7FF) is complete with no holes; fullwidth
+ * (U+FF01–U+FF5E) is the related wide fixed-width alphabet, labelled
+ * honestly as Fullwidth — never bold/italic dressed as monospace.
+ * Digits convert in both alphabets. Urdu/emoji pass through. */
+function caseForced(input: string, upper: boolean): string {
+  return clampInput(input).replace(/[A-Za-z]/g, (ch) =>
+    upper ? ch.toUpperCase() : ch.toLowerCase(),
+  );
+}
+function sentenceCase(input: string): string {
+  let done = false;
+  return clampInput(input).replace(/[A-Za-z]/g, (ch) => {
+    if (!done) {
+      done = true;
+      return ch.toUpperCase();
+    }
+    return ch.toLowerCase();
+  });
+}
+function titleCase(input: string): string {
+  return clampInput(input).replace(/[A-Za-z]+/g, (word) =>
+    word.charAt(0).toUpperCase() + word.slice(1).toLowerCase(),
+  );
+}
+export function toMonospaceCaps(input: string): string {
+  return applyCharMap(caseForced(input, true), MONOSPACE_MAP);
+}
+export function toMonospaceLowercase(input: string): string {
+  return applyCharMap(caseForced(input, false), MONOSPACE_MAP);
+}
+export function toSpacedMonospace(input: string): string {
+  return toSpacedWithOptionalMap(input, MONOSPACE_MAP);
+}
+export function toWideSpacedMonospace(input: string): string {
+  return toWideSpacedWithMap(input, MONOSPACE_MAP);
+}
+export function toSentenceMonospace(input: string): string {
+  return applyCharMap(sentenceCase(input), MONOSPACE_MAP);
+}
+export function toTitleMonospace(input: string): string {
+  // Dot-joined words so Title never duplicates plain Monospace on
+  // already-titlecase input.
+  return applyCharMap(titleCase(input), MONOSPACE_MAP).replace(/(?<=[\u{1D670}-\u{1D6A3}\u{1D7F6}-\u{1D7FF}]) (?=[\u{1D670}-\u{1D6A3}\u{1D7F6}-\u{1D7FF}])/gu, " · ");
+}
+export function toFullwidthCaps(input: string): string {
+  return toFullwidth(caseForced(input, true));
+}
+export function toFullwidthLowercase(input: string): string {
+  return toFullwidth(caseForced(input, false));
+}
+export function toSpacedFullwidth(input: string): string {
+  return joinStyledWith(toFullwidth(input), " ");
+}
+export function toWideSpacedFullwidth(input: string): string {
+  return joinStyledWith(toFullwidth(input), "  ");
+}
+export function toSentenceFullwidth(input: string): string {
+  return toFullwidth(sentenceCase(input));
+}
+export function toTitleFullwidth(input: string): string {
+  return toFullwidth(titleCase(input)).replace(/(?<=[\uFF01-\uFF5E])\u3000(?=[\uFF01-\uFF5E])/g, " · ");
 }
