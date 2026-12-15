@@ -117,6 +117,16 @@ const SMALL_PRESETS = [
   "mini note",
 ] as const;
 
+/** Cursive recipes: context presets that set text + decoration + category. */
+const CURSIVE_RECIPES = [
+  { id: "wedding-invite", label: "Wedding Invite", text: "Emma & Liam", decorationId: "soft-heart", groupId: "classic" },
+  { id: "tattoo", label: "Tattoo", text: "Forever Yours", decorationId: "none", groupId: "bold" },
+  { id: "signature", label: "Signature", text: "Olivia Rose", decorationId: "signature-line", groupId: "classic" },
+  { id: "instagram-bio", label: "Instagram Bio", text: "dreamer & believer", decorationId: "sparkles", groupId: "decorated" },
+  { id: "logo", label: "Logo", text: "Bloom Studio", decorationId: "flower", groupId: "bold" },
+  { id: "thank-you-note", label: "Thank You Note", text: "Thank You So Much", decorationId: "hearts", groupId: "classic" },
+] as const;
+
 const BOLD_PRESETS = [
   "Breaking News",
   "Important",
@@ -158,6 +168,12 @@ export function CursiveTool({
     isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : "bold-script",
   );
   const [tab, setTab] = useState<GeneratorMode>("copy");
+  const [activeRecipeId, setActiveRecipeId] = useState<string | null>(null);
+  const [recipeSignal, setRecipeSignal] = useState<{
+    decorationId: string;
+    groupId: string;
+    nonce: number;
+  } | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const copyAllRef = useRef<{ getter: () => string; disabled: boolean }>({
@@ -274,6 +290,44 @@ export function CursiveTool({
               </button>
             ))}
           </div>
+
+          {variant === "cursive" ? (
+            <div
+              className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5"
+              aria-label="Cursive recipes"
+              data-testid="cursive-recipes"
+            >
+              <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
+                Recipes:
+              </span>
+              {CURSIVE_RECIPES.map((recipe) => (
+                <button
+                  key={recipe.id}
+                  type="button"
+                  data-testid={`cursive-recipe-${recipe.id}`}
+                  aria-pressed={activeRecipeId === recipe.id}
+                  onClick={() => {
+                    setInputText(recipe.text);
+                    setActiveRecipeId(recipe.id);
+                    setTab("copy");
+                    setRecipeSignal({
+                      decorationId: recipe.decorationId,
+                      groupId: recipe.groupId,
+                      nonce: Date.now(),
+                    });
+                  }}
+                  className={cn(
+                    "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all duration-150 hover:-translate-y-px sm:min-h-8",
+                    activeRecipeId === recipe.id
+                      ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                      : "border-dashed border-brand-primary/40 bg-[#FFF8FB] text-brand-primary hover:border-brand-primary",
+                  )}
+                >
+                  {recipe.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
 
           <div className="mt-4">
             <GeneratorModeTabs
@@ -473,6 +527,7 @@ export function CursiveTool({
             cursiveOptions
             hideStickyInput
             onCopyAllRegister={handleCopyAllRegister}
+            recipeSignal={variant === "cursive" ? recipeSignal : null}
           />
 
           <section aria-label="Platform preview" className="fancy-band-preview mt-2">

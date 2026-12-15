@@ -43,6 +43,7 @@ import {
 import { SymbolsPickerPanel } from "@/components/SymbolsPickerPanel";
 import { TextToolsPanel } from "@/components/TextToolsPanel";
 import { WordStyleMixerPanel } from "@/components/WordStyleMixerPanel";
+import { SelectedWordsPanel } from "@/components/SelectedWordsPanel";
 import { trackAnalyticsEvent } from "@/lib/analytics/events";
 import {
   GENERATED_STYLES_FILTER_PILLS,
@@ -166,6 +167,12 @@ interface FancyTextGeneratorProps {
   onCopyAllRegister?: (getter: () => string, disabled: boolean) => void;
   /** Image Fonts (PNG) mode: same input row, font cards instead of styles */
   imageMode?: boolean;
+  /** Recipe preset signal from parent shell: applies decoration + group */
+  recipeSignal?: {
+    decorationId: string;
+    groupId: string;
+    nonce: number;
+  } | null;
 }
 
 /**
@@ -195,6 +202,7 @@ export function FancyTextGenerator({
   hideStickyInput = false,
   onCopyAllRegister,
   imageMode = false,
+  recipeSignal = null,
 }: FancyTextGeneratorProps) {
   const [internalInputText, setInternalInputText] =
     useState<string>(defaultInputText);
@@ -232,7 +240,7 @@ export function FancyTextGenerator({
     "surprise",
   );
   const [activeToolPanel, setActiveToolPanel] = useState<
-    "symbols" | "text-tools" | "mixer" | null
+    "symbols" | "text-tools" | "mixer" | "selected-words" | null
   >(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -332,6 +340,17 @@ export function FancyTextGenerator({
       );
     };
   }, []);
+
+  // Recipe presets (cursive page): parent sends decoration + category.
+  const recipeNonceRef = useRef<number>(0);
+  useEffect(() => {
+    if (!recipeSignal || recipeSignal.nonce === recipeNonceRef.current) return;
+    recipeNonceRef.current = recipeSignal.nonce;
+    setDecoratorId(recipeSignal.decorationId);
+    setActiveCategory("all");
+    setActiveCuratedGroup(recipeSignal.groupId);
+    setSafeOnly(false);
+  }, [recipeSignal]);
 
   useEffect(() => {
     return () => {
@@ -1178,6 +1197,13 @@ export function FancyTextGenerator({
               <TextToolsPanel
                 liveText={inputText}
                 onTransformInput={handleTransformInput}
+                onClose={() => setActiveToolPanel(null)}
+              />
+            ) : activeToolPanel === "selected-words" ? (
+              <SelectedWordsPanel
+                liveText={effectiveInputText}
+                styles={curatedStyles ?? TEXT_STYLES.slice(0, 60)}
+                onCopied={() => showCopyToast("Selected-words text copied ✓")}
                 onClose={() => setActiveToolPanel(null)}
               />
             ) : activeToolPanel === "mixer" ? (

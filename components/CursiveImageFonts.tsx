@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Copy, Download, ImageDown } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
+import { arrayBufferToBase64, buildSvg } from "@/lib/image/svgExport";
 
 /**
  * Real-font "Image Fonts" mode for the cursive page — the biggest feature
@@ -397,6 +398,66 @@ export function CursiveImageFonts({
     [renderPngBlob, showFeedback, filePrefix],
   );
 
+  const fontBase64CacheRef = useRef<Map<string, string>>(new Map());
+
+  const handleDownloadSvg = useCallback(
+    async (font: CursiveImageFont) => {
+      const value = text.trim();
+      if (!value) {
+        showFeedback("Type some text first");
+        return;
+      }
+      try {
+        await document.fonts.load(
+          `${font.style ?? "normal"} ${font.weight} ${size}px "${font.family}"`,
+          value,
+        );
+      } catch {
+        // Measure with fallback; embedded font still renders standalone.
+      }
+      const measure = document.createElement("canvas").getContext("2d");
+      if (!measure) return;
+      measure.font = `${font.style ?? "normal"} ${font.weight} ${size}px "${font.family}", ${genericFamily}`;
+      const textWidth = measure.measureText(value).width;
+      let fontBase64 = fontBase64CacheRef.current.get(font.slug);
+      if (!fontBase64) {
+        try {
+          const response = await fetch(`/fonts/${fontDir}/${font.slug}.woff2`);
+          if (!response.ok) throw new Error("font fetch failed");
+          fontBase64 = arrayBufferToBase64(await response.arrayBuffer());
+          fontBase64CacheRef.current.set(font.slug, fontBase64);
+        } catch {
+          showFeedback("SVG export failed — use Download PNG");
+          return;
+        }
+      }
+      const background = BACKGROUNDS.find((bg) => bg.id === backgroundId);
+      const svg = buildSvg({
+        text: value,
+        fontFamily: font.family,
+        fontWeight: font.weight,
+        fontStyle: font.style ?? "normal",
+        color,
+        fontSize: size,
+        background: background?.value ?? null,
+        fontBase64,
+        textWidth,
+      });
+      const url = URL.createObjectURL(
+        new Blob([svg], { type: "image/svg+xml" }),
+      );
+      const link = document.createElement("a");
+      link.download = `${filePrefix}-${font.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.svg`;
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showFeedback(`Downloaded ${font.name} SVG ✓`);
+    },
+    [text, size, color, backgroundId, genericFamily, fontDir, filePrefix, showFeedback],
+  );
+
   const handleCopyImage = useCallback(
     async (font: CursiveImageFont) => {
       const blob = await renderPngBlob(font);
@@ -576,6 +637,15 @@ export function CursiveImageFonts({
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   PNG
                 </button>
+                <button
+                  type="button"
+                  data-testid={`image-svg-${font.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                  onClick={() => void handleDownloadSvg(font)}
+                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/50 hover:text-brand-primary sm:min-h-8"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  SVG
+                </button>
               </span>
             </div>
           </article>
@@ -584,7 +654,7 @@ export function CursiveImageFonts({
 
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-text-secondary">
         <ImageDown className="h-3.5 w-3.5" aria-hidden="true" />
-        PNG exports at {EXPORT_SCALE}× size for crisp print. Fonts are
+        PNG exports at {EXPORT_SCALE}× size for crisp print. SVG embeds the font, so it renders anywhere. Fonts are
         open-licence (OFL / Apache 2.0), self-hosted.
       </p>
 

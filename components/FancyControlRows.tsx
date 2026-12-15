@@ -7,6 +7,7 @@ import {
   Clock,
   Download,
   Heart,
+  Highlighter,
   Layers,
   LayoutGrid,
   List,
@@ -72,8 +73,10 @@ interface FancyControlRowsProps {
   onSortModeChange: (next: StyleSortOption) => void;
   decoratorId: string;
   onDecoratorChange: (id: string) => void;
-  activeToolPanel: "symbols" | "text-tools" | "mixer" | null;
-  onToggleToolPanel: (panel: "symbols" | "text-tools" | "mixer") => void;
+  activeToolPanel: "symbols" | "text-tools" | "mixer" | "selected-words" | null;
+  onToggleToolPanel: (
+    panel: "symbols" | "text-tools" | "mixer" | "selected-words",
+  ) => void;
   fontSize: number;
   onFontSizeChange: (next: number) => void;
   onShuffleStyle: () => void;
@@ -362,8 +365,10 @@ export function FancyControlRows(props: FancyControlRowsProps) {
 }
 
 export interface CustomizeMenuProps {
-  activeToolPanel: "symbols" | "text-tools" | "mixer" | null;
-  onToggleToolPanel: (panel: "symbols" | "text-tools" | "mixer") => void;
+  activeToolPanel: "symbols" | "text-tools" | "mixer" | "selected-words" | null;
+  onToggleToolPanel: (
+    panel: "symbols" | "text-tools" | "mixer" | "selected-words",
+  ) => void;
   fontSize: number;
   onFontSizeChange: (next: number) => void;
   onShuffleStyle: () => void;
@@ -455,6 +460,27 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
             <Layers className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
             <span className="flex-1">Mix Words</span>
             {activeToolPanel === "mixer" ? (
+              <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
+            ) : null}
+          </button>
+
+          <button
+            type="button"
+            role="menuitem"
+            aria-expanded={activeToolPanel === "selected-words"}
+            data-testid="toggle-selected-words"
+            onClick={() => {
+              onToggleToolPanel("selected-words");
+              close();
+            }}
+            className={cn(
+              controlMenuItemClass,
+              activeToolPanel === "selected-words" && "bg-white/10",
+            )}
+          >
+            <Highlighter className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+            <span className="flex-1">Style Selected Words</span>
+            {activeToolPanel === "selected-words" ? (
               <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
             ) : null}
           </button>

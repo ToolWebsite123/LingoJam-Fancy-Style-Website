@@ -17,6 +17,7 @@ import {
   toSuperscript,
 } from "@/lib/unicode/transforms";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
+import { formatCodePoints } from "@/lib/image/svgExport";
 import { cn } from "@/lib/utils/cn";
 
 const UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -181,6 +182,16 @@ export function CursiveAlphabet({
           aria-hidden="true"
         >
           {plain}
+        </span>
+        <span
+          data-testid={`alphabet-codepoint-${testId}`}
+          className={cn(
+            "text-[8px] leading-none font-medium tracking-tight",
+            isCopied ? "text-emerald-600" : "text-text-secondary/70",
+          )}
+          aria-hidden="true"
+        >
+          {formatCodePoints(glyph)}
         </span>
       </button>
     );
@@ -387,7 +398,8 @@ export function CursiveAlphabet({
                       : "Cursive Alphabet"}
             </h2>
             <p className="mt-1 text-sm text-text-secondary">
-              Tap a letter or number to copy it.
+              Tap a letter or number to copy it. The U+ code under each
+              glyph is its Unicode code point.
             </p>
           </div>
           <button
