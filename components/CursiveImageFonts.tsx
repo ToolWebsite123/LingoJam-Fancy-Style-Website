@@ -230,6 +230,36 @@ export const SMALL_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "Plus Jakarta Sans", family: "Plus Jakarta Sans", slug: "plus-jakarta-sans", weight: 400, licence: "OFL" },
 ] as const;
 
+/** Caps/elegant serif+display image fonts for the small caps page — real
+ * capitals and refined serifs that give the small-caps look in print (all
+ * OFL, verified against google/fonts METADATA.pb licence fields). */
+export const SMALL_CAPS_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Cinzel", family: "Cinzel", slug: "cinzel", weight: 700, licence: "OFL" },
+  { name: "Marcellus", family: "Marcellus", slug: "marcellus", weight: 400, licence: "OFL" },
+  { name: "Cormorant Garamond", family: "Cormorant Garamond", slug: "cormorant-garamond", weight: 600, licence: "OFL" },
+  { name: "Playfair Display", family: "Playfair Display", slug: "playfair-display", weight: 700, licence: "OFL" },
+  { name: "EB Garamond", family: "EB Garamond", slug: "eb-garamond", weight: 600, licence: "OFL" },
+  { name: "Libre Baskerville", family: "Libre Baskerville", slug: "libre-baskerville", weight: 700, licence: "OFL" },
+  { name: "Lora", family: "Lora", slug: "lora", weight: 600, licence: "OFL" },
+  { name: "Merriweather", family: "Merriweather", slug: "merriweather", weight: 700, licence: "OFL" },
+  { name: "PT Serif", family: "PT Serif", slug: "pt-serif", weight: 700, licence: "OFL" },
+  { name: "Crimson Pro", family: "Crimson Pro", slug: "crimson-pro", weight: 600, licence: "OFL" },
+  { name: "Spectral", family: "Spectral", slug: "spectral", weight: 600, licence: "OFL" },
+  { name: "Fraunces", family: "Fraunces", slug: "fraunces", weight: 600, licence: "OFL" },
+  { name: "Bodoni Moda", family: "Bodoni Moda", slug: "bodoni-moda", weight: 700, licence: "OFL" },
+  { name: "Italiana", family: "Italiana", slug: "italiana", weight: 400, licence: "OFL" },
+  { name: "Tenor Sans", family: "Tenor Sans", slug: "tenor-sans", weight: 400, licence: "OFL" },
+  { name: "Jost", family: "Jost", slug: "jost", weight: 500, licence: "OFL" },
+  { name: "Montserrat", family: "Montserrat", slug: "montserrat", weight: 600, licence: "OFL" },
+  { name: "Raleway", family: "Raleway", slug: "raleway", weight: 600, licence: "OFL" },
+  { name: "Oswald", family: "Oswald", slug: "oswald", weight: 500, licence: "OFL" },
+  { name: "Bebas Neue", family: "Bebas Neue", slug: "bebas-neue", weight: 400, licence: "OFL" },
+  { name: "Archivo", family: "Archivo", slug: "archivo", weight: 600, licence: "OFL" },
+  { name: "Barlow Condensed", family: "Barlow Condensed", slug: "barlow-condensed", weight: 600, licence: "OFL" },
+  { name: "Cinzel Decorative", family: "Cinzel Decorative", slug: "cinzel-decorative", weight: 700, licence: "OFL" },
+  { name: "IM Fell English", family: "IM Fell English", slug: "im-fell-english", weight: 400, licence: "OFL" },
+] as const;
+
 const COLOR_PRESETS = [
   { id: "black", label: "Black", value: "#1a1a1a" },
   { id: "maroon", label: "Maroon", value: "#800F3A" },

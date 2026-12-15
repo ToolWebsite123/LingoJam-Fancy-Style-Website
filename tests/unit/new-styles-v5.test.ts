@@ -11,7 +11,7 @@ import {
 
 describe("v5 new styles", () => {
   it("adds 16 new styles with a Gaming Names category (163 total after cursive expansion)", () => {
-    expect(TEXT_STYLES.length).toBe(800);
+    expect(TEXT_STYLES.length).toBe(924);
     const gaming = getStylesByCategory("gaming-names").map((s) => s.id);
     expect(gaming).toEqual(
       expect.arrayContaining([

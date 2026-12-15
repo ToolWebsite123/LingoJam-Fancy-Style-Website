@@ -13,6 +13,8 @@ import {
   toNegativeCircle,
   toSansItalic,
   toScript,
+  toSmallCaps,
+  toSmallText,
   toSubscript,
   toSuperscript,
 } from "@/lib/unicode/transforms";
@@ -39,6 +41,8 @@ type AlphabetTabId =
   | "bold-fraktur"
   | "superscript"
   | "subscript"
+  | "small-caps"
+  | "keep-capitals"
   | "numbers";
 
 const CURSIVE_TABS: { id: AlphabetTabId; label: string }[] = [
@@ -77,6 +81,12 @@ const SMALL_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "numbers", label: "Numbers" },
 ];
 
+const SMALL_CAPS_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "small-caps", label: "Small Caps" },
+  { id: "keep-capitals", label: "Keep Capitals" },
+  { id: "numbers", label: "Numbers" },
+];
+
 const FANCY_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "bold-serif", label: "Bold" },
   { id: "script", label: "Cursive Script" },
@@ -97,6 +107,8 @@ const TRANSFORMS = {
   "bold-fraktur": toBoldFraktur,
   superscript: toSuperscript,
   subscript: toSubscript,
+  "small-caps": toSmallText,
+  "keep-capitals": toSmallCaps,
 } as const;
 
 /**
@@ -107,7 +119,7 @@ const TRANSFORMS = {
 export function CursiveAlphabet({
   variant = "cursive",
 }: {
-  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small";
+  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small" | "small-caps";
 }) {
   const isBold = variant === "bold";
   const isItalic = variant === "italic";
@@ -115,7 +127,10 @@ export function CursiveAlphabet({
   const isGothic = variant === "gothic";
   const isBubble = variant === "bubble";
   const isSmall = variant === "small";
-  const tabs = isSmall
+  const isSmallCaps = variant === "small-caps";
+  const tabs = isSmallCaps
+    ? SMALL_CAPS_TABS
+    : isSmall
     ? SMALL_TABS
     : isBubble
     ? BUBBLE_TABS
@@ -129,7 +144,7 @@ export function CursiveAlphabet({
           ? GOTHIC_TABS
           : CURSIVE_TABS;
   const [activeTab, setActiveTab] = useState<AlphabetTabId>(
-    isSmall ? "superscript" : isBubble ? "bubble" : isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
+    isSmallCaps ? "small-caps" : isSmall ? "superscript" : isBubble ? "bubble" : isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
   );
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -212,7 +227,17 @@ export function CursiveAlphabet({
                 letters: UPPERCASE,
               },
             ]
-          : tabId === "subscript"
+          : tabId === "small-caps" || tabId === "keep-capitals"
+            ? [
+                {
+                  label:
+                    tabId === "small-caps"
+                      ? "Small capitals (x stays plain — Unicode has no small-capital x; q uses the lookalike ǫ, f is ꜰ)"
+                      : "Keep capitals: uppercase stays full-height, lowercase becomes small capitals (x plain, q = ǫ)",
+                  letters: LOWERCASE,
+                },
+              ]
+            : tabId === "subscript"
             ? [
                 {
                   label:
@@ -250,7 +275,7 @@ export function CursiveAlphabet({
 
   const renderNumberRows = () => (
     <div className="space-y-4">
-      {(isSmall
+      {(isSmall || isSmallCaps
         ? [
             {
               label: "Superscript digits",
@@ -341,7 +366,9 @@ export function CursiveAlphabet({
         </div>
       ))}
       <p className="text-xs text-text-secondary">
-        {isSmall
+        {isSmallCaps
+          ? "Small caps never converts digits, so numbers stay plain in the styles — superscript and subscript digits pair best, or pick them in the Decorate digits menu. x stays plain and q uses ǫ because Unicode has no small-capital x or q."
+          : isSmall
           ? "Superscript q uses the tiny lookalike ᑫ (Unicode has no superscript q). Subscript letters are partial — use Subscript Filled in the tool for whole words."
           : isBubble
           ? "Whole numbers ⑩–⑳ are single glyphs — pick Whole numbers in the Decorate digits menu to use them automatically."
@@ -360,12 +387,12 @@ export function CursiveAlphabet({
 
   const copyAllText =
     activeTab === "numbers"
-      ? isSmall
+      ? isSmall || isSmallCaps
         ? toSuperscript("0123456789")
         : isBubble
           ? toBubble("0123456789")
           : BOLD_DIGITS
-      : activeTab === "black-bubble" || activeTab === "subscript"
+      : activeTab === "black-bubble" || activeTab === "subscript" || activeTab === "small-caps" || activeTab === "keep-capitals"
         ? TRANSFORMS[activeTab](LOWERCASE)
         : `${TRANSFORMS[activeTab](UPPERCASE)} ${TRANSFORMS[activeTab](LOWERCASE)}`;
   const copyAllKey = `${activeTab}-all`;
@@ -383,7 +410,9 @@ export function CursiveAlphabet({
               id={`${variant}-alphabet-heading`}
               className="font-heading text-xl font-bold tracking-[-0.02em] text-text-main sm:text-2xl"
             >
-              {isSmall
+              {isSmallCaps
+                ? "Small Caps Alphabet"
+                : isSmall
                 ? "Small Alphabet"
                 : isBubble
                 ? "Bubble Alphabet"

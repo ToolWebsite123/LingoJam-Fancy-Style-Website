@@ -37,6 +37,12 @@ const SAFE_STYLE_IDS: ReadonlySet<string> = new Set([
   "sans-bold-italic",
   "clean-sans",
   "small-caps",
+  // Small Caps page safe set: plain small-capital alphabets (x plain, q ǫ).
+  "small-text",
+  "small-caps-spaced-all",
+  "aesthetic-spaced",
+  "small-caps-sentence",
+  "small-caps-title",
   "monospace",
 ]);
 
@@ -121,6 +127,9 @@ const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
   "gothic-skull-frame",
   "gothic-pentagram-frame",
   "gothic-coffin-frame",
+  // Small Caps royal wing wrappers (꧁꧂) missing from many game fonts.
+  "royal-small-caps",
+  "royal-keep-capitals",
 ]);
 
 const COMPATIBILITY_META: Record<

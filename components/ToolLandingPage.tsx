@@ -88,6 +88,7 @@ const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
   "gothic-font-generator",
   "bubble-text-generator",
   "small-text-generator",
+  "small-caps-generator",
 ]);
 
 const ITALIC_FILTER_GROUPS = [
@@ -1082,6 +1083,169 @@ const SMALL_FILTER_GROUPS = [
   },
 ] as const;
 
+const SMALL_CAPS_FILTER_GROUPS = [
+  { id: "all", label: "All Small Caps", styleIds: [] },
+  {
+    id: "classic",
+    label: "Classic Small Caps",
+    styleIds: [
+      "small-text",
+      "small-caps",
+      "small-caps-spaced-all",
+      "aesthetic-spaced",
+      "small-caps-wide-spaced",
+      "small-caps-wide-spaced-keep",
+      "small-caps-sentence",
+      "small-caps-title",
+      "small-caps-first-word",
+      "small-caps-last-word",
+      "small-caps-alternating-plain",
+      "small-caps-alternating-keep",
+      "small-caps-word-alternating",
+      "small-caps-word-alternating-plain",
+      "small-caps-superscript-digits",
+      "small-caps-subscript-digits",
+      "small-caps-keep-superscript-digits",
+      "small-caps-keep-subscript-digits",
+      "small-caps-dot-join",
+      "small-caps-star-join",
+      "small-caps-heart-join",
+      "small-caps-dash-join",
+      "small-caps-bullet-join",
+      "small-caps-wave-join",
+      "small-caps-spark-join",
+      "small-caps-slash-join",
+      "small-caps-keep-dot-join",
+      "small-caps-keep-star-join",
+      "small-caps-keep-heart-join",
+      "small-caps-keep-dash-join",
+      "small-caps-keep-bullet-join",
+      "small-caps-keep-wave-join",
+      "small-caps-angle-brackets",
+      "small-caps-round-brackets",
+      "small-caps-square-brackets",
+      "small-caps-quote-words",
+      "small-caps-leaf-words",
+      "small-caps-dot-words",
+      "small-caps-spaced-dot-join",
+      "small-caps-wide-join",
+    ],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "small-caps-underline",
+      "small-caps-strike",
+      "small-caps-double-underline",
+      "small-caps-wavy",
+      "small-caps-dotted",
+      "small-caps-overline",
+      "small-caps-slash",
+      "small-caps-seagull",
+      "small-caps-tilde-top",
+      "small-caps-dot-top",
+      "small-caps-breve-top",
+      "small-caps-hat-top",
+      "small-caps-ring-top",
+      "small-caps-macron-top",
+      "small-caps-boxed-square",
+      "small-caps-keep-underline",
+      "small-caps-keep-strike",
+      "small-caps-keep-double-underline",
+      "small-caps-keep-wavy",
+      "small-caps-keep-dotted",
+      "small-caps-keep-overline",
+      "small-caps-keep-slash",
+      "small-caps-keep-seagull",
+      "small-caps-keep-boxed-square",
+      "small-caps-circled",
+      "small-caps-keep-circled",
+      "sparkle-small-caps",
+      "heart-small-caps",
+      "star-small-caps",
+      "crown-small-caps",
+      "royal-small-caps",
+      "brackets-small-caps",
+      "quote-small-caps",
+      "flower-small-caps",
+      "leaf-small-caps",
+      "moon-small-caps",
+      "diamond-small-caps",
+      "music-small-caps",
+      "butterfly-small-caps",
+      "sparkle-keep-capitals",
+      "heart-keep-capitals",
+      "star-keep-capitals",
+      "crown-keep-capitals",
+      "royal-keep-capitals",
+      "brackets-keep-capitals",
+      "quote-keep-capitals",
+      "flower-keep-capitals",
+      "leaf-keep-capitals",
+      "moon-keep-capitals",
+      "diamond-keep-capitals",
+      "music-keep-capitals",
+      "butterfly-keep-capitals",
+    ],
+  },
+  {
+    id: "framed",
+    label: "Framed Small Caps",
+    styleIds: [
+      "small-caps-bold-frame",
+      "small-caps-royal-frame",
+      "small-caps-queen-frame",
+      "small-caps-fleur-frame",
+      "small-caps-spark-frame",
+      "small-caps-laurel-frame",
+      "small-caps-rook-frame",
+      "small-caps-dove-frame",
+      "small-caps-herb-frame",
+      "small-caps-crown-frame",
+      "small-caps-gem-frame",
+      "small-caps-scroll-frame",
+      "small-caps-pen-frame",
+      "small-caps-trophy-frame",
+      "small-caps-star-frame",
+      "small-caps-moon-frame",
+      "small-caps-swan-frame",
+      "small-caps-candle-frame",
+      "small-caps-book-frame",
+      "keep-capitals-king-frame",
+      "keep-capitals-bishop-frame",
+      "keep-capitals-knight-frame",
+      "keep-capitals-pawn-frame",
+      "keep-capitals-anchor-frame",
+      "keep-capitals-scale-frame",
+      "keep-capitals-column-frame",
+      "keep-capitals-key-frame",
+      "keep-capitals-ribbon-frame",
+      "keep-capitals-pearl-frame",
+      "keep-capitals-rose-frame",
+      "keep-capitals-tulip-frame",
+      "keep-capitals-sun-frame",
+      "keep-capitals-comet-frame",
+      "keep-capitals-feather-frame",
+      "keep-capitals-quill-frame",
+      "keep-capitals-seal-frame",
+    ],
+  },
+  {
+    // Plain small-capital alphabets — widest support (x plain, q = ǫ).
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: [
+      "small-text",
+      "small-caps",
+      "small-caps-spaced-all",
+      "aesthetic-spaced",
+      "small-caps-sentence",
+      "small-caps-title",
+    ],
+  },
+] as const;
+
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildWebApplicationSchema } from "@/lib/seo/schema";
 import { getStyleById } from "@/lib/unicode/registry";
@@ -1181,7 +1345,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                         ? "Bubble Text"
                         : slug === "small-text-generator"
                           ? "Small Text"
-                          : "Cursive Font"}{" "}
+                          : slug === "small-caps-generator"
+                            ? "Small Caps"
+                            : "Cursive Font"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
               <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
@@ -1246,7 +1412,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       slug === "italic-font-generator" ||
       slug === "gothic-font-generator" ||
       slug === "bubble-text-generator" ||
-      slug === "small-text-generator" ? (
+      slug === "small-text-generator" ||
+      slug === "small-caps-generator" ? (
         <CursiveTool
           styleIds={config.styleIds}
           toolPath={config.url}
@@ -1263,7 +1430,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                     ? BUBBLE_FILTER_GROUPS
                     : slug === "small-text-generator"
                       ? SMALL_FILTER_GROUPS
-                      : CURSIVE_FILTER_GROUPS
+                      : slug === "small-caps-generator"
+                        ? SMALL_CAPS_FILTER_GROUPS
+                        : CURSIVE_FILTER_GROUPS
           }
           variant={
             slug === "bold-font-generator"
@@ -1276,7 +1445,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                     ? "bubble"
                     : slug === "small-text-generator"
                       ? "small"
-                      : "cursive"
+                      : slug === "small-caps-generator"
+                        ? "small-caps"
+                        : "cursive"
           }
         />
       ) : isFancyStandard ? (
@@ -1319,6 +1490,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         <CursiveAlphabet variant="bubble" />
       ) : slug === "small-text-generator" ? (
         <CursiveAlphabet variant="small" />
+      ) : slug === "small-caps-generator" ? (
+        <CursiveAlphabet variant="small-caps" />
       ) : null}
 
       {/* Small Text <-> Small Caps cross-link (differentiated pages) */}

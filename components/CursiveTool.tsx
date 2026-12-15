@@ -25,6 +25,7 @@ import {
   CursiveImageFonts,
   GOTHIC_IMAGE_FONTS,
   ITALIC_IMAGE_FONTS,
+  SMALL_CAPS_IMAGE_FONTS,
   SMALL_IMAGE_FONTS,
 } from "@/components/CursiveImageFonts";
 import {
@@ -58,7 +59,7 @@ interface CursiveToolProps {
     styleIds: readonly string[];
   }[];
   /** "bold"/"italic" reuse this shell with own presets/defaults/image fonts */
-  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small";
+  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small" | "small-caps";
 }
 
 
@@ -127,6 +128,25 @@ const CURSIVE_RECIPES = [
   { id: "thank-you-note", label: "Thank You Note", text: "Thank You So Much", decorationId: "hearts", groupId: "classic" },
 ] as const;
 
+const SMALL_CAPS_PRESETS = [
+  "Minimal Bio",
+  "Design Studio",
+  "Royal Name",
+  "Est. 2026",
+  "Chapter One",
+  "Location",
+] as const;
+
+/** Small caps recipes: context presets that set text + decoration + category. */
+const SMALL_CAPS_RECIPES = [
+  { id: "logo", label: "Logo", text: "Bloom Studio", decorationId: "none", groupId: "classic" },
+  { id: "instagram-bio", label: "Instagram Bio", text: "location · contact", decorationId: "sparkles", groupId: "classic" },
+  { id: "heading", label: "Heading", text: "Chapter One", decorationId: "signature-line", groupId: "classic" },
+  { id: "royal-name", label: "Royal Name", text: "King Arthur", decorationId: "crown", groupId: "framed" },
+  { id: "discord-channel", label: "Discord Channel", text: "announcements", decorationId: "brackets", groupId: "decorated" },
+  { id: "wedding", label: "Wedding", text: "Emma & Liam", decorationId: "soft-heart", groupId: "framed" },
+] as const;
+
 const BOLD_PRESETS = [
   "Breaking News",
   "Important",
@@ -149,6 +169,7 @@ export function CursiveTool({
   const isGothic = variant === "gothic";
   const isBubble = variant === "bubble";
   const isSmall = variant === "small";
+  const isSmallCaps = variant === "small-caps";
   const prefix = variant;
   const presets = isBold
     ? BOLD_PRESETS
@@ -160,12 +181,14 @@ export function CursiveTool({
           ? BUBBLE_PRESETS
           : isSmall
             ? SMALL_PRESETS
-            : CURSIVE_EXAMPLE_PRESETS;
+            : isSmallCaps
+              ? SMALL_CAPS_PRESETS
+              : CURSIVE_EXAMPLE_PRESETS;
   const [inputText, setInputText] = useState<string>(
-    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : "Hello Beautiful",
+    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : "Hello Beautiful",
   );
   const [previewStyleId, setPreviewStyleId] = useState<string>(
-    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : "bold-script",
+    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : isSmallCaps ? "small-text" : "bold-script",
   );
   const [tab, setTab] = useState<GeneratorMode>("copy");
   const [activeRecipeId, setActiveRecipeId] = useState<string | null>(null);
@@ -234,13 +257,13 @@ export function CursiveTool({
   }, [showFeedback]);
 
   const handleRandom = useCallback(() => {
-    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : RANDOM_EXAMPLES;
+    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : isSmallCaps ? SMALL_CAPS_PRESETS : RANDOM_EXAMPLES;
     const candidates = pool.filter((item) => item !== inputText);
     const picked =
       candidates[Math.floor(Math.random() * candidates.length)] ??
       pool[0];
     setInputText(picked);
-  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall]);
+  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall, isSmallCaps]);
 
   const handleCopyInvisible = useCallback(async () => {
     const result = await copyTextToClipboard(INVISIBLE_CHARACTER);
@@ -291,20 +314,20 @@ export function CursiveTool({
             ))}
           </div>
 
-          {variant === "cursive" ? (
+          {variant === "cursive" || variant === "small-caps" ? (
             <div
               className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5"
-              aria-label="Cursive recipes"
-              data-testid="cursive-recipes"
+              aria-label={`${variant} recipes`}
+              data-testid={`${prefix}-recipes`}
             >
               <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
                 Recipes:
               </span>
-              {CURSIVE_RECIPES.map((recipe) => (
+              {(isSmallCaps ? SMALL_CAPS_RECIPES : CURSIVE_RECIPES).map((recipe) => (
                 <button
                   key={recipe.id}
                   type="button"
-                  data-testid={`cursive-recipe-${recipe.id}`}
+                  data-testid={`${prefix}-recipe-${recipe.id}`}
                   aria-pressed={activeRecipeId === recipe.id}
                   onClick={() => {
                     setInputText(recipe.text);
@@ -513,7 +536,7 @@ export function CursiveTool({
           <FancyTextGenerator
             styleIds={styleIds}
             toolPath={toolPath}
-            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : "Hello Beautiful"}
+            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : "Hello Beautiful"}
             inputPlaceholder={inputPlaceholder}
             curatedTitle={curatedTitle}
             compactCards
@@ -527,7 +550,7 @@ export function CursiveTool({
             cursiveOptions
             hideStickyInput
             onCopyAllRegister={handleCopyAllRegister}
-            recipeSignal={variant === "cursive" ? recipeSignal : null}
+            recipeSignal={variant === "cursive" || variant === "small-caps" ? recipeSignal : null}
           />
 
           <section aria-label="Platform preview" className="fancy-band-preview mt-2">
@@ -541,7 +564,18 @@ export function CursiveTool({
             </div>
           </section>
         </>
-      ) : isSmall ? (
+      ) : isSmallCaps ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={SMALL_CAPS_IMAGE_FONTS}
+            fontDir="small-caps"
+            filePrefix="lingojam-small-caps"
+            ariaLabel="Small caps image fonts"
+            fallbackText="Minimal Bio"
+            genericFamily="serif"
+            note="Real elegant caps and serif fonts as images — text renders exactly as typed, and capitals in these fonts give the refined small-caps look for logos, headings and print. For Instagram/TikTok bios use the Copy & Paste tab, because bios need text, not pictures."
+          />
+        ) : isSmall ? (
           <CursiveImageFonts
             text={inputText}
             fonts={SMALL_IMAGE_FONTS}

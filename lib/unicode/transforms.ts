@@ -289,6 +289,13 @@ export function toUnderlinedScript(input: string): string {
  * punctuation, spaces and emoji pass through untouched. */
 const LETTERLIKE_GLYPHS: ReadonlySet<string> = new Set(["ℬ","ℰ","ℱ","ℋ","ℐ","ℒ","ℳ","ℛ","ℯ","ℊ","ℴ","ℎ","ℭ","ℌ","ℑ","ℜ","ℨ","ℂ","ℍ","ℕ","ℙ","ℚ","ℝ","ℤ","ᑫ","ǫ","ᵩ"]);
 
+/** Small-capital glyphs that live outside the 0x1d00 block (ʙ ɢ ʜ ɪ ʟ ǫ ʀ
+ * ꜰ ꜱ ʏ) so joins/marks/brackets treat the whole small-caps alphabet as
+ * styled Latin. Plain x is deliberately absent: Unicode has no small-cap x. */
+const SMALL_CAPS_GLYPHS: ReadonlySet<string> = new Set([
+  "ᴀ","ʙ","ᴄ","ᴅ","ᴇ","ꜰ","ɢ","ʜ","ɪ","ᴊ","ᴋ","ʟ","ᴍ","ɴ","ᴏ","ᴘ","ǫ","ʀ","ꜱ","ᴛ","ᴜ","ᴠ","ᴡ","ʏ","ᴢ",
+]);
+
 /** True for glyphs produced by the styled alphabets (math alphanumeric,
  * letterlike, enclosed bubble/square, superscript/subscript/modifier and
  * small-cap letters, ASCII digits) — never Urdu/Arabic, spaces, punctuation
@@ -303,6 +310,7 @@ export function isStyledGlyph(cluster: string): boolean {
     (cp >= 0x1d00 && cp <= 0x1d6a) || // small caps / modifier letters
     cp === 0x00b2 || cp === 0x00b3 || cp === 0x00b9 || // ² ³ ¹
     LETTERLIKE_GLYPHS.has(cluster) ||
+    SMALL_CAPS_GLYPHS.has(cluster) ||
     /^[0-9]$/.test(cluster)
   );
 }
@@ -1858,6 +1866,91 @@ export function firstWordStyled(input: string, first: StyledTransform, rest: Sty
   return safe.replace(/[A-Za-z0-9]+/g, (word) => {
     const fn = seen ? rest : first;
     seen = true;
+    return fn(word);
+  });
+}
+
+/** Small Caps page variants. Two bases: all-small (toSmallText, both cases
+ * become miniature capitals ꜱᴍᴀʟʟ ᴄᴀᴘꜱ) and keep-capitals (toSmallCaps,
+ * uppercase stays full-height). Unicode has no small-capital x (stays plain
+ * x) and no true small-capital q (lookalike ǫ is used consistently); f is
+ * ꜰ. Digits never convert in small caps — the superscript/subscript-digit
+ * variants below and the Decorate digits menu cover raised/lowered digits. */
+export function toSpacedAllSmallCaps(input: string): string {
+  return toSpacedWithOptionalMap(input, SMALL_TEXT_MAP);
+}
+export function toWideSpacedAllSmallCaps(input: string): string {
+  return toWideSpacedWithMap(input, SMALL_TEXT_MAP);
+}
+export function toWideSpacedSmallCaps(input: string): string {
+  return toWideSpacedWithMap(input, SMALL_CAPS_MAP);
+}
+/** Plain capital first letter, small caps for the rest (sentence style). */
+export function toSentenceSmallCaps(input: string): string {
+  const safe = clampInput(input);
+  let seenLetter = false;
+  return safe.replace(/[A-Za-z]/g, (ch) => {
+    if (!seenLetter) {
+      seenLetter = true;
+      return ch.toUpperCase();
+    }
+    return applyCharMap(ch, SMALL_TEXT_MAP);
+  });
+}
+/** Plain capital initials, small caps for the rest of each word, words
+ * separated by interpuncts like a book title (title). */
+export function toTitleSmallCaps(input: string): string {
+  const safe = clampInput(input);
+  if (!/[A-Za-z]/.test(safe)) return safe;
+  const titled = safe.replace(/[A-Za-z]+/g, (word) => {
+    const [first, ...rest] = Array.from(word);
+    return `${first ? first.toUpperCase() : ""}${applyCharMap(rest.join(""), SMALL_TEXT_MAP)}`;
+  });
+  return titled.replace(/ +/g, " · ");
+}
+/** Underlined all-small caps, letters only (digits stay clean) — distinct
+ * from the older small-text underline that also underlines digits. */
+export function toSmallCapsUnderline(input: string): string {
+  let output = "";
+  for (const cluster of splitGraphemes(toSmallText(input))) {
+    output += SMALL_CAPS_GLYPHS.has(cluster) ? `${cluster}\u0332` : cluster;
+  }
+  return output;
+}
+function smallCapsWithDigits(
+  input: string,
+  letterMap: CharMap,
+  digitMap: CharMap,
+): string {
+  const safe = clampInput(input);
+  return safe.replace(/[A-Za-z0-9]/g, (ch) =>
+    /[0-9]/.test(ch) ? applyCharMap(ch, digitMap) : applyCharMap(ch, letterMap),
+  );
+}
+export function toSmallCapsSuperscriptDigits(input: string): string {
+  return smallCapsWithDigits(input, SMALL_TEXT_MAP, SUPERSCRIPT_MAP);
+}
+export function toSmallCapsSubscriptDigits(input: string): string {
+  return smallCapsWithDigits(input, SMALL_TEXT_MAP, SUBSCRIPT_MAP);
+}
+export function toKeepCapitalsSuperscriptDigits(input: string): string {
+  return smallCapsWithDigits(input, SMALL_CAPS_MAP, SUPERSCRIPT_MAP);
+}
+export function toKeepCapitalsSubscriptDigits(input: string): string {
+  return smallCapsWithDigits(input, SMALL_CAPS_MAP, SUBSCRIPT_MAP);
+}
+/** Last word in one alphabet, earlier words in another. */
+export function lastWordStyled(
+  input: string,
+  last: StyledTransform,
+  rest: StyledTransform,
+): string {
+  const safe = clampInput(input);
+  const words = safe.match(/[A-Za-z0-9]+/g) ?? [];
+  let index = 0;
+  return safe.replace(/[A-Za-z0-9]+/g, (word) => {
+    const fn = index === words.length - 1 ? last : rest;
+    index += 1;
     return fn(word);
   });
 }

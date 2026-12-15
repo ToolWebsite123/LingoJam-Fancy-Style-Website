@@ -5,14 +5,14 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("bold font generator page", () => {
-  it("lists 132 bold styles, registry 800, all ids resolve", () => {
+  it("lists 132 bold styles, registry 924, all ids resolve", () => {
     const config = getStyleToolConfig("bold-font-generator");
     expect(config.styleIds).toHaveLength(132);
     expect(new Set(config.styleIds).size).toBe(132);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(800);
+    expect(TEXT_STYLES.length).toBe(924);
   });
 
   it("new bold styles transform exactly and preserve Urdu/emoji", () => {
