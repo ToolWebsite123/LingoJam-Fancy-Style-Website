@@ -5,15 +5,15 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("italic font generator page", () => {
-  it("lists 66 italic styles, registry 440, all ids resolve", () => {
+  it("lists 126 italic styles, registry 800, all ids resolve", () => {
     const config = getStyleToolConfig("italic-font-generator");
-    expect(config.styleIds).toHaveLength(66);
-    expect(new Set(config.styleIds).size).toBe(66);
+    expect(config.styleIds).toHaveLength(126);
+    expect(new Set(config.styleIds).size).toBe(126);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(440);
-    expect(config.seoTitle).toContain("66 Copy & Paste Styles");
+    expect(TEXT_STYLES.length).toBe(800);
+    expect(config.seoTitle).toContain("126 Copy & Paste Styles");
   });
 
   it("safe set is the 4 mathematical italic alphabets", () => {

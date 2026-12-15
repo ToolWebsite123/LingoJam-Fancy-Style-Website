@@ -16,12 +16,12 @@ const NEW_CURSIVE_IDS = [
 ] as const;
 
 describe("cursive page (fancy-standard rebuild)", () => {
-  it("shows 68 cursive styles on the page, all in the cursive category", () => {
+  it("shows 128 cursive styles on the page, all in the cursive category", () => {
     const pageIds = MVP_TOOL_PAGES["cursive-font-generator"].styleIds;
-    expect(pageIds).toHaveLength(68);
-    expect(new Set(pageIds).size).toBe(68);
+    expect(pageIds).toHaveLength(128);
+    expect(new Set(pageIds).size).toBe(128);
     const categoryIds = getStylesByCategory("cursive-script").map((s) => s.id);
-    expect(categoryIds).toHaveLength(68);
+    expect(categoryIds).toHaveLength(128);
     for (const id of pageIds) {
       expect(categoryIds).toContain(id);
     }
@@ -97,9 +97,9 @@ describe("cursive consistency expansion (38 -> 68)", () => {
     }
   });
 
-  it("seo title/description carry the 68 count", () => {
+  it("seo title/description carry the 128 count", () => {
     const config = MVP_TOOL_PAGES["cursive-font-generator"];
-    expect(config.seoTitle).toContain("68 Copy & Paste Styles");
-    expect(config.seoDescription).toContain("68 flowing cursive");
+    expect(config.seoTitle).toContain("128 Copy & Paste Styles");
+    expect(config.seoDescription).toContain("128 flowing cursive");
   });
 });

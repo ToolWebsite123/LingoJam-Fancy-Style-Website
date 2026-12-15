@@ -7,19 +7,19 @@ import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 import { normalizeFancyUnicodeToPlain } from "@/lib/unicode/utilities";
 
 describe("bubble text generator page", () => {
-  it("lists 66 bubble styles, registry 440, all ids resolve, outputs unique", () => {
+  it("lists 126 bubble styles, registry 800, all ids resolve, outputs unique", () => {
     const config = getStyleToolConfig("bubble-text-generator");
-    expect(config.styleIds).toHaveLength(66);
-    expect(new Set(config.styleIds).size).toBe(66);
+    expect(config.styleIds).toHaveLength(126);
+    expect(new Set(config.styleIds).size).toBe(126);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(440);
-    expect(config.seoTitle).toContain("66 Circled & Squared Styles");
+    expect(TEXT_STYLES.length).toBe(800);
+    expect(config.seoTitle).toContain("126 Circled & Squared Styles");
     const outputs = config.styleIds.map((id) =>
       getStyleById(id)!.transform("Bubble Tea 10"),
     );
-    expect(new Set(outputs).size).toBe(66);
+    expect(new Set(outputs).size).toBe(126);
   });
 
   it("caps-only alphabets force ALL-CAPS, no plain letters leak", () => {

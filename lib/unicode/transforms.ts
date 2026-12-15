@@ -287,18 +287,100 @@ export function toUnderlinedScript(input: string): string {
 /** Apply a combining mark only to styled Latin letters/digits (math
  * alphanumeric block, letterlike script capitals, ASCII digits) so Urdu,
  * punctuation, spaces and emoji pass through untouched. */
-function applyMarkToStyledLetters(styled: string, mark: string): string {
-  const letterlike = new Set(["ℬ","ℰ","ℱ","ℋ","ℐ","ℒ","ℳ","ℛ","ℯ","ℊ","ℴ","ℎ","ℭ","ℌ","ℑ","ℜ","ℨ","ℂ","ℍ","ℕ","ℙ","ℚ","ℝ","ℤ"]);
+const LETTERLIKE_GLYPHS: ReadonlySet<string> = new Set(["ℬ","ℰ","ℱ","ℋ","ℐ","ℒ","ℳ","ℛ","ℯ","ℊ","ℴ","ℎ","ℭ","ℌ","ℑ","ℜ","ℨ","ℂ","ℍ","ℕ","ℙ","ℚ","ℝ","ℤ","ᑫ","ǫ","ᵩ"]);
+
+/** True for glyphs produced by the styled alphabets (math alphanumeric,
+ * letterlike, enclosed bubble/square, superscript/subscript/modifier and
+ * small-cap letters, ASCII digits) — never Urdu/Arabic, spaces, punctuation
+ * or emoji, so combining marks and separators only touch styled Latin. */
+export function isStyledGlyph(cluster: string): boolean {
+  const cp = cluster.codePointAt(0) ?? 0;
+  return (
+    (cp >= 0x1d400 && cp <= 0x1d7ff) || // math alphanumeric
+    (cp >= 0x2460 && cp <= 0x24ff) || // circled / parenthesized
+    (cp >= 0x1f100 && cp <= 0x1f1ff) || // squared / negative / regional
+    (cp >= 0x2070 && cp <= 0x209c) || // superscript / subscript
+    (cp >= 0x1d00 && cp <= 0x1d6a) || // small caps / modifier letters
+    cp === 0x00b2 || cp === 0x00b3 || cp === 0x00b9 || // ² ³ ¹
+    LETTERLIKE_GLYPHS.has(cluster) ||
+    /^[0-9]$/.test(cluster)
+  );
+}
+
+export function applyMarkToStyledLetters(styled: string, mark: string): string {
   let output = "";
   for (const cluster of splitGraphemes(styled)) {
-    const cp = cluster.codePointAt(0) ?? 0;
-    const isStyled =
-      (cp >= 0x1d400 && cp <= 0x1d7ff) ||
-      letterlike.has(cluster) ||
-      /^[0-9]$/.test(cluster);
-    output += isStyled ? `${cluster}${mark}` : cluster;
+    output += isStyledGlyph(cluster) ? `${cluster}${mark}` : cluster;
   }
   return output;
+}
+
+export type StyledTransform = (input: string) => string;
+
+/** Joins consecutive styled glyphs with a separator (· ✦ ♡ …). Spaces,
+ * punctuation, Urdu and emoji act as boundaries and pass through. */
+export function joinStyledWith(styled: string, separator: string): string {
+  const clusters = splitGraphemes(styled);
+  let output = "";
+  clusters.forEach((cluster, index) => {
+    const prev = clusters[index - 1];
+    if (index > 0 && prev !== undefined && isStyledGlyph(cluster) && isStyledGlyph(prev)) {
+      output += separator;
+    }
+    output += cluster;
+  });
+  return output;
+}
+
+/** Alternates two styled alphabets letter by letter (digits included). */
+export function alternateStyled(input: string, first: StyledTransform, second: StyledTransform): string {
+  const safe = clampInput(input);
+  let index = 0;
+  return safe.replace(/[A-Za-z0-9]/g, (ch) => {
+    const fn = index % 2 === 0 ? first : second;
+    index += 1;
+    return fn(ch);
+  });
+}
+
+/** Alternates two styled alphabets word by word. */
+export function wordAlternateStyled(input: string, first: StyledTransform, second: StyledTransform): string {
+  const safe = clampInput(input);
+  let index = 0;
+  return safe.replace(/[A-Za-z0-9]+/g, (word) => {
+    const fn = index % 2 === 0 ? first : second;
+    index += 1;
+    return fn(word);
+  });
+}
+
+/** First letter of each word in one alphabet, the rest in another. */
+export function initialStyled(input: string, head: StyledTransform, tail: StyledTransform): string {
+  const safe = clampInput(input);
+  return safe.replace(/[A-Za-z]+/g, (word) => {
+    const [first, ...rest] = Array.from(word);
+    return `${first ? head(first.toUpperCase()) : ""}${tail(rest.join(""))}`;
+  });
+}
+
+/** Wraps every word (whitespace preserved) in a small frame. */
+export function frameEachWord(styled: string, prefix: string, suffix: string): string {
+  if (!styled) return "";
+  return styled
+    .split(/(\s+)/)
+    .map((part) =>
+      /^\s+$/.test(part) || part === "" || ![...part].some((ch) => isStyledGlyph(ch))
+        ? part
+        : `${prefix}${part}${suffix}`,
+    )
+    .join("");
+}
+
+/** Wraps each styled glyph in brackets, e.g. ❮𝒜❯. */
+export function bracketEachStyled(styled: string, open: string, close: string): string {
+  return splitGraphemes(styled)
+    .map((cluster) => (isStyledGlyph(cluster) ? `${open}${cluster}${close}` : cluster))
+    .join("");
 }
 
 /** Cursive line-mark variants (combining marks on script alphabets). */
@@ -1767,4 +1849,15 @@ export function toStruckSubscript(input: string): string {
 }
 export function toWavySubscript(input: string): string {
   return applyMarkToTiny(toSubscript(input), "\u0330");
+}
+
+/** First word in one alphabet, remaining words in another. */
+export function firstWordStyled(input: string, first: StyledTransform, rest: StyledTransform): string {
+  const safe = clampInput(input);
+  let seen = false;
+  return safe.replace(/[A-Za-z0-9]+/g, (word) => {
+    const fn = seen ? rest : first;
+    seen = true;
+    return fn(word);
+  });
 }

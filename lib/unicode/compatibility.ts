@@ -111,6 +111,16 @@ const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
   "subscript-dotted-space",
   "subscript-alternating",
   "royal-superscript",
+  // Expansion: subscript-based mixes (partial alphabet) + exotic frames.
+  "small-bold-sentence-mix",
+  "small-bold-initial-mix",
+  "small-initial-mix",
+  "small-sentence-mix",
+  "small-bold-word-alternating",
+  "small-bold-caps-alternating",
+  "gothic-skull-frame",
+  "gothic-pentagram-frame",
+  "gothic-coffin-frame",
 ]);
 
 const COMPATIBILITY_META: Record<
