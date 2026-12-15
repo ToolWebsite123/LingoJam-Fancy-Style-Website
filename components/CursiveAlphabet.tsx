@@ -104,6 +104,13 @@ const INSTAGRAM_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "numbers", label: "Numbers" },
 ];
 
+const DISCORD_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "bold-sans", label: "Bold Sans" },
+  { id: "bold-fraktur", label: "Bold Fraktur" },
+  { id: "small-caps", label: "Small Caps" },
+  { id: "numbers", label: "Numbers" },
+];
+
 const FANCY_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "bold-serif", label: "Bold" },
   { id: "script", label: "Cursive Script" },
@@ -138,7 +145,7 @@ const TRANSFORMS = {
 export function CursiveAlphabet({
   variant = "cursive",
 }: {
-  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram";
+  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram" | "discord";
 }) {
   const isBold = variant === "bold";
   const isItalic = variant === "italic";
@@ -149,7 +156,10 @@ export function CursiveAlphabet({
   const isSmallCaps = variant === "small-caps";
   const isMonospace = variant === "monospace";
   const isInstagram = variant === "instagram";
-  const tabs = isInstagram
+  const isDiscord = variant === "discord";
+  const tabs = isDiscord
+    ? DISCORD_TABS
+    : isInstagram
     ? INSTAGRAM_TABS
     : isMonospace
     ? MONOSPACE_TABS
@@ -169,7 +179,7 @@ export function CursiveAlphabet({
           ? GOTHIC_TABS
           : CURSIVE_TABS;
   const [activeTab, setActiveTab] = useState<AlphabetTabId>(
-    isMonospace ? "monospace" : isSmallCaps ? "small-caps" : isSmall ? "superscript" : isBubble ? "bubble" : isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
+    isDiscord ? "bold-sans" : isMonospace ? "monospace" : isSmallCaps ? "small-caps" : isSmall ? "superscript" : isBubble ? "bubble" : isFancy || isBold ? "bold-serif" : isItalic ? "serif-italic" : isGothic ? "fraktur" : "script",
   );
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);

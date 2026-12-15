@@ -112,7 +112,11 @@ export const CURSIVE_DECORATION_CATEGORIES: readonly CursiveDecorationCategory[]
 export const ALL_CURSIVE_DECORATIONS: readonly CursiveDecoration[] =
   CURSIVE_DECORATION_CATEGORIES.flatMap((category) => category.decorations);
 
-/** Wrap styled text in the chosen frame; "none"/unknown ids pass through. */
+/**
+ * Wrap styled text in the chosen frame; "none"/unknown ids pass through.
+ * Never double-wraps: text already carrying this exact frame is returned
+ * unchanged (the double-wrap bug found in the Discord audit).
+ */
 export function applyCursiveDecoration(
   styledText: string,
   decorationId: string,
@@ -124,6 +128,13 @@ export function applyCursiveDecoration(
     (item) => item.id === decorationId,
   );
   if (!decoration) {
+    return styledText;
+  }
+  if (
+    styledText.startsWith(decoration.prefix) &&
+    styledText.endsWith(decoration.suffix) &&
+    styledText.length > decoration.prefix.length + decoration.suffix.length
+  ) {
     return styledText;
   }
   return `${decoration.prefix}${styledText}${decoration.suffix}`;

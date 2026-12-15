@@ -320,6 +320,36 @@ export const INSTAGRAM_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "Luckiest Guy", family: "Luckiest Guy", slug: "luckiest-guy", weight: 400, licence: "Apache 2.0" },
 ] as const;
 
+/** Gaming/bold/display image fonts for the Discord page — server
+ * banners, role icons, stream overlays. Same verified OFL/Apache
+ * files as the bold/gothic sets. */
+export const DISCORD_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Black Ops One", family: "Black Ops One", slug: "black-ops-one", weight: 400, licence: "OFL" },
+  { name: "Russo One", family: "Russo One", slug: "russo-one", weight: 400, licence: "OFL" },
+  { name: "Bungee", family: "Bungee", slug: "bungee", weight: 400, licence: "OFL" },
+  { name: "Changa One", family: "Changa One", slug: "changa-one", weight: 400, licence: "OFL" },
+  { name: "Alfa Slab One", family: "Alfa Slab One", slug: "alfa-slab-one", weight: 400, licence: "OFL" },
+  { name: "Archivo Black", family: "Archivo Black", slug: "archivo-black", weight: 400, licence: "OFL" },
+  { name: "Anton", family: "Anton", slug: "anton", weight: 400, licence: "OFL" },
+  { name: "Bebas Neue", family: "Bebas Neue", slug: "bebas-neue", weight: 400, licence: "OFL" },
+  { name: "Bangers", family: "Bangers", slug: "bangers", weight: 400, licence: "OFL" },
+  { name: "Titan One", family: "Titan One", slug: "titan-one", weight: 400, licence: "OFL" },
+  { name: "Paytone One", family: "Paytone One", slug: "paytone-one", weight: 400, licence: "OFL" },
+  { name: "Righteous", family: "Righteous", slug: "righteous", weight: 400, licence: "OFL" },
+  { name: "Luckiest Guy", family: "Luckiest Guy", slug: "luckiest-guy", weight: 400, licence: "Apache 2.0" },
+  { name: "Fredoka Bold", family: "Fredoka", slug: "fredoka", weight: 700, licence: "OFL" },
+  { name: "Oswald Bold", family: "Oswald", slug: "oswald", weight: 700, licence: "OFL" },
+  { name: "Montserrat Black", family: "Montserrat", slug: "montserrat", weight: 900, licence: "OFL" },
+  { name: "Poppins ExtraBold", family: "Poppins", slug: "poppins", weight: 800, licence: "OFL" },
+  { name: "Metal Mania", family: "Metal Mania", slug: "metal-mania", weight: 400, licence: "OFL" },
+  { name: "New Rocker", family: "New Rocker", slug: "new-rocker", weight: 400, licence: "OFL" },
+  { name: "Pirata One", family: "Pirata One", slug: "pirata-one", weight: 400, licence: "OFL" },
+  { name: "Creepster", family: "Creepster", slug: "creepster", weight: 400, licence: "OFL" },
+  { name: "Frijole", family: "Frijole", slug: "frijole", weight: 400, licence: "OFL" },
+  { name: "Trade Winds", family: "Trade Winds", slug: "trade-winds", weight: 400, licence: "OFL" },
+  { name: "Rye", family: "Rye", slug: "rye", weight: 400, licence: "OFL" },
+] as const;
+
 const COLOR_PRESETS = [
   { id: "black", label: "Black", value: "#1a1a1a" },
   { id: "maroon", label: "Maroon", value: "#800F3A" },

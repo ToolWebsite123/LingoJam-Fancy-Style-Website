@@ -63,7 +63,6 @@ const PLATFORM_PREVIEW_BY_SLUG: Partial<
     { mode: PlatformPreviewMode; compatTarget: CompatibilityTargetId }
   >
 > = {
-  "discord-fonts": { mode: "discord-profile", compatTarget: "discord" },
   "tiktok-fonts": { mode: "tiktok-bio", compatTarget: "android" },
   "whatsapp-fonts": { mode: "whatsapp", compatTarget: "android" },
   "facebook-fonts": { mode: "facebook", compatTarget: "windows" },
@@ -85,6 +84,7 @@ const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
   "small-caps-generator",
   "monospace-font-generator",
   "instagram-fonts",
+  "discord-fonts",
 ]);
 
 const ITALIC_FILTER_GROUPS = [
@@ -1413,6 +1413,196 @@ const MONOSPACE_FILTER_GROUPS = [
   },
 ] as const;
 
+const DISCORD_FILTER_GROUPS = [
+  { id: "all", label: "All Discord", styleIds: [] },
+  {
+    id: "gaming",
+    label: "Gaming",
+    styleIds: [
+      "gaming-thunder",
+      "gaming-warrior",
+      "gaming-sniper",
+      "gaming-crown-frame",
+      "gaming-royal-frame",
+      "gaming-god-tag",
+      "gaming-pharaoh-wings",
+      "katana-frame",
+      "symbol-blade",
+      "bold-fire-frame",
+      "bold-power-frame",
+      "bold-rocket-frame",
+      "bold-shield-frame",
+      "bold-target-frame",
+      "bold-trophy-frame",
+      "bold-king-frame",
+      "lightning-bold-sans",
+      "monospace-terminal-prompt",
+      "monospace-shell-dollar",
+      "cyber-glitch",
+      "phantom-glitch",
+      "static-wave",
+    ],
+  },
+  {
+    id: "gothic",
+    label: "Gothic",
+    styleIds: [
+      "gothic",
+      "bold-fraktur",
+      "gothic-caps",
+      "bold-gothic-caps",
+      "gothic-spaced",
+      "spaced-bold-gothic",
+      "gothic-skull-frame",
+      "skull-gothic",
+      "sword-gothic",
+      "sword-bold-gothic",
+      "cross-gothic",
+      "dagger-gothic",
+      "gothic-bat-frame",
+      "gothic-castle-frame",
+      "gothic-chain-frame",
+      "gothic-raven-frame",
+      "gothic-sword-frame",
+      "royal-gothic",
+      "cursed-gothic",
+      "medieval-crest",
+      "nordic-runic",
+      "runic-gothic-mix",
+    ],
+  },
+  {
+    id: "bold",
+    label: "Bold",
+    styleIds: [
+      "bold",
+      "bold-sans",
+      "bold-italic",
+      "sans-bold-italic",
+      "italic",
+      "sans-italic",
+      "clean-sans",
+      "bold-caps",
+      "bold-sans-caps",
+      "bold-spaced",
+      "sans-bold-spaced",
+      "bold-italic-caps",
+      "star-bold",
+      "crown-bold",
+      "sparkle-bold",
+      "heart-bold",
+      "arrow-bold",
+      "diamond-bold",
+      "music-bold",
+      "quote-bold",
+      "wing-bold",
+      "bold-fire-words",
+    ],
+  },
+  {
+    id: "cute",
+    label: "Cute",
+    styleIds: [
+      "bubble",
+      "negative-circle",
+      "bubble-caps",
+      "bubble-spaced",
+      "heart-bubble",
+      "star-bubble",
+      "crown-bubble",
+      "sparkle-bubble",
+      "diamond-bubble",
+      "music-bubble",
+      "quote-bubble",
+      "wing-bubble",
+      "bubble-candy-frame",
+      "bubble-party-frame",
+      "bubble-rainbow-frame",
+      "bubble-bear-frame",
+      "bubble-paw-frame",
+      "bubble-smiley-frame",
+      "butterfly-bubble",
+      "moon-bubble",
+      "flower-bubble",
+      "bubble-frame",
+    ],
+  },
+  {
+    id: "aesthetic",
+    label: "Aesthetic",
+    styleIds: [
+      "aesthetic-spaced",
+      "vaporwave",
+      "spaced-text",
+      "small-caps",
+      "small-text",
+      "monospace",
+      "fullwidth",
+      "script",
+      "bold-script",
+      "cursive-sparkle",
+      "aesthetic-cursive",
+      "aesthetic-hearts",
+      "aesthetic-bow",
+      "moon-stars",
+      "cloud-dream",
+      "butterfly-dream",
+      "soft-frame",
+      "cherry-ribbon",
+      "angel-wings",
+      "starlight-frame",
+      "blossom-frame",
+      "retro-wave-frame",
+    ],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "symbol-corner-brackets",
+      "bracket-decorated",
+      "symbol-wings",
+      "symbol-crown",
+      "symbol-stars",
+      "symbol-hearts",
+      "symbol-ornate",
+      "chevron-brackets",
+      "lenticular-brackets",
+      "tortoise-brackets",
+      "border-classic",
+      "border-diamond",
+      "border-sparkle",
+      "border-ribbon",
+      "squared",
+      "negative-squared",
+      "regional-indicator",
+      "zalgo",
+      "glitch-text",
+      "upside-down",
+      "mirror-text",
+      "double-struck",
+    ],
+  },
+  {
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: [
+      "bold",
+      "bold-sans",
+      "bold-italic",
+      "sans-bold-italic",
+      "italic",
+      "sans-italic",
+      "clean-sans",
+      "aesthetic-spaced",
+      "small-caps",
+      "small-text",
+      "monospace",
+      "fullwidth",
+    ],
+  },
+] as const;
+
 const INSTAGRAM_FILTER_GROUPS = [
   { id: "all", label: "All Instagram", styleIds: [] },
   {
@@ -1702,6 +1892,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                               ? "Monospace Font"
                               : slug === "instagram-fonts"
                                 ? "Instagram Font"
+                                : slug === "discord-fonts"
+                                  ? "Discord Font"
                                 : "Cursive Font"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
@@ -1770,7 +1962,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       slug === "small-text-generator" ||
       slug === "small-caps-generator" ||
       slug === "monospace-font-generator" ||
-      slug === "instagram-fonts" ? (
+      slug === "instagram-fonts" ||
+      slug === "discord-fonts" ? (
         <CursiveTool
           styleIds={config.styleIds}
           toolPath={config.url}
@@ -1793,6 +1986,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                           ? MONOSPACE_FILTER_GROUPS
                           : slug === "instagram-fonts"
                             ? INSTAGRAM_FILTER_GROUPS
+                            : slug === "discord-fonts"
+                              ? DISCORD_FILTER_GROUPS
                             : CURSIVE_FILTER_GROUPS
           }
           variant={
@@ -1812,6 +2007,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                           ? "monospace"
                           : slug === "instagram-fonts"
                             ? "instagram"
+                            : slug === "discord-fonts"
+                              ? "discord"
                             : "cursive"
           }
         />
@@ -1861,6 +2058,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         <CursiveAlphabet variant="monospace" />
       ) : slug === "instagram-fonts" ? (
         <CursiveAlphabet variant="instagram" />
+      ) : slug === "discord-fonts" ? (
+        <CursiveAlphabet variant="discord" />
       ) : null}
 
       {/* Small Text <-> Small Caps cross-link (differentiated pages) */}
