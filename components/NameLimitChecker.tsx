@@ -63,7 +63,7 @@ export function NameLimitChecker({ text, compact = false, defaultPlatform = "fre
             setPlatformId(event.target.value as NameLimitPlatformId)
           }
           aria-label={`Name limit platform: ${shortLabel}`}
-          className="h-7 max-w-[150px] cursor-pointer rounded-md border border-transparent bg-transparent px-1 text-[13px] font-medium text-text-secondary transition-colors hover:bg-[#f5f5f5] focus:border-[#eee] focus:outline-none dark:hover:bg-white/5"
+          className="h-7 max-w-[132px] cursor-pointer rounded-md border border-transparent bg-transparent px-1 text-[13px] font-medium text-text-secondary transition-colors [field-sizing:content] hover:bg-[#f5f5f5] focus:border-[#eee] focus:outline-none dark:hover:bg-white/5"
         >
           {NAME_LIMIT_PLATFORMS.map((entry) => (
             <option key={entry.id} value={entry.id}>

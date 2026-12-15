@@ -97,7 +97,7 @@ export function StyleSearchSort(props: {
   const { styleQuery, onStyleQueryChange, sortMode, onSortModeChange } = props;
   return (
     <>
-      <div className="flex h-9 min-w-0 flex-1 items-center rounded-full border border-[#eee] bg-white transition-colors focus-within:border-brand-primary/50 sm:max-w-[260px] dark:border-white/10 dark:bg-transparent">
+      <div className="flex h-9 min-w-0 flex-1 items-center rounded-full border border-[#eee] bg-white transition-colors focus-within:border-brand-primary/50 max-sm:basis-[180px] sm:max-w-[260px] dark:border-white/10 dark:bg-transparent">
         <Search
           className="ml-3 h-4 w-4 shrink-0 text-text-secondary"
           aria-hidden="true"
@@ -143,7 +143,7 @@ export function StyleSearchSort(props: {
           }
           aria-label="Sort styles"
           data-testid="style-sort-select"
-          className="h-9 max-w-[78px] cursor-pointer bg-transparent pr-1.5 pl-1 text-sm font-medium text-text-main focus:outline-none sm:max-w-none sm:pr-2.5"
+          className="h-9 w-[88px] cursor-pointer bg-transparent pr-1 pl-1 text-sm font-medium text-text-main focus:outline-none sm:w-auto sm:max-w-none sm:pr-2.5"
         >
           <option value="popular">Popular</option>
           <option value="az">Alphabetical (A–Z)</option>
@@ -205,7 +205,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
       : cn(fancyToolbarButtonClass, "relative w-9 justify-center px-0");
 
   return (
-    <div data-testid="results-toolbar" className="flex flex-wrap items-center gap-2">
+    <div data-testid="results-toolbar" className="flex flex-wrap items-center gap-2 max-sm:justify-between">
       <StyleSearchSort
         styleQuery={styleQuery}
         onStyleQueryChange={onStyleQueryChange}
@@ -307,7 +307,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
         )}
       </ControlMenu>
 
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex items-center gap-2 max-sm:contents">
         <button
           type="button"
           role="tab"
@@ -388,7 +388,7 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
     onViewModeChange, showClearRecentCopied, onClearRecentCopied,
   } = props;
   return (
-  <div className="ml-auto">
+  <div className="ml-auto max-sm:contents">
     <ControlMenu
       testId="customize-menu"
       ariaLabel="Customize"

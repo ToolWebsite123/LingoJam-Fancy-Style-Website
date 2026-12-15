@@ -13,7 +13,6 @@ import {
   HomeCategoriesSection,
   type HomeCategoryGroup,
 } from "@/components/HomeCategoriesSection";
-import { HomeFaqSection } from "@/components/HomeFaqSection";
 import { HomeHeroIllustration } from "@/components/HomeHeroIllustration";
 import { HomeHeroTypewriter } from "@/components/HomeHeroTypewriter";
 import { HomeHeroWatchDemo } from "@/components/HomeHeroWatchDemo";
@@ -22,11 +21,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getLiveToolsBySection } from "@/lib/constants/tools";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import {
-  buildFaqSchema,
-  buildWebApplicationSchema,
-  type FaqEntry,
-} from "@/lib/seo/schema";
+import { buildWebApplicationSchema } from "@/lib/seo/schema";
 
 const HOMEPAGE_TITLE = `${BRAND_CONFIG.name} – Make Your Text More Creative`;
 const HOMEPAGE_DESCRIPTION =
@@ -120,28 +115,6 @@ const WHY_CHOOSE_BENEFITS = [
   },
 ] as const;
 
-const HOMEPAGE_FAQS: readonly FaqEntry[] = [
-  {
-    question: "Is Lingojam free to use?",
-    answer:
-      "Yes. Every text generator, converter, and creative tool on LingoJam is 100% free to use with no subscription, paywall, or usage limits.",
-  },
-  {
-    question: "Can I use these tools on mobile?",
-    answer:
-      "Absolutely. All LingoJam tools are responsive and touch-friendly, so you can style, copy, and paste text smoothly on iPhone, Android, tablets, and desktop browsers.",
-  },
-  {
-    question: "Do I need to create an account?",
-    answer:
-      "No account or sign-up is required. Simply open any tool, enter your text, and copy your styled result with one click.",
-  },
-  {
-    question: "Are the tools safe and secure?",
-    answer:
-      "Yes. All Unicode transformations and text conversions run directly inside your web browser—your entered text is never sent to or stored on an external server.",
-  },
-];
 
 export default function HomePage() {
   const fontTools = getLiveToolsBySection("font-generator");
@@ -219,7 +192,6 @@ export default function HomePage() {
           path: "/",
         })}
       />
-      <JsonLd data={buildFaqSchema(HOMEPAGE_FAQS)} />
 
       {/* 1. Spacious White Minimal Hero Section (No generator input box or font previews) */}
       <section
@@ -440,8 +412,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. Frequently Asked Questions (4 questions) */}
-        <HomeFaqSection items={HOMEPAGE_FAQS} />
       </div>
     </div>
   );

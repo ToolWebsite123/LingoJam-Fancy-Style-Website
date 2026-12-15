@@ -808,7 +808,7 @@ export function CursiveTool({
                   aria-label="Clear text"
                   data-testid={`${prefix}-clear-input`}
                   onClick={() => setInputText("")}
-                  className="mr-1 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary"
+                  className="mr-0.5 inline-flex h-8 w-8 shrink-0 sm:mr-1 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -819,14 +819,14 @@ export function CursiveTool({
                 aria-label="Paste from clipboard"
                 title="Paste"
                 data-testid={`${prefix}-paste`}
-                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
+                className="inline-flex h-8 w-8 shrink-0 cursor-pointer sm:h-9 sm:w-9 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
               >
                 <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
               </button>
               <ControlMenu
                 testId={`${prefix}-recent-menu`}
                 ariaLabel="Recent texts"
-                buttonClassName="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
+                buttonClassName="inline-flex h-8 w-8 cursor-pointer sm:h-9 sm:w-9 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
                 label={<Clock className="h-4 w-4" aria-hidden="true" />}
               >
                 {(close) => (
@@ -873,7 +873,7 @@ export function CursiveTool({
               <ControlMenu
                 testId={`${prefix}-more-menu`}
                 ariaLabel="More input actions"
-                buttonClassName="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
+                buttonClassName="inline-flex h-8 w-8 cursor-pointer sm:h-9 sm:w-9 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
                 label={<MoreHorizontal className="h-4 w-4" aria-hidden="true" />}
               >
                 {(close) => (
@@ -932,7 +932,7 @@ export function CursiveTool({
                 data-testid={`${prefix}-copy-all`}
                 disabled={copyAllDisabled}
                 onClick={() => void handleCopyAll()}
-                className="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#800F3A] to-[#D94678] px-4 text-sm font-bold whitespace-nowrap text-white shadow transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50 sm:px-5"
+                className="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#800F3A] to-[#D94678] px-3 text-sm font-bold whitespace-nowrap text-white shadow transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50 sm:px-5"
               >
                 <Copy className="h-4 w-4" aria-hidden="true" />
                 Copy All

@@ -114,7 +114,7 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
     "absolute -top-1 -right-1 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#800F3A] px-1 text-[10px] leading-none font-bold text-white ring-2 ring-white dark:ring-[#1a0a10]";
 
   return (
-    <div data-testid="results-toolbar" className="flex flex-wrap items-center gap-2">
+    <div data-testid="results-toolbar" className="flex flex-wrap items-center gap-2 max-sm:justify-between">
         <StyleSearchSort
           styleQuery={styleQuery}
           onStyleQueryChange={onStyleQueryChange}
@@ -327,7 +327,7 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
           )}
         </ControlMenu>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 max-sm:contents">
           <button
             type="button"
             aria-pressed={activeTab === "favorites"}

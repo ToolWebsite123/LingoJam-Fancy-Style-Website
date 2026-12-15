@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator Studio", () => {
-  test("loads clean minimal Maroon/Pink/White homepage with no generator input box, 6 Popular Tools, 5 Categories, 4 Benefits, 4 FAQs, dark maroon footer, SEO metadata, and zero console errors", async ({
+  test("loads clean minimal Maroon/Pink/White homepage with no generator input box, 6 Popular Tools, 5 Categories, 4 Benefits, no FAQ section, dark maroon footer, SEO metadata, and zero console errors", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -143,12 +143,11 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       "Copy with One Click",
     );
 
-    // FAQ Section (4 questions)
-    const faqSection = page.locator("#faq");
-    await expect(faqSection).toContainText("Is Lingojam free to use?");
-    await expect(faqSection).toContainText("Can I use these tools on mobile?");
-    await expect(faqSection).toContainText("Do I need to create an account?");
-    await expect(faqSection).toContainText("Are the tools safe and secure?");
+    // FAQ section removed from the home page for now (Max, 15 Dec 2026)
+    await expect(page.locator("#faq")).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: /frequently asked questions/i }),
+    ).toHaveCount(0);
 
     // Dark maroon footer (#52001F -> rgb(82, 0, 31))
     const footerBg = await page
@@ -173,14 +172,13 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     const jsonLdScripts = await page
       .locator('script[type="application/ld+json"]')
       .allTextContents();
-    expect(jsonLdScripts.length).toBeGreaterThanOrEqual(4);
+    expect(jsonLdScripts.length).toBeGreaterThanOrEqual(3);
     const parsedTypes = jsonLdScripts.map((raw) => JSON.parse(raw)["@type"]);
     expect(parsedTypes).toEqual(
       expect.arrayContaining([
         "Organization",
         "WebSite",
         "WebApplication",
-        "FAQPage",
       ]),
     );
 
