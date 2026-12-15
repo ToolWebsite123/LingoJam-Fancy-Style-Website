@@ -138,6 +138,8 @@ const RISKY_STYLE_IDS: ReadonlySet<string> = new Set([
   // Small Caps royal wing wrappers (꧁꧂) missing from many game fonts.
   "royal-small-caps",
   "royal-keep-capitals",
+  // Instagram audit: upside-down/exotic lookalikes often tofu on phones.
+  "upside-down",
 ]);
 
 const COMPATIBILITY_META: Record<

@@ -97,6 +97,13 @@ const MONOSPACE_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "numbers", label: "Numbers" },
 ];
 
+const INSTAGRAM_TABS: { id: AlphabetTabId; label: string }[] = [
+  { id: "script", label: "Script" },
+  { id: "bold-sans", label: "Bold Sans" },
+  { id: "small-caps", label: "Small Caps" },
+  { id: "numbers", label: "Numbers" },
+];
+
 const FANCY_TABS: { id: AlphabetTabId; label: string }[] = [
   { id: "bold-serif", label: "Bold" },
   { id: "script", label: "Cursive Script" },
@@ -131,7 +138,7 @@ const TRANSFORMS = {
 export function CursiveAlphabet({
   variant = "cursive",
 }: {
-  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small" | "small-caps" | "monospace";
+  variant?: "cursive" | "bold" | "italic" | "fancy" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram";
 }) {
   const isBold = variant === "bold";
   const isItalic = variant === "italic";
@@ -141,7 +148,10 @@ export function CursiveAlphabet({
   const isSmall = variant === "small";
   const isSmallCaps = variant === "small-caps";
   const isMonospace = variant === "monospace";
-  const tabs = isMonospace
+  const isInstagram = variant === "instagram";
+  const tabs = isInstagram
+    ? INSTAGRAM_TABS
+    : isMonospace
     ? MONOSPACE_TABS
     : isSmallCaps
     ? SMALL_CAPS_TABS

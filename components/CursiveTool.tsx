@@ -24,6 +24,7 @@ import {
   BUBBLE_IMAGE_FONTS,
   CursiveImageFonts,
   GOTHIC_IMAGE_FONTS,
+  INSTAGRAM_IMAGE_FONTS,
   ITALIC_IMAGE_FONTS,
   MONOSPACE_IMAGE_FONTS,
   SMALL_CAPS_IMAGE_FONTS,
@@ -34,6 +35,7 @@ import {
   type GeneratorMode,
 } from "@/components/GeneratorModeTabs";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
+import { InstagramBioBuilder } from "@/components/InstagramBioBuilder";
 import { MonospaceMarkupPanel } from "@/components/MonospaceMarkupPanel";
 import { NameLimitChecker } from "@/components/NameLimitChecker";
 import { PlatformPreview } from "@/components/PlatformPreview";
@@ -61,7 +63,7 @@ interface CursiveToolProps {
     styleIds: readonly string[];
   }[];
   /** "bold"/"italic" reuse this shell with own presets/defaults/image fonts */
-  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small" | "small-caps" | "monospace";
+  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram";
 }
 
 
@@ -168,6 +170,25 @@ const MONOSPACE_RECIPES = [
   { id: "retro", label: "Retro", text: "Retro Wave 84", decorationId: "retro-wave", groupId: "fullwidth" },
 ] as const;
 
+const INSTAGRAM_PRESETS = [
+  "Digital Creator",
+  "soft heart, loud dreams",
+  "Welcome to my feed",
+  "dm for collabs",
+  "Est. 2026",
+  "new post live",
+] as const;
+
+/** Instagram recipes: context presets that set text + decoration + category. */
+const INSTAGRAM_RECIPES = [
+  { id: "bio-heading", label: "Bio Heading", text: "Digital Creator", decorationId: "sparkles", groupId: "script" },
+  { id: "aesthetic-bio", label: "Aesthetic Bio", text: "soft heart, loud dreams", decorationId: "soft-heart", groupId: "aesthetic" },
+  { id: "cute-name", label: "Cute Name", text: "hello cuties", decorationId: "flower", groupId: "cute" },
+  { id: "attitude", label: "Attitude", text: "born to stand out", decorationId: "crown", groupId: "bold" },
+  { id: "caption-hook", label: "Caption Hook", text: "new post live", decorationId: "hearts", groupId: "decorated" },
+  { id: "minimal", label: "Minimal", text: "less, but better", decorationId: "none", groupId: "aesthetic" },
+] as const;
+
 const BOLD_PRESETS = [
   "Breaking News",
   "Important",
@@ -192,6 +213,7 @@ export function CursiveTool({
   const isSmall = variant === "small";
   const isSmallCaps = variant === "small-caps";
   const isMonospace = variant === "monospace";
+  const isInstagram = variant === "instagram";
   const prefix = variant;
   const presets = isBold
     ? BOLD_PRESETS
@@ -207,12 +229,14 @@ export function CursiveTool({
               ? SMALL_CAPS_PRESETS
               : isMonospace
                 ? MONOSPACE_PRESETS
-                : CURSIVE_EXAMPLE_PRESETS;
+                : isInstagram
+                  ? INSTAGRAM_PRESETS
+                  : CURSIVE_EXAMPLE_PRESETS;
   const [inputText, setInputText] = useState<string>(
-    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : "Hello Beautiful",
+    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : "Hello Beautiful",
   );
   const [previewStyleId, setPreviewStyleId] = useState<string>(
-    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : isSmallCaps ? "small-text" : isMonospace ? "monospace" : "bold-script",
+    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : isSmallCaps ? "small-text" : isMonospace ? "monospace" : isInstagram ? "bold-script" : "bold-script",
   );
   const [tab, setTab] = useState<GeneratorMode>("copy");
   const [activeRecipeId, setActiveRecipeId] = useState<string | null>(null);
@@ -281,13 +305,13 @@ export function CursiveTool({
   }, [showFeedback]);
 
   const handleRandom = useCallback(() => {
-    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : isSmallCaps ? SMALL_CAPS_PRESETS : isMonospace ? MONOSPACE_PRESETS : RANDOM_EXAMPLES;
+    const pool = isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : isSmallCaps ? SMALL_CAPS_PRESETS : isMonospace ? MONOSPACE_PRESETS : isInstagram ? INSTAGRAM_PRESETS : RANDOM_EXAMPLES;
     const candidates = pool.filter((item) => item !== inputText);
     const picked =
       candidates[Math.floor(Math.random() * candidates.length)] ??
       pool[0];
     setInputText(picked);
-  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall, isSmallCaps, isMonospace]);
+  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall, isSmallCaps, isMonospace, isInstagram]);
 
   const handleCopyInvisible = useCallback(async () => {
     const result = await copyTextToClipboard(INVISIBLE_CHARACTER);
@@ -338,7 +362,7 @@ export function CursiveTool({
             ))}
           </div>
 
-          {variant === "cursive" || variant === "small-caps" || variant === "monospace" ? (
+          {variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" ? (
             <div
               className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5"
               aria-label={`${variant} recipes`}
@@ -347,7 +371,7 @@ export function CursiveTool({
               <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
                 Recipes:
               </span>
-              {(isMonospace ? MONOSPACE_RECIPES : isSmallCaps ? SMALL_CAPS_RECIPES : CURSIVE_RECIPES).map((recipe) => (
+              {(isInstagram ? INSTAGRAM_RECIPES : isMonospace ? MONOSPACE_RECIPES : isSmallCaps ? SMALL_CAPS_RECIPES : CURSIVE_RECIPES).map((recipe) => (
                 <button
                   key={recipe.id}
                   type="button"
@@ -560,7 +584,7 @@ export function CursiveTool({
           <FancyTextGenerator
             styleIds={styleIds}
             toolPath={toolPath}
-            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : "Hello Beautiful"}
+            defaultInputText={isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : "Hello Beautiful"}
             inputPlaceholder={inputPlaceholder}
             curatedTitle={curatedTitle}
             compactCards
@@ -574,11 +598,17 @@ export function CursiveTool({
             cursiveOptions
             hideStickyInput
             onCopyAllRegister={handleCopyAllRegister}
-            recipeSignal={variant === "cursive" || variant === "small-caps" || variant === "monospace" ? recipeSignal : null}
+            recipeSignal={variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" ? recipeSignal : null}
           />
 
           {isMonospace ? <MonospaceMarkupPanel text={inputText} /> : null}
 
+          {isInstagram ? (
+            <InstagramBioBuilder
+              inputText={inputText}
+              selectedStyleId={previewStyleId}
+            />
+          ) : (
           <section aria-label="Platform preview" className="fancy-band-preview mt-2">
             <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
               <PlatformPreview
@@ -589,8 +619,20 @@ export function CursiveTool({
               />
             </div>
           </section>
+          )}
         </>
-      ) : isMonospace ? (
+      ) : isInstagram ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={INSTAGRAM_IMAGE_FONTS}
+            fontDir="instagram"
+            filePrefix="lingojam-instagram"
+            ariaLabel="Instagram image fonts"
+            fallbackText="Digital Creator"
+            genericFamily="cursive"
+            note="Real aesthetic, script and display fonts as images — download PNG or SVG for highlight covers, quote posts, story text and logos. For your bio and name use the Copy & Paste tab, because Instagram fields need text, not pictures."
+          />
+        ) : isMonospace ? (
           <CursiveImageFonts
             text={inputText}
             fonts={MONOSPACE_IMAGE_FONTS}

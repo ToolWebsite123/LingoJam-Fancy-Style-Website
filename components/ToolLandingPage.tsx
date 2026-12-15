@@ -51,11 +51,6 @@ const CursiveTool = dynamic(() =>
   import("@/components/CursiveTool").then((mod) => mod.CursiveTool),
 );
 
-const InstagramBioSection = dynamic(() =>
-  import("@/components/MergedToolPanels").then(
-    (mod) => mod.InstagramBioSection,
-  ),
-);
 import {
   getStyleToolConfig,
   type LiveStyleToolSlug,
@@ -68,7 +63,6 @@ const PLATFORM_PREVIEW_BY_SLUG: Partial<
     { mode: PlatformPreviewMode; compatTarget: CompatibilityTargetId }
   >
 > = {
-  "instagram-fonts": { mode: "instagram-caption", compatTarget: "instagram" },
   "discord-fonts": { mode: "discord-profile", compatTarget: "discord" },
   "tiktok-fonts": { mode: "tiktok-bio", compatTarget: "android" },
   "whatsapp-fonts": { mode: "whatsapp", compatTarget: "android" },
@@ -90,6 +84,7 @@ const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
   "small-text-generator",
   "small-caps-generator",
   "monospace-font-generator",
+  "instagram-fonts",
 ]);
 
 const ITALIC_FILTER_GROUPS = [
@@ -1418,6 +1413,190 @@ const MONOSPACE_FILTER_GROUPS = [
   },
 ] as const;
 
+const INSTAGRAM_FILTER_GROUPS = [
+  { id: "all", label: "All Instagram", styleIds: [] },
+  {
+    id: "aesthetic",
+    label: "Aesthetic",
+    styleIds: [
+      "aesthetic-spaced",
+      "vaporwave",
+      "spaced-text",
+      "small-text",
+      "small-caps",
+      "superscript",
+      "tiny-text",
+      "monospace",
+      "fullwidth",
+      "greek-aesthetic",
+      "zen-brush",
+      "aesthetic-cursive",
+      "aesthetic-bow",
+      "aesthetic-hearts",
+      "cloud-dream",
+      "butterfly-dream",
+      "soft-frame",
+      "moon-stars",
+      "cherry-ribbon",
+      "angel-wings",
+      "starlight-frame",
+      "blossom-frame",
+      "retro-wave-frame",
+      "dotted-space",
+      "heart-between",
+    ],
+  },
+  {
+    id: "script",
+    label: "Script",
+    styleIds: [
+      "script",
+      "bold-script",
+      "cursive-sparkle",
+      "spaced-script",
+      "bold-script-spaced",
+      "swash-cursive",
+      "signature-cursive",
+      "flower-cursive",
+      "moon-cursive",
+      "starlight-cursive",
+      "butterfly-cursive",
+      "cursive-ribbon",
+      "blossom-cursive",
+      "sparkles-cursive",
+      "soft-heart-cursive",
+      "leaf-cursive",
+      "music-cursive",
+      "cloud-cursive",
+      "quote-cursive",
+      "heart-cursive",
+      "star-cursive",
+      "diamond-cursive",
+      "script-heart-join",
+      "script-star-join",
+      "bold-script-flower-words",
+    ],
+  },
+  {
+    id: "bold",
+    label: "Bold",
+    styleIds: [
+      "bold",
+      "bold-sans",
+      "italic",
+      "bold-italic",
+      "sans-italic",
+      "sans-bold-italic",
+      "clean-sans",
+      "bold-spaced",
+      "sans-bold-spaced",
+      "italic-spaced",
+      "bold-caps",
+      "bold-sans-caps",
+      "bold-italic-caps",
+      "star-bold",
+      "crown-bold",
+      "sparkle-bold",
+      "heart-bold",
+      "brackets-bold",
+      "quote-bold",
+      "flower-bold-sans",
+      "music-bold",
+      "diamond-bold",
+      "sparkle-italic",
+      "heart-italic",
+      "moon-italic",
+    ],
+  },
+  {
+    id: "cute",
+    label: "Cute",
+    styleIds: [
+      "bubble",
+      "bubble-spaced",
+      "wide-spaced-bubble",
+      "bubble-caps",
+      "bubble-lowercase",
+      "parenthesized",
+      "halo-circled",
+      "sparkle-bubble",
+      "heart-bubble",
+      "star-bubble",
+      "flower-bubble",
+      "moon-bubble",
+      "butterfly-bubble",
+      "quote-bubble",
+      "music-bubble",
+      "tiny-sparkles",
+      "flower-tiny",
+      "moon-tiny",
+      "butterfly-tiny",
+      "heart-superscript",
+      "star-superscript",
+      "flower-small-caps",
+      "heart-small-caps",
+      "butterfly-small-caps",
+      "ig-flower-bio",
+    ],
+  },
+  {
+    id: "decorated",
+    label: "Decorated",
+    styleIds: [
+      "symbol-hearts",
+      "symbol-stars",
+      "symbol-crown",
+      "symbol-corner-brackets",
+      "symbol-ornate",
+      "flower-decorated",
+      "heart-decorated",
+      "star-decorated",
+      "crown-decorated",
+      "bracket-decorated",
+      "arrow-decorated",
+      "border-sparkle",
+      "border-ribbon",
+      "border-music",
+      "border-diamond",
+      "squared",
+      "negative-circle",
+      "negative-squared",
+      "regional-indicator",
+      "zalgo",
+      "upside-down",
+      "ig-camera-script",
+      "ig-sparkle-bio",
+      "ig-heart-bio",
+      "ig-butterfly-bio",
+      "ig-moon-bio",
+      "ig-star-bio",
+      "ig-crown-bio",
+      "ig-fire-bio",
+      "ig-coffee-bio",
+      "ig-travel-bio",
+      "ig-music-bio",
+    ],
+  },
+  {
+    id: "safe",
+    label: "Safe only ✓",
+    styleIds: [
+      "bold",
+      "bold-sans",
+      "italic",
+      "bold-italic",
+      "sans-italic",
+      "sans-bold-italic",
+      "clean-sans",
+      "small-caps",
+      "small-text",
+      "aesthetic-spaced",
+      "monospace",
+      "fullwidth",
+    ],
+  },
+] as const;
+
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildWebApplicationSchema } from "@/lib/seo/schema";
 import { getStyleById } from "@/lib/unicode/registry";
@@ -1521,7 +1700,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                             ? "Small Caps"
                             : slug === "monospace-font-generator"
                               ? "Monospace Font"
-                              : "Cursive Font"}{" "}
+                              : slug === "instagram-fonts"
+                                ? "Instagram Font"
+                                : "Cursive Font"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
               <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
@@ -1588,7 +1769,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
       slug === "bubble-text-generator" ||
       slug === "small-text-generator" ||
       slug === "small-caps-generator" ||
-      slug === "monospace-font-generator" ? (
+      slug === "monospace-font-generator" ||
+      slug === "instagram-fonts" ? (
         <CursiveTool
           styleIds={config.styleIds}
           toolPath={config.url}
@@ -1609,7 +1791,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                         ? SMALL_CAPS_FILTER_GROUPS
                         : slug === "monospace-font-generator"
                           ? MONOSPACE_FILTER_GROUPS
-                          : CURSIVE_FILTER_GROUPS
+                          : slug === "instagram-fonts"
+                            ? INSTAGRAM_FILTER_GROUPS
+                            : CURSIVE_FILTER_GROUPS
           }
           variant={
             slug === "bold-font-generator"
@@ -1626,7 +1810,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                         ? "small-caps"
                         : slug === "monospace-font-generator"
                           ? "monospace"
-                          : "cursive"
+                          : slug === "instagram-fonts"
+                            ? "instagram"
+                            : "cursive"
           }
         />
       ) : isFancyStandard ? (
@@ -1673,6 +1859,8 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         <CursiveAlphabet variant="small-caps" />
       ) : slug === "monospace-font-generator" ? (
         <CursiveAlphabet variant="monospace" />
+      ) : slug === "instagram-fonts" ? (
+        <CursiveAlphabet variant="instagram" />
       ) : null}
 
       {/* Small Text <-> Small Caps cross-link (differentiated pages) */}
@@ -1697,9 +1885,6 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
           </Link>
         </p>
       ) : null}
-
-      {/* Instagram Bio Fonts section (merged from the old bio page) */}
-      {slug === "instagram-fonts" ? <InstagramBioSection /> : null}
 
       {/* Platform Preview & Honest Compatibility Checker on Platform Tool Pages (PRD Section 5.1 & 5.2) */}
       {PLATFORM_PREVIEW_BY_SLUG[slug] ? (

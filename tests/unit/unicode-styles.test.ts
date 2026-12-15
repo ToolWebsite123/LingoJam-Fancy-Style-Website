@@ -554,7 +554,7 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "butterfly-tiny": "˚ʚ ʜⁱ ʙʜʀᴢ ᵉᵍʰᵒ ⁰¹⁹! 🔥 ɞ˚",
   "quote-tiny": "❝ ʜⁱ ʙʜʀᴢ ᵉᵍʰᵒ ⁰¹⁹! 🔥 ❞",
   "music-tiny": "♪ ʜⁱ ʙʜʀᴢ ᵉᵍʰᵒ ⁰¹⁹! 🔥 ♪",
-  // Expansion +360 (60 per curated page -> registry 1052)
+  // Expansion +360 (60 per curated page -> registry 1064)
   "cursive-alternating-mix": "ℋ𝓲 ℬ𝓗ℛ𝓩 ℯ𝓰𝒽𝓸 019! 🔥",
   "cursive-word-alternating": "ℋ𝒾 𝓑𝓗𝓡𝓩 ℯℊ𝒽ℴ 019! 🔥",
   "cursive-initial-mix": "𝓗𝒾 𝓑ℋℛ𝒵 𝓔ℊ𝒽ℴ 019! 🔥",
@@ -915,7 +915,7 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "tiny-tiny-bow-frame": "୨୧ ʜⁱ ʙʜʀᴢ ᵉᵍʰᵒ ⁰¹⁹! 🔥 ୨୧",
   "tiny-footnote-frame": "* ʜⁱ ʙʜʀᴢ ᵉᵍʰᵒ ⁰¹⁹! 🔥 *",
   "tiny-asterisk-frame": "⁎ ʜⁱ ʙʜʀᴢ ᵉᵍʰᵒ ⁰¹⁹! 🔥 ⁎",
-  // Small Caps page (+124 styles -> registry 1052; page 128)
+  // Small Caps page (+124 styles -> registry 1064; page 128)
   "small-caps-spaced-all": "ʜ ɪ   ʙ ʜ ʀ ᴢ   ᴇ ɢ ʜ ᴏ   0 1 9 !   🔥",
   "small-caps-wide-spaced": "ʜ  ɪ     ʙ  ʜ  ʀ  ᴢ     ᴇ  ɢ  ʜ  ᴏ     0  1  9  !     🔥",
   "small-caps-wide-spaced-keep": "H  ɪ     B  H  R  Z     ᴇ  ɢ  ʜ  ᴏ     0  1  9  !     🔥",
@@ -1040,7 +1040,7 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "keep-capitals-feather-frame": "🪶 Hɪ BHRZ ᴇɢʜᴏ 019! 🔥 🪶",
   "keep-capitals-quill-frame": "✒ Hɪ BHRZ ᴇɢʜᴏ 019! 🔥 ✒",
   "keep-capitals-seal-frame": "🔱 Hɪ BHRZ ᴇɢʜᴏ 019! 🔥 🔱",
-  // Monospace page (+128 styles -> registry 1052; page 130)
+  // Monospace page (+128 styles -> registry 1064; page 130)
   "monospace-caps": "𝙷𝙸 𝙱𝙷𝚁𝚉 𝙴𝙶𝙷𝙾 𝟶𝟷𝟿! 🔥",
   "monospace-lowercase": "𝚑𝚒 𝚋𝚑𝚛𝚣 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
   "monospace-spaced": "𝙷 𝚒   𝙱 𝙷 𝚁 𝚉   𝚎 𝚐 𝚑 𝚘   𝟶 𝟷 𝟿 !   🔥",
@@ -1169,13 +1169,27 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "monospace-double-paren": "(( 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 ))",
   "monospace-double-square": "[[ 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 ]]",
   "monospace-double-curly": "{{ 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 }}",
+
+  // Instagram page (+12 emoji-framed styles -> registry 1064; page 128)
+  "ig-camera-script": "📸 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 📸",
+  "ig-sparkle-bio": "✨･ﾟ 𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥 ﾟ･✨",
+  "ig-heart-bio": "💖 ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 💖",
+  "ig-flower-bio": "🌸 ʜɪ ʙʜʀᴢ ᴇɢʜᴏ 019! 🔥 🌸",
+  "ig-butterfly-bio": "🦋 𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥 🦋",
+  "ig-moon-bio": "🌙 𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥 🌙",
+  "ig-star-bio": "⭐ 𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥 ⭐",
+  "ig-crown-bio": "👑 𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥 👑",
+  "ig-fire-bio": "🔥 𝑯𝒊 𝑩𝑯𝑹𝒁 𝒆𝒈𝒉𝒐 019! 🔥 🔥",
+  "ig-coffee-bio": "☕ 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 ☕",
+  "ig-travel-bio": "✈️ ʜɪ ʙʜʀᴢ ᴇɢʜᴏ 019! 🔥 ✈️",
+  "ig-music-bio": "🎧 Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥 🎧",
 };
 
 describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", () => {
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
-    expect(TEXT_STYLES.length).toBe(1052);
+    expect(TEXT_STYLES.length).toBe(1064);
     expect(testedIds).toEqual(registeredIds);
   });
 
