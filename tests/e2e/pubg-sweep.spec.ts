@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * PUBG BGMI Stylish Name sweep: 132 styles, per-card 14-char budget
- * badge, fits-only filter, symbol picker, invisible spaces, modes,
- * lobby preview, presets, image fonts, alphabet, regression pages.
+ * pubg sweep: 132 styles, budget badge + fits filter, no panel
+ * section (removed per Max), image fonts, alphabet, regression.
  */
 test.describe("pubg bgmi stylish name sweep", () => {
-  test("page, styles, budget filter, panel tools, image tab", async ({ page, context }, testInfo) => {
+  test("page, styles, budget filter, no panel, image tab", async ({ page, context }, testInfo) => {
     const errors: string[] = [];
     page.on("console", (msg) => { if (msg.type() === "error") errors.push(msg.text()); });
     page.on("pageerror", (err) => errors.push(String(err)));
@@ -16,7 +15,7 @@ test.describe("pubg bgmi stylish name sweep", () => {
     await expect(page).toHaveTitle(/132 Styles That Fit 14/);
     await expect(page.getByTestId("hero-band")).toContainText("132");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
-    await expect(page.getByTestId("pubg-honest-note")).toContainText("14 vs 16");
+    await expect(page.getByTestId("pubg-honest-note")).toHaveCount(0);
     await expect(page.getByTestId("name-limit-platform")).toHaveValue("pubg-bgmi");
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 
@@ -55,44 +54,11 @@ test.describe("pubg bgmi stylish name sweep", () => {
     await expect(page.getByTestId("style-card-bold-fraktur")).toBeVisible();
     await page.getByTestId("style-search-input").fill("");
 
-    // Card click copies exact + updates lobby preview
+    // Card click copies exact; panel section removed
     await page.getByTestId("style-card-bold-sans").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("𝗦𝗵𝗮𝗱𝗼𝘄 𝗢𝗣");
-    await expect(page.getByTestId("pubg-preview-name")).toContainText("𝗦𝗵𝗮𝗱𝗼𝘄 𝗢𝗣");
-    await expect(page.getByTestId("pubg-mode-counter")).toContainText("9 visible · 17 UTF-16 / 14");
-
-    // Symbol picker prefix/suffix with cost
-    await page.getByTestId("pubg-symbol-prefix-bracket-open").click();
-    await page.getByTestId("pubg-symbol-suffix-bracket-close").click();
-    await expect(page.getByTestId("pubg-built-nick")).toContainText("『𝗦𝗵𝗮𝗱𝗼𝘄 𝗢𝗣』");
-    await expect(page.getByTestId("pubg-preview-name")).toContainText("『𝗦𝗵𝗮𝗱𝗼𝘄 𝗢𝗣』");
-    await page.getByTestId("pubg-copy-built-nick").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("『𝗦𝗵𝗮𝗱𝗼𝘄 𝗢𝗣』");
-
-    // Modes: guild tag /4, bio helper
-    await page.getByTestId("pubg-mode-clan-tag").click();
-    await expect(page.getByTestId("pubg-mode-counter")).toContainText("/ 6");
-    await page.getByTestId("pubg-mode-bio").click();
-    await expect(page.getByTestId("pubg-mode-counter")).toContainText("/ 50");
-    await page.getByTestId("pubg-mode-nickname").click();
-
-    // Invisible spaces both copy exact code points
-    await expect(page.getByTestId("pubg-invisible-note")).toContainText("unverified in-game");
-    await page.getByTestId("pubg-copy-invisible-hangul-filler").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("ㅤ");
-    await page.getByTestId("pubg-copy-invisible-nbsp").click();
-    expect((await page.evaluate(() => navigator.clipboard.readText())).codePointAt(0)).toBe(0x00a0);
-
-    // Guild/bio edits sync to lobby preview
-    await page.getByTestId("pubg-clan-input").fill("『TITANS』");
-    await expect(page.getByTestId("pubg-preview-clan")).toContainText("『TITANS』");
-    await page.getByTestId("pubg-bio-input").fill("Winner Winner");
-    await expect(page.getByTestId("pubg-preview-bio")).toContainText("Winner Winner");
-
-    // Presets generated + ready list copy
-    await expect(page.getByTestId("pubg-preset-generated-0")).toContainText("『Shadow OP』");
-    await page.getByTestId("pubg-copy-preset-generated-0").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("『Shadow OP』");
+    await expect(page.getByTestId("pubg-preview-name")).toHaveCount(0);
+    await expect(page.getByTestId("pubg-mode-counter")).toHaveCount(0);
 
     // Alphabet code points
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");

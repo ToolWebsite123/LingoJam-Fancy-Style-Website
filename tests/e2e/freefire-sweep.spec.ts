@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Free Fire Stylish Name sweep: 132 styles, per-card 12-char budget
- * badge, fits-only filter, symbol picker, invisible spaces, modes,
- * lobby preview, presets, image fonts, alphabet, regression pages.
+ * freefire sweep: 132 styles, budget badge + fits filter, no panel
+ * section (removed per Max), image fonts, alphabet, regression.
  */
 test.describe("free fire stylish name sweep", () => {
-  test("page, styles, budget filter, panel tools, image tab", async ({ page, context }, testInfo) => {
+  test("page, styles, budget filter, no panel, image tab", async ({ page, context }, testInfo) => {
     const errors: string[] = [];
     page.on("console", (msg) => { if (msg.type() === "error") errors.push(msg.text()); });
     page.on("pageerror", (err) => errors.push(String(err)));
@@ -53,44 +52,11 @@ test.describe("free fire stylish name sweep", () => {
     await expect(page.getByTestId("style-card-bold-fraktur")).toBeVisible();
     await page.getByTestId("style-search-input").fill("");
 
-    // Card click copies exact + updates lobby preview
+    // Card click copies exact; panel section removed
     await page.getByTestId("style-card-bold-sans").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("𝗦𝗵𝗮𝗱𝗼𝘄");
-    await expect(page.getByTestId("ff-preview-name")).toContainText("𝗦𝗵𝗮𝗱𝗼𝘄");
-    await expect(page.getByTestId("ff-mode-counter")).toContainText("6 visible · 12 UTF-16 / 12");
-
-    // Symbol picker prefix/suffix with cost
-    await page.getByTestId("ff-symbol-prefix-bracket-open").click();
-    await page.getByTestId("ff-symbol-suffix-bracket-close").click();
-    await expect(page.getByTestId("ff-built-nick")).toContainText("『𝗦𝗵𝗮𝗱𝗼𝘄』");
-    await expect(page.getByTestId("ff-preview-name")).toContainText("『𝗦𝗵𝗮𝗱𝗼𝘄』");
-    await page.getByTestId("ff-copy-built-nick").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("『𝗦𝗵𝗮𝗱𝗼𝘄』");
-
-    // Modes: guild tag /4, bio helper
-    await page.getByTestId("ff-mode-guild-tag").click();
-    await expect(page.getByTestId("ff-mode-counter")).toContainText("/ 4");
-    await page.getByTestId("ff-mode-bio").click();
-    await expect(page.getByTestId("ff-mode-counter")).toContainText("/ 50");
-    await page.getByTestId("ff-mode-nickname").click();
-
-    // Invisible spaces both copy exact code points
-    await expect(page.getByTestId("ff-invisible-note")).toContainText("unverified in-game");
-    await page.getByTestId("ff-copy-invisible-hangul-filler").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("ㅤ");
-    await page.getByTestId("ff-copy-invisible-nbsp").click();
-    expect((await page.evaluate(() => navigator.clipboard.readText())).codePointAt(0)).toBe(0x00a0);
-
-    // Guild/bio edits sync to lobby preview
-    await page.getByTestId("ff-guild-input").fill("『TITANS』");
-    await expect(page.getByTestId("ff-preview-guild")).toContainText("『TITANS』");
-    await page.getByTestId("ff-bio-input").fill("Headshot machine");
-    await expect(page.getByTestId("ff-preview-bio")).toContainText("Headshot machine");
-
-    // Presets generated + ready list copy
-    await expect(page.getByTestId("ff-preset-generated-0")).toContainText("『Shadow』");
-    await page.getByTestId("ff-copy-preset-generated-0").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("『Shadow』");
+    await expect(page.getByTestId("ff-preview-name")).toHaveCount(0);
+    await expect(page.getByTestId("ff-mode-counter")).toHaveCount(0);
 
     // Alphabet code points
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");

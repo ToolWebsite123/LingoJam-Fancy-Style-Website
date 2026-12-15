@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Instagram Font Generator sweep: 132 curated styles, bio builder with
- * true styled counting, template no-silent-overwrite, live profile
- * preview, line-break fixer, image fonts, alphabet, regression pages.
+ * Instagram Font Generator sweep: 132 curated styles, no bio-builder/
+ * preview panel (removed per Max), image fonts, alphabet, regression.
  */
 test.describe("instagram font generator sweep", () => {
-  test("page, styles, categories, bio builder, preview, image tab", async ({
+  test("page, styles, categories, no panel, image tab", async ({
     page,
     context,
   }, testInfo) => {
@@ -56,77 +55,13 @@ test.describe("instagram font generator sweep", () => {
       132,
     );
 
-    // Card click updates profile Name preview; copy exact
+    // Card click copies exact; bio-builder/preview panel removed
     await page.getByTestId("style-card-bold-sans").click();
-    await expect(page.getByTestId("instagram-preview-name")).toContainText(
-      "𝗗𝗶𝗴𝗶𝘁𝗮𝗹 𝗖𝗿𝗲𝗮𝘁𝗼𝗿",
-    );
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(copied).toBe("𝗗𝗶𝗴𝗶𝘁𝗮𝗹 𝗖𝗿𝗲𝗮𝘁𝗼𝗿");
-
-    // Bio builder: counter, add/delete line, per-line style warning
-    await expect(page.getByTestId("instagram-bio-counter")).toContainText(
-      "/ 150 characters · 3 lines",
-    );
-    await page.getByTestId("instagram-bio-add-line").click();
-    await expect(page.getByTestId("instagram-bio-counter")).toContainText(
-      "4 lines",
-    );
-    await page.getByTestId("instagram-bio-delete-3").click();
-    await expect(page.getByTestId("instagram-bio-counter")).toContainText(
-      "3 lines",
-    );
-    await page
-      .getByTestId("instagram-bio-style-0")
-      .selectOption("squared");
-    await expect(page.getByTestId("instagram-bio-line-0")).toContainText(
-      "May show □ boxes",
-    );
-    await page
-      .getByTestId("instagram-bio-style-0")
-      .selectOption("bold-script");
-
-    // Template never silently overwrites edited text
-    await page.getByTestId("instagram-bio-text-0").fill("My Own Bio");
-    await page.getByTestId("instagram-template-travel").click();
-    await expect(
-      page.getByTestId("instagram-template-confirm"),
-    ).toBeVisible();
-    await page.getByTestId("instagram-template-keep").click();
-    await expect(page.getByTestId("instagram-bio-text-0")).toHaveValue(
-      "My Own Bio",
-    );
-    await expect(page.getByTestId("instagram-preview-bio")).toContainText(
-      "✈️",
-    );
-
-    // Separators + Copy Full Bio
-    await page.getByTestId("instagram-separator-✦").click();
-    await page.getByTestId("instagram-copy-bio").click();
-    const bio = await page.evaluate(() => navigator.clipboard.readText());
-    expect(bio).toContain("✦");
-    expect(bio.split("\n").length).toBeGreaterThanOrEqual(4);
-
-    // Username guidance
-    await page.getByTestId("instagram-username-input").fill("𝓂𝓎.𝓃𝒶𝓂𝑒");
-    await expect(
-      page.getByTestId("instagram-username-warning"),
-    ).toContainText("plain letters");
-    await page.getByTestId("instagram-username-input").fill("my.name_07");
-    await expect(
-      page.getByTestId("instagram-username-warning"),
-    ).toHaveCount(0);
-    await expect(page.getByTestId("instagram-preview-username")).toHaveText(
-      "my.name_07",
-    );
-
-    // Line-break fixer
-    await page
-      .getByTestId("instagram-caption-input")
-      .fill("hello\n\nworld");
-    await page.getByTestId("instagram-copy-caption").click();
-    const caption = await page.evaluate(() => navigator.clipboard.readText());
-    expect(caption).toBe("hello\nㅤ\nworld");
+    await expect(page.getByTestId("instagram-bio-counter")).toHaveCount(0);
+    await expect(page.getByTestId("instagram-preview-name")).toHaveCount(0);
+    await expect(page.getByText("Copy Full Bio")).toHaveCount(0);
 
     // Alphabet tabs with code points
     await expect(page.getByTestId("instagram-alphabet")).toBeVisible();

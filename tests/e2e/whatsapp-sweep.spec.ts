@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * WhatsApp Font Generator sweep: 132 styles, native markup generator,
- * field counters, presets from text, live chat/profile/status preview,
- * image fonts, alphabet, regression pages.
+ * WhatsApp Font Generator sweep: 132 styles, no panel section
+ * (removed per Max), image fonts, alphabet, regression pages.
  */
 test.describe("whatsapp font generator sweep", () => {
-  test("page, styles, categories, panel tools, image tab", async ({ page, context }, testInfo) => {
+  test("page, styles, categories, no panel, image tab", async ({ page, context }, testInfo) => {
     const errors: string[] = [];
     page.on("console", (msg) => { if (msg.type() === "error") errors.push(msg.text()); });
     page.on("pageerror", (err) => errors.push(String(err)));
@@ -38,34 +37,12 @@ test.describe("whatsapp font generator sweep", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
 
-    // Card click updates preview name + chat; copy exact
+    // Card click copies exact; panel section removed
     await page.getByTestId("whatsapp-shared-input").fill("Good Morning");
     await page.getByTestId("style-card-bold-sans").click();
-    await expect(page.getByTestId("whatsapp-preview-name")).toContainText("𝗚𝗼𝗼𝗱 𝗠𝗼𝗿𝗻𝗶𝗻𝗴");
-    await expect(page.getByTestId("whatsapp-preview-message")).toContainText("𝗚𝗼𝗼𝗱 𝗠𝗼𝗿𝗻𝗶𝗻𝗴");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("𝗚𝗼𝗼𝗱 𝗠𝗼𝗿𝗻𝗶𝗻𝗴");
-    // Name dual counter /25: 12 visible, 23 UTF-16
-    await expect(page.getByTestId("whatsapp-name-counter")).toContainText("12 visible · 23 UTF-16 / 25");
-
-    // Native markup generator exact + copy
-    await expect(page.getByTestId("whatsapp-markup-bold")).toContainText("*Good Morning*");
-    await expect(page.getByTestId("whatsapp-markup-bold-italic")).toContainText("*_Good Morning_*");
-    await expect(page.getByTestId("whatsapp-markup-mono")).toContainText("```Good Morning```");
-    await page.getByTestId("whatsapp-copy-markup-all").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("*_~Good Morning~_*");
-
-    // Field counters + preview sync
-    await expect(page.getByTestId("whatsapp-about-counter")).toContainText("/ 139");
-    await page.getByTestId("whatsapp-about-counter-input").fill("Alhamdulillah ✨");
-    await expect(page.getByTestId("whatsapp-preview-about")).toContainText("Alhamdulillah");
-    await page.getByTestId("whatsapp-status-counter-input").fill("Eid vibes 🌙");
-    await expect(page.getByTestId("whatsapp-preview-status-caption")).toContainText("Eid vibes");
-    await expect(page.getByTestId("whatsapp-group-name-counter")).toContainText("/ 100");
-
-    // Presets generated from text + copy
-    await expect(page.getByTestId("whatsapp-preset-wish-bold")).toContainText("*Good Morning* 🎉");
-    await page.getByTestId("whatsapp-copy-preset-group-crown").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("👑");
+    await expect(page.getByTestId("whatsapp-preview-name")).toHaveCount(0);
+    await expect(page.getByTestId("whatsapp-markup-bold")).toHaveCount(0);
 
     // Alphabet code points
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");

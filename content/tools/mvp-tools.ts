@@ -1396,7 +1396,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
       "Create stylish Unicode fonts for Instagram bios, captions, display names, and Reels. Copy in one click with honest compatibility and accessibility tips.",
     h1: "Instagram Font Generator",
     intro:
-      "132 aesthetic, script, bold and cute Unicode styles for your Instagram bio, name and captions — plus a bio builder with live profile preview and true 150-character counting.",
+      "132 aesthetic, script, bold and cute Unicode styles for your Instagram bio, name and captions — plus 24 PNG/SVG image fonts.",
     inputPlaceholder: "Type your Instagram bio line, name, or caption...",
     styleIds: [
       "aesthetic-spaced",
@@ -1596,10 +1596,10 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     seoTitle:
       "Discord Font Generator – 132 Copy & Paste Name Styles + 24 PNG Image Fonts",
     seoDescription:
-      "132 gaming, gothic, bold, cute and aesthetic Unicode styles for Discord display names, nicknames, bios and channels — with field limits, Markdown, ANSI colors and timestamps.",
+      "132 gaming, gothic, bold, cute and aesthetic Unicode styles for Discord display names, nicknames, bios and channels — plus 24 PNG/SVG image fonts.",
     h1: "Discord Font Generator",
     intro:
-      "132 gaming, gothic, bold and cute Unicode styles for your Discord display name, nickname, bio and channels — plus field-limit checks, Markdown, ANSI colors and dynamic timestamps.",
+      "132 gaming, gothic, bold and cute Unicode styles for your Discord display name, nickname, bio and channels.",
     inputPlaceholder: "Type your Discord display name, nickname, or channel...",
     styleIds: [
       "gaming-thunder",

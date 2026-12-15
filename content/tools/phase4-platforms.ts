@@ -19,10 +19,10 @@ export const PHASE4_PLATFORM_PAGES: Readonly<
     categoryLabel: "Social Media",
     seoTitle: "TikTok Font Generator – 132 Copy & Paste Bio Styles + 24 PNG Image Fonts",
     seoDescription:
-      "132 copy-and-paste TikTok font styles for your name, 80-character bio, captions and comments — bio builder with honest dual counting, username sanitizer, live profile and video previews, plus 24 PNG/SVG image fonts.",
+      "132 copy-and-paste TikTok font styles for your name, 80-character bio, captions and comments — plus 24 PNG/SVG image fonts.",
     h1: "TikTok Font Generator",
     intro:
-      "Style your TikTok name, 80-character bio, captions and comments with 132 aesthetic, cute, bold, script, gaming and decorated Unicode fonts — then build the full bio and preview it live.",
+      "Style your TikTok name, 80-character bio, captions and comments with 132 aesthetic, cute, bold, script, gaming and decorated Unicode fonts.",
     inputPlaceholder: "Type your TikTok nickname, bio, or comment...",
     styleIds: [
       "aesthetic-spaced",
@@ -221,10 +221,10 @@ export const PHASE4_PLATFORM_PAGES: Readonly<
     categoryLabel: "Social Media",
     seoTitle: "WhatsApp Font Generator – 132 Copy & Paste Name & Status Styles + 24 PNG Image Fonts",
     seoDescription:
-      "132 copy-and-paste WhatsApp font styles for profile names, About lines, status and groups — native *bold* _italic_ markup generator, honest dual counters, live chat/profile/status preview, plus 24 PNG/SVG status image fonts.",
+      "132 copy-and-paste WhatsApp font styles for profile names, About lines, status and groups — plus 24 PNG/SVG status image fonts.",
     h1: "WhatsApp Font Generator",
     intro:
-      "Style your WhatsApp profile name, About line, status and group names with 132 bold, script, aesthetic, cute, gothic and decorated Unicode fonts — plus WhatsApp's own *bold* markup and a live chat preview.",
+      "Style your WhatsApp profile name, About line, status and group names with 132 bold, script, aesthetic, cute, gothic and decorated Unicode fonts.",
     inputPlaceholder: "Type a WhatsApp status, About line, or message...",
     styleIds: [
       "bold",
@@ -423,10 +423,10 @@ export const PHASE4_PLATFORM_PAGES: Readonly<
     categoryLabel: "Social Media",
     seoTitle: "Facebook Font Generator – 132 Copy & Paste Post & Bio Styles + 24 PNG Image Fonts",
     seoDescription:
-      "132 copy-and-paste Facebook font styles for posts, 101-character bios, Pages and groups — big-text colored background post maker with PNG download, live post/profile preview, honest dual counters, plus 24 PNG/SVG image fonts.",
+      "132 copy-and-paste Facebook font styles for posts, 101-character bios, Pages and groups — plus 24 PNG/SVG image fonts.",
     h1: "Facebook Font Generator",
     intro:
-      "Style your Facebook posts, 101-character intro bio, Page and group names with 132 bold, script, gothic, cute, aesthetic and decorated Unicode fonts — plus a big-text background post maker and live preview.",
+      "Style your Facebook posts, 101-character intro bio, Page and group names with 132 bold, script, gothic, cute, aesthetic and decorated Unicode fonts.",
     inputPlaceholder: "Type a Facebook post, bio, or announcement...",
     styleIds: [
       "bold",
@@ -625,10 +625,10 @@ export const PHASE4_PLATFORM_PAGES: Readonly<
     categoryLabel: "Social Media",
     seoTitle: "X Font Generator – 132 Copy & Paste Post & Bio Styles + 24 PNG Image Fonts",
     seoDescription:
-      "132 copy-and-paste X font styles for posts, display names and 160-character bios — correct weighted counter (plain URLs count 23), thread splitter, hashtag/mention break warnings, live post and profile preview, plus 24 PNG/SVG image fonts.",
+      "132 copy-and-paste X font styles for posts, display names and 160-character bios — correct per-style weighted counts, plus 24 PNG/SVG image fonts.",
     h1: "X Font Generator",
     intro:
-      "Style your X posts, display name and bio with 132 bold, script, gothic, aesthetic, cute and decorated Unicode fonts — with a correct weighted counter, thread splitter and live preview.",
+      "Style your X posts, display name and bio with 132 bold, script, gothic, aesthetic, cute and decorated Unicode fonts — with correct per-style weighted counts.",
     inputPlaceholder: "Type an X post, display name, or thread hook...",
     styleIds: [
       "bold",

@@ -50,18 +50,7 @@ import {
   type GeneratorMode,
 } from "@/components/GeneratorModeTabs";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
-import { DiscordPanel } from "@/components/DiscordPanel";
-import { InstagramBioBuilder } from "@/components/InstagramBioBuilder";
 import { MonospaceMarkupPanel } from "@/components/MonospaceMarkupPanel";
-import { TikTokPanel } from "@/components/TikTokPanel";
-import { WhatsAppPanel } from "@/components/WhatsAppPanel";
-import { FacebookPanel } from "@/components/FacebookPanel";
-import { XPanel } from "@/components/XPanel";
-import { FreeFirePanel } from "@/components/FreeFirePanel";
-import { PubgPanel } from "@/components/PubgPanel";
-import { RobloxPanel } from "@/components/RobloxPanel";
-import { GamingNicknamePanel } from "@/components/GamingNicknamePanel";
-import { ClanPanel } from "@/components/ClanPanel";
 import { UpsideDownPanel } from "@/components/UpsideDownPanel";
 import { ZalgoPanel } from "@/components/ZalgoPanel";
 import { VaporwavePanel } from "@/components/VaporwavePanel";
@@ -1049,61 +1038,7 @@ export function CursiveTool({
               selectedStyleId={previewStyleId}
               onUseText={setInputText}
             />
-          ) : isClan ? (
-            <ClanPanel inputText={inputText} selectedStyleId={previewStyleId} gameId={clanGameId} onGameChange={setClanGameId} />
-          ) : isGamingNick ? (
-            <GamingNicknamePanel
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-              gameId={gnGameId}
-              onGameChange={setGnGameId}
-            />
-          ) : isRoblox ? (
-            <RobloxPanel
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-            />
-          ) : isPubg ? (
-            <PubgPanel
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-            />
-          ) : isFreeFire ? (
-            <FreeFirePanel
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-            />
-          ) : isX ? (
-            <XPanel
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-            />
-          ) : isFacebook ? (
-            <FacebookPanel
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-            />
-          ) : isWhatsApp ? (
-            <WhatsAppPanel
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-            />
-          ) : isTikTok ? (
-            <TikTokPanel
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-            />
-          ) : isDiscord ? (
-            <DiscordPanel
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-            />
-          ) : isInstagram ? (
-            <InstagramBioBuilder
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-            />
-          ) : (
+          ) : isInstagram || isDiscord || isTikTok || isWhatsApp || isFacebook || isX || isFreeFire || isPubg || isRoblox || isGamingNick || isClan ? null : (
           <section aria-label="Platform preview" className="fancy-band-preview mt-2">
             <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
               <PlatformPreview

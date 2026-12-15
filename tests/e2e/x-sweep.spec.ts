@@ -2,12 +2,11 @@ import { expect, test } from "@playwright/test";
 
 /**
  * X Font Generator sweep: 132 styles, per-card weighted counts,
- * break warnings, weighted counters, username validator, live
- * post/profile preview, thread splitter, presets, image fonts,
- * alphabet, regression pages (incl. WhatsApp + Facebook).
+ * no panel section (removed per Max), image fonts, alphabet,
+ * regression pages.
  */
 test.describe("x font generator sweep", () => {
-  test("page, styles, categories, panel tools, image tab", async ({ page, context }, testInfo) => {
+  test("page, styles, categories, no panel, image tab", async ({ page, context }, testInfo) => {
     const errors: string[] = [];
     page.on("console", (msg) => { if (msg.type() === "error") errors.push(msg.text()); });
     page.on("pageerror", (err) => errors.push(String(err)));
@@ -42,52 +41,13 @@ test.describe("x font generator sweep", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
 
-    // Card click updates preview + post; copy exact
+    // Card click copies exact; panel section removed
     await page.getByTestId("x-shared-input").fill("Building in Public");
     await page.getByTestId("style-card-bold-sans").click();
-    await expect(page.getByTestId("x-preview-name")).toContainText("𝗕𝘂𝗶𝗹𝗱𝗶𝗻𝗴 𝗶𝗻 𝗣𝘂𝗯𝗹𝗶𝗰");
-    await expect(page.getByTestId("x-post-text")).toContainText("𝗕𝘂𝗶𝗹𝗱𝗶𝗻𝗴 𝗶𝗻 𝗣𝘂𝗯𝗹𝗶𝗰");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("𝗕𝘂𝗶𝗹𝗱𝗶𝗻𝗴 𝗶𝗻 𝗣𝘂𝗯𝗹𝗶𝗰");
-    // Weighted counters: post /280, name /50, bio /160
-    await expect(page.getByTestId("x-post-counter")).toContainText("34 weighted / 280");
-    await expect(page.getByTestId("x-name-counter")).toContainText("34 weighted / 50");
-    await expect(page.getByTestId("x-bio-counter")).toContainText("/ 160");
-
-    // Break warnings for hashtag/mention/URL
-    await page.getByTestId("x-shared-input").fill("Launch #BuildInPublic thanks @lingojam see example.com");
-    await expect(page.getByTestId("x-break-warnings")).toBeVisible();
-    await expect(page.getByTestId("x-warning-hashtag")).toContainText("breaks the clickable hashtag");
-    await expect(page.getByTestId("x-warning-mention")).toContainText("breaks the mention");
-    await expect(page.getByTestId("x-warning-url")).toContainText("stops counting as 23");
-    await page.getByTestId("x-shared-input").fill("Building in Public");
-    await expect(page.getByTestId("x-break-warnings")).toHaveCount(0);
-
-    // Username validator + sanitized sync into preview
-    await page.getByTestId("x-username-input").fill("My Cool.Name!");
-    await expect(page.getByTestId("x-username-status")).toContainText("Not valid");
-    await expect(page.getByTestId("x-username-sanitized")).toContainText("@My_Cool_Name");
-    await expect(page.getByTestId("x-preview-username")).toContainText("@My_Cool_Name");
-    await page.getByTestId("x-username-input").fill("lingojam");
-    await expect(page.getByTestId("x-username-status")).toContainText("Valid username");
-
-    // Bio edit syncs to profile preview
-    await page.getByTestId("x-bio-counter-input").fill("Alhamdulillah ✨ building daily");
-    await expect(page.getByTestId("x-preview-bio")).toContainText("Alhamdulillah");
-
-    // Thread splitter: default text splits, each post within limit, copy works
-    await expect(page.getByTestId("x-thread-summary")).toContainText("posts");
-    const threadPosts = page.locator('[data-testid^="x-thread-post-"]');
-    expect(await threadPosts.count()).toBeGreaterThan(1);
-    await expect(page.getByTestId("x-thread-count-0")).toContainText("/ 280 weighted");
-    await page.getByTestId("x-copy-thread-0").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("(1/");
-    await page.getByTestId("x-copy-thread-all").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("(2/");
-
-    // Presets generated from text + copy
-    await expect(page.getByTestId("x-preset-post-question")).toContainText("Building in Public — agree or disagree?");
-    await page.getByTestId("x-copy-preset-thread-bold").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("🧵");
+    await expect(page.getByTestId("x-preview-name")).toHaveCount(0);
+    await expect(page.getByTestId("x-thread-summary")).toHaveCount(0);
+    await expect(page.getByTestId("x-username-input")).toHaveCount(0);
 
     // Alphabet code points
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");

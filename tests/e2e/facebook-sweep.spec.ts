@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Facebook Font Generator sweep: 132 styles, big-text background post
- * maker, field counters, presets from text, live post/profile preview,
- * image fonts, alphabet, regression pages (incl. WhatsApp).
+ * Facebook Font Generator sweep: 132 styles, no panel section
+ * (removed per Max), image fonts, alphabet, regression pages.
  */
 test.describe("facebook font generator sweep", () => {
-  test("page, styles, categories, panel tools, image tab", async ({ page, context }, testInfo) => {
+  test("page, styles, categories, no panel, image tab", async ({ page, context }, testInfo) => {
     const errors: string[] = [];
     page.on("console", (msg) => { if (msg.type() === "error") errors.push(msg.text()); });
     page.on("pageerror", (err) => errors.push(String(err)));
@@ -38,38 +37,12 @@ test.describe("facebook font generator sweep", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
 
-    // Card click updates preview + post; copy exact
+    // Card click copies exact; panel section removed
     await page.getByTestId("facebook-shared-input").fill("Big Announcement");
     await page.getByTestId("style-card-bold-sans").click();
-    await expect(page.getByTestId("facebook-preview-name")).toContainText("𝗕𝗶𝗴 𝗔𝗻𝗻𝗼𝘂𝗻𝗰𝗲𝗺𝗲𝗻𝘁");
-    await expect(page.getByTestId("facebook-post-text")).toContainText("𝗕𝗶𝗴 𝗔𝗻𝗻𝗼𝘂𝗻𝗰𝗲𝗺𝗲𝗻𝘁");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("𝗕𝗶𝗴 𝗔𝗻𝗻𝗼𝘂𝗻𝗰𝗲𝗺𝗲𝗻𝘁");
-    // Name dual counter /50 + fancy-name warning
-    await expect(page.getByTestId("facebook-name-counter")).toContainText("16 visible · 31 UTF-16 / 50");
-    await expect(page.getByTestId("facebook-name-warning")).toContainText("usually reject");
-
-    // Big-text maker: background switch, size, PNG download
-    await expect(page.getByTestId("facebook-bigtext-canvas")).toBeVisible();
-    await page.getByTestId("facebook-bg-sunset").click();
-    await expect(page.getByTestId("facebook-bg-sunset")).toHaveAttribute("aria-pressed", "true");
-    const downloadPromise = page.waitForEvent("download");
-    await page.getByTestId("facebook-bigtext-download").click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe("lingojam-facebook-big-text.png");
-    const path = await download.path();
-    expect(path).toBeTruthy();
-
-    // Field counters + preview sync
-    await expect(page.getByTestId("facebook-bio-counter")).toContainText("/ 101");
-    await page.getByTestId("facebook-bio-counter-input").fill("Alhamdulillah ✨");
-    await expect(page.getByTestId("facebook-preview-bio")).toContainText("Alhamdulillah");
-    await expect(page.getByTestId("facebook-page-counter")).toContainText("/ 75");
-    await expect(page.getByTestId("facebook-group-counter")).toContainText("/ 75");
-
-    // Presets generated from text + copy
-    await expect(page.getByTestId("facebook-preset-question-poll")).toContainText("Big Announcement — Yes or No?");
-    await page.getByTestId("facebook-copy-preset-announce-bold").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("📢");
+    await expect(page.getByTestId("facebook-preview-name")).toHaveCount(0);
+    await expect(page.getByTestId("facebook-bigtext-canvas")).toHaveCount(0);
 
     // Alphabet code points
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");

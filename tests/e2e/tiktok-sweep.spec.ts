@@ -1,13 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * TikTok Font Generator sweep: 132 curated styles, bio builder with dual
- * counting, username sanitizer, live profile + video caption previews,
- * caption templates, comment/LIVE helpers, image fonts, alphabet,
- * regression pages.
+ * TikTok Font Generator sweep: 132 curated styles, no bio-builder/
+ * preview panel (removed per Max), image fonts, alphabet, regression.
  */
 test.describe("tiktok font generator sweep", () => {
-  test("page, styles, categories, panel tools, image tab", async ({
+  test("page, styles, categories, no panel, image tab", async ({
     page,
     context,
   }, testInfo) => {
@@ -52,84 +50,16 @@ test.describe("tiktok font generator sweep", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
 
-    // Card click updates live profile name; copy exact
+    // Card click copies exact; bio-builder/preview panel removed
     await page.getByTestId("tiktok-shared-input").fill("TikTok Bio");
     await page.getByTestId("style-card-bold-sans").click();
-    await expect(page.getByTestId("tiktok-preview-name")).toContainText(
-      "𝗧𝗶𝗸𝗧𝗼𝗸 𝗕𝗶𝗼",
-    );
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       "𝗧𝗶𝗸𝗧𝗼𝗸 𝗕𝗶𝗼",
     );
-    // Name dual counter: 10 visible, 19 UTF-16 (space counts once)
-    await expect(page.getByTestId("tiktok-name-counter")).toContainText(
-      "10 visible · 19 UTF-16 / 30",
-    );
-
-    // Bio builder: dual counter /80, template applies, copy full bio
-    await expect(page.getByTestId("tiktok-bio-counter")).toContainText(
-      "UTF-16 / 80",
-    );
-    await expect(page.getByTestId("tiktok-bio-counter")).toContainText(
-      "Fits either way",
-    );
-    await page.getByTestId("tiktok-template-cute").click();
-    await expect(page.getByTestId("tiktok-preview-bio")).toContainText("ⓗ");
-    await page.getByTestId("tiktok-copy-bio").click();
-    const bio = await page.evaluate(() => navigator.clipboard.readText());
-    expect(bio).toContain("ⓗ");
-    expect(bio.length).toBeLessThanOrEqual(80);
-
-    // Edited bio + template = confirm, never silent overwrite
-    await page.getByTestId("tiktok-bio-text-0").fill("my own line");
-    await page.getByTestId("tiktok-template-gamer").click();
-    await expect(page.getByTestId("tiktok-template-confirm")).toBeVisible();
-    await page.getByTestId("tiktok-template-keep").click();
-    await expect(page.getByTestId("tiktok-bio-text-0")).toHaveValue(
-      "my own line",
-    );
-
-    // Username sanitizer exact result + copy + preview sync
-    await page.getByTestId("tiktok-username-input").fill("@My Cool.Name!");
-    await expect(page.getByTestId("tiktok-username-sanitized")).toContainText(
-      "@my_cool.name",
-    );
-    await expect(page.getByTestId("tiktok-preview-username")).toContainText(
-      "@my_cool.name",
-    );
-    await expect(page.getByTestId("tiktok-video-username")).toContainText(
-      "@my_cool.name",
-    );
-    await page.getByTestId("tiktok-copy-username").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      "my_cool.name",
-    );
-
-    // Caption template uses shared input; video preview updates; copy exact
-    await page.getByTestId("tiktok-caption-template-pov").click();
-    await expect(page.getByTestId("tiktok-preview-caption")).toContainText(
-      "POV: TikTok Bio",
-    );
-    await page.getByTestId("tiktok-copy-caption").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-      "POV: TikTok Bio",
-    );
-    await expect(page.getByTestId("tiktok-caption-counter")).toContainText(
-      "/ 4000",
-    );
-
-    // Comment + LIVE helpers: counters and video comment bubble
-    await page.getByTestId("tiktok-comment-input").fill("underrated creator");
-    await expect(page.getByTestId("tiktok-preview-comment")).toContainText(
-      "underrated creator",
-    );
-    await expect(page.getByTestId("tiktok-comment-counter")).toContainText(
-      "/ 150",
-    );
-    await page.getByTestId("tiktok-live-input").fill("ranked grind tonight");
-    await expect(page.getByTestId("tiktok-live-counter")).toContainText(
-      "20 visible",
-    );
+    await expect(page.getByTestId("tiktok-bio-counter")).toHaveCount(0);
+    await expect(page.getByTestId("tiktok-preview-name")).toHaveCount(0);
+    await expect(page.getByText("Copy Full Bio")).toHaveCount(0);
+    await expect(page.getByText("LIVE PROFILE PREVIEW")).toHaveCount(0);
 
     // Alphabet code points
     await expect(

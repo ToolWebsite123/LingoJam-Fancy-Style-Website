@@ -279,24 +279,21 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     expect(overflow).toBe(false);
   });
 
-  test("Phase 4 TikTok Bio Builder and Gaming Name Generator (/free-fire-stylish-name) work end-to-end", async ({
+  test("Phase 4 TikTok styles (no bio builder panel) and Gaming Name Generator (/free-fire-stylish-name) work end-to-end", async ({
     page,
     context,
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
-    // TikTok bio builder + live previews on /tiktok-fonts
+    // TikTok styles on /tiktok-fonts; bio-builder panel removed
     await page.goto("/tiktok-fonts");
-    await expect(page.getByTestId("tiktok-bio-builder")).toBeVisible();
+    await expect(page.getByTestId("tiktok-bio-builder")).toHaveCount(0);
     await page.getByTestId("tiktok-shared-input").fill("Pro Gamer");
     await page.getByTestId("style-card-bold-sans").click();
-    await expect(page.getByTestId("tiktok-preview-name")).toContainText(
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       "𝗣𝗿𝗼 𝗚𝗮𝗺𝗲𝗿",
     );
-    await expect(page.getByTestId("tiktok-video-preview")).toBeVisible();
-    await expect(page.getByTestId("tiktok-bio-counter")).toContainText(
-      "UTF-16 / 80",
-    );
+    await expect(page.getByTestId("tiktok-preview-name")).toHaveCount(0);
 
     // Gaming Name Generator (/free-fire-stylish-name)
     await page.goto("/free-fire-stylish-name");

@@ -1,13 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Discord Font Generator sweep: 132 curated styles, field tabs with
- * UTF-16 limits, username validator, channel sanitizer, live preview,
- * Markdown + ANSI + timestamp generators, image fonts, alphabet,
- * regression pages.
+ * Discord Font Generator sweep: 132 curated styles, no panel section
+ * (removed per Max), image fonts, alphabet, regression pages.
  */
 test.describe("discord font generator sweep", () => {
-  test("page, styles, categories, panel tools, image tab", async ({
+  test("page, styles, categories, no panel, image tab", async ({
     page,
     context,
   }, testInfo) => {
@@ -52,79 +50,13 @@ test.describe("discord font generator sweep", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
 
-    // Card click updates live preview name; copy exact
+    // Card click copies exact; panel section removed
     await page.getByTestId("style-card-bold-sans").click();
-    await expect(page.getByTestId("discord-preview-name")).toContainText(
-      "𝗦𝗵𝗮𝗱𝗼𝘄 𝗙𝗼𝘅",
-    );
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(copied).toBe("𝗦𝗵𝗮𝗱𝗼𝘄 𝗙𝗼𝘅");
-
-    // Field tabs + UTF-16 counter
-    await expect(page.getByTestId("discord-field-counter")).toContainText(
-      "/32",
-    );
-    await page.getByTestId("discord-field-bio").click();
-    await expect(page.getByTestId("discord-field-counter")).toContainText(
-      "/190",
-    );
-    await page.getByTestId("discord-field-channel").click();
-    await expect(page.getByTestId("discord-field-hint")).toContainText(
-      "lowercases",
-    );
-    await page.getByTestId("discord-field-display").click();
-
-    // Username validator
-    await page.getByTestId("discord-username-input").fill("Shadow Fox!");
-    await expect(page.getByTestId("discord-username-result")).toContainText(
-      "lowercase",
-    );
-    await page.getByTestId("discord-username-input").fill("shadow.fox_07");
-    await expect(page.getByTestId("discord-username-result")).toContainText(
-      "Valid username",
-    );
-
-    // Channel sanitizer exact result + copy
-    await page.getByTestId("discord-shared-input").fill("General Chat!");
-    await expect(page.getByTestId("discord-channel-result")).toContainText(
-      "#general-chat",
-    );
-    await expect(page.getByTestId("discord-preview-channel")).toContainText(
-      "general-chat",
-    );
-    await page.getByTestId("discord-channel-copy").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      "general-chat",
-    );
-    await page.getByTestId("discord-shared-input").fill("Shadow Fox");
-
-    // Markdown generator copy exact
-    await expect(page.getByTestId("discord-markdown-spoiler")).toContainText(
-      "||Shadow Fox||",
-    );
-    await page.getByTestId("discord-markdown-bold-copy").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      "**Shadow Fox**",
-    );
-
-    // ANSI generator: pick red + bold, copy contains escape codes
-    await page.getByTestId("discord-ansi-red").click();
-    await page.getByTestId("discord-ansi-bold").click();
-    await page.getByTestId("discord-ansi-copy").click();
-    const ansi = await page.evaluate(() => navigator.clipboard.readText());
-    expect(ansi).toContain("```ansi");
-    expect(ansi).toContain("\u001b[1;31mShadow Fox\u001b[0m");
-
-    // Timestamp generator copy exact format
-    await page
-      .getByTestId("discord-timestamp-input")
-      .fill("2026-12-25T18:00");
-    await page.getByTestId("discord-timestamp-relative-copy").click();
-    const ts = await page.evaluate(() => navigator.clipboard.readText());
-    expect(ts).toMatch(/^<t:\d+:R>$/);
-    await expect(
-      page.getByTestId("discord-timestamp-full-preview"),
-    ).toContainText("2026");
+    await expect(page.getByTestId("discord-preview-name")).toHaveCount(0);
+    await expect(page.getByTestId("discord-username-input")).toHaveCount(0);
+    await expect(page.getByTestId("discord-ansi-copy")).toHaveCount(0);
 
     // Alphabet code points
     await expect(

@@ -1,13 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Roblox Username Generator sweep: 132 display styles, fits-20 badge +
- * filter, modes Username/Display/Bio1000/Group, username generator +
- * checker, live profile + chat preview with selected styled text,
- * symbol picker, image fonts, alphabet, regression pages.
+ * Roblox sweep: 132 display styles, fits-20 badge + filter, no panel
+ * section (removed per Max), image fonts, alphabet, regression.
  */
 test.describe("roblox username generator sweep", () => {
-  test("page, styles, budget filter, panel tools, image tab", async ({ page, context }, testInfo) => {
+  test("page, styles, budget filter, no panel, image tab", async ({ page, context }, testInfo) => {
     const errors: string[] = [];
     page.on("console", (msg) => { if (msg.type() === "error") errors.push(msg.text()); });
     page.on("pageerror", (err) => errors.push(String(err)));
@@ -54,65 +52,14 @@ test.describe("roblox username generator sweep", () => {
     await expect(page.getByTestId("style-card-bold-fraktur")).toBeVisible();
     await page.getByTestId("style-search-input").fill("");
 
-    // Card click copies exact styled + preview uses selected styled (Nick bug fix)
+    // Card click copies exact; panel section removed
     await page.getByTestId("style-card-bold-sans").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("𝗦𝗵𝗮𝗱𝗼𝘄 𝗕𝗹𝗼𝘅");
-    await expect(page.getByTestId("rb-preview-display")).toContainText("𝗦𝗵𝗮𝗱𝗼𝘄 𝗕𝗹𝗼𝘅");
-    await expect(page.getByTestId("rb-chat-name")).toContainText("𝗦𝗵𝗮𝗱𝗼𝘄 𝗕𝗹𝗼𝘅");
-    await expect(page.getByTestId("rb-mode-counter")).toContainText("11 visible · 21 UTF-16 / 20");
+    await expect(page.getByTestId("rb-preview-display")).toHaveCount(0);
+    await expect(page.getByTestId("rb-username-input")).toHaveCount(0);
+    await expect(page.locator('[data-testid^="rb-idea-"]')).toHaveCount(0);
 
-    // Symbol picker prefix/suffix with cost syncs preview
-    await page.getByTestId("rb-symbol-prefix-bracket-open").click();
-    await page.getByTestId("rb-symbol-suffix-bracket-close").click();
-    await expect(page.getByTestId("rb-mode-output")).toContainText("『𝗦𝗵𝗮𝗱𝗼𝘄 𝗕𝗹𝗼𝘅』");
-    await expect(page.getByTestId("rb-preview-display")).toContainText("『𝗦𝗵𝗮𝗱𝗼𝘄 𝗕𝗹𝗼𝘅』");
-    await page.getByTestId("rb-copy-mode-output").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("『𝗦𝗵𝗮𝗱𝗼𝘄 𝗕𝗹𝗼𝘅』");
-
-    // Modes + counters
-    await page.getByTestId("rb-mode-username").click();
-    await expect(page.getByTestId("rb-mode-counter")).toContainText("/ 20");
-    await page.getByTestId("rb-mode-bio").click();
-    await expect(page.getByTestId("rb-mode-counter")).toContainText("/ 1000");
-    await page.getByTestId("rb-mode-group").click();
-    await expect(page.getByTestId("rb-mode-counter")).toContainText("/ 50");
-    await page.getByTestId("rb-mode-display").click();
-
-    // Username checker specific errors + sanitized
-    await page.getByTestId("rb-username-input").fill("Shadow Blox!");
-    await expect(page.getByTestId("rb-username-check")).toContainText("Spaces are not allowed");
-    await expect(page.getByTestId("rb-username-sanitized")).toContainText("@ShadowBlox");
-    await page.getByTestId("rb-username-use-sanitized").click();
-    await expect(page.getByTestId("rb-username-check")).toContainText("Follows the username rules");
-    await expect(page.getByTestId("rb-preview-username")).toContainText("@ShadowBlox");
-    await page.getByTestId("rb-username-input").fill("𝗦𝗵𝗮𝗱𝗼𝘄");
-    await expect(page.getByTestId("rb-username-check")).toContainText("Only plain letters");
-
-    // Generator: 30 ideas, warnings, copy, check sync, shuffle changes
-    await expect(page.getByTestId("rb-availability-note")).toContainText("Availability unchecked");
-    await expect(page.getByTestId("rb-password-warning")).toContainText("Never type your Roblox password");
-    await expect(page.locator('[data-testid^="rb-idea-"]:not([data-testid^="rb-idea-use"])')).toHaveCount(30);
-    const firstIdea = await page.getByTestId("rb-idea-0").textContent();
-    await page.getByTestId("rb-copy-idea-0").click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(firstIdea!.replace("@", ""));
-    await page.getByTestId("rb-idea-use-0").click();
-    await expect(page.getByTestId("rb-username-input")).toHaveValue(firstIdea!.replace("@", ""));
-    await page.getByTestId("rb-gen-vibe").selectOption("cute");
-    await page.getByTestId("rb-gen-length").selectOption("short");
-    await expect(page.locator('[data-testid^="rb-idea-"]:not([data-testid^="rb-idea-use"])')).toHaveCount(30);
-    await page.getByTestId("rb-gen-shuffle").click();
-    await expect(page.locator('[data-testid^="rb-idea-"]:not([data-testid^="rb-idea-use"])')).toHaveCount(30);
-
-    // Bio/group/chat edits sync preview
-    await page.getByTestId("rb-bio-input").fill("obby pro since 2020");
-    await expect(page.getByTestId("rb-preview-bio")).toContainText("obby pro since 2020");
-    await page.getByTestId("rb-group-input").fill("Blox Legends");
-    await expect(page.getByTestId("rb-preview-group")).toContainText("Blox Legends");
-    await page.getByTestId("rb-chat-input").fill("join my game!");
-    await expect(page.getByTestId("rb-chat-text")).toContainText("join my game!");
-
-    // Presets + alphabet code points + recipe
-    await expect(page.getByTestId("rb-preset-generated-0")).toContainText("『Shadow Blox』");
+    // Alphabet code points + recipe
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
     await page.getByTestId("roblox-recipe-cute-avatar").click();
     await expect(page.getByTestId("roblox-shared-input")).toHaveValue("Mochi");
