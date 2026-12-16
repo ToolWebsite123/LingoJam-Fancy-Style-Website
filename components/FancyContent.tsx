@@ -201,7 +201,7 @@ function FancyImage({
   testId: string;
 }) {
   return (
-    <figure className="mx-auto mt-8 w-full max-w-[720px]">
+    <figure className="order-1 w-full md:order-2 md:max-w-[340px] lg:max-w-[460px]">
       <Image
         data-testid={testId}
         src={src}
@@ -209,8 +209,8 @@ function FancyImage({
         width={1200}
         height={800}
         loading="lazy"
-        sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 800px) calc(100vw - 48px), 720px"
-        className="aspect-[16/9] h-auto w-full rounded-3xl border border-border-subtle bg-white object-cover shadow-[var(--shadow-list)]"
+        sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) 340px, 460px"
+        className="aspect-[16/10] h-auto w-full rounded-3xl border border-border-subtle bg-white object-cover shadow-[var(--shadow-list)]"
       />
     </figure>
   );
@@ -261,9 +261,11 @@ export function FancyContent() {
         <SectionHeading icon={Type}>
           Fancy Text Generator: Cool Fonts and Cute Fonts to Copy and Paste
         </SectionHeading>
-        <Prose>
-          <p>
-            This fancy text generator turns one line of plain typing into
+        <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
+          <div className="order-2 min-w-0 md:order-1">
+            <Prose>
+              <p>
+                This fancy text generator turns one line of plain typing into
             1,626 copy-paste styles, from bold and cursive to bubble, gothic
             and glitch. Each result is ordinary text, so it pastes into an
             Instagram bio, a Discord name, a game tag or a chat. There is no
@@ -275,13 +277,28 @@ export function FancyContent() {
               Jump to the style categories
             </Link>{" "}
             to see which family fits your post before you start typing.
-          </p>
-        </Prose>
-        <FancyImage
-          testId="fancy-image-copy-paste"
-          src="/images/fancy/fancy-copy-paste-fonts.webp"
-          alt="Copy and paste fancy fonts on a clipboard surrounded by script, gothic, bubble and fancy lettering cards in burgundy and pink"
-        />
+              </p>
+            </Prose>
+            <div
+              aria-hidden="true"
+              className="mt-6 grid grid-cols-3 gap-3 text-center"
+            >
+              {["𝓕𝓪𝓷𝓬𝔂", "𝔉𝔞𝔫𝔠𝔶", "Ⓕⓐⓝⓒⓨ"].map((sample) => (
+                <div
+                  key={sample}
+                  className="flex min-h-16 items-center justify-center rounded-3xl border border-border-subtle bg-bg-card px-2 text-lg font-bold text-brand-primary shadow-[var(--shadow-list)]"
+                >
+                  {sample}
+                </div>
+              ))}
+            </div>
+          </div>
+          <FancyImage
+            testId="fancy-image-copy-paste"
+            src="/images/fancy/fancy-copy-paste-fonts.webp"
+            alt="Copy and paste fancy fonts on a clipboard surrounded by script, gothic, bubble and fancy lettering cards in burgundy and pink"
+          />
+        </div>
       </Section>
 
       <Section id="what-is-a-fancy-text-generator" tinted>
@@ -456,13 +473,15 @@ export function FancyContent() {
         <SectionHeading icon={Lightbulb}>
           Ideas for using fancy text
         </SectionHeading>
-        <Prose>
-          <p>
-            Bios are the obvious use, but the same styled words work in
-            plenty of other places:
-          </p>
-        </Prose>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
+          <div className="order-2 min-w-0 md:order-1">
+            <Prose>
+              <p>
+                Bios are the obvious use, but the same styled words work in
+                plenty of other places:
+              </p>
+            </Prose>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {IDEAS.map(({ icon: Icon, text }) => (
             <li
               key={text}
@@ -479,12 +498,14 @@ export function FancyContent() {
               </span>
             </li>
           ))}
-        </ul>
-        <FancyImage
-          testId="fancy-image-bio-gaming"
-          src="/images/fancy/cute-fonts-bio-gaming.webp"
-          alt="Cute fancy fonts in a phone bio and a gaming name on a laptop screen in burgundy and pink"
-        />
+            </ul>
+          </div>
+          <FancyImage
+            testId="fancy-image-bio-gaming"
+            src="/images/fancy/cute-fonts-bio-gaming.webp"
+            alt="Cute fancy fonts in a phone bio and a gaming name on a laptop screen in burgundy and pink"
+          />
+        </div>
       </Section>
 
       <Section id="examples">

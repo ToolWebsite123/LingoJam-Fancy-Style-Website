@@ -241,9 +241,9 @@ const inlineLink =
   "font-semibold text-brand-primary underline decoration-brand-primary/40 underline-offset-4 transition-colors hover:decoration-brand-primary";
 
 /**
- * Decorative home illustration, full container width on mobile and
- * smaller (max 720px, centred, 16:9 crop) on desktop.
- * Intrinsic 1200x800 size is declared to avoid layout shift.
+ * Decorative illustration on the right side of its section on
+ * tablet/desktop (max 460px wide), full container width below the
+ * heading on mobile. Intrinsic 1200x800 size avoids layout shift.
  */
 function HomeImage({
   src,
@@ -255,7 +255,7 @@ function HomeImage({
   testId: string;
 }) {
   return (
-    <figure className="mx-auto mt-8 w-full max-w-[720px]">
+    <figure className="order-1 w-full md:order-2 md:max-w-[340px] lg:max-w-[460px]">
       <Image
         data-testid={testId}
         src={src}
@@ -263,8 +263,8 @@ function HomeImage({
         width={1200}
         height={800}
         loading="lazy"
-        sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 800px) calc(100vw - 48px), 720px"
-        className="aspect-[16/9] h-auto w-full rounded-3xl border border-border-subtle bg-white object-cover shadow-[var(--shadow-list)]"
+        sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) 340px, 460px"
+        className="aspect-[16/10] h-auto w-full rounded-3xl border border-border-subtle bg-white object-cover shadow-[var(--shadow-list)]"
       />
     </figure>
   );
@@ -449,17 +449,39 @@ export function HomeContent() {
 
       <Section id="font-styles">
         <SectionHeading icon={Type}>Font styles you can make</SectionHeading>
-        <Prose>
-          <p>
-            The table shows the main alphabet fonts, a sample of each, and
-            where they tend to display well:
-          </p>
-        </Prose>
-        <HomeImage
-          testId="home-image-alphabet"
-          src="/images/home/fancy-alphabet-letters.webp"
-          alt="Fancy alphabet letters A to Z in burgundy and pink script, gothic, bubble and bold styles with a feather quill"
-        />
+        <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
+          <div className="order-2 min-w-0 md:order-1">
+            <Prose>
+              <p>
+                The table shows the main alphabet fonts, a sample of each, and
+                where they tend to display well:
+              </p>
+            </Prose>
+            <div
+              aria-hidden="true"
+              className="mt-6 grid grid-cols-2 gap-3"
+            >
+              {FONT_STYLES.slice(0, 4).map(([style, sample]) => (
+                <div
+                  key={style}
+                  className="rounded-3xl border border-border-subtle bg-bg-card px-4 py-5 text-center shadow-[var(--shadow-list)]"
+                >
+                  <div className="text-xl font-bold text-brand-primary">
+                    {sample}
+                  </div>
+                  <div className="mt-1 text-xs font-semibold tracking-wide text-text-secondary uppercase">
+                    {style}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <HomeImage
+            testId="home-image-alphabet"
+            src="/images/home/fancy-alphabet-letters.webp"
+            alt="Fancy alphabet letters A to Z in burgundy and pink script, gothic, bubble and bold styles with a feather quill"
+          />
+        </div>
         <div className="mt-10">
           <StyledTable
             caption="Font styles you can make"
@@ -495,10 +517,14 @@ export function HomeContent() {
         <SectionHeading icon={Lightbulb}>
           Ideas for using your copied fonts
         </SectionHeading>
-        <Prose>
-          <p>Styled letters work almost anywhere you can type plain text:</p>
-        </Prose>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
+          <div className="order-2 min-w-0 md:order-1">
+            <Prose>
+              <p>
+                Styled letters work almost anywhere you can type plain text:
+              </p>
+            </Prose>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {IDEAS.map(({ icon: Icon, text }) => (
             <li
               key={text}
@@ -515,34 +541,34 @@ export function HomeContent() {
               </span>
             </li>
           ))}
-        </ul>
-        <HomeImage
-          testId="home-image-gaming"
-          src="/images/home/gaming-legend-name.webp"
-          alt="Stylish gaming nickname LEGEND in burgundy letters with a crown, gaming headset and controller"
-        />
+            </ul>
+          </div>
+          <HomeImage
+            testId="home-image-gaming"
+            src="/images/home/gaming-legend-name.webp"
+            alt="Stylish gaming nickname LEGEND in burgundy letters with a crown, gaming headset and controller"
+          />
+        </div>
       </Section>
 
       <Section id="profile-fields">
         <SectionHeading icon={Camera}>
           Which profile fields accept styled text?
         </SectionHeading>
-        <Prose>
-          <p>
-            Most text fields accept these characters, but profile fields have
-            their own rules. Instagram shows the pattern clearly:
-          </p>
-        </Prose>
-        <HomeImage
-          testId="home-image-phone-bio"
-          src="/images/home/instagram-bio-fonts-phone.webp"
-          alt="Phone showing an Instagram profile with a stylish aesthetic bio in fancy fonts, surrounded by burgundy letter tiles"
-        />
-        <div className="mt-10">
-          <StyledTable
-            caption="Which Instagram profile fields accept styled text"
-            head={["Instagram field", "Styled text accepted?", "Limit"]}
-          >
+        <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
+          <div className="order-2 min-w-0 md:order-1">
+            <Prose>
+              <p>
+                Most text fields accept these characters, but profile fields
+                have their own rules. Instagram shows the pattern clearly:
+              </p>
+            </Prose>
+            <div className="mt-6">
+              <StyledTable
+                caption="Which Instagram profile fields accept styled text"
+                head={["Instagram field", "Styled text accepted?", "Limit"]}
+                minWidth="min-w-[520px]"
+              >
             {INSTAGRAM_FIELDS.map(([field, accepted, limit, yes]) => (
               <tr key={field} className={rowClass}>
                 <th scope="row" className={firstCellClass}>
@@ -567,7 +593,14 @@ export function HomeContent() {
                 <td className={`${cellClass} whitespace-nowrap`}>{limit}</td>
               </tr>
             ))}
-          </StyledTable>
+              </StyledTable>
+            </div>
+          </div>
+          <HomeImage
+            testId="home-image-phone-bio"
+            src="/images/home/instagram-bio-fonts-phone.webp"
+            alt="Phone showing an Instagram profile with a stylish aesthetic bio in fancy fonts, surrounded by burgundy letter tiles"
+          />
         </div>
         <Prose>
           <p className="mt-6">

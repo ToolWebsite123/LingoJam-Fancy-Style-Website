@@ -165,8 +165,13 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
         )
         .toBeGreaterThan(0);
       const box = await img.boundingBox();
-      expect(box!.width).toBeLessThanOrEqual(721);
-      expect(box!.height).toBeLessThanOrEqual(box!.width * 0.57);
+      expect(box!.width).toBeLessThanOrEqual(481);
+      expect(box!.height).toBeLessThanOrEqual(box!.width * 0.64);
+      const viewport = page.viewportSize();
+      if (viewport && viewport.width >= 1024) {
+        // Image sits on the right side of its section on desktop
+        expect(box!.x).toBeGreaterThan(viewport.width / 2);
+      }
     }
     await expect(page.locator("#faq")).toHaveCount(1);
     const faqButton = page.getByRole("button", {

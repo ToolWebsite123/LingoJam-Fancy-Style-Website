@@ -55,7 +55,7 @@ test.describe("Fancy Text Generator page content", () => {
       content.locator('a[href="#style-categories"]').first(),
     ).toBeVisible();
 
-    // Images: lazy, alt, <=720px wide, load for real
+    // Images: lazy, alt, <=480px wide on the right side, load for real
     for (const testId of ["fancy-image-copy-paste", "fancy-image-bio-gaming"]) {
       const img = page.getByTestId(testId);
       await img.scrollIntoViewIfNeeded();
@@ -66,7 +66,11 @@ test.describe("Fancy Text Generator page content", () => {
       const alt = await img.getAttribute("alt");
       expect(alt && alt.length > 20).toBeTruthy();
       const box = await img.boundingBox();
-      expect(box && box.width <= 720).toBeTruthy();
+      expect(box && box.width <= 481).toBeTruthy();
+      const viewport = page.viewportSize();
+      if (viewport && viewport.width >= 1024 && box) {
+        expect(box.x).toBeGreaterThan(viewport.width / 2);
+      }
       await expect
         .poll(() =>
           img.evaluate((el) => (el as HTMLImageElement).naturalWidth),
