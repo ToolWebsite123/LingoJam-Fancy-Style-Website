@@ -815,6 +815,7 @@ export function CustomStyleBuilder({
                     })
                   }
                   onStyleCopied={() => showFeedback("Copied ✓")}
+                  onShareFeedback={showFeedback}
                 />
               ))}
             </div>

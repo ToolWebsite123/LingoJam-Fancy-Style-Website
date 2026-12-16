@@ -2,7 +2,7 @@
 
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, Columns2, Heart, ImageDown } from "lucide-react";
+import { Bug, Check, Columns2, Heart, ImageDown } from "lucide-react";
 import { ShareStyleMenu } from "@/components/ShareStyleMenu";
 import {
   clampedOutputFontSize,
@@ -76,6 +76,10 @@ export const CompactStyleCard = memo(function CompactStyleCard({
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">(
     "idle",
   );
+  const [reportState, setReportState] = useState<"idle" | "sending" | "reported">(
+    "idle",
+  );
+  const [localToast, setLocalToast] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPos, setMenuPos] = useState<{
     top: number;
@@ -99,7 +103,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
     if (!button) return;
     const rect = button.getBoundingClientRect();
     const pos = computeMenuPosition(
-      rect, 208, onToggleCompare ? 190 : 150,
+      rect, 208, onToggleCompare ? 246 : 206,
       window.innerWidth, window.innerHeight,
     );
     setMenuPos({ ...pos, flipped: pos.placement === "above" });
@@ -189,6 +193,53 @@ export const CompactStyleCard = memo(function CompactStyleCard({
       return;
     }
     void triggerCopy();
+  }
+
+  /**
+   * Part B item 5 — "Looks broken on my device": reports the style id (the
+   * server attaches the user agent) and confirms via the page toast, or a
+   * local toast when the parent provides no feedback callback.
+   */
+  async function handleReportBroken() {
+    if (reportState !== "idle") return;
+    setMenuOpen(false);
+    setReportState("sending");
+    const showToast = (message: string) => {
+      if (onShareFeedback) {
+        onShareFeedback(message);
+      } else {
+        setLocalToast(message);
+        window.setTimeout(() => setLocalToast(null), 2600);
+      }
+    };
+    try {
+      const response = await fetch("/api/report-style", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          styleId: styleItem.id,
+          pageUrl: window.location.href,
+          website: "",
+        }),
+      });
+      const payload = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+      } | null;
+      if (response.ok && payload?.ok) {
+        setReportState("reported");
+        showToast("Thanks — broken-style report received ✓");
+      } else {
+        setReportState("idle");
+        showToast(
+          response.status === 429
+            ? "Too many reports — please wait a few minutes"
+            : "Report could not be sent — please try again",
+        );
+      }
+    } catch {
+      setReportState("idle");
+      showToast("Report could not be sent — please try again");
+    }
   }
 
   const menuItemClass = "menu-item";
@@ -377,6 +428,30 @@ export const CompactStyleCard = memo(function CompactStyleCard({
                 />
                 <span>Download PNG</span>
               </button>
+
+              <div aria-hidden="true" className="my-1 border-t border-border-subtle" />
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => void handleReportBroken()}
+                disabled={reportState !== "idle"}
+                data-testid={`report-style-${styleItem.id}`}
+                data-report-state={reportState}
+                className={menuItemClass}
+              >
+                <Bug
+                  className="h-3.5 w-3.5 shrink-0 text-brand-primary"
+                  aria-hidden="true"
+                />
+                <span>
+                  {reportState === "reported"
+                    ? "Reported ✓"
+                    : reportState === "sending"
+                      ? "Sending report…"
+                      : "Looks broken on my device"}
+                </span>
+              </button>
                 </div>,
                 document.body,
               )
@@ -417,6 +492,17 @@ export const CompactStyleCard = memo(function CompactStyleCard({
               : ""}
         </span>
       </div>
+
+      {localToast ? (
+        <div
+          role="status"
+          data-testid="report-style-toast"
+          data-floating-toast="true"
+          className="copy-toast-enter pointer-events-none fixed bottom-6 left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#52001F] px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white shadow-lg"
+        >
+          <span>{localToast}</span>
+        </div>
+      ) : null}
     </article>
   );
 });
