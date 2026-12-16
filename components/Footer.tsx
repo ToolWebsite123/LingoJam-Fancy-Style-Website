@@ -113,6 +113,22 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/translators"
+                  className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                >
+                  Translators
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/create-translator"
+                  className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                >
+                  Create a Translator
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/about"
                   className="text-[#FCEAF1]/80 transition-colors hover:text-white"
                 >

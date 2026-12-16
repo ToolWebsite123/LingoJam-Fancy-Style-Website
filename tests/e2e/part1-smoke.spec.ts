@@ -3,10 +3,10 @@ import { expect, test } from "@playwright/test";
 /**
  * Part 1 smoke: centralized config effects, true tool count, /tools page,
  * home category aria/scroll, footer social hidden, Terms of Use label,
- * single-brand 404 title. Translator system removed — its URLs 404.
+ * single-brand 404 title. Translator system restored — menu links + URLs live.
  */
 
-test("home: tool count, explore link, no translator system, footer", async ({ page }) => {
+test("home: tool count, explore link, translator menu links, footer", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("hero-badge")).toContainText("31 Free Text Tools");
   const explore = page.getByTestId("hero-explore-all-tools");
@@ -14,7 +14,8 @@ test("home: tool count, explore link, no translator system, footer", async ({ pa
   await expect(explore).toHaveAttribute("href", "/tools");
 
   await expect(page.getByTestId("popular-translators-section")).toHaveCount(0);
-  await expect(page.locator('a[href="/create-translator"], a[href="/translators"]')).toHaveCount(0);
+  await expect(page.locator('a[href="/create-translator"]').first()).toBeAttached();
+  await expect(page.locator('a[href="/translators"]').first()).toBeAttached();
 
   // Footer: All Tools -> /tools, Terms of Use, no social/share links.
   const footer = page.getByTestId("site-footer");
@@ -65,9 +66,9 @@ test("terms page title + heading say Terms of Use", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Terms of Use" })).toBeVisible();
 });
 
-test("removed translator URLs return 404", async ({ request }) => {
-  for (const url of ["/create-translator", "/translators", "/translator", "/t/uwu-speak", "/embed/uwu-speak", "/api/translators"]) {
-    expect((await request.get(url)).status(), url).toBe(404);
+test("restored translator URLs return 200", async ({ request }) => {
+  for (const url of ["/create-translator", "/translators", "/translator", "/api/translators"]) {
+    expect((await request.get(url)).status(), url).toBe(200);
   }
 });
 

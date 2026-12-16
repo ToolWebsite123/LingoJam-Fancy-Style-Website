@@ -244,7 +244,7 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     const posts = getAllBlogPosts();
 
     expect(entries).toHaveLength(
-      getLiveTools().length + LIVE_STATIC_PAGES.length + 1 + posts.length + 1, // + /tools
+      getLiveTools().length + LIVE_STATIC_PAGES.length + 1 + posts.length + 3, // + /tools + /create-translator + /translators
     );
     expect(urls).toContain(buildCanonicalUrl("/"));
     expect(urls).toContain(buildCanonicalUrl("/fancy-text-generator"));
@@ -254,8 +254,8 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     expect(urls).toContain(buildCanonicalUrl("/free-fire-stylish-name"));
     expect(urls).toContain(buildCanonicalUrl("/clan-name-generator"));
     expect(urls).toContain(buildCanonicalUrl("/tools"));
-    expect(urls).not.toContain(buildCanonicalUrl("/create-translator"));
-    expect(urls).not.toContain(buildCanonicalUrl("/translators"));
+    expect(urls).toContain(buildCanonicalUrl("/create-translator"));
+    expect(urls).toContain(buildCanonicalUrl("/translators"));
     expect(urls).toContain(buildCanonicalUrl("/morse-code-translator"));
     expect(urls).toContain(buildCanonicalUrl("/binary-text-converter"));
     expect(urls).toContain(buildCanonicalUrl("/text-repeater"));
