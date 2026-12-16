@@ -199,7 +199,7 @@ function Section({
       id={id}
       className={`scroll-mt-24 ${tinted ? "bg-bg-subtle/60" : ""}`}
     >
-      <div className="home-reveal mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20">
+      <div className="home-reveal mx-auto w-full max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         {children}
       </div>
     </section>
@@ -230,7 +230,7 @@ function SectionHeading({
 
 function Prose({ children }: { children: ReactNode }) {
   return (
-    <div className="max-w-3xl space-y-4 text-[15px] leading-relaxed text-text-secondary sm:text-base">
+    <div className="w-full space-y-4 text-[15px] leading-relaxed text-text-secondary sm:text-base">
       {children}
     </div>
   );
@@ -322,7 +322,7 @@ export function HomeContent() {
         <SectionHeading icon={Sparkles}>
           What LingoJam Online does
         </SectionHeading>
-        <div className="max-w-3xl space-y-4">
+        <div className="w-full space-y-4">
           {[
             "The site works as a font changer for places that only accept plain text, such as an Instagram bio, a Discord name or a game chat. It swaps each normal letter for a lookalike character, so 𝗕𝗼𝗹𝗱 and 𝒮𝒸𝓇𝒾𝓅𝓉 are really different characters, not a new typeface. That is why the result survives copy and paste: the app shows the characters in its own font, and the shape comes along with them.",
             "The site groups its tools into fancy text, social media, gaming names and text converters, so you can jump straight to the style you need. Each tool page has an input box, a live preview and a copy button. Nothing has to be installed, and the tools work on phones, tablets and desktop browsers.",
@@ -673,7 +673,7 @@ export function HomeContent() {
       </Section>
 
       <Section id="faq" tinted>
-        <div className="mx-auto max-w-3xl">
+        <div className="w-full">
           <div className="mb-8 text-center sm:mb-10">
             <h2 className="font-display text-2xl font-bold tracking-[-0.015em] text-text-main sm:text-[32px]">
               Frequently asked questions

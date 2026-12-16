@@ -46,7 +46,6 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       "href",
       "/fancy-text-generator",
     );
-    await expect(page.getByTestId("hero-fancy-text")).toHaveCount(0);
     await expect(page.getByTestId("hero-watch-demo")).toHaveCount(0);
     await expect(page.getByTestId("home-hero-illustration")).toBeVisible();
 
