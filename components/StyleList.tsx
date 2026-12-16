@@ -291,9 +291,12 @@ export function StyleList({
         node.scrollIntoView({ block: "center", behavior: "auto" });
         return;
       }
-      if (attempts === 1) {
-        window.scrollTo({ top: targetScroll, behavior: "auto" });
-      }
+      // Re-assert the target scroll on every retry: the first attempt can
+      // fire before the windowed render commits, when the document is
+      // still short and scrollTo clamps to its bottom; once the spacer
+      // height lands, scroll anchoring would otherwise strand the page
+      // at the very end with an empty window and no target card.
+      window.scrollTo({ top: targetScroll, behavior: "auto" });
       if (attempts < 24) {
         timer = setTimeout(tryScroll, 50);
       }
