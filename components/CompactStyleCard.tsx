@@ -2,14 +2,7 @@
 
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import {
-  Check,
-  Columns2,
-  Copy,
-  Heart,
-  ImageDown,
-  MoreHorizontal,
-} from "lucide-react";
+import { Check, Columns2, Heart, ImageDown } from "lucide-react";
 import { ShareStyleMenu } from "@/components/ShareStyleMenu";
 import {
   clampedOutputFontSize,
@@ -204,19 +197,17 @@ export const CompactStyleCard = memo(function CompactStyleCard({
       data-copy-state={copyState}
       onClick={handleCardClick}
       className={cn(
-        "group relative flex min-h-[76px] min-w-0 cursor-pointer items-center gap-2 rounded-xl border bg-white px-3 py-3 sm:gap-3 sm:px-4 transition-colors duration-150 hover:bg-[#fafafa] dark:bg-bg-card dark:hover:bg-bg-subtle/60",
-        deferRender && "style-card-perf",
-        copyState === "copied"
-          ? "border-emerald-500"
-          : "border-[#eee] hover:border-[#ddd] dark:border-border-subtle dark:hover:border-border-strong",
+        "cc-card group",
+        deferRender && "compact-card-perf",
+        copyState === "copied" && "border-emerald-500",
       )}
     >
       {/* Left: style name (+ ⚠️ only for may-show-boxes styles) */}
-      <div className="flex w-[88px] shrink-0 flex-col justify-center gap-0.5 min-[420px]:w-[104px] sm:w-[120px]">
-        <div className="flex items-center gap-1">
+      <div className="cc-label">
+        <div className="cc-name-row">
         <h3
           title={styleItem.name}
-          className="line-clamp-2 text-xs leading-snug font-medium break-words text-[#6b7280] sm:line-clamp-1 sm:text-[13px] dark:text-text-secondary"
+          className="cc-name"
         >
           {styleItem.name}
         </h3>
@@ -236,7 +227,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
         {showCharCount ? (
           <span
             data-testid={`char-count-${styleItem.id}`}
-            className="text-[11px] leading-none text-[#6b7280] tabular-nums dark:text-text-secondary"
+            className="cc-count"
           >
             {ffBudget
               ? `${countUnicodeCharacters(output)} vis · ${output.length} UTF-16`
@@ -272,16 +263,13 @@ export const CompactStyleCard = memo(function CompactStyleCard({
         style={{
           fontSize: `${clampedOutputFontSize(output, fontSize)}px`,
         }}
-        className="font-unicode-preview style-output-single min-w-0 flex-1 leading-snug font-medium text-text-main"
+        className="cc-output font-unicode-preview style-output-single"
       >
         {output}
       </p>
 
       {/* Right: hover ⋯ menu + small copy icon button */}
-      <div
-        className="flex shrink-0 items-center gap-1"
-        onClick={(event) => event.stopPropagation()}
-      >
+      <div className="cc-actions" onClick={(event) => event.stopPropagation()}>
         <div ref={menuRef} className="relative inline-flex shrink-0">
           <button
             ref={menuButtonRef}
@@ -291,14 +279,12 @@ export const CompactStyleCard = memo(function CompactStyleCard({
             aria-expanded={menuOpen}
             aria-haspopup="menu"
             data-testid={`style-menu-button-${styleItem.id}`}
-            className={cn(
-              "inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-secondary transition-opacity hover:bg-bg-subtle hover:text-brand-primary focus-visible:opacity-100",
-              menuOpen
-                ? "bg-bg-subtle text-brand-primary opacity-100"
-                : "opacity-0 group-hover:opacity-100 max-sm:opacity-60",
-            )}
+            data-open={menuOpen ? "true" : "false"}
+            className="cc-icon-btn cc-menu-btn"
           >
-            <MoreHorizontal className="h-4.5 w-4.5" aria-hidden="true" />
+            <svg className="cc-icon-lg" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <use href="#lj-icon-more" />
+            </svg>
           </button>
 
           {menuOpen && menuPos
@@ -403,16 +389,17 @@ export const CompactStyleCard = memo(function CompactStyleCard({
           data-testid={`copy-style-${styleItem.id}`}
           data-copy-state={copyState}
           className={cn(
-            "inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors",
-            copyState === "copied"
-              ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
-              : "bg-[#f3f4f6] text-[#6b7280] hover:bg-[#e5e7eb] hover:text-text-main dark:bg-bg-subtle dark:text-text-secondary dark:hover:text-text-main",
+            "cc-icon-btn cc-copy-btn",
+            copyState === "copied" &&
+              "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
           )}
         >
           {copyState === "copied" ? (
             <Check className="h-4 w-4" aria-hidden="true" />
           ) : (
-            <Copy className="h-4 w-4" aria-hidden="true" />
+            <svg className="cc-icon" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <use href="#lj-icon-copy" />
+            </svg>
           )}
         </button>
 

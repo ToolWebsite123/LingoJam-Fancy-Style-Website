@@ -252,15 +252,194 @@ html[data-theme="dark"] .text-slate-800 {
   box-shadow: var(--shadow-list);
 }
 
-/* Lazy layout/paint skipping for off-screen style cards/rows */
+/* Lazy layout/paint skipping for off-screen style cards/rows (Part A 10:
+   applied to every card, not just lazy batches, with intrinsic sizes that
+   match each card type so the scrollbar does not jump). */
 .style-card-perf {
   content-visibility: auto;
   contain-intrinsic-size: auto 216px;
 }
 
+.compact-card-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 64px;
+}
+
+@media (min-width: 640px) {
+  .compact-card-perf {
+    contain-intrinsic-size: auto 76px;
+  }
+}
+
 .style-row-perf {
   content-visibility: auto;
-  contain-intrinsic-size: auto 84px;
+  contain-intrinsic-size: auto 64px;
+}
+
+@media (min-width: 640px) {
+  .style-row-perf {
+    contain-intrinsic-size: auto 84px;
+  }
+}
+
+/* Compact style card (Part A 10): repeated Tailwind class strings moved to
+   shared CSS so each server-rendered card carries ~1KB less HTML. Values
+   mirror the previous utilities exactly, including dark theme. In the
+   components layer so conditional utilities (copied state) still win. */
+@layer components {
+  .cc-card {
+    position: relative;
+    display: flex;
+    min-height: 76px;
+    min-width: 0;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid #eee;
+    background: #fff;
+    padding: 0.75rem;
+    transition: background-color 150ms, border-color 150ms;
+  }
+  .cc-card:hover {
+    background: #fafafa;
+    border-color: #ddd;
+  }
+  html[data-theme="dark"] .cc-card {
+    background: var(--bg-card);
+    border-color: var(--border-subtle);
+  }
+  html[data-theme="dark"] .cc-card:hover {
+    background: color-mix(in srgb, var(--bg-subtle) 60%, transparent);
+    border-color: var(--border-strong);
+  }
+  @media (min-width: 640px) {
+    .cc-card {
+      gap: 0.75rem;
+      padding-inline: 1rem;
+    }
+  }
+  .cc-label {
+    display: flex;
+    width: 88px;
+    flex-shrink: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.125rem;
+  }
+  @media (min-width: 420px) {
+    .cc-label {
+      width: 104px;
+    }
+  }
+  @media (min-width: 640px) {
+    .cc-label {
+      width: 120px;
+    }
+  }
+  .cc-name-row {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .cc-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 0.75rem;
+    line-height: 1.375;
+    font-weight: 500;
+    overflow-wrap: break-word;
+    color: #6b7280;
+  }
+  @media (min-width: 640px) {
+    .cc-name {
+      -webkit-line-clamp: 1;
+      font-size: 13px;
+    }
+  }
+  html[data-theme="dark"] .cc-name,
+  html[data-theme="dark"] .cc-count {
+    color: var(--text-secondary);
+  }
+  .cc-count {
+    font-size: 11px;
+    line-height: 1;
+    color: #6b7280;
+    font-variant-numeric: tabular-nums;
+  }
+  .cc-output {
+    min-width: 0;
+    flex: 1;
+    line-height: 1.375;
+    font-weight: 500;
+    color: var(--text-main);
+  }
+  .cc-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .cc-icon-btn {
+    display: inline-flex;
+    height: 2.25rem;
+    width: 2.25rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    transition: background-color 150ms, color 150ms, opacity 150ms;
+  }
+  .cc-menu-btn {
+    color: var(--text-secondary);
+    opacity: 0;
+  }
+  .cc-menu-btn:hover {
+    background: var(--bg-subtle);
+    color: var(--brand-primary);
+  }
+  .group:hover .cc-menu-btn,
+  .cc-menu-btn:focus-visible,
+  .cc-menu-btn[data-open="true"] {
+    opacity: 1;
+  }
+  .cc-menu-btn[data-open="true"] {
+    background: var(--bg-subtle);
+    color: var(--brand-primary);
+  }
+  @media (max-width: 639px) {
+    .cc-menu-btn {
+      opacity: 0.6;
+    }
+  }
+  .cc-copy-btn {
+    background: #f3f4f6;
+    color: #6b7280;
+  }
+  .cc-copy-btn:hover {
+    background: #e5e7eb;
+    color: var(--text-main);
+  }
+  html[data-theme="dark"] .cc-copy-btn {
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+  }
+  html[data-theme="dark"] .cc-copy-btn:hover {
+    color: var(--text-main);
+  }
+  .cc-icon {
+    height: 1rem;
+    width: 1rem;
+    flex-shrink: 0;
+  }
+  .cc-icon-lg {
+    height: 1.125rem;
+    width: 1.125rem;
+    flex-shrink: 0;
+  }
 }
 
 .editorial-section-perf {

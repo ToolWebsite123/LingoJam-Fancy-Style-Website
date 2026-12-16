@@ -20,7 +20,7 @@ describe("Part 4 item 23 lazy style rendering", () => {
     expect(src).toContain("lazy-load-sentinel");
     expect(src).toContain("load-more-styles-button");
     // only visible slice is transformed
-    expect(src).toContain("styles.slice(0, effectiveVisibleCount)");
+    expect(src).toContain("styles.slice(renderStart, renderEnd)");
   });
   it("curated pages no longer render all styles initially", () => {
     expect(readFileSync("components/CursiveTool.tsx", "utf8")).not.toContain(

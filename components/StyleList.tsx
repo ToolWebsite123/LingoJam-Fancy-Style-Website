@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { ChevronDown, Clock, Heart, SearchX, Sparkles } from "lucide-react";
 import { CompactStyleCard } from "@/components/CompactStyleCard";
 import { StyleCard } from "@/components/StyleCard";
@@ -47,18 +54,92 @@ interface StyleListProps {
 }
 
 /**
- * Progressive lazy rendering (Part 4, item 23): every tool page renders the
- * first 40 styles initially, then IntersectionObserver batches of +40 as the
- * sentinel approaches the viewport while scrolling, with a Load More button
- * as fallback. Only the visible slice is transformed/rendered, so initial
- * HTML/DOM stays bounded however large the filtered set is. Copy All,
- * search/filter/category/safe/favorites/sort/decorate all operate on the
- * full filtered set in the parent; a filter change remounts this list
- * (key in FancyTextGenerator), resetting the visible count to 40.
+ * Progressive lazy rendering (Part 4, item 23; Part A item 10): every tool
+ * page server-renders only the first 40 styles, then IntersectionObserver
+ * batches of +40 as the sentinel approaches the viewport while scrolling,
+ * with a Load More button as fallback. The remaining styles live in the
+ * cached JS chunk (registry transforms), never in the HTML, and only the
+ * rendered slice is transformed. Every card uses content-visibility so
+ * off-screen cards skip layout/paint. "Show all" on a large set (>240,
+ * e.g. the 1,626 catalog) switches to a windowed renderer: only rows near
+ * the viewport are in the DOM, spacer padding preserves scroll height.
+ * Copy All, search/filter/category/safe/favorites/sort/decorate all
+ * operate on the full filtered set in the parent; a filter change remounts
+ * this list (key in FancyTextGenerator), resetting to the first 40.
  */
 export const INITIAL_LAZY_RENDER_COUNT = 40;
 export const FULL_CATALOG_LAZY_RENDER_COUNT = 40;
 export const LOAD_MORE_INCREMENT = 40;
+/**
+ * Part A item 10: "Show all" on a large set (the 1,626-style catalog) is
+ * windowed — only the rows near the viewport exist in the DOM, with spacer
+ * padding preserving the full scroll height, so mobile stays smooth.
+ * Smaller sets (curated pages, <=240) render fully as before.
+ */
+export const WINDOWED_SHOW_ALL_THRESHOLD = 240;
+const WINDOW_OVERSCAN_PX = 900;
+
+interface WindowLayout {
+  cols: number;
+  rowHeight: number;
+  gap: number;
+}
+
+function windowLayout(
+  viewportWidth: number,
+  compactCards: boolean,
+  viewMode: GeneratorViewMode,
+): WindowLayout {
+  if (compactCards) {
+    // 64px mobile cards (item 11) / 76px from sm, gap-3, 2 cols from sm
+    return viewportWidth < 640
+      ? { cols: 1, rowHeight: 64, gap: 12 }
+      : { cols: viewMode === "list" ? 1 : 2, rowHeight: 76, gap: 12 };
+  }
+  if (viewMode === "list") {
+    return { cols: 1, rowHeight: viewportWidth < 640 ? 64 : 84, gap: 0 };
+  }
+  // Grid cards min-h-[206px], gap-4, 1/2/3 cols at base/sm/lg
+  return {
+    cols: viewportWidth < 640 ? 1 : viewportWidth < 1024 ? 2 : 3,
+    rowHeight: 206,
+    gap: 16,
+  };
+}
+
+/** Pure window math (unit-tested): rows to render for a scroll position. */
+export function computeWindowRange(args: {
+  total: number;
+  cols: number;
+  rowHeight: number;
+  gap: number;
+  /** px scrolled past the top of the results container */
+  scrollOffset: number;
+  viewportHeight: number;
+  overscan?: number;
+}): { startIndex: number; endIndex: number; paddingTop: number; paddingBottom: number } {
+  const { total, cols, rowHeight, gap, scrollOffset, viewportHeight } = args;
+  const overscan = args.overscan ?? WINDOW_OVERSCAN_PX;
+  const rowPitch = rowHeight + gap;
+  const totalRows = Math.ceil(total / cols);
+  const startRow = Math.max(
+    0,
+    Math.min(totalRows, Math.floor((scrollOffset - overscan) / rowPitch)),
+  );
+  const endRow = Math.max(
+    startRow,
+    Math.min(
+      totalRows,
+      Math.ceil((scrollOffset + viewportHeight + overscan) / rowPitch),
+    ),
+  );
+  return {
+    startIndex: startRow * cols,
+    endIndex: Math.min(total, endRow * cols),
+    paddingTop: startRow * rowPitch,
+    paddingBottom: Math.max(0, (totalRows - endRow) * rowPitch - gap),
+  };
+}
 
 export function StyleList({
   styles,
@@ -85,7 +166,16 @@ export function StyleList({
   onBrowseAllClick,
 }: StyleListProps) {
   const [visibleCount, setVisibleCount] = useState<number>(initialVisibleCount);
+  const [showAll, setShowAll] = useState(false);
+  const [windowRange, setWindowRange] = useState<{
+    startIndex: number;
+    endIndex: number;
+    paddingTop: number;
+    paddingBottom: number;
+  } | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
+  const windowed = showAll && styles.length > WINDOWED_SHOW_ALL_THRESHOLD;
   const loadMore = useCallback(() => {
     setVisibleCount((prev) => Math.min(prev + LOAD_MORE_INCREMENT, styles.length));
   }, [styles.length]);
@@ -107,14 +197,62 @@ export function StyleList({
     return () => observer.disconnect();
   }, [loadMore, styles.length, visibleCount]);
 
+  // Windowed Show-all: track scroll/resize (rAF-throttled) and render only
+  // the rows near the viewport. Spacer padding keeps total height stable.
+  useEffect(() => {
+    if (!windowed) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const node = resultsRef.current;
+      if (!node) return;
+      const layout = windowLayout(window.innerWidth, compactCards, viewMode);
+      const containerTop = node.getBoundingClientRect().top + window.scrollY;
+      const next = computeWindowRange({
+        total: styles.length,
+        ...layout,
+        scrollOffset: window.scrollY - containerTop,
+        viewportHeight: window.innerHeight,
+      });
+      setWindowRange((prev) =>
+        prev &&
+        prev.startIndex === next.startIndex &&
+        prev.endIndex === next.endIndex &&
+        prev.paddingTop === next.paddingTop &&
+        prev.paddingBottom === next.paddingBottom
+          ? prev
+          : next,
+      );
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [windowed, styles.length, compactCards, viewMode]);
+
   const effectiveVisibleCount = Math.min(visibleCount, styles.length);
   const hasMore = effectiveVisibleCount < styles.length;
   const remainingCount = styles.length - effectiveVisibleCount;
   const nextBatchSize = Math.min(LOAD_MORE_INCREMENT, remainingCount);
 
-  // Transform only the visible slice so long inputs never compute off-screen styles
+  // Transform only the rendered slice so long inputs never compute
+  // off-screen styles (first 40, lazy batches, or the Show-all window).
+  const renderStart = windowed && windowRange ? windowRange.startIndex : 0;
+  const renderEnd =
+    windowed && windowRange
+      ? windowRange.endIndex
+      : hasMore
+        ? effectiveVisibleCount
+        : styles.length;
   const visibleItems: RenderedStyleItem[] = useMemo(() => {
-    const slice = hasMore ? styles.slice(0, effectiveVisibleCount) : styles;
+    const slice = styles.slice(renderStart, renderEnd);
     return slice.map((style) => ({
       style,
       output: applyDecorator(
@@ -130,8 +268,8 @@ export function StyleList({
     decoratorId,
     applyDecorator,
     postProcessOutput,
-    hasMore,
-    effectiveVisibleCount,
+    renderStart,
+    renderEnd,
   ]);
 
   if (styles.length === 0) {
@@ -187,19 +325,54 @@ export function StyleList({
     (effectiveVisibleCount / styles.length) * 100,
   );
 
+  const windowStyle =
+    windowed && windowRange
+      ? {
+          paddingTop: windowRange.paddingTop,
+          paddingBottom: windowRange.paddingBottom,
+        }
+      : undefined;
+  const windowRowHeight =
+    typeof window !== "undefined"
+      ? windowLayout(window.innerWidth, compactCards, viewMode).rowHeight
+      : undefined;
+
   return (
     <div id="style-results-panel" className="space-y-5">
       <h2 className="sr-only">Generated styles</h2>
+      {/* Icon sprite (Part A 10): copy/more icons defined once, referenced
+          by every compact card instead of repeating inline SVG per card. */}
+      <svg aria-hidden="true" focusable="false" className="absolute h-0 w-0">
+        <symbol id="lj-icon-copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="14" height="14" rx="2" ry="2" />
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+        </symbol>
+        <symbol id="lj-icon-more" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="1" />
+          <circle cx="19" cy="12" r="1" />
+          <circle cx="5" cy="12" r="1" />
+        </symbol>
+      </svg>
       {compactCards ? (
         <div
+          ref={resultsRef}
           data-testid="style-grid"
+          data-windowed={windowed ? "true" : undefined}
+          data-total-count={windowed ? styles.length : undefined}
+          data-window-start={windowed ? renderStart : undefined}
+          data-window-end={windowed ? renderEnd : undefined}
+          style={
+            windowStyle
+              ? { ...windowStyle, gridAutoRows: `${windowRowHeight}px` }
+              : undefined
+          }
           className={
             viewMode === "list"
               ? "grid grid-cols-1 gap-3"
               : "grid grid-cols-1 gap-3 sm:grid-cols-2"
           }
         >
-          {visibleItems.map(({ style, output }, index) => (
+          {visibleItems.map(({ style, output }) => (
             <CompactStyleCard
               key={style.id}
               styleItem={style}
@@ -210,7 +383,7 @@ export function StyleList({
               fontSize={fontSize}
               isFavorite={favoriteSet.has(style.id)}
               isCompared={compareSet?.has(style.id) ?? false}
-              deferRender={index >= INITIAL_LAZY_RENDER_COUNT}
+              deferRender
               showCharCount={showCharCount}
               xWeightedCount={xWeightedCount}
               ffBudget={ffBudget}
@@ -224,10 +397,27 @@ export function StyleList({
         </div>
       ) : viewMode === "list" ? (
         <div
+          ref={resultsRef}
           data-testid="style-list"
-          className="divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-bg-card"
+          data-windowed={windowed ? "true" : undefined}
+          data-total-count={windowed ? styles.length : undefined}
+          data-window-start={windowed ? renderStart : undefined}
+          data-window-end={windowed ? renderEnd : undefined}
+          style={
+            windowStyle
+              ? ({
+                  ...windowStyle,
+                  "--window-row-h": `${windowRowHeight}px`,
+                } as CSSProperties)
+              : undefined
+          }
+          className={
+            windowed
+              ? "divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-bg-card [&>*]:h-[var(--window-row-h)]"
+              : "divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-bg-card"
+          }
         >
-          {visibleItems.map(({ style, output }, index) => (
+          {visibleItems.map(({ style, output }) => (
             <StyleRow
               key={style.id}
               styleItem={style}
@@ -238,7 +428,7 @@ export function StyleList({
               fontSize={fontSize}
               isFavorite={favoriteSet.has(style.id)}
               isCompared={compareSet?.has(style.id) ?? false}
-              deferRender={index >= INITIAL_LAZY_RENDER_COUNT}
+              deferRender
               onToggleFavorite={onToggleFavorite}
               onToggleCompare={onToggleCompare}
               onStyleCopied={onStyleCopied}
@@ -248,10 +438,20 @@ export function StyleList({
         </div>
       ) : (
         <div
+          ref={resultsRef}
           data-testid="style-grid"
+          data-windowed={windowed ? "true" : undefined}
+          data-total-count={windowed ? styles.length : undefined}
+          data-window-start={windowed ? renderStart : undefined}
+          data-window-end={windowed ? renderEnd : undefined}
+          style={
+            windowStyle
+              ? { ...windowStyle, gridAutoRows: `${windowRowHeight}px` }
+              : undefined
+          }
           className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {visibleItems.map(({ style, output }, index) => (
+          {visibleItems.map(({ style, output }) => (
             <StyleCard
               key={style.id}
               styleItem={style}
@@ -262,7 +462,7 @@ export function StyleList({
               fontSize={fontSize}
               isFavorite={favoriteSet.has(style.id)}
               isCompared={compareSet?.has(style.id) ?? false}
-              deferRender={index >= INITIAL_LAZY_RENDER_COUNT}
+              deferRender
               onToggleFavorite={onToggleFavorite}
               onToggleCompare={onToggleCompare}
               onStyleCopied={onStyleCopied}
@@ -316,7 +516,10 @@ export function StyleList({
             <button
               type="button"
               data-testid="show-all-styles-button"
-              onClick={() => setVisibleCount(styles.length)}
+              onClick={() => {
+                setShowAll(true);
+                setVisibleCount(styles.length);
+              }}
               className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-bg-card px-6 py-2 text-sm font-semibold text-text-main transition-colors hover:border-brand-primary hover:bg-bg-subtle hover:text-brand-primary"
             >
               Show all {styles.length} styles
