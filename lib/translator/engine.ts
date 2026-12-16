@@ -1,6 +1,46 @@
 export type RulePair = [string, string];
-export type RuleKind = "words" | "phrases" | "prefixes" | "suffixes" | "infix";
-export const RULE_KINDS: RuleKind[] = ["words", "phrases", "prefixes", "suffixes", "infix"];
+export type RuleKind = "words" | "phrases" | "prefixes" | "suffixes" | "infix" | "regex";
+export const RULE_KINDS: RuleKind[] = ["words", "phrases", "prefixes", "suffixes", "infix", "regex"];
+
+export interface TranslatorAppearance { theme: string; fontSize: string }
+export const DEFAULT_APPEARANCE: TranslatorAppearance = { theme: "burgundy", fontSize: "md" };
+export const TRANSLATOR_THEMES: Record<string, { label: string; accent: string; soft: string; ink: string }> = {
+  burgundy: { label: "Burgundy", accent: "#800F3A", soft: "#FDF2F6", ink: "#3D0A1E" },
+  ocean: { label: "Ocean", accent: "#0369A1", soft: "#EFF6FF", ink: "#0C2D48" },
+  forest: { label: "Forest", accent: "#15803D", soft: "#F0FDF4", ink: "#12351F" },
+  sunset: { label: "Sunset", accent: "#EA580C", soft: "#FFF7ED", ink: "#431407" },
+  violet: { label: "Violet", accent: "#7C3AED", soft: "#F5F3FF", ink: "#2E1065" },
+  mono: { label: "Mono Dark", accent: "#111827", soft: "#F3F4F6", ink: "#111827" },
+};
+export const FONT_SIZES: Record<string, { label: string; px: number }> = {
+  sm: { label: "Small", px: 14 }, md: { label: "Medium", px: 16 },
+  lg: { label: "Large", px: 18 }, xl: { label: "Extra Large", px: 21 },
+};
+export function normalizeAppearance(v: unknown): TranslatorAppearance {
+  const o = (v && typeof v === "object") ? v as Record<string, unknown> : {};
+  return {
+    theme: typeof o.theme === "string" && o.theme in TRANSLATOR_THEMES ? o.theme : DEFAULT_APPEARANCE.theme,
+    fontSize: typeof o.fontSize === "string" && o.fontSize in FONT_SIZES ? o.fontSize : DEFAULT_APPEARANCE.fontSize,
+  };
+}
+
+/** Basic catastrophic-regex guard: length, compile, nested quantifiers,
+ *  backreferences and lookarounds are rejected. Returns error or null. */
+export function regexPatternError(pattern: string): string | null {
+  if (!pattern) return "Pattern is empty.";
+  if (pattern.length > 120) return "Pattern must be 120 characters or less.";
+  if (/\\[1-9]/.test(pattern)) return "Backreferences (\\1) are not allowed.";
+  if (/\(\?[=!<]/.test(pattern)) return "Lookahead/lookbehind are not allowed.";
+  if (/\([^)]*[+*][^)]*\)\s*[+*?]/.test(pattern)) return "Nested quantifiers like (a+)+ are not allowed.";
+  if (/\(\.\*\)[+*]|\(\.[+]\)[+*]/.test(pattern)) return "Patterns like (.*)+ are not allowed.";
+  const big = /\{(\d+)(?:,(\d+))?\}/g;
+  let m: RegExpExecArray | null;
+  while ((m = big.exec(pattern))) {
+    if (Number(m[1]) > 50 || (m[2] && Number(m[2]) > 50)) return "Repeat counts above 50 are not allowed.";
+  }
+  try { new RegExp(pattern, "gi"); } catch { return "Invalid regular expression."; }
+  return null;
+}
 
 export interface TranslatorDef {
   id?: string;
@@ -16,12 +56,20 @@ export interface TranslatorDef {
   prefixes: RulePair[];
   suffixes: RulePair[];
   infix: RulePair[];
+  regex: RulePair[];
+  appearance?: TranslatorAppearance;
+  ordering?: string;
+}
+
+export function countRules(def: TranslatorDef): number {
+  return RULE_KINDS.reduce((n, k) => n + (def[k]?.length ?? 0), 0);
 }
 
 export const emptyTranslator = (): TranslatorDef => ({
   name: "", subtitle: "", lang1: "English", lang2: "My Language",
   description: "", isPrivate: false, reverse: true,
-  words: [], phrases: [], prefixes: [], suffixes: [], infix: [],
+  words: [], phrases: [], prefixes: [], suffixes: [], infix: [], regex: [],
+  appearance: { ...DEFAULT_APPEARANCE }, ordering: "",
 });
 
 export function pairsFromColumns(left: string, right: string): RulePair[] {
@@ -110,7 +158,50 @@ export function translate(text: string, def: TranslatorDef, direction: "forward"
       i += 1;
     }
   }
-  return out;
+  out = applyRegexRules(out, def, dir as 0 | 1);
+  return applyOrdering(out, def.ordering ?? "");
+}
+
+/** Regex rules run on the whole translated text, in list order.
+ *  Unsafe/invalid patterns are skipped. Input capped for safety. */
+function applyRegexRules(text: string, def: TranslatorDef, dir: 0 | 1): string {
+  let out = text.slice(0, 5000);
+  for (const pair of def.regex ?? []) {
+    const pattern = pair[dir] ?? "", replacement = pair[1 - dir] ?? "";
+    if (!pattern || regexPatternError(pattern)) continue;
+    try {
+      out = out.replace(new RegExp(pattern, "gi"), (...args: unknown[]) => {
+        // Support $1..$9 group references in the replacement text.
+        return replacement.replace(/\$(\d)/g, (_m, g: string) => {
+          const v = args[Number(g)];
+          return typeof v === "string" ? v : "";
+        });
+      });
+    } catch { /* skip bad rule */ }
+    if (out.length > 10000) out = out.slice(0, 10000);
+  }
+  return text.length > 5000 ? out + text.slice(5000) : out;
+}
+
+/** Simple word-order pattern, e.g. "{{2}} {{1}}" swaps the first two words
+ *  of each sentence; unreferenced words follow in original order. */
+export function applyOrdering(text: string, ordering: string): string {
+  const refs = [...ordering.matchAll(/\{\{(\d+)\}\}/g)].map((m) => Number(m[1]));
+  if (refs.length < 2 || new Set(refs).size < 2) return text;
+  return text.split(/(?<=[.!?])\s+/).map((sentence) => {
+    const punct = /[.!?]+$/.exec(sentence)?.[0] ?? "";
+    const core = punct ? sentence.slice(0, -punct.length) : sentence;
+    const words = core.split(/\s+/).filter(Boolean);
+    if (words.length < 2) return sentence;
+    const used = new Set<number>();
+    const head: string[] = [];
+    for (const r of refs) {
+      if (r >= 1 && r <= words.length && !used.has(r)) { head.push(words[r - 1]!); used.add(r); }
+    }
+    if (head.length < 2) return sentence;
+    const rest = words.filter((_w, idx) => !used.has(idx + 1));
+    return [...head, ...rest].join(" ") + punct;
+  }).join(" ");
 }
 
 /* ---------- Share-link encoding (hash, no backend) ---------- */
@@ -127,7 +218,8 @@ function fromBase64Url(s: string): Uint8Array {
 function compact(def: TranslatorDef) {
   return { n: def.name, s: def.subtitle, a: def.lang1, b: def.lang2, d: def.description,
     p: def.isPrivate ? 1 : 0, r: def.reverse ? 1 : 0,
-    w: def.words, ph: def.phrases, px: def.prefixes, sx: def.suffixes, ix: def.infix };
+    w: def.words, ph: def.phrases, px: def.prefixes, sx: def.suffixes, ix: def.infix,
+    rx: def.regex ?? [], ap: normalizeAppearance(def.appearance), ord: def.ordering ?? "" };
 }
 function expand(o: Record<string, unknown>): TranslatorDef {
   const pairs = (v: unknown): RulePair[] => Array.isArray(v)
@@ -136,7 +228,8 @@ function expand(o: Record<string, unknown>): TranslatorDef {
   const str = (v: unknown, fb = "") => (typeof v === "string" ? v : fb);
   return { name: str(o.n, "Untitled Translator"), subtitle: str(o.s), lang1: str(o.a, "English"),
     lang2: str(o.b, "My Language"), description: str(o.d), isPrivate: o.p === 1, reverse: o.r !== 0,
-    words: pairs(o.w), phrases: pairs(o.ph), prefixes: pairs(o.px), suffixes: pairs(o.sx), infix: pairs(o.ix) };
+    words: pairs(o.w), phrases: pairs(o.ph), prefixes: pairs(o.px), suffixes: pairs(o.sx), infix: pairs(o.ix),
+    regex: pairs(o.rx), appearance: normalizeAppearance(o.ap), ordering: str(o.ord) };
 }
 
 export async function encodeTranslator(def: TranslatorDef): Promise<string> {
@@ -179,22 +272,22 @@ export const PRESETS: TranslatorDef[] = [
     description: "Turns normal text into cute uwu speak.", isPrivate: false, reverse: true,
     words: [["hello", "hewwo"], ["love", "wuv"], ["you", "yuw"], ["friend", "fwiend"], ["cute", "kawaii"], ["sorry", "sowwy"], ["thank", "fank"], ["thanks", "fanks"]],
     phrases: [["thank you", "fank yuw"], ["i love you", "i wuv yuw"]],
-    prefixes: [], suffixes: [["ing", "in'"]], infix: [["r", "w"], ["l", "w"]] },
+    prefixes: [], suffixes: [["ing", "in'"]], infix: [["r", "w"], ["l", "w"]], regex: [] },
   { name: "Leet Speak", subtitle: "1337 translator", lang1: "English", lang2: "1337",
     description: "Classic leetspeak letter swaps.", isPrivate: false, reverse: true,
     words: [["leet", "1337"], ["elite", "31337"], ["hacker", "h4x0r"], ["cool", "kewl"]],
     phrases: [], prefixes: [], suffixes: [["s", "z"]],
-    infix: [["e", "3"], ["a", "4"], ["o", "0"], ["i", "1"], ["s", "5"], ["t", "7"]] },
+    infix: [["e", "3"], ["a", "4"], ["o", "0"], ["i", "1"], ["s", "5"], ["t", "7"]], regex: [] },
   { name: "Shakespeare Mini", subtitle: "Old English flavour", lang1: "English", lang2: "Shakespearean",
     description: "A mini Shakespearean word swapper.", isPrivate: false, reverse: true,
     words: [["you", "thou"], ["your", "thy"], ["are", "art"], ["hello", "hail"], ["yes", "aye"], ["no", "nay"], ["friend", "good fellow"], ["why", "wherefore"], ["before", "ere"], ["often", "oft"]],
     phrases: [["thank you", "I thank thee"], ["good morning", "good morrow"]],
-    prefixes: [], suffixes: [["est", "est"]], infix: [] },
+    prefixes: [], suffixes: [["est", "est"]], infix: [], regex: [] },
   { name: "Pirate Speak", subtitle: "Talk like a pirate", lang1: "English", lang2: "Pirate",
     description: "Arrr! Pirate word swaps.", isPrivate: false, reverse: true,
     words: [["hello", "ahoy"], ["friend", "matey"], ["friends", "mateys"], ["you", "ye"], ["your", "yer"], ["yes", "aye"], ["money", "doubloons"], ["treasure", "booty"]],
     phrases: [["good morning", "ahoy there"]],
-    prefixes: [], suffixes: [["ing", "in'"]], infix: [] },
+    prefixes: [], suffixes: [["ing", "in'"]], infix: [], regex: [] },
 ];
 
 export const STORAGE_KEY = "lingojam-my-translators";

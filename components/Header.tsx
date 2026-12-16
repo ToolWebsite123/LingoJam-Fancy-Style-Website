@@ -18,6 +18,7 @@ import {
   Gamepad2,
   Home,
   Info,
+  Languages,
   LayoutGrid,
   Mail,
   Menu,
@@ -268,6 +269,22 @@ export function Header() {
               )}
             >
               Create a Translator
+            </Link>
+
+            <Link
+              href="/translators"
+              data-nav-item="true"
+              data-testid="nav-link-translators"
+              aria-current={pathname === "/translators" ? "page" : undefined}
+              onClick={() => setToolsMenuOpen(false)}
+              className={cn(
+                desktopNavLinkBase,
+                pathname === "/translators"
+                  ? "bg-bg-subtle font-semibold text-brand-primary"
+                  : "font-semibold text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
+              )}
+            >
+              Translators
             </Link>
 
             {IS_BLOG_LIVE ? (
@@ -591,6 +608,22 @@ export function Header() {
                   >
                     <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Home</span>
+                  </Link>
+
+                  <Link
+                    href="/translators"
+                    data-testid="mobile-nav-translators"
+                    aria-current={pathname === "/translators" ? "page" : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={cn(
+                      "flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition-colors",
+                      pathname === "/translators"
+                        ? "border-brand-primary/30 bg-bg-subtle text-brand-primary"
+                        : "border-border-subtle bg-bg-card text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
+                    )}
+                  >
+                    <Languages className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Translators</span>
                   </Link>
 
                   {IS_BLOG_LIVE ? (

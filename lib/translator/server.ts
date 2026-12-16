@@ -1,4 +1,4 @@
-import { RULE_KINDS, type RulePair, type TranslatorDef } from "./engine";
+import { RULE_KINDS, normalizeAppearance, regexPatternError, type RulePair, type TranslatorAppearance, type TranslatorDef } from "./engine";
 
 /** Pure validation / slug / token helpers for published translators (unit-testable). */
 
@@ -42,6 +42,8 @@ export interface ValidatedTranslator {
   name: string; subtitle: string; lang1: string; lang2: string;
   description: string; isPrivate: boolean; reverse: boolean;
   rules: Record<string, RulePair[]>;
+  appearance: TranslatorAppearance;
+  ordering: string;
   def: TranslatorDef;
 }
 
@@ -83,6 +85,10 @@ export function validateTranslatorInput(body: unknown): Result {
         if (!from || !to) return { ok: false, error: `Every ${kind} row needs both sides filled.` };
         if (from.length > 200 || to.length > 200)
           return { ok: false, error: `${kind} entries must be 200 characters or less each.` };
+        if (kind === "regex") {
+          const err = regexPatternError(from);
+          if (err) return { ok: false, error: `Regex pattern "${from.slice(0, 40)}": ${err}` };
+        }
         pairs.push([from, to]);
       }
     }
@@ -93,14 +99,22 @@ export function validateTranslatorInput(body: unknown): Result {
   if (total > MAX_RULE_LINES)
     return { ok: false, error: `Too many rules: ${total} lines (max ${MAX_RULE_LINES}).` };
 
+  const appearance = normalizeAppearance(b.appearance);
+  const ordering = stripHtml(str(b.ordering));
+  if (ordering.length > 100)
+    return { ok: false, error: "Ordering pattern must be 100 characters or less." };
+  if (ordering && !/^(\s|\{\{\d+\}\}|[.,!?;:'"\-])+$/.test(ordering))
+    return { ok: false, error: "Ordering may only contain {{1}} {{2}} style word tags and punctuation." };
+
   const def: TranslatorDef = {
     name, subtitle, lang1, lang2, description,
     isPrivate: b.isPrivate === true,
     reverse: b.reverse !== false,
     words: rules.words ?? [], phrases: rules.phrases ?? [],
     prefixes: rules.prefixes ?? [], suffixes: rules.suffixes ?? [], infix: rules.infix ?? [],
+    regex: rules.regex ?? [], appearance, ordering,
   };
-  return { ok: true, value: { name, subtitle, lang1, lang2, description, isPrivate: def.isPrivate, reverse: def.reverse, rules, def } };
+  return { ok: true, value: { name, subtitle, lang1, lang2, description, isPrivate: def.isPrivate, reverse: def.reverse, rules, appearance, ordering, def } };
 }
 
 export function generateEditToken(): string {
@@ -121,4 +135,21 @@ export function timingSafeEqual(a: string, b: string): boolean {
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
+}
+
+export interface ValidatedSuggestion { fromWord: string; toWord: string; note: string }
+export function validateSuggestionInput(
+  body: unknown,
+): { ok: true; value: ValidatedSuggestion } | { ok: false; error: string } {
+  if (!body || typeof body !== "object") return { ok: false, error: "Invalid request body." };
+  const b = body as Record<string, unknown>;
+  if (str(b.website).trim()) return { ok: false, error: "Spam check failed." };
+  const fromWord = stripHtml(str(b.fromWord));
+  const toWord = stripHtml(str(b.toWord));
+  const note = stripHtml(str(b.note));
+  if (!fromWord || !toWord) return { ok: false, error: "Both words are required." };
+  if (fromWord.length > 80 || toWord.length > 80)
+    return { ok: false, error: "Suggested words must be 80 characters or less." };
+  if (note.length > 200) return { ok: false, error: "Note must be 200 characters or less." };
+  return { ok: true, value: { fromWord, toWord, note } };
 }

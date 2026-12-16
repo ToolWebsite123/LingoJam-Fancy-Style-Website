@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit, createTranslator, listPublicTranslators } from "@/lib/translator/db";
+import { checkRateLimit, createTranslator, listPublicTranslatorsPage } from "@/lib/translator/db";
 import {
   MAX_PAYLOAD_BYTES, generateEditToken, hashToken, validateTranslatorInput,
 } from "@/lib/translator/server";
@@ -13,8 +13,10 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const search = url.searchParams.get("search") ?? "";
   const limit = Number(url.searchParams.get("limit") ?? 50) || 50;
-  const translators = await listPublicTranslators(search, limit);
-  return json({ translators });
+  const offset = Number(url.searchParams.get("offset") ?? 0) || 0;
+  const sort = url.searchParams.get("sort") === "popular" ? "popular" : "recent";
+  const { items, total } = await listPublicTranslatorsPage(search, limit, { sort, offset });
+  return json({ translators: items, total, hasMore: offset + items.length < total });
 }
 
 export async function POST(request: Request) {

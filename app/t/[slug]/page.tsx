@@ -43,7 +43,7 @@ export default async function PublishedTranslatorPage({ params }: Props) {
     <>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(jsonLd) }} />
-      <TranslatorPublicView def={def} />
+      <TranslatorPublicView def={def} slug={slug} isOfficial={published.isOfficial} />
     </>
   );
 }

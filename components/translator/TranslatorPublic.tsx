@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { decodeTranslator, translate, type TranslatorDef } from "@/lib/translator/engine";
+import {
+  FONT_SIZES, TRANSLATOR_THEMES, countRules, decodeTranslator, normalizeAppearance,
+  translate, type TranslatorDef,
+} from "@/lib/translator/engine";
 import { btn, card, field, label, primary, useToast } from "./shared";
 
 export function TranslatorPublic() {
@@ -41,8 +44,30 @@ export function TranslatorPublic() {
   return <TranslatorPublicView def={def} />;
 }
 
-export function TranslatorPublicView({ def }: { def: TranslatorDef }) {
-  const { copy, node } = useToast();
+export function TranslatorPublicView({ def, slug, embed = false, isOfficial = false }: {
+  def: TranslatorDef; slug?: string; embed?: boolean; isOfficial?: boolean;
+}) {
+  const { copy, show, node } = useToast();
+  const appearance = normalizeAppearance(def.appearance);
+  const theme = TRANSLATOR_THEMES[appearance.theme]!;
+  const fontPx = FONT_SIZES[appearance.fontSize]!.px;
+  const [suggestFrom, setSuggestFrom] = useState("");
+  const [suggestTo, setSuggestTo] = useState("");
+  const [suggestNote, setSuggestNote] = useState("");
+  const [suggestHoneypot, setSuggestHoneypot] = useState("");
+  const submitSuggestion = async () => {
+    if (!slug) return;
+    try {
+      const res = await fetch(`/api/translators/${encodeURIComponent(slug)}/suggestions`, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ fromWord: suggestFrom, toWord: suggestTo, note: suggestNote, website: suggestHoneypot }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { show(data.error || "Suggestion failed — try again"); return; }
+      setSuggestFrom(""); setSuggestTo(""); setSuggestNote("");
+      show("Suggestion sent ✓ The owner can approve it");
+    } catch { show("Suggestion failed — check your connection"); }
+  };
   const [input, setInput] = useState("");
   const [swapped, setSwapped] = useState(false);
   const output = useMemo(
@@ -51,14 +76,23 @@ export function TranslatorPublicView({ def }: { def: TranslatorDef }) {
   );
   const fromLang = swapped ? def.lang2 : def.lang1;
   const toLang = swapped ? def.lang1 : def.lang2;
-  const ruleCount = def.words.length + def.phrases.length + def.prefixes.length + def.suffixes.length + def.infix.length;
+  const ruleCount = countRules(def);
 
   return (
-    <div className="mx-auto max-w-[1000px] space-y-5 px-4 py-6 sm:px-6">
+    <div className={`mx-auto space-y-5 px-4 sm:px-6 ${embed ? "max-w-[760px] py-4" : "max-w-[1000px] py-6"}`}
+      style={{ background: theme.soft, borderRadius: embed ? 0 : 24 }}>
       {node}
       <header className="text-center">
-        <h1 className="font-display text-3xl font-bold text-text-main">{def.name || "Translator"}</h1>
-        {def.subtitle && <p className="mt-1 text-base font-medium text-brand-primary">{def.subtitle}</p>}
+        <h1 className="font-display text-3xl font-bold" style={{ color: theme.ink }}>
+          {def.name || "Translator"}{" "}
+          {isOfficial && (
+            <span className="align-middle text-xs font-bold tracking-wide text-white uppercase"
+              style={{ background: theme.accent, borderRadius: 999, padding: "3px 10px" }}>
+              ★ Official
+            </span>
+          )}
+        </h1>
+        {def.subtitle && <p className="mt-1 text-base font-medium" style={{ color: theme.accent }}>{def.subtitle}</p>}
         {def.description && <p className="mx-auto mt-2 max-w-2xl text-sm text-text-secondary">{def.description}</p>}
         <p className="mt-2 text-xs font-semibold tracking-wide text-text-secondary uppercase">
           {def.lang1} ⇄ {def.lang2} · {ruleCount} rules{def.isPrivate ? " · Private link" : ""}
@@ -70,6 +104,7 @@ export function TranslatorPublicView({ def }: { def: TranslatorDef }) {
           <div>
             <label className={label} htmlFor="pub-input">{fromLang}</label>
             <textarea id="pub-input" data-testid="public-input" className={field} rows={6} value={input}
+              style={{ fontSize: fontPx }}
               onChange={(e) => setInput(e.target.value)} placeholder={`Type in ${fromLang}…`} />
           </div>
           <button type="button" aria-label="Swap languages" disabled={!def.reverse}
@@ -81,6 +116,7 @@ export function TranslatorPublicView({ def }: { def: TranslatorDef }) {
           <div>
             <label className={label} htmlFor="pub-output">{toLang}</label>
             <textarea id="pub-output" data-testid="public-output" className={`${field} bg-bg-subtle/50`} rows={6}
+              style={{ fontSize: fontPx }}
               value={output} readOnly placeholder={`Translation in ${toLang}…`} />
           </div>
         </div>
@@ -94,6 +130,30 @@ export function TranslatorPublicView({ def }: { def: TranslatorDef }) {
         </div>
       </section>
 
+      {slug && !embed && (
+        <section className={card} aria-label="Suggest a word">
+          <h2 className="font-display text-lg font-bold text-text-main">Suggest a word</h2>
+          <p className="mt-1 text-sm text-text-secondary">
+            Missing a word? Suggest a {def.lang1} → {def.lang2} pair and the owner can approve it.
+          </p>
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+            className="hidden" value={suggestHoneypot} onChange={(e) => setSuggestHoneypot(e.target.value)} />
+          <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_1fr_auto]">
+            <input aria-label={`Suggested ${def.lang1} word`} data-testid="suggest-from" className={field}
+              placeholder={def.lang1} value={suggestFrom} onChange={(e) => setSuggestFrom(e.target.value)} />
+            <input aria-label={`Suggested ${def.lang2} word`} data-testid="suggest-to" className={field}
+              placeholder={def.lang2} value={suggestTo} onChange={(e) => setSuggestTo(e.target.value)} />
+            <input aria-label="Suggestion note (optional)" className={field}
+              placeholder="Note (optional)" value={suggestNote} onChange={(e) => setSuggestNote(e.target.value)} />
+            <button type="button" className={primary} data-testid="suggest-submit"
+              disabled={!suggestFrom.trim() || !suggestTo.trim()} onClick={submitSuggestion}>
+              Send Suggestion
+            </button>
+          </div>
+        </section>
+      )}
+
+      {!embed && (
       <section className={`${card} text-center`}>
         <h2 className="font-display text-xl font-bold text-text-main">Make your own translator</h2>
         <p className="mx-auto mt-1 max-w-lg text-sm text-text-secondary">
@@ -101,6 +161,12 @@ export function TranslatorPublicView({ def }: { def: TranslatorDef }) {
         </p>
         <a href="/create-translator" className={`${primary} mt-4`}>Create a Translator</a>
       </section>
+      )}
+      {embed && (
+        <p className="text-center text-xs text-text-secondary">
+          Powered by <a className="font-semibold underline" href="/create-translator" target="_blank" rel="noreferrer">LingoJam — create your own translator</a>
+        </p>
+      )}
     </div>
   );
 }

@@ -52,3 +52,43 @@ describe("published translator validation", () => {
     expect(stripHtml("<p>hi</p>")).toBe("hi");
   });
 });
+
+describe("regex/appearance/suggestion validation + official seeds", () => {
+  it("rejects unsafe regex, accepts safe regex + appearance + ordering", async () => {
+    const { validateSuggestionInput } = await import("@/lib/translator/server");
+    expect(validateTranslatorInput({ ...base, regex: [["(a+)+$", "x"]] }).ok).toBe(false);
+    expect(validateTranslatorInput({ ...base, regex: [["[bad", "x"]] }).ok).toBe(false);
+    const ok = validateTranslatorInput({
+      ...base, regex: [["rain", "cake"]],
+      appearance: { theme: "ocean", fontSize: "xl" }, ordering: "{{2}} {{1}}",
+    });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) {
+      expect(ok.value.appearance).toEqual({ theme: "ocean", fontSize: "xl" });
+      expect(ok.value.def.regex).toEqual([["rain", "cake"]]);
+    }
+    const badTheme = validateTranslatorInput({ ...base, appearance: { theme: "evil", fontSize: "99" } });
+    expect(badTheme.ok && badTheme.value.appearance.theme).toBe("burgundy");
+    expect(validateTranslatorInput({ ...base, ordering: "drop table" }).ok).toBe(false);
+    expect(validateSuggestionInput({ fromWord: "cat", toWord: "kitty" }).ok).toBe(true);
+    expect(validateSuggestionInput({ fromWord: "", toWord: "x" }).ok).toBe(false);
+    expect(validateSuggestionInput({ fromWord: "a", toWord: "b", website: "spam" }).ok).toBe(false);
+    expect(validateSuggestionInput({ fromWord: "x".repeat(81), toWord: "b" }).ok).toBe(false);
+  });
+
+  it("official seed data: 10 translators, 30+ words each, unique slugs", async () => {
+    const officials = (await import("@/lib/translator/official.json")).default;
+    expect(officials).toHaveLength(10);
+    const slugs = new Set<string>();
+    for (const t of officials) {
+      expect(t.words.length).toBeGreaterThanOrEqual(30);
+      expect(t.phrases.length).toBeGreaterThanOrEqual(4);
+      expect(t.description.length).toBeGreaterThan(60);
+      const slug = slugify(t.name);
+      expect(slugs.has(slug)).toBe(false);
+      slugs.add(slug);
+      // every official passes publish validation
+      expect(validateTranslatorInput(t).ok).toBe(true);
+    }
+  });
+});

@@ -5,8 +5,11 @@ import {
   ArrowRight,
   ArrowUpDown,
   Copy,
+  Eye,
+  Languages,
   ShieldCheck,
   Smartphone,
+  Star,
   Zap,
 } from "lucide-react";
 import {
@@ -14,7 +17,6 @@ import {
   type HomeCategoryGroup,
 } from "@/components/HomeCategoriesSection";
 import { HomeHeroIllustration } from "@/components/HomeHeroIllustration";
-import { HomeHeroTypewriter } from "@/components/HomeHeroTypewriter";
 import { HomeHeroWatchDemo } from "@/components/HomeHeroWatchDemo";
 import { HomeToolCard } from "@/components/HomeToolCard";
 import { JsonLd } from "@/components/JsonLd";
@@ -22,10 +24,14 @@ import { BRAND_CONFIG } from "@/lib/config/brand";
 import { getLiveToolsBySection } from "@/lib/constants/tools";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildWebApplicationSchema } from "@/lib/seo/schema";
+import { getHomeTranslators, relativeUpdated } from "@/lib/translator/home";
 
-const HOMEPAGE_TITLE = `${BRAND_CONFIG.name} – Make Your Text More Creative`;
+const HOMEPAGE_TITLE = `${BRAND_CONFIG.name} – Create a Translator Online & Fancy Text Generator`;
 const HOMEPAGE_DESCRIPTION =
-  "Discover simple tools to transform, customize, and enhance your text effortlessly. Explore fancy text generators, bold & cursive fonts, social media tools, and converters.";
+  "Create your own translator online in minutes, free with no sign-up, and share it with the world. Browse popular translators or use 31 fancy text, font, social and gaming tools.";
+
+// Popular/Recently Updated translators come from D1 per request — never prerender.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
   title: HOMEPAGE_TITLE,
@@ -116,7 +122,9 @@ const WHY_CHOOSE_BENEFITS = [
 ] as const;
 
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { popular: popularTranslators, recent: recentTranslators } =
+    await getHomeTranslators();
   const fontTools = getLiveToolsBySection("font-generator");
   const textTools = getLiveToolsBySection("text-styles");
   const socialTools = getLiveToolsBySection("social-media");
@@ -187,7 +195,7 @@ export default function HomePage() {
     <div className="w-full bg-bg-main">
       <JsonLd
         data={buildWebApplicationSchema({
-          name: `${BRAND_CONFIG.name} — Creative Text Tools`,
+          name: `${BRAND_CONFIG.name} — Create a Translator Online`,
           description: HOMEPAGE_DESCRIPTION,
           path: "/",
         })}
@@ -242,7 +250,7 @@ export default function HomePage() {
                     fill="currentColor"
                   />
                 </svg>
-                <span>Creative Text Tools Hub</span>
+                <span>Create &amp; Share Translators · 31 Free Text Tools</span>
               </span>
             </div>
 
@@ -250,22 +258,25 @@ export default function HomePage() {
               id="hero-heading"
               className="font-display text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-[#24121D] min-[380px]:text-[35px] sm:text-[48px] lg:text-[54px]"
             >
-              <span className="block">Make Your Text</span>
-              <HomeHeroTypewriter />
+              <span className="block">Create Your Own</span>
+              <span className="block text-[#800F3A]">Translator Online</span>
             </h1>
 
             <p className="max-w-[440px] pt-1 text-base leading-relaxed text-[#70616A] sm:text-[17px]">
-              Discover simple tools to transform, customize and enhance your
-              text effortlessly.
+              Welcome to {BRAND_CONFIG.name}, where you can create your own
+              translator in just a few minutes. It is completely free, no
+              sign-up needed — publish it, share the link, and anyone can use
+              it. Plus 31 fancy text and font tools below.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1 sm:gap-5">
+            <div className="flex flex-wrap items-center gap-3 pt-1 sm:gap-4">
               <Link
-                href="#popular-tools"
-                data-testid="hero-explore-all-tools"
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#800F3A] px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_24px_-12px_rgba(128,15,58,0.5)] transition-colors hover:bg-[#52001F] sm:text-[15px]"
+                href="/create-translator"
+                data-testid="hero-create-translator"
+                className="group inline-flex min-h-14 items-center gap-2 rounded-full bg-[#800F3A] px-8 py-3.5 text-base font-bold tracking-wide text-white uppercase shadow-[0_16px_30px_-12px_rgba(128,15,58,0.55)] transition-colors hover:bg-[#52001F]"
               >
-                <span>Explore All Tools</span>
+                <Languages className="h-5 w-5" aria-hidden="true" />
+                <span>Create a Translator</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
@@ -273,13 +284,30 @@ export default function HomePage() {
               </Link>
 
               <Link
-                href="/create-translator"
-                data-testid="hero-create-translator"
+                href="/translators"
+                data-testid="hero-browse-translators"
                 className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[#800F3A] px-6 py-3 text-sm font-semibold text-[#800F3A] transition-colors hover:bg-[#800F3A] hover:text-white sm:text-[15px]"
               >
-                <span>Create a Translator</span>
+                <span>Browse Translators</span>
               </Link>
 
+              <Link
+                href="/fancy-text-generator"
+                data-testid="hero-fancy-text"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#DFC0CE] px-6 py-3 text-sm font-semibold text-[#24121D] transition-colors hover:border-[#800F3A] hover:text-[#800F3A] sm:text-[15px]"
+              >
+                <span>Fancy Text Generator</span>
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="#popular-tools"
+                data-testid="hero-explore-all-tools"
+                className="text-sm font-semibold text-[#800F3A] underline-offset-4 hover:underline"
+              >
+                Explore all 31 text tools
+              </Link>
               <HomeHeroWatchDemo />
             </div>
           </div>
@@ -289,7 +317,117 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-[1200px] space-y-20 px-4 pb-8 sm:px-6 sm:space-y-24">
-        {/* 2. Popular Tools (6 clean cards) */}
+        {/* 2. Popular Translators (lingojam.com model) */}
+        <section
+          id="popular-translators"
+          aria-labelledby="popular-translators-heading"
+          data-testid="popular-translators-section"
+          className="scroll-mt-24 space-y-8"
+        >
+          <div className="space-y-2 text-center">
+            <div className="flex items-center justify-center gap-4">
+              <span aria-hidden="true" className="hidden h-px w-14 bg-[#DFC0CE] sm:block" />
+              <h2 id="popular-translators-heading" className="font-display text-2xl font-bold tracking-[-0.015em] text-[#24121D] sm:text-[30px]">
+                Popular <span className="text-[#800F3A]">Translators</span>
+              </h2>
+              <span aria-hidden="true" className="hidden h-px w-14 bg-[#DFC0CE] sm:block" />
+            </div>
+            <p className="text-sm text-[#70616A] sm:text-[15px]">
+              Translators made and shared by the community — or{" "}
+              <Link href="/create-translator" className="font-semibold text-[#800F3A] underline-offset-4 hover:underline">
+                create your own
+              </Link>
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {popularTranslators.map((t) => (
+              <Link
+                key={t.slug}
+                href={`/t/${t.slug}`}
+                data-testid={`popular-translator-${t.slug}`}
+                className="group rounded-2xl border border-[#F1DCE5] bg-white p-5 transition-colors hover:border-[#800F3A]/50"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-heading text-base font-bold text-[#24121D] group-hover:text-[#800F3A]">
+                    {t.name}
+                  </h3>
+                  {t.isOfficial ? (
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FCEAF1] px-2 py-0.5 text-[11px] font-bold text-[#800F3A]">
+                      <Star className="h-3 w-3" aria-hidden="true" /> Official
+                    </span>
+                  ) : null}
+                </div>
+                <p className="mt-1 text-sm text-[#70616A]">
+                  {t.lang1} → {t.lang2}
+                  {t.subtitle ? ` · ${t.subtitle}` : ""}
+                </p>
+                <p className="mt-3 flex items-center gap-3 text-xs text-[#70616A]">
+                  <span className="inline-flex items-center gap-1">
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                    {t.views.toLocaleString()} views
+                  </span>
+                  <span>{t.ruleCount} rules</span>
+                </p>
+              </Link>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Link
+              href="/translators"
+              data-testid="browse-more-translators"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[#800F3A] px-6 py-2 text-sm font-semibold text-[#800F3A] transition-colors hover:bg-[#800F3A] hover:text-white"
+            >
+              Browse more translators
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
+        {/* 3. Recently Updated Translators */}
+        <section
+          id="recent-translators"
+          aria-labelledby="recent-translators-heading"
+          data-testid="recent-translators-section"
+          className="scroll-mt-24 space-y-6"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="space-y-1">
+              <h2 id="recent-translators-heading" className="font-display text-2xl font-bold tracking-[-0.015em] text-[#24121D] sm:text-[30px]">
+                Recently Updated <span className="text-[#800F3A]">Translators</span>
+              </h2>
+              <p className="text-sm text-[#70616A] sm:text-[15px]">
+                The newest translators from the community
+              </p>
+            </div>
+            <Link href="/translators" className="text-sm font-semibold text-[#800F3A] underline-offset-4 hover:underline">
+              View all translators →
+            </Link>
+          </div>
+
+          <ul className="grid grid-cols-1 gap-x-8 overflow-hidden rounded-2xl border border-[#F1DCE5] bg-white sm:grid-cols-2">
+            {recentTranslators.map((t) => (
+              <li key={t.slug} className="border-b border-[#F7E8EE] last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0">
+                <Link
+                  href={`/t/${t.slug}`}
+                  data-testid={`recent-translator-${t.slug}`}
+                  className="flex min-h-12 items-center justify-between gap-3 px-5 py-3 text-sm transition-colors hover:bg-[#FDF3F7]"
+                >
+                  <span className="min-w-0">
+                    <span className="block truncate font-semibold text-[#24121D]">{t.name}</span>
+                    <span className="block truncate text-xs text-[#70616A]">{t.lang1} → {t.lang2}</span>
+                  </span>
+                  <span className="shrink-0 text-xs whitespace-nowrap text-[#70616A]">
+                    {relativeUpdated(t.updatedAt)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* 4. Popular Tools (6 clean cards) */}
         <section
           id="popular-tools"
           aria-labelledby="popular-tools-heading"
@@ -332,7 +470,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. Explore Categories (5 clean category cards) */}
+        {/* 5. Explore Categories (5 clean category cards) */}
         <section
           id="explore-categories"
           aria-labelledby="explore-categories-heading"
@@ -364,7 +502,7 @@ export default function HomePage() {
           <HomeCategoriesSection categories={exploreCategories} />
         </section>
 
-        {/* 4. Why Choose LingoJam? (4 benefits) */}
+        {/* 6. Why Choose LingoJam? (4 benefits) */}
         <section
           id="why-choose"
           aria-labelledby="why-choose-heading"

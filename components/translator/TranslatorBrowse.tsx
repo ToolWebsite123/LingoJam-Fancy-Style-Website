@@ -1,17 +1,15 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import {
-  PRESETS, encodeTranslator, loadSaved, storeSaved, type TranslatorDef,
+  PRESETS, countRules, encodeTranslator, loadSaved, storeSaved, type TranslatorDef,
 } from "@/lib/translator/engine";
 import { btn, card, field, primary, useToast } from "./shared";
 
 interface CommunityTranslator {
   slug: string; name: string; subtitle: string; lang1: string; lang2: string;
-  description: string; views: number; ruleCount: number;
+  description: string; views: number; ruleCount: number; isOfficial?: boolean;
 }
-function ruleCount(d: TranslatorDef) {
-  return d.words.length + d.phrases.length + d.prefixes.length + d.suffixes.length + d.infix.length;
-}
+const ruleCount = countRules;
 
 export function TranslatorBrowse() {
   const { show, node } = useToast();
@@ -20,6 +18,10 @@ export function TranslatorBrowse() {
   const [links, setLinks] = useState<Record<string, string>>({});
   const [community, setCommunity] = useState<CommunityTranslator[]>([]);
   const [communityState, setCommunityState] = useState<"loading" | "ready" | "error">("loading");
+  const [sort, setSort] = useState<"recent" | "popular">("recent");
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const PAGE_SIZE = 21;
 
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => { setSaved(loadSaved()); }, []);
@@ -27,13 +29,30 @@ export function TranslatorBrowse() {
 
   useEffect(() => {
     const t = setTimeout(() => {
-      fetch(`/api/translators?search=${encodeURIComponent(query.trim())}&limit=50`)
+      fetch(`/api/translators?search=${encodeURIComponent(query.trim())}&limit=${PAGE_SIZE}&sort=${sort}`)
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error("api"))))
-        .then((data) => { setCommunity(data.translators ?? []); setCommunityState("ready"); })
+        .then((data) => {
+          setCommunity(data.translators ?? []);
+          setHasMore(Boolean(data.hasMore));
+          setCommunityState("ready");
+        })
         .catch(() => setCommunityState("error"));
     }, 300);
     return () => clearTimeout(t);
-  }, [query]);
+  }, [query, sort]);
+
+  const loadMore = async () => {
+    setLoadingMore(true);
+    try {
+      const res = await fetch(
+        `/api/translators?search=${encodeURIComponent(query.trim())}&limit=${PAGE_SIZE}&offset=${community.length}&sort=${sort}`,
+      );
+      const data = await res.json();
+      setCommunity((c) => [...c, ...(data.translators ?? [])]);
+      setHasMore(Boolean(data.hasMore));
+    } catch { show("Could not load more translators"); }
+    finally { setLoadingMore(false); }
+  };
 
   const q = query.trim().toLowerCase();
   const matches = (d: TranslatorDef) =>
@@ -87,6 +106,14 @@ export function TranslatorBrowse() {
         <input type="search" aria-label="Search translators" data-testid="browse-search"
           className={`${field} sm:max-w-md`} placeholder="Search translators… e.g. pirate, uwu, leet"
           value={query} onChange={(e) => setQuery(e.target.value)} />
+        <label className="flex items-center gap-2 text-sm font-semibold text-text-main">
+          Sort
+          <select aria-label="Sort community translators" data-testid="browse-sort" className={field}
+            value={sort} onChange={(e) => setSort(e.target.value as "recent" | "popular")}>
+            <option value="recent">Most Recent</option>
+            <option value="popular">Most Popular</option>
+          </select>
+        </label>
         <a href="/create-translator" className={`${primary} sm:ml-auto`}>+ Create a Translator</a>
       </div>
 
@@ -104,7 +131,14 @@ export function TranslatorBrowse() {
           <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {community.map((d) => (
               <article key={d.slug} className={card}>
-                <h3 className="font-display text-lg font-bold text-text-main">{d.name}</h3>
+                <h3 className="font-display text-lg font-bold text-text-main">
+                  {d.name}{" "}
+                  {d.isOfficial && (
+                    <span className="align-middle rounded-full bg-brand-primary px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
+                      ★ Official
+                    </span>
+                  )}
+                </h3>
                 {d.subtitle && <p className="text-sm font-medium text-brand-primary">{d.subtitle}</p>}
                 <p className="mt-1 line-clamp-2 min-h-10 text-sm text-text-secondary">{d.description}</p>
                 <p className="mt-2 text-xs font-semibold tracking-wide text-text-secondary uppercase">
@@ -113,6 +147,14 @@ export function TranslatorBrowse() {
                 <div className="mt-3"><a className={primary} href={`/t/${d.slug}`}>Open</a></div>
               </article>
             ))}
+          </div>
+        )}
+        {hasMore && communityState === "ready" && (
+          <div className="mt-4 text-center">
+            <button type="button" className={btn} data-testid="browse-load-more"
+              disabled={loadingMore} onClick={loadMore}>
+              {loadingMore ? "Loading…" : "Load More Translators"}
+            </button>
           </div>
         )}
       </section>

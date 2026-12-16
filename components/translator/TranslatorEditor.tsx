@@ -1,14 +1,16 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import {
-  PRESETS, RULE_KINDS, columnsFromPairs, decodeTranslator, emptyTranslator,
-  encodeTranslator, loadSaved, pairsFromColumns, storeSaved, translate,
+  FONT_SIZES, PRESETS, RULE_KINDS, TRANSLATOR_THEMES, columnsFromPairs, countRules,
+  decodeTranslator, emptyTranslator, encodeTranslator, loadSaved, normalizeAppearance,
+  pairsFromColumns, regexPatternError, storeSaved, translate,
   type RuleKind, type TranslatorDef,
 } from "@/lib/translator/engine";
 import { btn, card, field, label, primary, useToast } from "./shared";
 
 const TAB_LABELS: Record<RuleKind, string> = {
-  words: "Words", phrases: "Phrases", prefixes: "Prefixes", suffixes: "Suffixes", infix: "Infix",
+  words: "Words", phrases: "Phrases", prefixes: "Prefixes", suffixes: "Suffixes",
+  infix: "Infix", regex: "Regex",
 };
 const TAB_HINTS: Record<RuleKind, string> = {
   words: "One word per line. Top rows win if a word is repeated.",
@@ -16,11 +18,12 @@ const TAB_HINTS: Record<RuleKind, string> = {
   prefixes: "Word beginnings, e.g. un → not- (only when the word is longer).",
   suffixes: "Word endings, e.g. ing → in'.",
   infix: "Letter swaps inside a word, e.g. r → w.",
+  regex: "Advanced patterns on the whole text, e.g. rain → cake, or (\\w+)ing → $1in'. Runs after words/phrases.",
 };
 type Cols = Record<RuleKind, [string, string]>;
 
 function colsFromDef(def: TranslatorDef): Cols {
-  return Object.fromEntries(RULE_KINDS.map((k) => [k, columnsFromPairs(def[k])])) as Cols;
+  return Object.fromEntries(RULE_KINDS.map((k) => [k, columnsFromPairs(def[k] ?? [])])) as Cols;
 }
 
 export function TranslatorEditor() {
@@ -38,6 +41,12 @@ export function TranslatorEditor() {
   const [published, setPublished] = useState<{ slug: string; url: string; editUrl: string } | null>(null);
   const [editSlug, setEditSlug] = useState("");
   const [editToken, setEditToken] = useState("");
+  const [analytics, setAnalytics] = useState<{
+    views: number; ruleCount: number; createdAt: string; updatedAt: string;
+  } | null>(null);
+  const [suggestions, setSuggestions] = useState<
+    { id: number; fromWord: string; toWord: string; note: string; createdAt: string }[]
+  >([]);
 
   const liveDef = useMemo<TranslatorDef>(() => ({
     ...def,
@@ -46,6 +55,7 @@ export function TranslatorEditor() {
     prefixes: pairsFromColumns(...cols.prefixes),
     suffixes: pairsFromColumns(...cols.suffixes),
     infix: pairsFromColumns(...cols.infix),
+    regex: pairsFromColumns(...cols.regex),
   }), [def, cols]);
 
   // Load from share hash (edit a shared translator) or saved id
@@ -59,11 +69,21 @@ export function TranslatorEditor() {
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (data?.translator) {
-            setDef(data.translator); setCols(colsFromDef(data.translator));
+            const loaded = { ...emptyTranslator(), ...data.translator };
+            setDef(loaded); setCols(colsFromDef(loaded));
             setPublished({ slug: slugParam, url: `/t/${slugParam}`,
               editUrl: `/create-translator?slug=${slugParam}&edit=${tokenParam}` });
+            setAnalytics({
+              views: data.views ?? 0, ruleCount: data.ruleCount ?? countRules(loaded),
+              createdAt: data.createdAt ?? "", updatedAt: data.updatedAt ?? "",
+            });
           }
         }).catch(() => {});
+      fetch(`/api/translators/${encodeURIComponent(slugParam)}/suggestions`,
+        { headers: { "x-edit-token": tokenParam } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => { if (data?.suggestions) setSuggestions(data.suggestions); })
+        .catch(() => {});
       return;
     }
     const hash = window.location.hash.replace(/^#/, "");
@@ -72,12 +92,12 @@ export function TranslatorEditor() {
     const savedId = params.get("saved");
     if (savedId) {
       const found = loadSaved().find((t) => t.id === savedId);
-      if (found) { setDef(found); setCols(colsFromDef(found)); return; }
+      if (found) { const d = { ...emptyTranslator(), ...found }; setDef(d); setCols(colsFromDef(d)); return; }
     }
     const data = params.get("d") ?? (hash.includes("=") ? "" : hash);
     if (data) {
       decodeTranslator(data).then((d) => {
-        if (d) { setDef(d); setCols(colsFromDef(d)); }
+        if (d) { const nd = { ...emptyTranslator(), ...d }; setDef(nd); setCols(colsFromDef(nd)); }
       });
     }
   }, []);
@@ -94,8 +114,9 @@ export function TranslatorEditor() {
   };
 
   const loadPreset = (preset: TranslatorDef) => {
-    setDef({ ...preset });
-    setCols(colsFromDef(preset));
+    const loaded = { ...emptyTranslator(), ...preset };
+    setDef(loaded);
+    setCols(colsFromDef(loaded));
     setShareUrl("");
     show(`Loaded “${preset.name}” ✓`);
   };
@@ -121,8 +142,10 @@ export function TranslatorEditor() {
     await copy(url, "Share link copied ✓");
   };
   const copyEmbed = async () => {
-    const url = shareUrl || (await makeShareUrl());
-    setShareUrl(url);
+    const url = published
+      ? `${window.location.origin}/embed/${published.slug}`
+      : shareUrl || (await makeShareUrl());
+    if (!published) setShareUrl(url);
     await copy(
       `<iframe src="${url}" title="${liveDef.name || "Translator"}" width="100%" height="520" style="border:0;border-radius:16px" loading="lazy"></iframe>`,
       "Embed code copied ✓",
@@ -154,6 +177,26 @@ export function TranslatorEditor() {
       show(editSlug ? "Published page updated ✓" : "Published ✓ Your translator has its own page");
     } catch { show("Publish failed — check your connection"); }
     finally { setPublishing(false); }
+  };
+
+  const actOnSuggestion = async (id: number, action: "approve" | "dismiss") => {
+    try {
+      const res = await fetch(
+        `/api/translators/${encodeURIComponent(editSlug)}/suggestions/${id}`,
+        { method: "PUT", headers: { "content-type": "application/json", "x-edit-token": editToken },
+          body: JSON.stringify({ action }) },
+      );
+      if (!res.ok) { show("Could not update suggestion"); return; }
+      setSuggestions((list) => list.filter((x) => x.id !== id));
+      if (action === "approve") {
+        const found = suggestions.find((x) => x.id === id);
+        if (found && !liveDef.words.some(([f]) => f.toLowerCase() === found.fromWord.toLowerCase())) {
+          const words = [...liveDef.words, [found.fromWord, found.toWord] as [string, string]];
+          setCols((c) => ({ ...c, words: columnsFromPairs(words) }));
+        }
+        show("Suggestion approved ✓ Added to Words");
+      } else show("Suggestion dismissed");
+    } catch { show("Could not update suggestion"); }
   };
 
   const [left, right] = cols[tab];
@@ -218,19 +261,125 @@ export function TranslatorEditor() {
             ⚠️ Line counts don’t match: {leftCount} on the left, {rightCount} on the right. Extra lines are ignored until both sides line up.
           </p>
         )}
+        {tab === "regex" && liveDef.regex.map(([pattern]) => regexPatternError(pattern)).filter(Boolean).length > 0 && (
+          <div role="alert" className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">
+            {liveDef.regex.map(([pattern], i) => {
+              const err = regexPatternError(pattern);
+              return err ? <p key={i}>⚠️ Pattern “{pattern.slice(0, 40)}”: {err} It will be skipped.</p> : null;
+            })}
+          </div>
+        )}
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
-            <label className={label} htmlFor="tr-left">{def.lang1 || "Language 1"} ({leftCount} lines)</label>
+            <label className={label} htmlFor="tr-left">{tab === "regex" ? "Pattern" : def.lang1 || "Language 1"} ({leftCount} lines)</label>
             <textarea id="tr-left" data-testid="rules-left" className={`${field} font-mono`} rows={10} value={left}
               onChange={(e) => setCol(tab, 0, e.target.value)} placeholder={"hello\nfriend"} spellCheck={false} />
           </div>
           <div>
-            <label className={label} htmlFor="tr-right">{def.lang2 || "Language 2"} ({rightCount} lines)</label>
+            <label className={label} htmlFor="tr-right">{tab === "regex" ? "Replacement ($1 = first group)" : def.lang2 || "Language 2"} ({rightCount} lines)</label>
             <textarea id="tr-right" data-testid="rules-right" className={`${field} font-mono`} rows={10} value={right}
               onChange={(e) => setCol(tab, 1, e.target.value)} placeholder={"hewwo\nfwiend"} spellCheck={false} />
           </div>
         </div>
       </section>
+
+      {/* Appearance + ordering */}
+      <section className={card} aria-label="Appearance and word ordering">
+        <h2 className="text-base font-bold text-text-main">Appearance</h2>
+        <p className="mt-1 text-sm text-text-secondary">Theme and text size for your public translator page.</p>
+        <div className="mt-3 flex flex-wrap items-end gap-4">
+          <div>
+            <span className={label}>Theme</span>
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Translator theme">
+              {Object.entries(TRANSLATOR_THEMES).map(([id, t]) => (
+                <button key={id} type="button" role="radio" data-testid={`theme-${id}`}
+                  aria-checked={normalizeAppearance(def.appearance).theme === id}
+                  onClick={() => set({ appearance: { ...normalizeAppearance(def.appearance), theme: id } })}
+                  className="flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-sm font-semibold"
+                  style={{
+                    borderColor: normalizeAppearance(def.appearance).theme === id ? t.accent : "#e5e7eb",
+                    background: t.soft, color: t.ink,
+                    outline: normalizeAppearance(def.appearance).theme === id ? `2px solid ${t.accent}` : "none",
+                  }}>
+                  <span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: t.accent }} />
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className={label} htmlFor="tr-fontsize">Text size</label>
+            <select id="tr-fontsize" data-testid="appearance-fontsize" className={field}
+              value={normalizeAppearance(def.appearance).fontSize}
+              onChange={(e) => set({ appearance: { ...normalizeAppearance(def.appearance), fontSize: e.target.value } })}>
+              {Object.entries(FONT_SIZES).map(([id, f]) => (
+                <option key={id} value={id}>{f.label} ({f.px}px)</option>
+              ))}
+            </select>
+          </div>
+          <div className="min-w-56 flex-1">
+            <label className={label} htmlFor="tr-ordering">Word ordering (optional)</label>
+            <input id="tr-ordering" data-testid="ordering-input" className={`${field} font-mono`}
+              placeholder="{{2}} {{1}}" value={def.ordering ?? ""}
+              onChange={(e) => set({ ordering: e.target.value })} />
+            <p className="mt-1 text-xs text-text-secondary">
+              {"{{2}} {{1}}"} swaps the first two words of each sentence. Extra words follow in order.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Analytics + suggestions (edit mode) */}
+      {editSlug && analytics && (
+        <section className={card} aria-label="Analytics and suggestions">
+          <h2 className="text-base font-bold text-text-main">📊 Analytics</h2>
+          <div className="mt-2 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+            <div className="rounded-xl bg-bg-subtle/60 p-3">
+              <p className={label}>Views</p>
+              <p data-testid="analytics-views" className="text-xl font-bold text-text-main">{analytics.views}</p>
+            </div>
+            <div className="rounded-xl bg-bg-subtle/60 p-3">
+              <p className={label}>Rules</p>
+              <p className="text-xl font-bold text-text-main">{countRules(liveDef)}</p>
+            </div>
+            <div className="rounded-xl bg-bg-subtle/60 p-3">
+              <p className={label}>Created</p>
+              <p className="font-semibold text-text-main">
+                {analytics.createdAt ? new Date(analytics.createdAt).toLocaleDateString() : "—"}
+              </p>
+            </div>
+            <div className="rounded-xl bg-bg-subtle/60 p-3">
+              <p className={label}>Last updated</p>
+              <p className="font-semibold text-text-main">
+                {analytics.updatedAt ? new Date(analytics.updatedAt).toLocaleDateString() : "—"}
+              </p>
+            </div>
+          </div>
+          <h3 className="mt-4 text-sm font-bold text-text-main">
+            Visitor word suggestions ({suggestions.length})
+          </h3>
+          {suggestions.length === 0 ? (
+            <p className="mt-1 text-sm text-text-secondary">
+              No suggestions yet. Visitors can suggest words from your public page.
+            </p>
+          ) : (
+            <ul className="mt-2 space-y-2">
+              {suggestions.map((sg) => (
+                <li key={sg.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-border-subtle px-3 py-2 text-sm">
+                  <span className="font-semibold text-text-main">{sg.fromWord} → {sg.toWord}</span>
+                  {sg.note && <span className="text-text-secondary">“{sg.note}”</span>}
+                  <span className="ml-auto flex gap-2">
+                    <button type="button" className={primary} data-testid={`suggestion-approve-${sg.id}`}
+                      onClick={() => actOnSuggestion(sg.id, "approve")}>Approve</button>
+                    <button type="button" className={btn} data-testid={`suggestion-dismiss-${sg.id}`}
+                      onClick={() => actOnSuggestion(sg.id, "dismiss")}>Dismiss</button>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
 
       {/* Live preview */}
       <section className={card} aria-label="Live preview">

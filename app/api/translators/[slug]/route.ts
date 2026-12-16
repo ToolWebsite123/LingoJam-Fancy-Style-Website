@@ -17,7 +17,13 @@ export async function GET(_request: Request, ctx: Ctx) {
   const { slug } = await ctx.params;
   const published = await getTranslator(slug);
   if (!published) return json({ error: "Translator not found." }, 404);
-  return json({ slug: published.slug, views: published.views, translator: published.def });
+  const ruleCount = ["words","phrases","prefixes","suffixes","infix","regex"]
+    .reduce((n, k) => n + ((published.def as unknown as Record<string, unknown[]>)[k]?.length ?? 0), 0);
+  return json({
+    slug: published.slug, views: published.views, isOfficial: published.isOfficial,
+    createdAt: published.createdAt, updatedAt: published.updatedAt, ruleCount,
+    translator: published.def,
+  });
 }
 
 async function authorize(request: Request, slug: string, bodyToken?: unknown) {

@@ -60,3 +60,35 @@ describe("translator engine", () => {
     expect(await decodeTranslator("")).toBeNull();
   });
 });
+
+describe("regex, ordering, appearance", () => {
+  it("regex rules run after words, support $1, skip unsafe", async () => {
+    const { regexPatternError, applyOrdering } = await import("@/lib/translator/engine");
+    const d = def({
+      words: [["rain", "storm"]],
+      regex: [["storm", "cake"], ["(\\w+)ing", "$1in'"], ["(a+)+$", "boom"], ["[invalid", "x"]],
+    });
+    expect(translate("the rain is falling", d)).toBe("the cake is fallin'");
+    expect(regexPatternError("(a+)+$")).toContain("Nested");
+    expect(regexPatternError("(.*)+")).toBeTruthy();
+    expect(regexPatternError("(?=x)y")).toContain("Lookahead");
+    expect(regexPatternError("\\1")).toContain("Backreference");
+    expect(regexPatternError("a{999}")).toContain("50");
+    expect(regexPatternError("[bad")).toContain("Invalid");
+    expect(regexPatternError("hello")).toBeNull();
+    expect(applyOrdering("red car fast. blue sky", "{{2}} {{1}}")).toBe("car red fast. sky blue");
+    expect(applyOrdering("one two three", "")).toBe("one two three");
+    expect(applyOrdering("one", "{{2}} {{1}}")).toBe("one");
+  });
+
+  it("appearance + regex + ordering survive share-link roundtrip", async () => {
+    const d = def({
+      name: "Themed", regex: [["rain", "cake"]], ordering: "{{2}} {{1}}",
+      appearance: { theme: "ocean", fontSize: "lg" },
+    });
+    const back = await decodeTranslator(await encodeTranslator(d));
+    expect(back?.regex).toEqual([["rain", "cake"]]);
+    expect(back?.ordering).toBe("{{2}} {{1}}");
+    expect(back?.appearance).toEqual({ theme: "ocean", fontSize: "lg" });
+  });
+});

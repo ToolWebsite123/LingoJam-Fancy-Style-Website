@@ -34,12 +34,25 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     // LingoJam branding in header & single H1 "Make Your Text More Creative"
     await expect(page.locator("header")).toContainText("LingoJam");
     await expect(page.getByTestId("hero-badge")).toContainText(
-      "Creative Text Tools Hub",
+      "Create & Share Translators",
     );
     const h1s = page.locator("h1");
     await expect(h1s).toHaveCount(1);
-    await expect(h1s.first()).toContainText("Make Your Text");
-    await expect(h1s.first()).toContainText("Creative");
+    await expect(h1s.first()).toContainText("Create Your Own");
+    await expect(h1s.first()).toContainText("Translator Online");
+    await expect(page.getByTestId("hero-create-translator")).toBeVisible();
+    await expect(page.getByTestId("hero-create-translator")).toHaveAttribute(
+      "href",
+      "/create-translator",
+    );
+    await expect(page.getByTestId("hero-browse-translators")).toHaveAttribute(
+      "href",
+      "/translators",
+    );
+    await expect(page.getByTestId("hero-fancy-text")).toHaveAttribute(
+      "href",
+      "/fancy-text-generator",
+    );
     await expect(page.getByTestId("hero-explore-all-tools")).toBeVisible();
     await expect(page.getByTestId("hero-watch-demo")).toBeVisible();
     await expect(page.getByTestId("home-hero-illustration")).toBeVisible();
@@ -70,7 +83,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
         'header nav[aria-label="Primary navigation"] [data-nav-item="true"]',
       );
       const itemCount = await navItems.count();
-      expect(itemCount).toBe(5);
+      expect(itemCount).toBe(7);
       for (let i = 0; i < itemCount; i += 1) {
         const box = await navItems.nth(i).boundingBox();
         expect(box && box.height <= 44).toBe(true);
@@ -94,6 +107,16 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       await expect(page.getByTestId("nav-menu-all-tools")).toHaveCount(0);
       await expect(page.getByTestId("header-explore-tools")).toHaveCount(0);
     }
+
+    // Popular Translators + Recently Updated (lingojam.com model, official fallback locally)
+    await expect(page.getByTestId("popular-translators-section")).toBeVisible();
+    const popularTranslators = page.locator('[data-testid^="popular-translator-"]');
+    expect(await popularTranslators.count()).toBeGreaterThanOrEqual(9);
+    await expect(page.getByTestId("popular-translator-uwu-speak")).toContainText("Official");
+    await expect(page.getByTestId("browse-more-translators")).toHaveAttribute("href", "/translators");
+    await expect(page.getByTestId("recent-translators-section")).toBeVisible();
+    const recentTranslators = page.locator('[data-testid^="recent-translator-"]');
+    expect(await recentTranslators.count()).toBeGreaterThanOrEqual(9);
 
     // 6 Popular Tools cards
     const popularCards = page.locator('[data-testid^="popular-tool-"]');
