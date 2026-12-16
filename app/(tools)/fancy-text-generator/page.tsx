@@ -4,25 +4,33 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CursiveAlphabet } from "@/components/CursiveAlphabet";
 import { FancyGeneratorWithPreview } from "@/components/FancyGeneratorWithPreview";
 import { RelatedTools } from "@/components/RelatedTools";
+import { FancyContent, FANCY_FAQ_ITEMS } from "@/components/FancyContent";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { TEXT_STYLES } from "@/lib/unicode/registry";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildWebApplicationSchema,
 } from "@/lib/seo/schema";
 
 const STYLE_COUNT = TEXT_STYLES.length;
 
-const PAGE_TITLE = `Fancy Text Generator – Copy & Paste ${STYLE_COUNT} Unicode Fonts + PNG Image Fonts`;
-const PAGE_DESCRIPTION = `Transform ordinary text into ${STYLE_COUNT} genuine Unicode fancy text styles for Instagram, TikTok, Discord, gaming, and more — instant live preview, compatibility badges, name-limit checker and one-click copy — or switch to Image Fonts and download 24 real fancy display fonts as PNG.`;
+const PAGE_TITLE =
+  "Fancy Text Generator: Cool Fonts, Cute Fonts Copy and Paste";
+const PAGE_DESCRIPTION =
+  "Fancy text generator with cool fonts, cute fonts and fancy letters: pick a style, copy it and paste it anywhere.";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  path: "/fancy-text-generator",
-});
+export const metadata: Metadata = {
+  ...buildPageMetadata({
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    path: "/fancy-text-generator",
+  }),
+  // Exact meta title from Max's content; no layout brand suffix.
+  title: { absolute: PAGE_TITLE },
+};
 
 export default function FancyTextGeneratorPage() {
   return (
@@ -33,6 +41,7 @@ export default function FancyTextGeneratorPage() {
           { label: "Fancy Text Generator", href: "/fancy-text-generator" },
         ])}
       />
+      <JsonLd data={buildFaqSchema(FANCY_FAQ_ITEMS)} />
       <JsonLd
         data={buildWebApplicationSchema({
           name: `${BRAND_CONFIG.name} Fancy Text Generator`,
@@ -129,6 +138,8 @@ export default function FancyTextGeneratorPage() {
         ]}
         excludeUrl="/fancy-text-generator"
       />
+
+      <FancyContent />
     </div>
   );
 }
