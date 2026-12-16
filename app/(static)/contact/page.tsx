@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CopyButton } from "@/components/CopyButton";
+import { FeedbackForm } from "@/components/FeedbackForm";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -53,6 +54,11 @@ export default function ContactPage() {
             testId="copy-contact-email"
           />
         </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2>Send Feedback</h2>
+        <FeedbackForm contactEmail={BRAND_CONFIG.contactEmail} />
       </section>
 
       <section className="space-y-3">
