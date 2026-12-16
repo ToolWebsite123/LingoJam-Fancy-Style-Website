@@ -16,6 +16,7 @@ import {
   EyeOff,
   MoreHorizontal,
   PenLine,
+  Share2,
   X,
 } from "lucide-react";
 import { ControlMenu, controlMenuItemClass } from "@/components/ControlMenu";
@@ -63,6 +64,7 @@ import { PlatformPreview } from "@/components/PlatformPreview";
 import { CURSIVE_EXAMPLE_PRESETS } from "@/lib/cursive/cursiveOptions";
 import { normalizeFancyUnicodeToPlain } from "@/lib/unicode/utilities";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
+import { shareStyleLink } from "@/lib/utils/share";
 import {
   clearRecentInputs,
   getPreferencesSnapshot,
@@ -645,6 +647,22 @@ export function CursiveTool({
     showFeedback(result.ok ? "Copied all ✓" : "Copy blocked in this browser");
   }, [showFeedback, inputText]);
 
+  // Share button next to Copy All (Part B item 2, curated pages): shares
+  // <toolPath>?text=...&style=<selected style> via Web Share on mobile,
+  // clipboard copy elsewhere.
+  const handleShare = useCallback(async () => {
+    const result = await shareStyleLink({
+      toolPath,
+      inputText,
+      styleId: previewStyleId,
+    });
+    if (result === "copied") {
+      showFeedback("Share link copied ✓");
+    } else if (result === "blocked") {
+      showFeedback("Copy blocked — copy URL manually");
+    }
+  }, [toolPath, inputText, previewStyleId, showFeedback]);
+
   const handlePaste = useCallback(async () => {
     try {
       const pasted = await navigator.clipboard.readText();
@@ -927,16 +945,30 @@ export function CursiveTool({
               </span>
             </div>
             {tab === "copy" ? (
-              <button
-                type="button"
-                data-testid={`${prefix}-copy-all`}
-                disabled={copyAllDisabled}
-                onClick={() => void handleCopyAll()}
-                className="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#800F3A] hover:bg-[#52001F] px-3 text-sm font-bold whitespace-nowrap text-white shadow transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50 sm:px-5"
-              >
-                <Copy className="h-4 w-4" aria-hidden="true" />
-                Copy All
-              </button>
+              <>
+                <button
+                  type="button"
+                  data-testid={`${prefix}-copy-all`}
+                  disabled={copyAllDisabled}
+                  onClick={() => void handleCopyAll()}
+                  className="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#800F3A] hover:bg-[#52001F] px-3 text-sm font-bold whitespace-nowrap text-white shadow transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50 sm:px-5"
+                >
+                  <Copy className="h-4 w-4" aria-hidden="true" />
+                  Copy All
+                </button>
+                <button
+                  type="button"
+                  data-testid={`${prefix}-share-button`}
+                  disabled={copyAllDisabled}
+                  onClick={() => void handleShare()}
+                  aria-label="Share"
+                  title="Share"
+                  className="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-sm font-bold whitespace-nowrap text-brand-primary transition-colors hover:border-brand-primary/50 hover:bg-bg-subtle disabled:cursor-not-allowed disabled:opacity-50 sm:px-5"
+                >
+                  <Share2 className="h-4 w-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">Share</span>
+                </button>
+              </>
             ) : null}
           </div>
 

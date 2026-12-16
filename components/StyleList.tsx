@@ -42,6 +42,8 @@ interface StyleListProps {
   favoriteSet: ReadonlySet<string>;
   compareSet?: ReadonlySet<string>;
   emptyStateKind?: "search" | "favorites" | "recent";
+  /** Shared-link target (?style=<id>): ensure rendered, scroll to it, highlight */
+  highlightStyleId?: string | null;
   /** Short wide strip cards, 2 per row (1 on mobile) — Fancy page design */
   compactCards?: boolean;
   /** Number of cards to render initially before lazy-loading more */
@@ -157,6 +159,7 @@ export function StyleList({
   favoriteSet,
   compareSet,
   emptyStateKind = "search",
+  highlightStyleId = null,
   compactCards = false,
   initialVisibleCount = INITIAL_LAZY_RENDER_COUNT,
   onToggleFavorite,
@@ -236,6 +239,76 @@ export function StyleList({
       window.removeEventListener("resize", schedule);
     };
   }, [windowed, styles.length, compactCards, viewMode]);
+
+  // Shared-link target (Part B item 2): make sure the style is rendered
+  // even when it sits beyond the lazy batches or inside the windowed
+  // Show-all renderer, then scroll it into view. Runs once per target id
+  // per mount so typing/filtering afterwards never yanks the scroll back.
+  const focusedHighlightRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!highlightStyleId || focusedHighlightRef.current === highlightStyleId) {
+      return;
+    }
+    const index = styles.findIndex((style) => style.id === highlightStyleId);
+    if (index < 0) {
+      return;
+    }
+    focusedHighlightRef.current = highlightStyleId;
+
+    const layout = windowLayout(window.innerWidth, compactCards, viewMode);
+    const row = Math.floor(index / layout.cols);
+    const rowPitch = layout.rowHeight + layout.gap;
+    const container = resultsRef.current;
+    const containerTop = container
+      ? container.getBoundingClientRect().top + window.scrollY
+      : 0;
+    // Land the target row a little below the sticky header/input.
+    const targetScroll = Math.max(0, containerTop + row * rowPitch - 180);
+
+    if (styles.length > WINDOWED_SHOW_ALL_THRESHOLD) {
+      // Windowed: precompute the window for the target scroll position in
+      // the same batch as showAll so the full catalog never renders.
+      setWindowRange(
+        computeWindowRange({
+          total: styles.length,
+          ...layout,
+          scrollOffset: targetScroll - containerTop,
+          viewportHeight: window.innerHeight,
+        }),
+      );
+    }
+    setShowAll(true);
+    setVisibleCount(styles.length);
+
+    let attempts = 0;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const tryScroll = () => {
+      attempts += 1;
+      const node = resultsRef.current?.querySelector<HTMLElement>(
+        `[data-style-id="${CSS.escape(highlightStyleId)}"]`,
+      );
+      if (node) {
+        node.scrollIntoView({ block: "center", behavior: "auto" });
+        return;
+      }
+      if (attempts === 1) {
+        window.scrollTo({ top: targetScroll, behavior: "auto" });
+      }
+      if (attempts < 24) {
+        timer = setTimeout(tryScroll, 50);
+      }
+    };
+    const frame = requestAnimationFrame(tryScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+    // styles identity changes on keystrokes; the ref guard above makes
+    // re-runs no-ops after the first successful focus.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [highlightStyleId, styles.length, compactCards, viewMode]);
 
   const effectiveVisibleCount = Math.min(visibleCount, styles.length);
   const hasMore = effectiveVisibleCount < styles.length;
@@ -383,6 +456,7 @@ export function StyleList({
               fontSize={fontSize}
               isFavorite={favoriteSet.has(style.id)}
               isCompared={compareSet?.has(style.id) ?? false}
+              isHighlighted={style.id === highlightStyleId}
               deferRender
               showCharCount={showCharCount}
               xWeightedCount={xWeightedCount}
@@ -428,6 +502,7 @@ export function StyleList({
               fontSize={fontSize}
               isFavorite={favoriteSet.has(style.id)}
               isCompared={compareSet?.has(style.id) ?? false}
+              isHighlighted={style.id === highlightStyleId}
               deferRender
               onToggleFavorite={onToggleFavorite}
               onToggleCompare={onToggleCompare}
@@ -462,6 +537,7 @@ export function StyleList({
               fontSize={fontSize}
               isFavorite={favoriteSet.has(style.id)}
               isCompared={compareSet?.has(style.id) ?? false}
+              isHighlighted={style.id === highlightStyleId}
               deferRender
               onToggleFavorite={onToggleFavorite}
               onToggleCompare={onToggleCompare}

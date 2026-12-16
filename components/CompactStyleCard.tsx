@@ -27,6 +27,8 @@ interface CompactStyleCardProps {
   fontSize?: number;
   isFavorite: boolean;
   isCompared?: boolean;
+  /** Shared-link target style: highlighted after opening ?style=<id> */
+  isHighlighted?: boolean;
   deferRender?: boolean;
   /** Show visible grapheme count under the style name (cursive page) */
   showCharCount?: boolean;
@@ -60,6 +62,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
   fontSize = 21,
   isFavorite,
   isCompared = false,
+  isHighlighted = false,
   deferRender = false,
   showCharCount = false,
   xWeightedCount = false,
@@ -193,6 +196,8 @@ export const CompactStyleCard = memo(function CompactStyleCard({
   return (
     <article
       data-testid={`style-card-${styleItem.id}`}
+      data-style-id={styleItem.id}
+      data-highlighted={isHighlighted ? "true" : undefined}
       data-compact="true"
       data-copy-state={copyState}
       onClick={handleCardClick}
@@ -200,6 +205,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
         "cc-card group",
         deferRender && "compact-card-perf",
         copyState === "copied" && "border-emerald-500",
+        isHighlighted && "ring-2 ring-brand-primary ring-inset",
       )}
     >
       {/* Left: style name (+ ⚠️ only for may-show-boxes styles) */}

@@ -89,6 +89,7 @@ import {
   applyQuickDecorator,
   downloadStylesTextFile,
   QUICK_DECORATORS,
+  shareStyleLink,
 } from "@/lib/utils/share";
 import {
   ALL_CURSIVE_DECORATIONS,
@@ -262,6 +263,12 @@ export function FancyTextGenerator({
   const [spotlightSource, setSpotlightSource] = useState<"surprise" | "shared">(
     "surprise",
   );
+  // Shared-link target style (?style=<id>) highlighted in the results list,
+  // and the last style the user copied (Share button target fallback).
+  const [sharedStyleId, setSharedStyleId] = useState<string | null>(null);
+  const [lastSelectedStyleId, setLastSelectedStyleId] = useState<string | null>(
+    null,
+  );
   const [activeToolPanel, setActiveToolPanel] = useState<
     "symbols" | "text-tools" | "mixer" | "selected-words" | null
   >(null);
@@ -329,6 +336,14 @@ export function FancyTextGenerator({
         if (styleParam && getStyleById(styleParam)) {
           setSpotlightStyleId(styleParam);
           setSpotlightSource("shared");
+          setSharedStyleId(styleParam);
+          // Clear filters so the shared style is in the rendered list for
+          // scroll/highlight (spotlight card still covers curated pages
+          // whose subset does not include the shared style).
+          setActiveCategory("all");
+          setActiveCuratedGroup("all");
+          setStyleQuery("");
+          setSafeOnly(false);
         }
         if (viewParam === "favorites") {
           setActiveCategory("favorites");
@@ -672,6 +687,7 @@ export function FancyTextGenerator({
 
   const handleStyleCopied = useCallback(
     (styleItem: TextStyle) => {
+      setLastSelectedStyleId(styleItem.id);
       recordRecentlyCopiedStyle(styleItem.id);
       if (inputText.trim().length > 0) {
         recordRecentInput(inputText);
@@ -708,6 +724,33 @@ export function FancyTextGenerator({
       filteredStyles.length,
     ],
   );
+
+  // Share button next to Copy All (Part B item 2): copies (or natively
+  // shares on mobile) <toolPath>?text=...&style=<id> for the spotlight /
+  // last copied / first shown style.
+  const handleShare = useCallback(async () => {
+    const styleId =
+      spotlightStyleId ?? lastSelectedStyleId ?? filteredStyles[0]?.id;
+    const result = await shareStyleLink({
+      toolPath,
+      inputText,
+      styleId,
+      decoratorId,
+    });
+    if (result === "copied") {
+      showCopyToast("Share link copied ✓");
+    } else if (result === "blocked") {
+      showCopyToast("Copy blocked — copy URL manually");
+    }
+  }, [
+    spotlightStyleId,
+    lastSelectedStyleId,
+    filteredStyles,
+    toolPath,
+    inputText,
+    decoratorId,
+    showCopyToast,
+  ]);
 
   const handleShuffleStyle = useCallback(() => {
     if (filteredStyles.length === 0) {
@@ -839,6 +882,8 @@ export function FancyTextGenerator({
         onClearRecentHistory={clearRecentInputs}
         onClear={handleClear}
         onCopyAllResult={handleCopyAllResult}
+        onShare={() => void handleShare()}
+        shareDisabled={!hasInput || filteredStyles.length === 0}
         onPaste={handlePaste}
         onRandomExample={handleRandomExample}
         onCopyInvisible={handleCopyInvisible}
@@ -1434,6 +1479,7 @@ export function FancyTextGenerator({
               favoriteSet={favoriteSet}
               compareSet={compareSet}
               emptyStateKind={emptyStateKind}
+              highlightStyleId={sharedStyleId}
               compactCards={compactCards}
               initialVisibleCount={
                 isFullCatalog

@@ -1,4 +1,5 @@
 import { BRAND_CONFIG } from "@/lib/config/brand";
+import { copyTextToClipboard } from "@/lib/utils/clipboard";
 
 export interface QuickDecoratorPreset {
   id: string;
@@ -54,6 +55,8 @@ export function buildShareStyleUrl(params: {
   inputText: string;
   styleId?: string;
   decoratorId?: string;
+  /** Append #results-anchor (default true; the Copy-All Share button omits it) */
+  includeHash?: boolean;
 }): string {
   const baseOrigin = (params.origin || BRAND_CONFIG.siteUrl).replace(/\/+$/, "");
   const cleanPath = params.toolPath.startsWith("/")
@@ -71,7 +74,9 @@ export function buildShareStyleUrl(params: {
   if (params.decoratorId && params.decoratorId !== "none") {
     url.searchParams.set("decor", params.decoratorId);
   }
-  url.hash = "results-anchor";
+  if (params.includeHash !== false) {
+    url.hash = "results-anchor";
+  }
   return url.toString();
 }
 
@@ -124,3 +129,57 @@ export function downloadStylesTextFile(
   }
 }
 
+
+export type ShareLinkResult = "shared" | "copied" | "dismissed" | "blocked";
+
+/**
+ * Share-button action (Part B item 2): builds the
+ * `<toolPath>?text=...&style=<id>` URL for the current page, uses the Web
+ * Share API on coarse-pointer (mobile) devices when available, and falls
+ * back to copying the URL everywhere else (including share errors other
+ * than user dismissal).
+ */
+export async function shareStyleLink(params: {
+  toolPath: string;
+  inputText: string;
+  styleId?: string;
+  decoratorId?: string;
+  title?: string;
+}): Promise<ShareLinkResult> {
+  const origin =
+    typeof window !== "undefined" ? window.location.origin : undefined;
+  const url = buildShareStyleUrl({
+    origin,
+    toolPath: params.toolPath,
+    inputText: params.inputText,
+    styleId: params.styleId,
+    decoratorId: params.decoratorId,
+    includeHash: false,
+  });
+
+  const isCoarsePointer =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(pointer: coarse)").matches;
+  if (
+    isCoarsePointer &&
+    typeof navigator !== "undefined" &&
+    typeof navigator.share === "function"
+  ) {
+    try {
+      await navigator.share({ title: params.title, url });
+      return "shared";
+    } catch (error) {
+      if (
+        error instanceof Error &&
+        (error.name === "AbortError" || error.name === "NotAllowedError")
+      ) {
+        return "dismissed";
+      }
+      // Fall through to clipboard copy.
+    }
+  }
+
+  const result = await copyTextToClipboard(url);
+  return result.ok ? "copied" : "blocked";
+}

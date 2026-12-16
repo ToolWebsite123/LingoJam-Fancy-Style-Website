@@ -23,6 +23,7 @@ interface StyleCardProps {
   fontSize: number;
   isFavorite: boolean;
   isCompared?: boolean;
+  isHighlighted?: boolean;
   deferRender?: boolean;
   onToggleFavorite: (styleId: string) => void;
   onToggleCompare?: (styleId: string) => void;
@@ -46,6 +47,7 @@ export const StyleCard = memo(function StyleCard({
   fontSize,
   isFavorite,
   isCompared = false,
+  isHighlighted = false,
   deferRender = false,
   onToggleFavorite,
   onToggleCompare,
@@ -106,6 +108,8 @@ export const StyleCard = memo(function StyleCard({
   return (
     <article
       data-testid={`style-card-${styleItem.id}`}
+      data-style-id={styleItem.id}
+      data-highlighted={isHighlighted ? "true" : undefined}
       data-copy-state={copyState}
       onClick={handleCardClick}
       className={cn(
@@ -114,6 +118,7 @@ export const StyleCard = memo(function StyleCard({
         copyState === "copied"
           ? "border-brand-primary/50 bg-bg-subtle/80"
           : "border-border-subtle bg-bg-card hover:border-brand-primary/40",
+        isHighlighted && "border-brand-primary ring-2 ring-brand-primary/40",
       )}
     >
       {/* Top row: Style name + subtle category label + (i) tooltip on left; Favorite ♡ top-right */}

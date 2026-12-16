@@ -23,6 +23,7 @@ interface StyleRowProps {
   fontSize: number;
   isFavorite: boolean;
   isCompared?: boolean;
+  isHighlighted?: boolean;
   deferRender?: boolean;
   onToggleFavorite: (styleId: string) => void;
   onToggleCompare?: (styleId: string) => void;
@@ -45,6 +46,7 @@ export const StyleRow = memo(function StyleRow({
   fontSize,
   isFavorite,
   isCompared = false,
+  isHighlighted = false,
   deferRender = false,
   onToggleFavorite,
   onToggleCompare,
@@ -105,6 +107,8 @@ export const StyleRow = memo(function StyleRow({
   return (
     <div
       data-testid={`style-row-${styleItem.id}`}
+      data-style-id={styleItem.id}
+      data-highlighted={isHighlighted ? "true" : undefined}
       data-copy-state={copyState}
       onClick={handleRowClick}
       className={cn(
@@ -113,6 +117,7 @@ export const StyleRow = memo(function StyleRow({
         copyState === "copied"
           ? "bg-bg-subtle/85 ring-1 ring-inset ring-brand-primary/35"
           : "bg-bg-card hover:bg-bg-subtle/40",
+        isHighlighted && "bg-bg-subtle ring-2 ring-inset ring-brand-primary",
       )}
     >
       {/* Left: Metadata row + Prominent transformed Unicode text */}

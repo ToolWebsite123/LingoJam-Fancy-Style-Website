@@ -1,7 +1,7 @@
 "use client";
 
 import type { KeyboardEvent, ReactNode, RefObject } from "react";
-import { ClipboardPaste, Clock, Dices, Eraser, EyeOff, MoreHorizontal, PenLine, X } from "lucide-react";
+import { ClipboardPaste, Clock, Dices, Eraser, EyeOff, MoreHorizontal, PenLine, Share2, X } from "lucide-react";
 import { ControlMenu, controlMenuItemClass } from "@/components/ControlMenu";
 import { CopyButton } from "@/components/CopyButton";
 import { MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
@@ -22,6 +22,9 @@ interface StickyInputBarProps {
   onClearRecentHistory: () => void;
   onClear: () => void;
   onCopyAllResult: (ok: boolean) => void;
+  /** Share button next to Copy All (Part B item 2); omitted = no button */
+  onShare?: () => void;
+  shareDisabled?: boolean;
   onPaste?: () => void;
   onRandomExample?: () => void;
   onCopyInvisible?: () => void;
@@ -54,6 +57,8 @@ export function StickyInputBar({
   onClearRecentHistory,
   onClear,
   onCopyAllResult,
+  onShare,
+  shareDisabled = false,
   onPaste,
   onRandomExample,
   onCopyInvisible,
@@ -268,6 +273,20 @@ export function StickyInputBar({
             testId="copy-all-button"
             className="min-h-[48px] rounded-full border-transparent bg-[#800F3A] hover:bg-[#52001F] px-3 text-xs font-bold text-white shadow-[0_6px_16px_-8px_rgba(128,15,58,0.45)] transition-transform hover:scale-[1.03]  disabled:opacity-50 disabled:hover:scale-100 sm:min-h-[50px] sm:px-6 sm:text-sm"
           />
+          {onShare ? (
+            <button
+              type="button"
+              onClick={onShare}
+              disabled={shareDisabled}
+              aria-label="Share"
+              title="Share"
+              data-testid="share-button"
+              className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-bold text-brand-primary transition-colors hover:border-brand-primary/50 hover:bg-bg-subtle disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[50px] sm:px-5 sm:text-sm"
+            >
+              <Share2 className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Share</span>
+            </button>
+          ) : null}
         </div>
 
 
