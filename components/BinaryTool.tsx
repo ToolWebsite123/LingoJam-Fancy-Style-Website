@@ -165,7 +165,7 @@ export function BinaryTool() {
               <span className="self-center text-xs font-semibold text-text-secondary">Try:</span>
               {PRESETS.map((p) => (
                 <button key={p} type="button" data-testid={`binary-preset-${p}`}
-                  className="min-h-9 cursor-pointer rounded-lg border border-border-subtle bg-white px-2 text-xs font-bold hover:border-brand-primary"
+                  className="min-h-9 cursor-pointer rounded-full border border-border-subtle bg-white px-2 text-xs font-bold hover:border-brand-primary"
                   onClick={() => { setDirection("encode"); setInput(p); }}>{p}</button>
               ))}
             </div>

@@ -90,7 +90,7 @@ export function FancyGeneratorWithPreview({
                 className={cn(
                   "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all duration-150 hover:-translate-y-px sm:min-h-8",
                   inputText === preset
-                    ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                    ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
                     : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/50 hover:text-brand-primary",
                 )}
               >

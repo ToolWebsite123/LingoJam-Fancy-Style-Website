@@ -203,7 +203,7 @@ export function XPanel({ inputText, selectedStyleId }: XPanelProps) {
             <h2 className="text-base font-bold text-text-main">Live X Preview</h2>
             {/* Profile mock */}
             <div className="mt-3 overflow-hidden rounded-2xl border border-border-subtle bg-black text-white" data-testid="x-profile-preview">
-              <div className="h-16 bg-gradient-to-r from-[#800F3A] to-[#D94678]" aria-hidden="true" />
+              <div className="h-16 bg-[#800F3A] hover:bg-[#52001F]" aria-hidden="true" />
               <div className="px-4 pb-4">
                 <div className="-mt-8 flex h-16 w-16 items-center justify-center rounded-full border-4 border-black bg-[#1d9bf0] text-2xl font-bold" aria-hidden="true">
                   {(inputText.trim() || "X").slice(0, 1).toUpperCase()}

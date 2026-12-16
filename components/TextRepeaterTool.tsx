@@ -102,7 +102,7 @@ export function TextRepeaterTool() {
               <span className="self-center text-xs font-semibold text-text-secondary">Try:</span>
               {PRESETS.map((p) => (
                 <button key={p.label} type="button" data-testid={`repeater-preset-${p.label.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase()}`}
-                  className="min-h-9 cursor-pointer rounded-lg border border-border-subtle bg-white px-2 text-xs font-bold hover:border-brand-primary"
+                  className="min-h-9 cursor-pointer rounded-full border border-border-subtle bg-white px-2 text-xs font-bold hover:border-brand-primary"
                   onClick={() => { setInput(p.text); setCount(p.count); setFitMode(false); }}>{p.label}</button>
               ))}
             </div>
@@ -169,7 +169,7 @@ export function TextRepeaterTool() {
               <span className="text-xs font-semibold text-text-secondary">Count:</span>
               {COUNT_PRESETS.map((n) => (
                 <button key={n} type="button" data-testid={`repeater-count-${n}`}
-                  className="min-h-9 cursor-pointer rounded-lg border border-border-subtle bg-white px-2 text-xs font-bold hover:border-brand-primary"
+                  className="min-h-9 cursor-pointer rounded-full border border-border-subtle bg-white px-2 text-xs font-bold hover:border-brand-primary"
                   onClick={() => { setCount(n); setFitMode(false); }}>{n.toLocaleString()}</button>
               ))}
               <label className="flex cursor-pointer items-center gap-1.5 text-sm font-semibold">

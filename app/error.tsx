@@ -78,7 +78,7 @@ export default function GlobalError({ error, reset }: ErrorPageProps) {
         <button
           type="button"
           onClick={chunkError ? hardReload : reset}
-          className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-brand-primary/60 bg-brand-primary-strong px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-primary"
+          className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-brand-primary/60 bg-brand-primary-strong px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-primary"
         >
           <RotateCcw className="h-4 w-4" aria-hidden="true" />
           <span>{chunkError ? "Reload Page" : "Try Again"}</span>

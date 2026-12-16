@@ -131,7 +131,7 @@ export function DesktopCategorySidebar({
           className={cn(
             "group flex min-h-10 w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left text-[13.5px] transition-all duration-150",
             isSelected
-              ? "bg-gradient-to-r from-[#4F46E5] to-[#6D4AFF] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(79,70,229,0.65)]"
+              ? "bg-[#800F3A] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(128,15,58,0.55)]"
               : "font-medium text-text-main hover:translate-x-[1px] hover:bg-[#F3F1FF] hover:text-brand-primary",
           )}
         >
@@ -304,7 +304,7 @@ export function MobileCategorySelector({
           className={cn(
             "flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-sm transition-colors",
             isSelected
-              ? "bg-gradient-to-r from-[#4F46E5] to-[#6D4AFF] font-semibold text-white shadow-[0_6px_16px_-6px_rgba(79,70,229,0.55)]"
+              ? "bg-[#800F3A] font-semibold text-white shadow-[0_6px_16px_-6px_rgba(128,15,58,0.5)]"
               : "font-medium text-text-main hover:bg-[#F3F1FF] hover:text-brand-primary",
           )}
         >
@@ -371,7 +371,7 @@ export function MobileCategorySelector({
         <span className="flex min-w-0 items-center gap-2.5">
           <span
             aria-hidden="true"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#4F46E5] to-[#6D4AFF] text-white shadow-2xs"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#800F3A] text-white shadow-2xs"
           >
             <ActiveIcon
               className={cn(

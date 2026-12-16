@@ -103,7 +103,7 @@ const chipClass = (active: boolean) =>
   cn(
     "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all duration-150 hover:-translate-y-px sm:min-h-8",
     active
-      ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+      ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
       : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/50 hover:text-brand-primary",
   );
 
@@ -331,7 +331,7 @@ export function CustomStyleBuilder({
           <div className="relative flex min-w-0 flex-1 items-center rounded-2xl border-2 border-brand-primary/60 bg-bg-main transition-all duration-150 focus-within:border-brand-primary focus-within:shadow-[0_0_0_3px_rgba(217,70,120,0.12)]">
             <span
               aria-hidden="true"
-              className="ml-2.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#52001F] to-[#800F3A] text-white min-[480px]:flex sm:ml-3"
+              className="ml-2.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#800F3A] text-white min-[480px]:flex sm:ml-3"
             >
               <PenLine className="h-4 w-4" aria-hidden="true" />
             </span>

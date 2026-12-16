@@ -537,3 +537,74 @@ html[data-theme="dark"] .fancy-band-faq {
   .fancy-marquee-track { animation: none; }
   .fancy-v3 article[data-testid^="style-card-"]:not([data-compact="true"]):hover { transform: none; }
 }
+
+/* ===== Unified button design system (one design, one color family) =====
+   Primary: solid burgundy. Secondary: white/light with burgundy border.
+   Ghost/icon: transparent, burgundy on hover. Same pill radius everywhere. */
+:root {
+  --btn-primary: #800f3a;
+  --btn-primary-hover: #52001f;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-border: #dfc0ce;
+  --btn-secondary-text: #800f3a;
+  --btn-ghost-hover: #fceaf1;
+  --btn-radius: 999px;
+  --btn-height: 2.5rem;
+  --btn-padding-x: 1.125rem;
+  --btn-font-size: 0.875rem;
+  --btn-font-weight: 600;
+}
+html[data-theme="dark"] {
+  --btn-primary: #d94678;
+  --btn-primary-hover: #e8628f;
+  --btn-secondary-bg: #21121a;
+  --btn-secondary-border: rgba(241, 220, 229, 0.28);
+  --btn-secondary-text: #f294b4;
+  --btn-ghost-hover: #301925;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--btn-height);
+  padding: 0.5rem var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+  border: 1px solid transparent;
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease, opacity 160ms ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--btn-primary); color: var(--btn-primary-text); }
+.btn-primary:hover { background: var(--btn-primary-hover); }
+.btn-secondary { background: var(--btn-secondary-bg); border-color: var(--btn-secondary-border); color: var(--btn-secondary-text); }
+.btn-secondary:hover { background: var(--btn-primary); border-color: var(--btn-primary); color: var(--btn-primary-text); }
+.btn-ghost { background: transparent; color: var(--btn-secondary-text); }
+.btn-ghost:hover { background: var(--btn-ghost-hover); }
+.btn-icon { width: var(--btn-height); height: var(--btn-height); padding: 0; flex-shrink: 0; }
+.btn:active { transform: scale(0.98); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn:focus-visible { outline: 2px solid var(--btn-primary); outline-offset: 2px; }
+
+/* Global button consistency: same font weight, states and focus ring.
+   (Tiles/cards/swatches keep their own shape; text buttons use .btn/pill.) */
+button {
+  font-weight: var(--btn-font-weight);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease, opacity 160ms ease;
+}
+button:not(:disabled) { cursor: pointer; }
+button:active:not(:disabled) { transform: scale(0.98); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--btn-primary);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, button { transition: none; }
+  .btn:active, button:active:not(:disabled) { transform: none; }
+}

@@ -21,7 +21,7 @@ export function GeneratorModeTabs(props: {
     cn(
       "inline-flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors",
       active
-        ? "bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+        ? "bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
         : "text-text-secondary hover:text-brand-primary",
     );
   return (

@@ -231,7 +231,7 @@ export function TikTokPanel({ inputText, selectedStyleId }: TikTokPanelProps) {
             type="button"
             data-testid="tiktok-template-keep"
             onClick={() => applyTemplate(pendingTemplate, true)}
-            className="min-h-9 cursor-pointer rounded-full bg-gradient-to-r from-[#800F3A] to-[#D94678] px-3 text-xs font-bold text-white"
+            className="min-h-9 cursor-pointer rounded-full bg-[#800F3A] hover:bg-[#52001F] px-3 text-xs font-bold text-white"
           >
             Keep my text, use styles
           </button>
@@ -368,7 +368,7 @@ export function TikTokPanel({ inputText, selectedStyleId }: TikTokPanelProps) {
               type="button"
               data-testid="tiktok-copy-bio"
               onClick={() => void copy(bioText, "Bio copied ✓")}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#800F3A] to-[#D94678] px-4 text-sm font-bold text-white shadow transition-transform hover:scale-[1.03]"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full bg-[#800F3A] hover:bg-[#52001F] px-4 text-sm font-bold text-white shadow transition-transform hover:scale-[1.03]"
             >
               <Copy className="h-4 w-4" aria-hidden="true" /> Copy Full Bio
             </button>

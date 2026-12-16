@@ -1084,7 +1084,7 @@ export function FancyTextGenerator({
                       className={cn(
                         "inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-[13px] font-semibold whitespace-nowrap transition-all duration-150",
                         isActive
-                          ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow-[0_10px_20px_-10px_rgba(128,15,58,0.65)]"
+                          ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow-[0_10px_20px_-10px_rgba(128,15,58,0.65)]"
                           : "border-border-subtle bg-bg-card text-text-main hover:-translate-y-px hover:border-brand-primary/50 hover:bg-bg-subtle hover:text-brand-primary",
                       )}
                     >
@@ -1341,7 +1341,7 @@ export function FancyTextGenerator({
                     onClick={handleShuffleStyle}
                     aria-label="Pick another random style"
                     data-testid="surprise-pick-another"
-                    className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+                    className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
                   >
                     <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Another</span>
@@ -1383,7 +1383,7 @@ export function FancyTextGenerator({
                   onClick={() => setFitsOnly((prev) => !prev)}
                   className={
                     fitsOnly
-                      ? "inline-flex min-h-9 cursor-pointer items-center rounded-full border border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] px-3.5 text-xs font-bold text-white shadow"
+                      ? "inline-flex min-h-9 cursor-pointer items-center rounded-full border border-transparent bg-[#800F3A] hover:bg-[#52001F] px-3.5 text-xs font-bold text-white shadow"
                       : "inline-flex min-h-9 cursor-pointer items-center rounded-full border border-border-subtle bg-bg-card px-3.5 text-xs font-bold text-text-secondary transition-colors hover:border-brand-primary/50 hover:text-brand-primary"
                   }
                 >

@@ -431,7 +431,7 @@ export function InstagramBioSection() {
           <div className="flex items-center gap-4">
             <div
               aria-hidden="true"
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-[#800F3A] to-pink-500 text-xl font-bold text-white"
+              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#800F3A] text-xl font-bold text-white"
             >
               L
             </div>

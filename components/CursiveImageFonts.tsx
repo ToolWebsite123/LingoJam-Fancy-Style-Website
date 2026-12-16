@@ -991,7 +991,7 @@ export function CursiveImageFonts({
               className={cn(
                 "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors sm:min-h-8",
                 flipped
-                  ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                  ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
                   : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/40 hover:text-brand-primary",
               )}
             >
@@ -1007,7 +1007,7 @@ export function CursiveImageFonts({
               className={cn(
                 "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors sm:min-h-8",
                 rotated
-                  ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                  ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
                   : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/40 hover:text-brand-primary",
               )}
             >
@@ -1094,7 +1094,7 @@ export function CursiveImageFonts({
                   type="button"
                   data-testid={`image-download-${font.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                   onClick={() => void handleDownload(font)}
-                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-gradient-to-r from-[#800F3A] to-[#D94678] px-3 text-xs font-semibold text-white transition-transform hover:scale-[1.03] sm:min-h-8"
+                  className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[#800F3A] hover:bg-[#52001F] px-3 text-xs font-semibold text-white transition-transform hover:scale-[1.03] sm:min-h-8"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   PNG

@@ -720,7 +720,7 @@ export function CursiveAlphabet({
                 className={cn(
                   "inline-flex min-h-10 cursor-pointer items-center rounded-full px-3 text-[13px] font-semibold whitespace-nowrap transition-all sm:px-4 sm:text-sm",
                   isActive
-                    ? "bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                    ? "bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
                     : "border border-border-subtle bg-bg-main text-text-main hover:border-brand-primary/50 hover:bg-bg-subtle",
                 )}
               >

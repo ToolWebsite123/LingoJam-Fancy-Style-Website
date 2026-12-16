@@ -188,7 +188,7 @@ export function FacebookPanel({ inputText, selectedStyleId }: FacebookPanelProps
                   className={cn(
                     "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors",
                     bgId === preset.id
-                      ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white"
+                      ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white"
                       : "border-border-subtle bg-bg-main text-text-secondary hover:border-brand-primary/50 hover:text-brand-primary",
                   )}
                 >
@@ -221,7 +221,7 @@ export function FacebookPanel({ inputText, selectedStyleId }: FacebookPanelProps
                 type="button"
                 data-testid="facebook-bigtext-download"
                 onClick={downloadPng}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full bg-gradient-to-r from-[#800F3A] to-[#D94678] px-4 text-sm font-bold text-white shadow transition-transform hover:scale-[1.03]"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full bg-[#800F3A] hover:bg-[#52001F] px-4 text-sm font-bold text-white shadow transition-transform hover:scale-[1.03]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Download PNG

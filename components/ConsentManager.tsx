@@ -157,7 +157,7 @@ export function ConsentManager() {
                 type="button"
                 onClick={handleRejectNonEssential}
                 data-testid="consent-reject-button"
-                className="min-h-10 cursor-pointer rounded-xl border border-border-subtle bg-white px-3 text-xs font-semibold text-text-main hover:border-border-strong"
+                className="min-h-10 cursor-pointer rounded-full border border-border-subtle bg-white px-3 text-xs font-semibold text-text-main hover:border-border-strong"
               >
                 Reject
               </button>
@@ -177,7 +177,7 @@ export function ConsentManager() {
                 type="button"
                 onClick={handleAcceptAll}
                 data-testid="consent-accept-button"
-                className="min-h-10 cursor-pointer rounded-xl bg-brand-primary px-3.5 text-xs font-semibold text-white hover:bg-brand-primary-strong"
+                className="min-h-10 cursor-pointer rounded-full bg-brand-primary px-3.5 text-xs font-semibold text-white hover:bg-brand-primary-strong"
               >
                 Accept all
               </button>
@@ -262,7 +262,7 @@ export function ConsentManager() {
                   checked={analyticsEnabled}
                   onChange={(e) => setAnalyticsEnabled(e.target.checked)}
                   data-testid="consent-analytics-toggle"
-                  className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#6D4AFF]"
+                  className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#800F3A]"
                 />
               </label>
 
@@ -282,7 +282,7 @@ export function ConsentManager() {
                   checked={adsEnabled}
                   onChange={(e) => setAdsEnabled(e.target.checked)}
                   data-testid="consent-ads-toggle"
-                  className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#6D4AFF]"
+                  className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#800F3A]"
                 />
               </label>
             </div>
@@ -293,7 +293,7 @@ export function ConsentManager() {
                   type="button"
                   onClick={handleRejectNonEssential}
                   data-testid="consent-modal-reject"
-                  className="min-h-10 cursor-pointer rounded-xl border border-border-subtle bg-white px-3 text-xs font-semibold text-text-main hover:border-border-strong"
+                  className="min-h-10 cursor-pointer rounded-full border border-border-subtle bg-white px-3 text-xs font-semibold text-text-main hover:border-border-strong"
                 >
                   Reject non-essential
                 </button>
@@ -301,7 +301,7 @@ export function ConsentManager() {
                   type="button"
                   onClick={handleAcceptAll}
                   data-testid="consent-modal-accept"
-                  className="min-h-10 cursor-pointer rounded-xl border border-border-subtle bg-white px-3 text-xs font-semibold text-brand-primary hover:border-brand-primary"
+                  className="min-h-10 cursor-pointer rounded-full border border-border-subtle bg-white px-3 text-xs font-semibold text-brand-primary hover:border-brand-primary"
                 >
                   Accept all
                 </button>
@@ -310,7 +310,7 @@ export function ConsentManager() {
                 type="button"
                 onClick={handleSaveCustom}
                 data-testid="consent-modal-save"
-                className="min-h-10 cursor-pointer rounded-xl bg-brand-primary px-4 text-xs font-semibold text-white hover:bg-brand-primary-strong"
+                className="min-h-10 cursor-pointer rounded-full bg-brand-primary px-4 text-xs font-semibold text-white hover:bg-brand-primary-strong"
               >
                 Save preferences
               </button>

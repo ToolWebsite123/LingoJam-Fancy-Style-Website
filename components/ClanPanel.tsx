@@ -60,7 +60,7 @@ export function ClanPanel({ inputText, selectedStyleId, gameId, onGameChange }: 
   const inputClass = "min-h-11 w-full rounded-xl border border-border-subtle bg-bg-main px-3 text-sm text-text-main outline-none focus:border-brand-primary/60";
   const labelClass = "mb-1 block text-xs font-bold tracking-wide text-text-main uppercase";
   const chip = (active: boolean) => cn("inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all",
-    active ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+    active ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
            : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/50 hover:text-brand-primary");
 
   return (
@@ -130,7 +130,7 @@ export function ClanPanel({ inputText, selectedStyleId, gameId, onGameChange }: 
                   {clanTags.map(t => (
                     <span key={t.id} className={cn("inline-flex overflow-hidden rounded-full border", selectedTagId===t.id?"border-brand-primary":"border-border-subtle")}>
                       <button type="button" data-testid={`clan-tag-${t.id}`} aria-pressed={selectedTagId===t.id} onClick={() => setSelectedTagId(t.id)}
-                        className={cn("min-h-9 cursor-pointer px-2.5 text-sm font-semibold", selectedTagId===t.id?"bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white":"bg-bg-main text-text-main hover:bg-bg-subtle")}>
+                        className={cn("min-h-9 cursor-pointer px-2.5 text-sm font-semibold", selectedTagId===t.id?"bg-[#800F3A] hover:bg-[#52001F] text-white":"bg-bg-main text-text-main hover:bg-bg-subtle")}>
                         {t.text}<span className="ml-1 text-[10px] tabular-nums opacity-70">{t.visible} chars</span>
                       </button>
                       <button type="button" data-testid={`clan-copy-tag-${t.id}`} aria-label={`Copy clan tag ${t.text}`} onClick={() => copy(`tag-${t.id}`, t.text)}
@@ -197,7 +197,7 @@ export function ClanPanel({ inputText, selectedStyleId, gameId, onGameChange }: 
                   </div>))}
               </div>
               <button type="button" data-testid="clan-motto-shuffle" onClick={() => setMottoSeed(s=>s+1)}
-                className="mt-3 inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full bg-gradient-to-r from-[#800F3A] to-[#D94678] px-4 text-sm font-bold text-white shadow">
+                className="mt-3 inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full bg-[#800F3A] hover:bg-[#52001F] px-4 text-sm font-bold text-white shadow">
                 <Dices className="h-4 w-4" /> More mottos</button>
             </div>
 
@@ -229,7 +229,7 @@ export function ClanPanel({ inputText, selectedStyleId, gameId, onGameChange }: 
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button type="button" data-testid="clan-gen-shuffle" onClick={() => setSeed(s=>s+1)}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full bg-gradient-to-r from-[#800F3A] to-[#D94678] px-4 text-sm font-bold text-white shadow">
+              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full bg-[#800F3A] hover:bg-[#52001F] px-4 text-sm font-bold text-white shadow">
               <Dices className="h-4 w-4" /> Generate 30 more</button>
             {copyBtn("ideas-all", ideas.join("\n"), "all 30 clan ideas")}
             <button type="button" data-testid="clan-csv-download" onClick={downloadCsv}

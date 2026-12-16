@@ -84,7 +84,7 @@ export function StickyInputBar({
 
             <span
               aria-hidden="true"
-              className="ml-2.5 hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#52001F] to-[#800F3A] text-white shadow-2xs min-[480px]:flex sm:ml-3"
+              className="ml-2.5 hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#800F3A] text-white shadow-2xs min-[480px]:flex sm:ml-3"
             >
               <PenLine className="h-4 w-4" />
             </span>
@@ -266,7 +266,7 @@ export function StickyInputBar({
             size="md"
             onCopied={onCopyAllResult}
             testId="copy-all-button"
-            className="min-h-[48px] rounded-2xl border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] px-3 text-xs font-bold text-white shadow-[0_6px_16px_-8px_rgba(128,15,58,0.45)] transition-transform hover:scale-[1.03] hover:from-[#6D0B31] hover:to-[#C22A63] disabled:opacity-50 disabled:hover:scale-100 sm:min-h-[50px] sm:px-6 sm:text-sm"
+            className="min-h-[48px] rounded-full border-transparent bg-[#800F3A] hover:bg-[#52001F] px-3 text-xs font-bold text-white shadow-[0_6px_16px_-8px_rgba(128,15,58,0.45)] transition-transform hover:scale-[1.03]  disabled:opacity-50 disabled:hover:scale-100 sm:min-h-[50px] sm:px-6 sm:text-sm"
           />
         </div>
 
@@ -355,7 +355,7 @@ export function StickyInputBar({
               type="button"
               onClick={onClearRecentHistory}
               data-testid="clear-recent-history"
-              className="ml-1 shrink-0 cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-text-secondary transition-colors hover:text-brand-primary"
+              className="ml-1 shrink-0 cursor-pointer rounded-full px-2 py-1 text-xs font-medium text-text-secondary transition-colors hover:text-brand-primary"
             >
               Clear
             </button>

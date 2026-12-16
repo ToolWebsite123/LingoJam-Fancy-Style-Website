@@ -270,8 +270,8 @@ export const StyleCard = memo(function StyleCard({
           className={cn(
             "inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3.5 text-sm font-bold transition-all duration-150",
             copyState === "copied"
-              ? "border-transparent bg-gradient-to-r from-emerald-600 to-emerald-500 text-white"
-              : "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow-[0_10px_20px_-10px_rgba(128,15,58,0.6)] hover:from-[#6D0B31] hover:to-[#C22A63]",
+              ? "border-transparent bg-[#52001F] text-white"
+              : "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow-[0_10px_20px_-10px_rgba(128,15,58,0.6)] ",
           )}
         >
           {copyState === "copied" ? (

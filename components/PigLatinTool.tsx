@@ -162,7 +162,7 @@ export function PigLatinTool() {
               <span className="self-center text-xs font-semibold text-text-secondary">Try:</span>
               {EXAMPLES.map((ex) => (
                 <button key={ex.label} type="button" data-testid={`piglatin-example-${ex.label.toLowerCase().replace(/\s+/g, "-")}`}
-                  className="min-h-9 cursor-pointer rounded-lg border border-border-subtle bg-white px-2 text-xs font-bold hover:border-brand-primary"
+                  className="min-h-9 cursor-pointer rounded-full border border-border-subtle bg-white px-2 text-xs font-bold hover:border-brand-primary"
                   onClick={() => { setDirection("encode"); setInput(ex.text); }}>{ex.label}</button>
               ))}
             </div>

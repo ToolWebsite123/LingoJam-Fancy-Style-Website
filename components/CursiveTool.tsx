@@ -708,7 +708,7 @@ export function CursiveTool({
                 className={cn(
                   "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all duration-150 hover:-translate-y-px sm:min-h-8",
                   inputText === preset
-                    ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                    ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
                     : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/50 hover:text-brand-primary",
                 )}
               >
@@ -745,7 +745,7 @@ export function CursiveTool({
                   className={cn(
                     "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all duration-150 hover:-translate-y-px sm:min-h-8",
                     activeRecipeId === recipe.id
-                      ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                      ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
                       : "border-dashed border-brand-primary/40 bg-[#FFF8FB] text-brand-primary hover:border-brand-primary",
                   )}
                 >
@@ -769,7 +769,7 @@ export function CursiveTool({
             <div className="relative flex min-w-0 flex-1 items-center rounded-2xl border-2 border-brand-primary/60 bg-bg-main transition-all duration-150 focus-within:border-brand-primary focus-within:shadow-[0_0_0_3px_rgba(217,70,120,0.12)]">
               <span
                 aria-hidden="true"
-                className="ml-2.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#52001F] to-[#800F3A] text-white min-[480px]:flex sm:ml-3"
+                className="ml-2.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#800F3A] text-white min-[480px]:flex sm:ml-3"
               >
                 <PenLine className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -921,7 +921,7 @@ export function CursiveTool({
                 data-testid={`${prefix}-copy-all`}
                 disabled={copyAllDisabled}
                 onClick={() => void handleCopyAll()}
-                className="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#800F3A] to-[#D94678] px-3 text-sm font-bold whitespace-nowrap text-white shadow transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50 sm:px-5"
+                className="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#800F3A] hover:bg-[#52001F] px-3 text-sm font-bold whitespace-nowrap text-white shadow transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50 sm:px-5"
               >
                 <Copy className="h-4 w-4" aria-hidden="true" />
                 Copy All
@@ -958,7 +958,7 @@ export function CursiveTool({
                     className={cn(
                       "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all",
                       gnGameId === g.id
-                        ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                        ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
                         : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/50 hover:text-brand-primary",
                     )}
                   >
@@ -980,7 +980,7 @@ export function CursiveTool({
                   <button key={g.id} type="button" role="tab" aria-selected={clanGameId === g.id} data-testid={`clan-game-${g.id}`}
                     onClick={() => setClanGameId(g.id)}
                     className={cn("inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all",
-                      clanGameId === g.id ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                      clanGameId === g.id ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
                         : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/50 hover:text-brand-primary")}>
                     {g.label} /{g.limit}
                   </button>

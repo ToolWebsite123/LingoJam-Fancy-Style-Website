@@ -195,7 +195,7 @@ export function MorseTool(){
           <span className="self-center text-xs font-semibold text-text-secondary">Prosigns:</span>
           {PROSIGNS.map(p=>(
             <button key={p.name} type="button" title={`${p.code} — ${p.meaning}`} data-testid={`morse-prosign-${p.name}`}
-              className="min-h-9 cursor-pointer rounded-lg border border-border-subtle bg-white px-2 text-xs font-bold hover:border-brand-primary"
+              className="min-h-9 cursor-pointer rounded-full border border-border-subtle bg-white px-2 text-xs font-bold hover:border-brand-primary"
               onClick={()=>setInput(v=>(v.trim()?v.trim()+" ":"")+(direction==="encode"?p.name:p.code))}>
               {p.name} <span className="font-mono font-normal">{p.code}</span>
             </button>

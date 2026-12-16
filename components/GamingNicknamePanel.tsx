@@ -153,7 +153,7 @@ export function GamingNicknamePanel({
                   className={cn(
                     "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all",
                     gameId === g.id
-                      ? "border-transparent bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white shadow"
+                      ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
                       : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/50 hover:text-brand-primary",
                   )}
                 >
@@ -278,7 +278,7 @@ export function GamingNicknamePanel({
                         className={cn(
                           "min-h-9 cursor-pointer px-2.5 text-sm font-semibold transition-colors",
                           selectedTagId === tag.id
-                            ? "bg-gradient-to-r from-[#800F3A] to-[#D94678] text-white"
+                            ? "bg-[#800F3A] hover:bg-[#52001F] text-white"
                             : "bg-bg-main text-text-main hover:bg-bg-subtle",
                         )}
                       >
@@ -416,7 +416,7 @@ export function GamingNicknamePanel({
               type="button"
               data-testid="gn-gen-shuffle"
               onClick={() => setSeed((s) => s + 1)}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full bg-gradient-to-r from-[#800F3A] to-[#D94678] px-4 text-sm font-bold text-white shadow transition-transform hover:scale-[1.03]"
+              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full bg-[#800F3A] hover:bg-[#52001F] px-4 text-sm font-bold text-white shadow transition-transform hover:scale-[1.03]"
             >
               <Dices className="h-4 w-4" aria-hidden="true" />
               Generate 30 more
