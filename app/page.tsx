@@ -19,12 +19,12 @@ import { HomeHeroWatchDemo } from "@/components/HomeHeroWatchDemo";
 import { HomeToolCard } from "@/components/HomeToolCard";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_NAME } from "@/lib/site-config";
-import { TOOL_COUNT, getLiveToolsBySection } from "@/lib/constants/tools";
+import { getLiveToolsBySection } from "@/lib/constants/tools";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildWebApplicationSchema } from "@/lib/seo/schema";
 
 const HOMEPAGE_TITLE = `${BRAND_NAME} – Fancy Text & Font Generator`;
-const HOMEPAGE_DESCRIPTION = `Make your text more creative with ${TOOL_COUNT} free fancy text, font, social media and gaming name tools. Type, preview stylish styles live, and copy with one click — no sign-up.`;
+const HOMEPAGE_DESCRIPTION = `Make your text more creative with free fancy text, font, social media and gaming name tools. Type, preview stylish styles live, and copy with one click — no sign-up.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: HOMEPAGE_TITLE,
@@ -236,7 +236,7 @@ export default function HomePage() {
                     fill="currentColor"
                   />
                 </svg>
-                <span>{TOOL_COUNT} Free Text Tools · No Sign-up</span>
+                <span>Free Text Tools · No Sign-up</span>
               </span>
             </div>
 
@@ -249,7 +249,7 @@ export default function HomePage() {
             </h1>
 
             <p className="max-w-[440px] pt-1 text-base leading-relaxed text-[#70616A] sm:text-[17px]">
-              Welcome to {BRAND_NAME} — {TOOL_COUNT} free fancy text, font,
+              Welcome to {BRAND_NAME} — free fancy text, font,
               social media and gaming name tools. Type your text, preview
               stylish styles live, and copy with one click. No sign-up needed.
             </p>
@@ -286,7 +286,7 @@ export default function HomePage() {
                 data-testid="hero-explore-all-tools"
                 className="inline-flex min-h-11 items-center text-sm font-semibold text-[#800F3A] underline-offset-4 hover:underline"
               >
-                Explore all {TOOL_COUNT} text tools
+                Explore all text tools
               </Link>
               <HomeHeroWatchDemo />
             </div>

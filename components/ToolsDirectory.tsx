@@ -18,10 +18,8 @@ export interface ToolsDirectoryGroup {
  */
 export function ToolsDirectory({
   groups,
-  totalCount,
 }: {
   groups: readonly ToolsDirectoryGroup[];
-  totalCount: number;
 }) {
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
@@ -86,7 +84,7 @@ export function ToolsDirectory({
         >
           {q
             ? `${toolsLabel(visibleCount)} matching “${query.trim()}”`
-            : `${toolsLabel(totalCount)} — all free, no sign-up`}
+             : "All tools — free, no sign-up"}
         </p>
       </div>
 

@@ -438,8 +438,8 @@ export function getLiveTools(): ToolRegistryEntry[] {
 /**
  * True number of live tools. The registry also contains the home page
  * (url "/"), which is not a tool, so it is excluded — that home entry is
- * why a naive registry/category sum reads 32 while there are 31 tools.
- * Use this everywhere a tool count is displayed; never hardcode it.
+ * why a naive registry/category sum reads one higher than the tool count.
+ * Internal/tests only — the count is not displayed in the UI.
  */
 export const TOOL_COUNT = MASTER_TOOL_REGISTRY.filter(
   (tool) => tool.isLive && tool.url !== "/",

@@ -60,9 +60,7 @@ export function HeaderSearchModal({ open, onClose }: HeaderSearchModalProps) {
       const target = document.getElementById("style-results-panel");
       target?.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
-      router.push(
-        `/fancy-text-generator?q=${encodeURIComponent(styleName)}#generator`,
-      );
+      router.push("/fancy-text-generator");
     }
   }
 

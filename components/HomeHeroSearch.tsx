@@ -39,9 +39,7 @@ export function HomeHeroSearch() {
       router.push(first.href);
     } else if (styles[0]) {
       setOpen(false);
-      router.push(
-        `/fancy-text-generator?q=${encodeURIComponent(styles[0].title)}#generator`,
-      );
+      router.push("/fancy-text-generator");
     }
   }
 
@@ -145,7 +143,7 @@ export function HomeHeroSearch() {
                     {styles.map((style) => (
                       <li key={style.id}>
                         <Link
-                          href={`/fancy-text-generator?q=${encodeURIComponent(style.title)}#generator`}
+                          href="/fancy-text-generator"
                           onClick={() => setOpen(false)}
                           className="group flex min-h-11 items-center justify-between gap-3 rounded-2xl px-3 py-2 transition-colors hover:bg-[#FCEAF1] dark:hover:bg-[#331a27]"
                         >

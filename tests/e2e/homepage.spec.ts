@@ -34,7 +34,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     // LingoJam branding in header & single H1 "Make Your Text More Creative"
     await expect(page.locator("header")).toContainText("LingoJam");
     await expect(page.getByTestId("hero-badge")).toContainText(
-      "31 Free Text Tools",
+      "Free Text Tools",
     );
     const h1s = page.locator("h1");
     await expect(h1s).toHaveCount(1);

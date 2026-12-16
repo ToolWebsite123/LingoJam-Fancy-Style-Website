@@ -119,11 +119,6 @@ export function Header() {
     },
   ].filter((group) => group.tools.length > 0);
 
-  const totalToolsCount = toolGroups.reduce(
-    (sum, group) => sum + group.tools.length,
-    0,
-  );
-
   const currentToolGroup = toolGroups.find((group) =>
     group.tools.some((tool) => tool.url === pathname),
   );
@@ -532,7 +527,7 @@ export function Header() {
                         className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-2.5 py-1 text-[11px] font-medium text-text-secondary transition-colors hover:border-brand-primary/35 hover:text-brand-primary"
                       >
                         <Search className="h-3 w-3" aria-hidden="true" />
-                        <span>Search {totalToolsCount} tools</span>
+                        <span>Search tools</span>
                       </button>
                     </div>
                   </div>

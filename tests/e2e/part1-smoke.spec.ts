@@ -8,9 +8,9 @@ import { expect, test } from "@playwright/test";
 
 test("home: tool count, explore link, no translator system, footer", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("hero-badge")).toContainText("31 Free Text Tools");
+  await expect(page.getByTestId("hero-badge")).toContainText("Free Text Tools");
   const explore = page.getByTestId("hero-explore-all-tools");
-  await expect(explore).toContainText("Explore all 31 text tools");
+  await expect(explore).toContainText("Explore all text tools");
   await expect(explore).toHaveAttribute("href", "/tools");
 
   await expect(page.getByTestId("popular-translators-section")).toHaveCount(0);
@@ -43,7 +43,7 @@ test("home category card: aria-expanded/controls + panel opens", async ({ page }
 test("/tools: grouped directory with working filter", async ({ page }) => {
   await page.goto("/tools");
   await expect(page).toHaveTitle(/All Text Tools \| LingoJam/);
-  await expect(page.getByTestId("tools-filter-count")).toContainText("31 tools");
+  await expect(page.getByTestId("tools-filter-count")).toContainText("All tools — free, no sign-up");
   await expect(page.locator('[data-testid^="tools-link-"]')).toHaveCount(31);
 
   await page.getByTestId("tools-filter-input").fill("morse");

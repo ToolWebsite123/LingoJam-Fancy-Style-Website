@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { ToolsDirectory } from "@/components/ToolsDirectory";
 import { BRAND_NAME } from "@/lib/site-config";
-import { TOOL_COUNT, getToolSections } from "@/lib/constants/tools";
+import { getToolSections } from "@/lib/constants/tools";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "All Text Tools",
-  description: `Browse all ${TOOL_COUNT} free text tools on ${BRAND_NAME}: fancy text and font generators, social media fonts, gaming name generators, symbols, and text converters. No sign-up.`,
+  description: `Browse all free text tools on ${BRAND_NAME}: fancy text and font generators, social media fonts, gaming name generators, symbols, and text converters. No sign-up.`,
   path: "/tools",
 });
 
@@ -33,7 +33,7 @@ export default function ToolsPage() {
           filter by name.
         </p>
       </div>
-      <ToolsDirectory groups={groups} totalCount={TOOL_COUNT} />
+      <ToolsDirectory groups={groups} />
     </div>
   );
 }

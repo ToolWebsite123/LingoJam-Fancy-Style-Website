@@ -296,14 +296,12 @@ export function FancyTextGenerator({
 
     const params = new URLSearchParams(window.location.search);
     const viewParam = params.get("view");
-    const queryParam = params.get("q");
     const textParam = params.get("text");
     const styleParam = params.get("style");
     const decorParam = params.get("decor");
     let frameId: number | null = null;
     if (
       viewParam === "favorites" ||
-      (queryParam && queryParam.trim().length > 0) ||
       (textParam && textParam.trim().length > 0) ||
       (styleParam && styleParam.trim().length > 0) ||
       (decorParam && decorParam.trim().length > 0)
@@ -328,9 +326,6 @@ export function FancyTextGenerator({
         if (viewParam === "favorites") {
           setActiveCategory("favorites");
           setStyleQuery("");
-        } else if (queryParam && queryParam.trim().length > 0) {
-          setActiveCategory("all");
-          setStyleQuery(queryParam.trim());
         }
       });
     }

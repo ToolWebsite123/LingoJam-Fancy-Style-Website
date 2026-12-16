@@ -38,4 +38,27 @@ test.describe("Home hero structure", () => {
     await expect(page).toHaveURL(/\/cursive-font-generator/);
     expect(errors).toEqual([]);
   });
+
+  test("style results link to the plain fancy page, no ?q= or #generator", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const search = page.getByTestId("hero-search-input");
+    await search.fill("Bold Sans");
+    const styleLink = page.getByRole("link", { name: /Bold Sans/ }).first();
+    await expect(styleLink).toBeVisible();
+    await expect(styleLink).toHaveAttribute("href", "/fancy-text-generator");
+    await styleLink.click();
+    await expect(page).toHaveURL(/\/fancy-text-generator$/);
+
+    await page.goto("/");
+    await page.getByTestId("header-search-button").click();
+    await page.getByTestId("header-search-input").fill("Bold Sans");
+    await page
+      .getByTestId("header-search-modal")
+      .getByRole("button", { name: /Bold Sans/ })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/fancy-text-generator$/);
+  });
 });
