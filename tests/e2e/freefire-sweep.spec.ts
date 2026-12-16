@@ -64,7 +64,7 @@ test.describe("free fire stylish name sweep", () => {
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
 
     // Recipe
-    await page.getByTestId("freefire-recipe-pro-name").click();
+    await page.locator('[data-testid^="freefire-recipe-pro-name"]:visible').click();
     await expect(page.getByTestId("freefire-shared-input")).toHaveValue("Shadow");
 
     // Image tab

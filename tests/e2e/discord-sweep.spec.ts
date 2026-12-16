@@ -65,7 +65,7 @@ test.describe("discord font generator sweep", () => {
     ).toContainText("U+");
 
     // Recipe sets text + category
-    await page.getByTestId("discord-recipe-gaming-name").click();
+    await page.locator('[data-testid^="discord-recipe-gaming-name"]:visible').click();
     await expect(page.getByTestId("discord-shared-input")).toHaveValue(
       "Shadow Fox 07",
     );

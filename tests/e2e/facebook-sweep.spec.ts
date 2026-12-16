@@ -49,7 +49,7 @@ test.describe("facebook font generator sweep", () => {
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
 
     // Recipe
-    await page.getByTestId("facebook-recipe-birthday-post").click();
+    await page.locator('[data-testid^="facebook-recipe-birthday-post"]:visible').click();
     await expect(page.getByTestId("facebook-shared-input")).toHaveValue("Happy Birthday");
 
     // Image tab

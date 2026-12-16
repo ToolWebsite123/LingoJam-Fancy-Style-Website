@@ -71,7 +71,7 @@ test.describe("upside down text generator sweep", () => {
     await expect(page.getByTestId("alphabet-letter-flip-closest-l")).toBeVisible();
 
     // Recipe + preset
-    await page.getByTestId("upsidedown-recipe-secret-message").click();
+    await page.locator('[data-testid^="upsidedown-recipe-secret-message"]:visible').click();
     await expect(page.getByTestId("upsidedown-shared-input")).toHaveValue("Meet me at 9");
     await page.getByTestId("upsidedown-shared-input").fill("Hello World 123");
 

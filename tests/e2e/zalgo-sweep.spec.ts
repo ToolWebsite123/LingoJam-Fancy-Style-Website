@@ -48,7 +48,7 @@ test.describe("zalgo & glitch text generator sweep", () => {
     await expect(page.getByTestId("zalgo-selected-output")).toContainText("G");
 
     // Presets + sliders + seed determinism
-    await page.getByTestId("zalgo-preset-chaos").click();
+    await page.locator('[data-testid^="zalgo-preset-chaos"]:visible').click();
     await expect(page.getByTestId("zalgo-above-value")).toHaveText("12");
     await expect(page.getByTestId("zalgo-active-preset")).toHaveText("chaos");
     const chaosOut = await page.getByTestId("zalgo-custom-output").innerText();
@@ -67,7 +67,7 @@ test.describe("zalgo & glitch text generator sweep", () => {
     await expect(page.getByTestId("zalgo-above-value")).toHaveText("0");
     await expect(page.getByTestId("zalgo-platform-x")).toContainText("/ 280");
     await expect(page.getByTestId("zalgo-platform-discord")).toContainText("/ 2000");
-    await page.getByTestId("zalgo-preset-normal").click();
+    await page.locator('[data-testid^="zalgo-preset-normal"]:visible').click();
 
     // Share link restores seed + sliders after reload
     await page.getByTestId("zalgo-share-link").click();
@@ -117,7 +117,7 @@ test.describe("zalgo & glitch text generator sweep", () => {
     await expect(page.getByTestId("alphabet-letter-zalgo-heavy-a")).toBeVisible();
 
     // Recipe + preset
-    await page.getByTestId("zalgo-recipe-creeping-caption").click();
+    await page.locator('[data-testid^="zalgo-recipe-creeping-caption"]:visible').click();
     await expect(page.getByTestId("zalgo-shared-input")).toHaveValue("it is getting closer");
     await page.getByTestId("zalgo-shared-input").fill("Glitch Text 123");
 

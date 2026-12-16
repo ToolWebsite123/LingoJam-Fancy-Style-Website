@@ -68,7 +68,7 @@ test.describe("tiktok font generator sweep", () => {
     ).toContainText("U+");
 
     // Recipe sets text + category
-    await page.getByTestId("tiktok-recipe-gaming-name").click();
+    await page.locator('[data-testid^="tiktok-recipe-gaming-name"]:visible').click();
     await expect(page.getByTestId("tiktok-shared-input")).toHaveValue(
       "Shadow Fox 07",
     );

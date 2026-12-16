@@ -69,26 +69,25 @@ export function FancyGeneratorWithPreview({
     setPreviewStyleId(style.id);
   }, []);
 
-  return (
-    <>
-      {withImageFonts ? (
-        <div className="mx-auto max-w-[1200px] px-4 pt-5 sm:px-6">
-          {/* TRY presets (same row as curated pages) above the mode tabs */}
+  // TRY presets: desktop/tablet above the mode tabs (original order);
+  // mobile copy renders below the style-search toolbar via
+  // belowToolbarSlot so search comes before the chips.
+  const renderTryPresets = (suffix: string) => (
           <div
-            className="flex flex-wrap items-center justify-center gap-1.5"
+            className="tabs-scroll-hidden -mx-1 flex items-center gap-1 overflow-x-auto px-1 py-0.5 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:py-0"
             aria-label="Example phrases"
           >
-            <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
+            <span className="shrink-0 text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
               Try:
             </span>
             {FANCY_PRESETS.map((preset) => (
               <button
                 key={preset}
                 type="button"
-                data-testid={`fancy-preset-${preset.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                data-testid={`fancy-preset-${preset.toLowerCase().replace(/[^a-z0-9]+/g, "-")}${suffix}`}
                 onClick={() => setInputText(preset)}
                 className={cn(
-                  "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all duration-150 hover:-translate-y-px sm:min-h-8",
+                  "inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-2.5 text-[13px] leading-none font-semibold transition-colors duration-150",
                   inputText === preset
                     ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
                     : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/50 hover:text-brand-primary",
@@ -98,7 +97,15 @@ export function FancyGeneratorWithPreview({
               </button>
             ))}
           </div>
-          <div className="mt-4">
+  );
+
+  return (
+    <>
+      {withImageFonts ? (
+        <div className="mx-auto max-w-[1200px] px-4 pt-5 sm:px-6">
+          {/* TRY presets (same row as curated pages) above the mode tabs */}
+          <div className="hidden sm:block">{renderTryPresets("")}</div>
+          <div className="sm:mt-3">
           <GeneratorModeTabs
             mode={mode}
             onModeChange={setMode}
@@ -122,6 +129,16 @@ export function FancyGeneratorWithPreview({
         inputText={inputText}
         onInputTextChange={setInputText}
         onStyleCardClick={handleStyleCardClick}
+        belowToolbarSlot={
+          withImageFonts ? (
+            <div
+              data-testid="fancy-try-mobile"
+              className="rounded-2xl border border-border-subtle bg-bg-card px-2.5 py-2 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)] sm:hidden"
+            >
+              {renderTryPresets("-mobile")}
+            </div>
+          ) : undefined
+        }
         imageMode={withImageFonts && mode === "image"}
       />
 

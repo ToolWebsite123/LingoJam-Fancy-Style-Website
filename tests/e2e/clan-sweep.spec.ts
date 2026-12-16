@@ -61,7 +61,7 @@ test.describe("clan name generator sweep", () => {
 
     // Alphabet codepoints + recipe
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
-    await page.getByTestId("clan-recipe-cute-clan").click();
+    await page.locator('[data-testid^="clan-recipe-cute-clan"]:visible').click();
     await expect(page.getByTestId("clan-shared-input")).toHaveValue("Mochi Club");
     await page.getByTestId("clan-shared-input").fill("Shadow Wolves");
 

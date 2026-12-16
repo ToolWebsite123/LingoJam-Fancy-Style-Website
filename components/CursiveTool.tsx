@@ -684,29 +684,28 @@ export function CursiveTool({
     showFeedback("Converted to plain text ✓");
   }, [showFeedback]);
 
-  return (
+  // TRY presets + RECIPES chips. Desktop/tablet: top of the tool card
+  // (original order). Mobile: rendered again below the style-search
+  // toolbar via belowToolbarSlot, so search comes before the chips.
+  // `suffix` keeps data-testids unique between the two copies; the
+  // hidden copy is display:none, so it leaves the a11y tree.
+  const renderTryRecipes = (suffix: string) => (
     <>
-      {/* Unified tool card: presets, tabs, one shared input, utilities */}
-      <div className="mx-auto max-w-[1200px] px-4 pt-5 sm:px-6">
-        <div
-          data-testid={`${prefix}-tool-card`}
-          className="rounded-3xl border border-border-subtle bg-bg-card p-4 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)] sm:p-5"
-        >
           <div
-            className="flex flex-wrap items-center justify-center gap-1.5"
+            className="tabs-scroll-hidden -mx-1 flex items-center gap-1 overflow-x-auto px-1 py-0.5 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:py-0"
             aria-label="Example phrases"
           >
-            <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
+            <span className="shrink-0 text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
               Try:
             </span>
             {presets.map((preset) => (
               <button
                 key={preset}
                 type="button"
-                data-testid={`${prefix}-preset-${preset.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                data-testid={`${prefix}-preset-${preset.toLowerCase().replace(/[^a-z0-9]+/g, "-")}${suffix}`}
                 onClick={() => setInputText(preset)}
                 className={cn(
-                  "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all duration-150 hover:-translate-y-px sm:min-h-8",
+                  "inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-2.5 text-[13px] leading-none font-semibold transition-colors duration-150",
                   inputText === preset
                     ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
                     : "border-border-subtle bg-bg-card text-text-secondary hover:border-brand-primary/50 hover:text-brand-primary",
@@ -719,18 +718,18 @@ export function CursiveTool({
 
           {variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" || variant === "whatsapp" || variant === "facebook" || variant === "x" || variant === "freefire" || variant === "pubg" || variant === "roblox" || variant === "gamingnick" || variant === "clan" || variant === "upsidedown" || variant === "zalgo" || variant === "vaporwave" || variant === "mirror" || variant === "decorated" ? (
             <div
-              className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5"
+              className="tabs-scroll-hidden -mx-1 mt-1.5 flex items-center gap-1 overflow-x-auto px-1 py-0.5 sm:mx-0 sm:mt-2 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:py-0"
               aria-label={`${variant} recipes`}
-              data-testid={`${prefix}-recipes`}
+              data-testid={`${prefix}-recipes${suffix}`}
             >
-              <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
+              <span className="shrink-0 text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
                 Recipes:
               </span>
               {(isDecorated ? DECORATED_RECIPES : isMirror ? MIRROR_RECIPES : isVaporwave ? VAPORWAVE_RECIPES : isZalgo ? ZALGO_RECIPES : isUpside ? UPSIDE_RECIPES : isClan ? CLAN_RECIPES : isGamingNick ? GAMINGNICK_RECIPES : isRoblox ? ROBLOX_RECIPES : isPubg ? PUBG_RECIPES : isFreeFire ? FREEFIRE_RECIPES : isX ? X_RECIPES : isFacebook ? FACEBOOK_RECIPES : isWhatsApp ? WHATSAPP_RECIPES : isTikTok ? TIKTOK_RECIPES : isDiscord ? DISCORD_RECIPES : isInstagram ? INSTAGRAM_RECIPES : isMonospace ? MONOSPACE_RECIPES : isSmallCaps ? SMALL_CAPS_RECIPES : CURSIVE_RECIPES).map((recipe) => (
                 <button
                   key={recipe.id}
                   type="button"
-                  data-testid={`${prefix}-recipe-${recipe.id}`}
+                  data-testid={`${prefix}-recipe-${recipe.id}${suffix}`}
                   aria-pressed={activeRecipeId === recipe.id}
                   onClick={() => {
                     setInputText(recipe.text);
@@ -743,7 +742,7 @@ export function CursiveTool({
                     });
                   }}
                   className={cn(
-                    "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-xs font-semibold transition-all duration-150 hover:-translate-y-px sm:min-h-8",
+                    "inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-2.5 text-[13px] leading-none font-semibold transition-colors duration-150",
                     activeRecipeId === recipe.id
                       ? "border-transparent bg-[#800F3A] hover:bg-[#52001F] text-white shadow"
                       : "border-dashed border-brand-primary/40 bg-[#FFF8FB] text-brand-primary hover:border-brand-primary",
@@ -754,8 +753,20 @@ export function CursiveTool({
               ))}
             </div>
           ) : null}
+    </>
+  );
 
-          <div className="mt-4">
+  return (
+    <>
+      {/* Unified tool card: presets, tabs, one shared input, utilities */}
+      <div className="mx-auto max-w-[1200px] px-4 pt-5 sm:px-6">
+        <div
+          data-testid={`${prefix}-tool-card`}
+          className="rounded-3xl border border-border-subtle bg-bg-card p-4 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)] sm:p-5"
+        >
+          <div className="hidden sm:block">{renderTryRecipes("")}</div>
+
+          <div className="sm:mt-3">
             <GeneratorModeTabs
               mode={tab}
               onModeChange={setTab}
@@ -944,7 +955,7 @@ export function CursiveTool({
                 aria-label="Your game — card badges judge against this budget"
                 className="flex flex-wrap items-center justify-center gap-1.5 rounded-3xl border border-border-subtle bg-bg-card px-4 py-3 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)]"
               >
-                <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
+                <span className="shrink-0 text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
                   Your game:
                 </span>
                 {GN_GAMES.map((g) => (
@@ -975,7 +986,7 @@ export function CursiveTool({
             <div className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-6">
               <div data-testid="clan-game-selector" role="tablist" aria-label="Your clan game — card badges judge against this budget"
                 className="flex flex-wrap items-center justify-center gap-1.5 rounded-3xl border border-border-subtle bg-bg-card px-4 py-3 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)]">
-                <span className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">Your clan:</span>
+                <span className="shrink-0 text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">Your clan:</span>
                 {CLAN_GAMES.map((g) => (
                   <button key={g.id} type="button" role="tab" aria-selected={clanGameId === g.id} data-testid={`clan-game-${g.id}`}
                     onClick={() => setClanGameId(g.id)}
@@ -1010,6 +1021,14 @@ export function CursiveTool({
             ffBudgetLabel={isClan ? clanGame.short : isGamingNick ? gnGame.short : isPubg || isRoblox ? "" : undefined}
             hideStickyInput
             onCopyAllRegister={handleCopyAllRegister}
+            belowToolbarSlot={
+              <div
+                data-testid={`${prefix}-try-recipes-mobile`}
+                className="rounded-2xl border border-border-subtle bg-bg-card px-2.5 py-2 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)] sm:hidden"
+              >
+                {renderTryRecipes("-mobile")}
+              </div>
+            }
             recipeSignal={variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" || variant === "whatsapp" || variant === "facebook" || variant === "x" || variant === "freefire" || variant === "pubg" || variant === "roblox" || variant === "gamingnick" || variant === "clan" || variant === "upsidedown" || variant === "zalgo" || variant === "vaporwave" || variant === "mirror" || variant === "decorated" ? recipeSignal : null}
           />
 

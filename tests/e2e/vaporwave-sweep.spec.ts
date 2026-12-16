@@ -89,11 +89,11 @@ test.describe("vaporwave text generator sweep", () => {
     await expect(page.getByTestId("vapor-platform-tiktok-name")).toContainText(/Fits|Too long/);
 
     // Recipe + preset
-    await page.getByTestId("vaporwave-recipe-japanese-name").click();
+    await page.locator('[data-testid^="vaporwave-recipe-japanese-name"]:visible').click();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(22);
     await page.getByTestId("category-menu").click();
     await page.getByTestId("category-pill-all").click();
-    await page.getByTestId("vaporwave-preset-midnight-drive").click();
+    await page.locator('[data-testid^="vaporwave-preset-midnight-drive"]:visible').click();
     await expect(page.getByTestId("vaporwave-shared-input")).toHaveValue("Midnight Drive");
     await page.getByTestId("vaporwave-shared-input").fill("Aesthetic Dream 123");
 

@@ -83,7 +83,7 @@ test.describe("gaming nickname generator sweep", () => {
 
     // Alphabet code points + recipe
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
-    await page.getByTestId("gamingnick-recipe-cute-name").click();
+    await page.locator('[data-testid^="gamingnick-recipe-cute-name"]:visible').click();
     await expect(page.getByTestId("gamingnick-shared-input")).toHaveValue("Mochi");
     await page.getByTestId("gamingnick-shared-input").fill("Shadow Wolf");
 

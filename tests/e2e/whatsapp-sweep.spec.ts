@@ -49,7 +49,7 @@ test.describe("whatsapp font generator sweep", () => {
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
 
     // Recipe
-    await page.getByTestId("whatsapp-recipe-group-name").click();
+    await page.locator('[data-testid^="whatsapp-recipe-group-name"]:visible').click();
     await expect(page.getByTestId("whatsapp-shared-input")).toHaveValue("Family Group");
 
     // Image tab

@@ -66,7 +66,7 @@ test.describe("pubg bgmi stylish name sweep", () => {
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
 
     // Recipe
-    await page.getByTestId("pubg-recipe-pro-name").click();
+    await page.locator('[data-testid^="pubg-recipe-pro-name"]:visible').click();
     await expect(page.getByTestId("pubg-shared-input")).toHaveValue("Shadow OP");
 
     // Image tab

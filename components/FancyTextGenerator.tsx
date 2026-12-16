@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  type ReactNode,
   useCallback,
   useEffect,
   useMemo,
@@ -183,6 +184,12 @@ interface FancyTextGeneratorProps {
     groupId: string;
     nonce: number;
   } | null;
+  /**
+   * Optional content rendered after the style-search toolbar and before
+   * the style cards (mobile TRY/RECIPES chips live here so the search bar
+   * comes first on small screens).
+   */
+  belowToolbarSlot?: ReactNode;
 }
 
 /**
@@ -216,6 +223,7 @@ export function FancyTextGenerator({
   onCopyAllRegister,
   imageMode = false,
   recipeSignal = null,
+  belowToolbarSlot,
 }: FancyTextGeneratorProps) {
   const [internalInputText, setInternalInputText] =
     useState<string>(defaultInputText);
@@ -1277,6 +1285,8 @@ export function FancyTextGenerator({
               onViewModeChange={handleViewModeChange}
             />
             ) : null}
+
+            {belowToolbarSlot}
 
             {/* Optional Surprise Pick / Shared Style Spotlight Card */}
             {spotlightStyle && spotlightOutput ? (

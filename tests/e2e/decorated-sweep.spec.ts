@@ -82,11 +82,11 @@ test.describe("decorated text generator sweep", () => {
     expect(copiedBuilder).toBe("꧁☬ Decorated Text ☬꧂");
 
     // Recipe + preset
-    await page.getByTestId("decorated-recipe-gaming-name").click();
+    await page.locator('[data-testid^="decorated-recipe-gaming-name"]:visible').click();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(22);
     await page.getByTestId("category-menu").click();
     await page.getByTestId("category-pill-all").click();
-    await page.getByTestId("decorated-preset-welcome").click();
+    await page.locator('[data-testid^="decorated-preset-welcome"]:visible').click();
     await expect(page.getByTestId("decorated-shared-input")).toHaveValue("Welcome");
     await page.getByTestId("decorated-shared-input").fill("Decorated Text");
 

@@ -63,7 +63,7 @@ test.describe("roblox username generator sweep", () => {
 
     // Alphabet code points + recipe
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
-    await page.getByTestId("roblox-recipe-cute-avatar").click();
+    await page.locator('[data-testid^="roblox-recipe-cute-avatar"]:visible').click();
     await expect(page.getByTestId("roblox-shared-input")).toHaveValue("Mochi");
     await page.getByTestId("roblox-shared-input").fill("Shadow Blox");
 

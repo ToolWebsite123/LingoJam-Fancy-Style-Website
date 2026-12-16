@@ -54,7 +54,7 @@ test.describe("x font generator sweep", () => {
     await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
 
     // Recipe
-    await page.getByTestId("x-recipe-thread-hook").click();
+    await page.locator('[data-testid^="x-recipe-thread-hook"]:visible').click();
     await expect(page.getByTestId("x-shared-input")).toHaveValue("5 lessons from building in public");
 
     // Image tab

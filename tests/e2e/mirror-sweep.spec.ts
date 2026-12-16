@@ -81,11 +81,11 @@ test.describe("mirror & reverse text generator sweep", () => {
     expect(charMode).toContain("👨‍👩‍👧");
 
     // Recipe + preset
-    await page.getByTestId("mirror-recipe-story-flip").click();
+    await page.locator('[data-testid^="mirror-recipe-story-flip"]:visible').click();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(22);
     await page.getByTestId("category-menu").click();
     await page.getByTestId("category-pill-all").click();
-    await page.getByTestId("mirror-preset-ambulance").click();
+    await page.locator('[data-testid^="mirror-preset-ambulance"]:visible').click();
     await expect(page.getByTestId("mirror-shared-input")).toHaveValue("AMBULANCE");
     await page.getByTestId("mirror-shared-input").fill("Mirror Text 123");
 
