@@ -377,6 +377,31 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     shortDescription:
       "Combine borders, prefixes, suffixes, accent symbols, and Unicode alphabets live.",
   },
+  // Part B — Urdu stylish text + multi-platform Bio Builder (Live)
+  {
+    id: "urdu-stylish-text",
+    name: "Urdu Stylish Text Generator",
+    url: "/urdu-stylish-text",
+    category: "Text Styles",
+    primaryKeyword: "urdu stylish text",
+    phase: 6,
+    isLive: true,
+    navSection: "text-styles",
+    shortDescription:
+      "Decorate Urdu names and phrases with kashida stretching, frames and Islamic ornaments in an RTL editor.",
+  },
+  {
+    id: "bio-builder",
+    name: "Bio Builder",
+    url: "/bio-builder",
+    category: "Social Media",
+    primaryKeyword: "bio builder",
+    phase: 6,
+    isLive: true,
+    navSection: "social-media",
+    shortDescription:
+      "Build a fancy bio line by line for Instagram, TikTok, Free Fire and more, with live preview and character counters.",
+  },
 ];
 
 /**

@@ -15,7 +15,8 @@ export type PlatformPreviewMode =
   | "whatsapp"
   | "tiktok-bio"
   | "facebook"
-  | "x-profile";
+  | "x-profile"
+  | "free-fire";
 
 const PLATFORM_MODES: readonly {
   id: PlatformPreviewMode;
@@ -82,6 +83,15 @@ const PLATFORM_MODES: readonly {
     limitLabel: "Facebook intro limit",
   },
   {
+    id: "free-fire",
+    label: "Free Fire",
+    handle: "FF Player",
+    displayName: "FF Player",
+    meta: "Profile bio layout",
+    limit: 50,
+    limitLabel: "Free Fire bio budget (not verified in-game)",
+  },
+  {
     id: "x-profile",
     label: "X Profile",
     handle: "@lingojam_online",
@@ -119,6 +129,11 @@ interface PlatformPreviewProps {
    * style picker is hidden. The preview input still edits the raw text.
    */
   exactText?: string;
+  /** Controlled platform mode (Bio Builder drives it from its own select) */
+  platform?: PlatformPreviewMode;
+  onPlatformChange?: (platform: PlatformPreviewMode) => void;
+  /** Hide the platform tabs + preview input (parent owns those controls) */
+  hideControls?: boolean;
 }
 
 /**
@@ -133,9 +148,19 @@ export function PlatformPreview({
   selectedStyleId: controlledStyleId,
   onSelectedStyleIdChange,
   exactText,
+  platform: controlledPlatform,
+  onPlatformChange,
+  hideControls = false,
 }: PlatformPreviewProps) {
-  const [platform, setPlatform] =
+  const [internalPlatform, setInternalPlatform] =
     useState<PlatformPreviewMode>(defaultPlatform);
+  const platform = controlledPlatform ?? internalPlatform;
+  const setPlatform = (next: PlatformPreviewMode) => {
+    if (controlledPlatform === undefined) {
+      setInternalPlatform(next);
+    }
+    onPlatformChange?.(next);
+  };
   const [internalText, setInternalText] = useState<string>(initialText);
   const rawText = controlledText ?? internalText;
   const [internalStyleId, setInternalStyleId] = useState<string>("bold-sans");
@@ -228,7 +253,8 @@ export function PlatformPreview({
         />
       </div>
 
-      {/* 7 Platform Switcher Pills */}
+      {/* Platform Switcher Pills */}
+      {!hideControls ? (
       <div
         role="tablist"
         aria-label="Platform preview modes"
@@ -256,8 +282,10 @@ export function PlatformPreview({
           );
         })}
       </div>
+      ) : null}
 
       {/* Preview Input + Style Picker */}
+      {!hideControls ? (
       <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_260px]">
         <div>
           <label
@@ -314,6 +342,8 @@ export function PlatformPreview({
         </div>
         ) : null}
       </div>
+
+      ) : null}
 
       {/* Simulated Platform Card */}
       <div
@@ -388,7 +418,7 @@ export function PlatformPreview({
         >
           <p
             data-testid="platform-preview-output"
-            className="font-unicode-preview break-words"
+            className="font-unicode-preview break-words whitespace-pre-line"
           >
             {platform === "instagram-caption" && styledOutput ? (
               <>

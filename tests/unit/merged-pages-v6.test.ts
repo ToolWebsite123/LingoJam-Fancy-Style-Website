@@ -41,23 +41,23 @@ describe("Merged duplicate pages (v6)", () => {
     }
   });
 
-  it("names every navbar tool with Generator (converters may keep Translator/Converter)", () => {
+  it("names every navbar tool with Generator (converters/builder may keep Translator/Converter/Builder)", () => {
     const navbarTools = getLiveTools().filter((t) => t.url !== "/");
-    expect(navbarTools).toHaveLength(31);
+    expect(navbarTools).toHaveLength(33);
     for (const tool of navbarTools) {
       expect(
-        /(Generator|Translator|Converter)$/.test(tool.name),
-        `${tool.name} should end with Generator/Translator/Converter`,
+        /(Generator|Translator|Converter|Builder)$/.test(tool.name),
+        `${tool.name} should end with Generator/Translator/Converter/Builder`,
       ).toBe(true);
     }
   });
 
   it("derives navbar category counts from the registry", () => {
     expect(getLiveToolsBySection("font-generator")).toHaveLength(10);
-    expect(getLiveToolsBySection("social-media")).toHaveLength(6);
+    expect(getLiveToolsBySection("social-media")).toHaveLength(7);
     expect(getLiveToolsBySection("gaming-names")).toHaveLength(5);
     expect(getLiveToolsBySection("text-translators")).toHaveLength(4);
-    expect(getLiveToolsBySection("text-styles")).toHaveLength(6);
+    expect(getLiveToolsBySection("text-styles")).toHaveLength(7);
     // Custom Style Generator lives in Fancy Text Tools after Design Studio removal
     expect(
       getLiveToolsBySection("font-generator").map((t) => t.url),

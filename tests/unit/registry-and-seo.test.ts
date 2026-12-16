@@ -90,8 +90,8 @@ afterEach(() => {
 });
 
 describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
-  it("contains all 32 canonical live routes with unique root-level URLs and unique IDs", () => {
-    expect(MASTER_TOOL_REGISTRY.length).toBe(32);
+  it("contains all 34 canonical live routes with unique root-level URLs and unique IDs", () => {
+    expect(MASTER_TOOL_REGISTRY.length).toBe(34);
 
     const urls = new Set<string>();
     const ids = new Set<string>();
@@ -114,9 +114,9 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
     expect(urls.has("/fancy-text-generator")).toBe(true);
   });
 
-  it("exposes all 32 live Phase 2–5 routes, all 7 navigation items, and Blog", () => {
+  it("exposes all 34 live Phase 2–6 routes, all 7 navigation items, and Blog", () => {
     const liveTools = getLiveTools();
-    expect(liveTools).toHaveLength(32);
+    expect(liveTools).toHaveLength(34);
     expect(liveTools.map((t) => t.url)).toContain("/fancy-text-generator");
     expect(liveTools.map((t) => t.url)).toContain("/custom-style-builder");
     expect(liveTools.map((t) => t.url)).not.toContain("/social-bio-previewer");
@@ -260,6 +260,8 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     expect(urls).toContain(buildCanonicalUrl("/binary-text-converter"));
     expect(urls).toContain(buildCanonicalUrl("/text-repeater"));
     expect(urls).toContain(buildCanonicalUrl("/custom-style-builder"));
+    expect(urls).toContain(buildCanonicalUrl("/urdu-stylish-text"));
+    expect(urls).toContain(buildCanonicalUrl("/bio-builder"));
     expect(urls).not.toContain(buildCanonicalUrl("/social-bio-previewer"));
     expect(urls).toContain(buildCanonicalUrl("/blog"));
     expect(urls).toContain(buildCanonicalUrl("/blog/free-fire-stylish-name-guide"));

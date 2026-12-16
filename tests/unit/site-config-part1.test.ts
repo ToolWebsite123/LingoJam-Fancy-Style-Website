@@ -46,9 +46,9 @@ describe("site config (single source of truth)", () => {
 });
 
 describe("tool count", () => {
-  it("is 31: registry has 32 live entries including the home page", () => {
-    expect(getLiveTools()).toHaveLength(32);
-    expect(TOOL_COUNT).toBe(31);
+  it("is 33: registry has 34 live entries including the home page", () => {
+    expect(getLiveTools()).toHaveLength(34);
+    expect(TOOL_COUNT).toBe(33);
   });
 
   it("category sections sum to TOOL_COUNT with unique urls", () => {
