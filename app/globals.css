@@ -768,3 +768,25 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .font-skeleton-shimmer { animation: none; }
 }
+
+/* Long style output: single-line ellipsis, full text on hover/long-press
+   (Part A item 8). Hover expansion only on devices that can hover. */
+.style-output-single {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.style-output-single[data-expanded="true"] {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  .group:hover .style-output-single {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+}

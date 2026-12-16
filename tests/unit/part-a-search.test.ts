@@ -10,3 +10,16 @@ describe("Part A search modal catalog", () => {
     expect(tools[0]?.href).toBe("/fancy-text-generator");
   });
 });
+
+import { clampedOutputFontSize } from "@/components/useExpandableOutput";
+
+describe("Part A long output clamp", () => {
+  it("shrinks font size as output length grows", () => {
+    expect(clampedOutputFontSize("Hi", 21)).toBe(21);
+    expect(clampedOutputFontSize("x".repeat(25), 21)).toBe(19);
+    expect(clampedOutputFontSize("x".repeat(40), 21)).toBe(17);
+    expect(clampedOutputFontSize("x".repeat(60), 21)).toBe(15);
+    expect(clampedOutputFontSize("x".repeat(120), 21)).toBe(13);
+    expect(clampedOutputFontSize("x".repeat(120), 12)).toBe(12);
+  });
+});

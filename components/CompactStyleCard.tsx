@@ -11,6 +11,10 @@ import {
   MoreHorizontal,
 } from "lucide-react";
 import { ShareStyleMenu } from "@/components/ShareStyleMenu";
+import {
+  clampedOutputFontSize,
+  useExpandableOutput,
+} from "@/components/useExpandableOutput";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 import { countUnicodeCharacters } from "@/lib/unicode/limits";
 import { xWeightedLength, X_POST_LIMIT } from "@/lib/x/x";
@@ -46,7 +50,7 @@ interface CompactStyleCardProps {
 /**
  * Short, wide compact style strip (Fancy Text Generator page).
  * Single horizontal row, min 76px tall: style name (left, 120px), preview
- * (center, wraps to 2 lines instead of ellipsis truncation, no background
+ * (center, single-line ellipsis, hover/long-press for full, no background
  * box), small copy icon button (right).
  * Click anywhere copies; border flashes green. Favorite / Share / Compare /
  * Download PNG live in a hover "⋯" menu. Risky styles get a ⚠️ after the
@@ -108,6 +112,8 @@ export const CompactStyleCard = memo(function CompactStyleCard({
       return !prev;
     });
   }, [positionMenu, styleItem.id]);
+  const { expanded, outputHandlers, shouldSuppressClick } =
+    useExpandableOutput();
   const compatibility = getStyleCompatibility(styleItem);
   const isRisky = compatibility.level === "risky";
 
@@ -175,6 +181,9 @@ export const CompactStyleCard = memo(function CompactStyleCard({
   }
 
   function handleCardClick() {
+    if (shouldSuppressClick()) {
+      return;
+    }
     const selection =
       typeof window !== "undefined" ? window.getSelection()?.toString() : "";
     if (selection && selection.length > 0) {
@@ -202,7 +211,10 @@ export const CompactStyleCard = memo(function CompactStyleCard({
       {/* Left: style name (+ ⚠️ only for may-show-boxes styles) */}
       <div className="flex w-[88px] shrink-0 flex-col justify-center gap-0.5 min-[420px]:w-[104px] sm:w-[120px]">
         <div className="flex items-center gap-1">
-        <h3 className="truncate text-xs font-medium text-[#6b7280] sm:text-[13px] dark:text-text-secondary">
+        <h3
+          title={styleItem.name}
+          className="line-clamp-2 text-xs leading-snug font-medium break-words text-[#6b7280] sm:line-clamp-1 sm:text-[13px] dark:text-text-secondary"
+        >
           {styleItem.name}
         </h3>
         {isRisky ? (
@@ -247,11 +259,17 @@ export const CompactStyleCard = memo(function CompactStyleCard({
         ) : null}
       </div>
 
-      {/* Center: preview wraps to 2 lines (no ellipsis), no background box */}
+      {/* Center: single-line ellipsis (clamped font); hover/long-press
+          reveals the full output, title tooltip as fallback */}
       <p
         data-testid={`style-output-${styleItem.id}`}
+        data-expanded={expanded ? "true" : "false"}
         title={output}
-        className="font-unicode-preview line-clamp-2 min-w-0 flex-1 text-[19px] leading-snug font-medium break-words whitespace-normal text-text-main sm:text-[21px]"
+        {...outputHandlers}
+        style={{
+          fontSize: `clamp(13px, 5.5vw, ${clampedOutputFontSize(output, 21)}px)`,
+        }}
+        className="font-unicode-preview style-output-single min-w-0 flex-1 leading-snug font-medium text-text-main"
       >
         {output}
       </p>

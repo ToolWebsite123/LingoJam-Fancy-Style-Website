@@ -4,6 +4,10 @@ import { memo, useEffect, useId, useRef, useState } from "react";
 import { Check, Columns2, Copy, Heart, ImageDown, Info } from "lucide-react";
 import { CompatibilityBadge } from "@/components/CompatibilityBadge";
 import { ShareStyleMenu } from "@/components/ShareStyleMenu";
+import {
+  clampedOutputFontSize,
+  useExpandableOutput,
+} from "@/components/useExpandableOutput";
 import { getStyleCategoryLabel } from "@/lib/constants/categories";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { downloadStylePng } from "@/lib/utils/pngExport";
@@ -57,6 +61,8 @@ export const StyleCard = memo(function StyleCard({
   const infoOpen = hoverOpen || pinnedOpen;
   const tooltipId = useId();
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { expanded, outputHandlers, shouldSuppressClick } =
+    useExpandableOutput();
   const categoryLabel = getStyleCategoryLabel(styleItem.category);
 
   useEffect(() => {
@@ -88,6 +94,7 @@ export const StyleCard = memo(function StyleCard({
   }
 
   function handleCardClick() {
+    if (shouldSuppressClick()) return;
     const selection =
       typeof window !== "undefined" ? window.getSelection()?.toString() : "";
     if (selection && selection.length > 0) {
@@ -113,7 +120,10 @@ export const StyleCard = memo(function StyleCard({
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 space-y-1">
           <div className="flex min-w-0 items-center gap-1">
-            <h3 className="truncate font-heading text-sm font-semibold tracking-tight text-text-main">
+            <h3
+              title={styleItem.name}
+              className="line-clamp-2 font-heading text-sm leading-snug font-semibold tracking-tight break-words text-text-main sm:line-clamp-1"
+            >
               {styleItem.name}
             </h3>
 
@@ -245,8 +255,11 @@ export const StyleCard = memo(function StyleCard({
       <div className="flex min-h-[5.75rem] flex-1 items-center justify-center rounded-2xl border border-border-subtle/70 bg-[linear-gradient(135deg,var(--bg-subtle),var(--bg-card)_55%,var(--bg-subtle))] px-3.5 py-4 transition-all duration-200 group-hover:border-brand-primary/30">
         <p
           data-testid={`style-output-${styleItem.id}`}
-          style={{ fontSize: `${fontSize}px` }}
-          className="font-unicode-preview line-clamp-3 w-full text-center leading-[1.45] font-medium break-words whitespace-normal text-text-main"
+          data-expanded={expanded ? "true" : "false"}
+          title={output}
+          {...outputHandlers}
+          style={{ fontSize: `${clampedOutputFontSize(output, fontSize)}px` }}
+          className="font-unicode-preview style-output-single w-full min-w-0 text-center leading-[1.45] font-medium text-text-main"
         >
           {output}
         </p>

@@ -4,6 +4,10 @@ import { memo, useEffect, useId, useRef, useState } from "react";
 import { Check, Columns2, Copy, Heart, ImageDown, Info } from "lucide-react";
 import { CompatibilityBadge } from "@/components/CompatibilityBadge";
 import { ShareStyleMenu } from "@/components/ShareStyleMenu";
+import {
+  clampedOutputFontSize,
+  useExpandableOutput,
+} from "@/components/useExpandableOutput";
 import { getStyleCategoryLabel } from "@/lib/constants/categories";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { downloadStylePng } from "@/lib/utils/pngExport";
@@ -56,6 +60,8 @@ export const StyleRow = memo(function StyleRow({
   const infoOpen = hoverOpen || pinnedOpen;
   const tooltipId = useId();
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { expanded, outputHandlers, shouldSuppressClick } =
+    useExpandableOutput();
   const categoryLabel = getStyleCategoryLabel(styleItem.category);
 
   useEffect(() => {
@@ -87,6 +93,7 @@ export const StyleRow = memo(function StyleRow({
   }
 
   function handleRowClick() {
+    if (shouldSuppressClick()) return;
     const selection =
       typeof window !== "undefined" ? window.getSelection()?.toString() : "";
     if (selection && selection.length > 0) {
@@ -111,7 +118,10 @@ export const StyleRow = memo(function StyleRow({
       {/* Left: Metadata row + Prominent transformed Unicode text */}
       <div className="min-w-0 flex-1 space-y-1.5">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="truncate font-heading text-xs font-semibold tracking-tight text-text-main sm:text-[13px]">
+          <span
+            title={styleItem.name}
+            className="line-clamp-2 font-heading text-xs leading-snug font-semibold tracking-tight break-words text-text-main sm:line-clamp-1 sm:text-[13px]"
+          >
             {styleItem.name}
           </span>
 
@@ -172,8 +182,11 @@ export const StyleRow = memo(function StyleRow({
 
         <p
           data-testid={`style-output-${styleItem.id}`}
-          style={{ fontSize: `${fontSize}px` }}
-          className="font-unicode-preview max-h-32 overflow-y-auto text-left leading-[1.45] font-medium text-text-main"
+          data-expanded={expanded ? "true" : "false"}
+          title={output}
+          {...outputHandlers}
+          style={{ fontSize: `${clampedOutputFontSize(output, fontSize)}px` }}
+          className="font-unicode-preview style-output-single min-w-0 text-left leading-[1.45] font-medium text-text-main"
         >
           {output}
         </p>
