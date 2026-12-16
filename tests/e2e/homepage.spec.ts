@@ -217,7 +217,8 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("popular-tool-fancy-text").click();
     await expect(page).toHaveURL(/\/fancy-text-generator$/);
 
-    // Starts empty with results hidden, NO Generate button, and stays 100% focused on Fancy Text styles
+    // Clearing the input shows the empty state, NO Generate button
+    await page.getByTestId("generator-input").fill("");
     await expect(page.getByTestId("empty-input-state")).toBeVisible();
     await expect(page.getByTestId("custom-style-builder")).toHaveCount(0);
     await expect(page.getByTestId("social-bio-previewer")).toHaveCount(0);
@@ -257,7 +258,10 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       "data-copy-state",
       "copied",
     );
-    await expect(page.getByTestId("copy-style-bold")).toContainText("Copied!");
+    await expect(page.getByTestId("copy-style-bold")).toHaveAttribute(
+      "aria-label",
+      "Copied Bold",
+    );
     await expect(page.getByTestId("copy-toast")).toContainText("Copied ✓");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       "𝐋𝐢𝐧𝐠𝐨 𝟐𝟎𝟐𝟔 🔥",
@@ -404,7 +408,8 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(page.getByTestId("generator-input")).toHaveValue("Nova");
     await expect(page.getByTestId("style-output-bold")).toHaveText("꧁ 𝐍𝐨𝐯𝐚 ꧂");
 
-    // Share Style popover exposes WhatsApp, X, Telegram, and copies a working Share Link
+    // Share Style popover (inside the card ⋯ menu) exposes WhatsApp, X, Telegram
+    await page.getByTestId("style-menu-button-bold").click();
     await page.getByTestId("share-style-bold").click();
     await expect(page.getByTestId("share-menu-bold")).toBeVisible();
     await expect(page.getByTestId("share-whatsapp-bold")).toHaveAttribute(
@@ -509,7 +514,9 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("close-word-mixer").click();
 
     // Side-by-Side Compare tray pins up to 3 styles and clears cleanly
+    await page.getByTestId("style-menu-button-bold").click();
     await page.getByTestId("compare-style-bold").click();
+    await page.getByTestId("style-menu-button-script").click();
     await page.getByTestId("compare-style-script").click();
     await expect(page.getByTestId("compare-styles-tray")).toBeVisible();
     await expect(page.getByTestId("compare-output-bold")).toHaveText(

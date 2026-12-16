@@ -30,6 +30,8 @@ interface CompactStyleCardProps {
   rawInput: string;
   toolPath: string;
   decoratorId?: string;
+  /** User Aa slider size; long output clamps below this (item 8) */
+  fontSize?: number;
   isFavorite: boolean;
   isCompared?: boolean;
   deferRender?: boolean;
@@ -62,6 +64,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
   rawInput,
   toolPath,
   decoratorId = "none",
+  fontSize = 21,
   isFavorite,
   isCompared = false,
   deferRender = false,
@@ -267,7 +270,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
         title={output}
         {...outputHandlers}
         style={{
-          fontSize: `clamp(13px, 5.5vw, ${clampedOutputFontSize(output, 21)}px)`,
+          fontSize: `${clampedOutputFontSize(output, fontSize)}px`,
         }}
         className="font-unicode-preview style-output-single min-w-0 flex-1 leading-snug font-medium text-text-main"
       >

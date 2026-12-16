@@ -207,6 +207,7 @@ export function StyleList({
               rawInput={liveText}
               toolPath={toolPath}
               decoratorId={decoratorId}
+              fontSize={fontSize}
               isFavorite={favoriteSet.has(style.id)}
               isCompared={compareSet?.has(style.id) ?? false}
               deferRender={index >= INITIAL_LAZY_RENDER_COUNT}

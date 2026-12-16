@@ -71,7 +71,7 @@ test("removed translator URLs return 404", async ({ request }) => {
   }
 });
 
-test("360px: style search >=180px, filter bar wraps, output wraps to 2 lines", async ({
+test("360px: style search >=180px, filter bar wraps, long output single-line ellipsis", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 740 });
@@ -90,7 +90,7 @@ test("360px: style search >=180px, filter bar wraps, output wraps to 2 lines", a
   );
   expect(overflow).toBeLessThanOrEqual(0);
 
-  // Long input: compact card output wraps (taller than one line), not ellipsis.
+  // Long input (Part A item 8): single-line ellipsis, full text in title.
   const input = page.getByTestId("generator-input").first();
   await input.fill("A very long stylish name for testing wrap behaviour today");
   const output = page.locator('[data-testid^="style-output-"]').first();
@@ -100,6 +100,6 @@ test("360px: style search >=180px, filter bar wraps, output wraps to 2 lines", a
     lineHeight: parseFloat(getComputedStyle(el).lineHeight),
     textOverflow: getComputedStyle(el).textOverflow,
   }));
-  expect(metrics.height).toBeGreaterThan(metrics.lineHeight * 1.5);
-  expect(metrics.textOverflow).not.toBe("ellipsis");
+  expect(metrics.height).toBeLessThanOrEqual(metrics.lineHeight * 1.5);
+  expect(metrics.textOverflow).toBe("ellipsis");
 });
