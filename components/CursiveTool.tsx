@@ -834,7 +834,7 @@ export function CursiveTool({
                             }}
                             className={controlMenuItemClass}
                           >
-                            <Clock className="h-3.5 w-3.5 shrink-0 text-white/70" aria-hidden="true" />
+                            <Clock className="menu-icon" aria-hidden="true" />
                             <span className="min-w-0 truncate">{entry}</span>
                           </button>
                         ))}
@@ -846,13 +846,13 @@ export function CursiveTool({
                             clearRecentInputs();
                             close();
                           }}
-                          className="flex min-h-9 w-full cursor-pointer items-center rounded-xl px-3 text-left text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                          className="menu-item menu-muted"
                         >
                           Clear
                         </button>
                       </>
                     ) : (
-                      <p className="px-3 py-2 text-sm text-white/70">
+                      <p className="menu-muted px-3 py-2 text-sm">
                         No recent texts yet
                       </p>
                     )}
@@ -877,7 +877,7 @@ export function CursiveTool({
                       }}
                       className={controlMenuItemClass}
                     >
-                      <Dices className="h-4 w-4 shrink-0 text-white/70" aria-hidden="true" />
+                      <Dices className="menu-icon" aria-hidden="true" />
                       Random example
                     </button>
                     <button
@@ -891,7 +891,7 @@ export function CursiveTool({
                       }}
                       className={controlMenuItemClass}
                     >
-                      <EyeOff className="h-4 w-4 shrink-0 text-white/70" aria-hidden="true" />
+                      <EyeOff className="menu-icon" aria-hidden="true" />
                       Copy invisible space (gaming name)
                     </button>
                     <button
@@ -905,7 +905,7 @@ export function CursiveTool({
                       }}
                       className={controlMenuItemClass}
                     >
-                      <Eraser className="h-4 w-4 shrink-0 text-white/70" aria-hidden="true" />
+                      <Eraser className="menu-icon" aria-hidden="true" />
                       Fancy → Plain text
                     </button>
                   </>

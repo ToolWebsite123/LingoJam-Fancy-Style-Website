@@ -17,6 +17,7 @@ import { xWeightedLength, X_POST_LIMIT } from "@/lib/x/x";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { downloadStylePng } from "@/lib/utils/pngExport";
 import { cn } from "@/lib/utils/cn";
+import { computeMenuPosition, announceMenuOpen, MENU_OPEN_EVENT } from "@/lib/utils/menuPosition";
 import type { TextStyle } from "@/types/style";
 
 interface CompactStyleCardProps {
@@ -76,6 +77,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
   const [menuPos, setMenuPos] = useState<{
     top: number;
     left: number;
+    maxHeight: number;
     flipped: boolean;
   } | null>(null);
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -93,28 +95,19 @@ export const CompactStyleCard = memo(function CompactStyleCard({
     const button = menuButtonRef.current;
     if (!button) return;
     const rect = button.getBoundingClientRect();
-    const menuWidth = 208;
-    const menuHeight = onToggleCompare ? 168 : 132;
-    const gap = 6;
-    const margin = 8;
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const flipped = spaceBelow < menuHeight + gap + margin && rect.top > spaceBelow;
-    const top = flipped
-      ? Math.max(margin, rect.top - menuHeight - gap)
-      : Math.min(rect.bottom + gap, window.innerHeight - menuHeight - margin);
-    const left = Math.min(
-      Math.max(margin, rect.right - menuWidth),
-      window.innerWidth - menuWidth - margin,
+    const pos = computeMenuPosition(
+      rect, 208, onToggleCompare ? 190 : 150,
+      window.innerWidth, window.innerHeight,
     );
-    setMenuPos({ top, left, flipped });
+    setMenuPos({ ...pos, flipped: pos.placement === "above" });
   }, [onToggleCompare]);
 
   const toggleMenu = useCallback(() => {
     setMenuOpen((prev) => {
-      if (!prev) positionMenu();
+      if (!prev) { announceMenuOpen(`card-${styleItem.id}`); positionMenu(); }
       return !prev;
     });
-  }, [positionMenu]);
+  }, [positionMenu, styleItem.id]);
   const compatibility = getStyleCompatibility(styleItem);
   const isRisky = compatibility.level === "risky";
 
@@ -133,8 +126,13 @@ export const CompactStyleCard = memo(function CompactStyleCard({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        menuButtonRef.current?.focus({ preventScroll: true });
       }
     };
+    const onOtherOpen = (event: Event) => {
+      if ((event as CustomEvent<string>).detail !== `card-${styleItem.id}`) setMenuOpen(false);
+    };
+    window.addEventListener(MENU_OPEN_EVENT, onOtherOpen);
     const handlePointerDown = (event: MouseEvent) => {
       const target = event.target as Node;
       if (
@@ -150,12 +148,13 @@ export const CompactStyleCard = memo(function CompactStyleCard({
     window.addEventListener("scroll", positionMenu, true);
     window.addEventListener("resize", positionMenu);
     return () => {
+      window.removeEventListener(MENU_OPEN_EVENT, onOtherOpen);
       window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handlePointerDown);
       window.removeEventListener("scroll", positionMenu, true);
       window.removeEventListener("resize", positionMenu);
     };
-  }, [menuOpen, positionMenu]);
+  }, [menuOpen, positionMenu, styleItem.id]);
 
   async function triggerCopy() {
     if (!output) {
@@ -184,8 +183,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
     void triggerCopy();
   }
 
-  const menuItemClass =
-    "flex min-h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-left text-xs font-medium text-text-main transition-colors hover:bg-bg-subtle hover:text-brand-primary";
+  const menuItemClass = "menu-item";
 
   return (
     <article
@@ -290,9 +288,9 @@ export const CompactStyleCard = memo(function CompactStyleCard({
                   aria-label={`Actions for ${styleItem.name}`}
                   data-testid={`style-menu-${styleItem.id}`}
                   data-flipped={menuPos.flipped ? "true" : "false"}
-                  style={{ top: menuPos.top, left: menuPos.left }}
+                  style={{ top: menuPos.top, left: menuPos.left, maxHeight: menuPos.maxHeight }}
                   onClick={(event) => event.stopPropagation()}
-                  className="fixed z-[100] w-52 max-w-[calc(100vw-1rem)] rounded-xl border border-border-strong bg-bg-card p-1.5 shadow-xl"
+                  className="menu-panel fixed z-[100] w-52"
                 >
               <button
                 type="button"

@@ -124,6 +124,7 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
 
         <ControlMenu
           testId="category-menu"
+          heading="Category"
           ariaLabel="Filter by category"
           buttonClassName={
             isFiltered
@@ -159,31 +160,33 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
                 >
                   <span className="flex-1">
                     {group.label}
-                    <span className="ml-1.5 text-white/60">
+                    <span className="menu-count">
                       {group.count ?? allCount}
                     </span>
                   </span>
                   {activeTab === group.id ? (
-                    <Check className="h-4 w-4 text-[#f294b4]" aria-hidden="true" />
+                    <Check className="menu-check" aria-hidden="true" />
                   ) : null}
                 </button>
               ))}
-              <div className="my-1 h-px bg-white/10" />
-              <SafeOnlyToggleItem
-                safeOnly={safeOnly}
-                onSafeOnlyChange={onSafeOnlyChange}
-              />
-              {safeCount !== undefined ? (
-                <p className="px-3 pt-1 pb-1.5 text-xs text-white/60">
-                  {safeCount} safe styles
-                </p>
-              ) : null}
+              <div className="menu-footer">
+                <SafeOnlyToggleItem
+                  safeOnly={safeOnly}
+                  onSafeOnlyChange={onSafeOnlyChange}
+                />
+                {safeCount !== undefined ? (
+                  <p className="menu-muted px-3 pt-1 pb-1.5 text-xs">
+                    {safeCount} safe styles
+                  </p>
+                ) : null}
+              </div>
             </>
           )}
         </ControlMenu>
 
         <ControlMenu
           testId="decorate-menu"
+          heading="Decorate"
           ariaLabel="Decorate all styles"
           panelClassName="w-[420px] max-w-[calc(100vw-24px)] p-3 max-sm:-right-[50px]"
           buttonClassName={fancyToolbarButtonClass}
@@ -208,12 +211,7 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
                     data-testid={`decoration-category-${category.id}`}
                     aria-pressed={decorationCategory === category.id}
                     onClick={() => onDecorationCategoryChange(category.id)}
-                    className={cn(
-                      "inline-flex min-h-8 cursor-pointer items-center rounded-full px-3 text-xs font-semibold whitespace-nowrap transition-colors",
-                      decorationCategory === category.id
-                        ? "bg-[#800F3A] text-white"
-                        : "bg-white/10 text-white/85 hover:bg-white/20 hover:text-white",
-                    )}
+className="menu-chip"
                   >
                     {category.label}
                   </button>
@@ -238,7 +236,7 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
                 >
                   <span className="flex-1">None</span>
                   {decoratorId === "none" ? (
-                    <Check className="h-4 w-4 text-[#f294b4]" aria-hidden="true" />
+                    <Check className="menu-check" aria-hidden="true" />
                   ) : null}
                 </button>
                 {activeDecorations.map((decoration) => (
@@ -257,13 +255,13 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
                   >
                     <span aria-hidden="true" className="min-w-0 flex-1 truncate">
                       {decoration.prefix.trim()} 𝒜 {decoration.suffix.trim()}
-                      <span className="ml-2 text-white/70">
+                      <span className="menu-muted ml-2 text-[13px]">
                         {decoration.label}
                       </span>
                     </span>
                     {decoratorId === decoration.id ? (
                       <Check
-                        className="h-4 w-4 shrink-0 text-[#f294b4]"
+                        className="menu-check"
                         aria-hidden="true"
                       />
                     ) : null}
@@ -271,8 +269,8 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
                 ))}
               </div>
 
-              <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-white/15 pt-2.5">
-                <label className="inline-flex min-w-[150px] flex-1 items-center gap-1.5 text-xs font-semibold text-white/85">
+              <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-border-subtle pt-2.5">
+                <label className="inline-flex min-w-[150px] flex-1 items-center gap-1.5 text-xs font-semibold text-text-secondary">
                   Digits
                   <select
                     data-testid="cursive-digits-select"
@@ -280,7 +278,7 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
                     onChange={(event) =>
                       onDigitsModeChange(event.target.value as CursiveDigitsMode)
                     }
-                    className="min-h-9 min-w-0 flex-1 cursor-pointer rounded-full border border-white/20 bg-[#241016] px-2 text-xs font-semibold text-white"
+                    className="menu-select min-w-0 flex-1"
                   >
                     <option value="plain">Keep plain 123</option>
                     <option value="bold">Bold 𝟏𝟐𝟑</option>
@@ -307,7 +305,7 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
                     ) : null}
                   </select>
                 </label>
-                <label className="inline-flex min-w-[130px] flex-1 items-center gap-1.5 text-xs font-semibold text-white/85">
+                <label className="inline-flex min-w-[130px] flex-1 items-center gap-1.5 text-xs font-semibold text-text-secondary">
                   Case
                   <select
                     data-testid="cursive-case-select"
@@ -315,7 +313,7 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
                     onChange={(event) =>
                       onCaseModeChange(event.target.value as CursiveCaseMode)
                     }
-                    className="min-h-9 min-w-0 flex-1 cursor-pointer rounded-full border border-white/20 bg-[#241016] px-2 text-xs font-semibold text-white"
+                    className="menu-select min-w-0 flex-1"
                   >
                     <option value="keep">Keep case</option>
                     <option value="lowercase">lowercase</option>

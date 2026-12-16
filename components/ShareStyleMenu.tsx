@@ -168,8 +168,8 @@ export function ShareStyleMenu({
           aria-label={`Share options for ${styleName}`}
           data-testid={`${testIdPrefix}share-menu-${styleId}`}
           className={cn(
-            "absolute right-0 z-40 w-52 max-w-[calc(100vw-2rem)] rounded-2xl border border-border-strong bg-bg-card p-1.5 shadow-lg",
-            placement === "up" ? "bottom-full mb-1.5" : "top-full mt-1.5",
+            "menu-panel absolute right-0 z-40 max-h-[min(420px,calc(100dvh-24px))] w-52",
+            placement === "up" ? "bottom-full mb-2" : "top-full mt-2",
           )}
         >
           <p className="px-2.5 py-1 text-[10.5px] font-bold tracking-[0.06em] text-text-secondary uppercase">
@@ -183,7 +183,7 @@ export function ShareStyleMenu({
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
             data-testid={`${testIdPrefix}share-whatsapp-${styleId}`}
-            className="flex min-h-9 w-full items-center gap-2.5 rounded-xl px-2.5 text-xs font-medium text-text-main transition-colors hover:bg-bg-subtle hover:text-brand-primary"
+            className="menu-item"
           >
             <MessageCircle
               className="h-3.5 w-3.5 shrink-0 text-brand-primary"
@@ -199,7 +199,7 @@ export function ShareStyleMenu({
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
             data-testid={`${testIdPrefix}share-twitter-${styleId}`}
-            className="flex min-h-9 w-full items-center gap-2.5 rounded-xl px-2.5 text-xs font-medium text-text-main transition-colors hover:bg-bg-subtle hover:text-brand-primary"
+            className="menu-item"
           >
             <ExternalLink
               className="h-3.5 w-3.5 shrink-0 text-brand-primary"
@@ -215,7 +215,7 @@ export function ShareStyleMenu({
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
             data-testid={`${testIdPrefix}share-telegram-${styleId}`}
-            className="flex min-h-9 w-full items-center gap-2.5 rounded-xl px-2.5 text-xs font-medium text-text-main transition-colors hover:bg-bg-subtle hover:text-brand-primary"
+            className="menu-item"
           >
             <Send
               className="h-3.5 w-3.5 shrink-0 text-brand-primary"
@@ -234,7 +234,7 @@ export function ShareStyleMenu({
             role="menuitem"
             onClick={() => void handleCopyShareLink()}
             data-testid={`${testIdPrefix}share-copy-link-${styleId}`}
-            className="flex min-h-9 w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 text-left text-xs font-semibold text-brand-primary transition-colors hover:bg-bg-subtle"
+            className="menu-item font-semibold text-brand-primary"
           >
             {linkCopied ? (
               <>

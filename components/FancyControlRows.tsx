@@ -215,6 +215,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
 
       <ControlMenu
         testId="category-menu"
+        heading="Category"
         ariaLabel="Filter by category"
         buttonClassName={
           activeCategory !== "all" || safeOnly
@@ -251,22 +252,24 @@ export function FancyControlRows(props: FancyControlRowsProps) {
                 <span className="flex-1">
                   {tab.label}
                   {tab.id === "all" ? (
-                    <span className="ml-1.5 text-white/60">{allCount}</span>
+                    <span className="menu-count">{allCount}</span>
                   ) : null}
                 </span>
                 {activeCategory === tab.id ? (
-                  <Check className="h-4 w-4 text-[#f294b4]" aria-hidden="true" />
+                  <Check className="menu-check" aria-hidden="true" />
                 ) : null}
               </button>
             ))}
-            <div className="my-1 h-px bg-white/10" />
-            <SafeOnlyToggleItem safeOnly={safeOnly} onSafeOnlyChange={onSafeOnlyChange} />
+            <div className="menu-footer">
+              <SafeOnlyToggleItem safeOnly={safeOnly} onSafeOnlyChange={onSafeOnlyChange} />
+            </div>
           </>
         )}
       </ControlMenu>
 
       <ControlMenu
         testId="decorate-menu"
+        heading="Decorate"
         ariaLabel="Decorate styles"
         buttonClassName={fancyToolbarButtonClass}
         label={
@@ -299,7 +302,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
               >
                 <span className="flex-1">{preset.label}</span>
                 {decoratorId === preset.id ? (
-                  <Check className="h-4 w-4 text-[#f294b4]" aria-hidden="true" />
+                  <Check className="menu-check" aria-hidden="true" />
                 ) : null}
               </button>
             ))}
@@ -389,6 +392,7 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
   <div className="ml-auto max-sm:contents">
     <ControlMenu
       testId="customize-menu"
+      heading="Customize"
       ariaLabel="Customize"
       panelClassName="w-[280px] max-w-[calc(100vw-24px)] p-2"
       buttonClassName={fancyToolbarButtonClass}
@@ -412,13 +416,13 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
             }}
             className={cn(
               controlMenuItemClass,
-              activeToolPanel === "symbols" && "bg-white/10",
+              activeToolPanel === "symbols" && "menu-item-active",
             )}
           >
-            <Sparkles className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+            <Sparkles className="menu-icon" aria-hidden="true" />
             <span className="flex-1">Add Symbols</span>
             {activeToolPanel === "symbols" ? (
-              <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
+              <Check className="menu-check" aria-hidden="true" />
             ) : null}
           </button>
           <button
@@ -432,13 +436,13 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
             }}
             className={cn(
               controlMenuItemClass,
-              activeToolPanel === "text-tools" && "bg-white/10",
+              activeToolPanel === "text-tools" && "menu-item-active",
             )}
           >
-            <SlidersHorizontal className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+            <SlidersHorizontal className="menu-icon" aria-hidden="true" />
             <span className="flex-1">Text Tools</span>
             {activeToolPanel === "text-tools" ? (
-              <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
+              <Check className="menu-check" aria-hidden="true" />
             ) : null}
           </button>
           <button
@@ -452,13 +456,13 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
             }}
             className={cn(
               controlMenuItemClass,
-              activeToolPanel === "mixer" && "bg-white/10",
+              activeToolPanel === "mixer" && "menu-item-active",
             )}
           >
-            <Layers className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+            <Layers className="menu-icon" aria-hidden="true" />
             <span className="flex-1">Mix Words</span>
             {activeToolPanel === "mixer" ? (
-              <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
+              <Check className="menu-check" aria-hidden="true" />
             ) : null}
           </button>
 
@@ -473,22 +477,22 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
             }}
             className={cn(
               controlMenuItemClass,
-              activeToolPanel === "selected-words" && "bg-white/10",
+              activeToolPanel === "selected-words" && "menu-item-active",
             )}
           >
-            <Highlighter className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+            <Highlighter className="menu-icon" aria-hidden="true" />
             <span className="flex-1">Style Selected Words</span>
             {activeToolPanel === "selected-words" ? (
-              <Check className="h-4 w-4 shrink-0 text-[#f294b4]" aria-hidden="true" />
+              <Check className="menu-check" aria-hidden="true" />
             ) : null}
           </button>
 
-          <div className="my-1.5 h-px bg-white/15" />
+          <div className="menu-divider" />
 
           <div className="flex items-center gap-2 px-3 py-1.5">
             <label
               htmlFor="preview-font-size-slider"
-              className="text-sm font-bold text-white select-none"
+              className="menu-label font-bold select-none"
             >
               Aa
             </label>
@@ -504,11 +508,11 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
               }
               aria-label="Preview font size"
               data-testid="font-size-slider"
-              className="h-2 min-w-0 flex-1 cursor-pointer accent-[#e8628f]"
+              className="h-2 min-w-0 flex-1 cursor-pointer accent-[#800F3A]"
             />
             <span
               data-testid="font-size-value"
-              className="w-9 text-right text-sm font-medium tabular-nums text-white/85"
+              className="menu-muted w-9 text-right text-sm font-medium tabular-nums"
             >
               {fontSize}px
             </span>
@@ -524,7 +528,7 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
             }}
             className={controlMenuItemClass}
           >
-            <Shuffle className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+            <Shuffle className="menu-icon" aria-hidden="true" />
             Shuffle
           </button>
           <button
@@ -541,18 +545,18 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
               exportDisabled && "cursor-not-allowed opacity-45",
             )}
           >
-            <Download className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+            <Download className="menu-icon" aria-hidden="true" />
             Download
           </button>
 
           <div className="flex items-center justify-between gap-2 px-3 py-1.5">
-            <span className="text-sm font-medium text-white">
+            <span className="menu-label">
               View
             </span>
             <div
               role="group"
               aria-label="Results view layout"
-              className="inline-flex items-center rounded-full bg-white/10 p-0.5"
+              className="menu-segmented"
             >
               <button
                 type="button"
@@ -560,12 +564,7 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
                 aria-label="Grid view"
                 aria-pressed={viewMode === "grid"}
                 data-testid="view-toggle-grid"
-                className={cn(
-                  "inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full transition-colors",
-                  viewMode === "grid"
-                    ? "bg-[#800F3A] text-white"
-                    : "text-white/85 hover:text-white",
-                )}
+                
               >
                 <LayoutGrid className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -575,12 +574,7 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
                 aria-label="List view"
                 aria-pressed={viewMode === "list"}
                 data-testid="view-toggle-list"
-                className={cn(
-                  "inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full transition-colors",
-                  viewMode === "list"
-                    ? "bg-[#800F3A] text-white"
-                    : "text-white/85 hover:text-white",
-                )}
+                
               >
                 <List className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -598,7 +592,7 @@ export function CustomizeMenu(props: CustomizeMenuProps) {
               }}
               className={controlMenuItemClass}
             >
-              <Clock className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
+              <Clock className="menu-icon" aria-hidden="true" />
               Clear recently copied
             </button>
           ) : null}
@@ -629,7 +623,7 @@ export function SafeOnlyToggleItem(props: {
         aria-hidden="true"
         className={cn(
           "relative h-5 w-9 shrink-0 rounded-full transition-colors",
-          safeOnly ? "bg-[#800F3A]" : "bg-white/20",
+          safeOnly ? "bg-[#800F3A]" : "bg-[#dfc0ce] dark:bg-white/20",
         )}
       >
         <span
