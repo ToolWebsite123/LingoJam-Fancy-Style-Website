@@ -20,7 +20,7 @@ export function CookiePreferencesButton({
       onClick={() => openConsentDialog()}
       data-testid="cookie-preferences-button"
       className={cn(
-        "cursor-pointer text-left text-sm transition-colors",
+        "inline-flex min-h-11 cursor-pointer items-center text-left text-sm transition-colors sm:min-h-0",
         variant === "dark"
           ? "text-[#FCEAF1]/80 hover:text-white"
           : "text-text-secondary hover:text-brand-primary",

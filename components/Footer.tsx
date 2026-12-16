@@ -37,6 +37,9 @@ const SOCIAL_ICONS: Record<SocialNetwork, { name: string; path: string }> = {
  */
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  // Part A item 9: 44px touch targets on mobile, compact again on sm+.
+  const footerLinkClass =
+    "inline-flex min-h-11 items-center text-[#FCEAF1]/80 transition-colors hover:text-white sm:min-h-0";
   const socialLinks = activeSocialLinks();
 
   return (
@@ -72,7 +75,11 @@ export function Footer() {
         >
           {/* Column 1: Logo & Tagline */}
           <div className="space-y-3">
-            <Link href="/" className="inline-block rounded-lg">
+            <Link
+              href="/"
+              aria-label={`${BRAND_NAME} — Home`}
+              className="inline-flex min-h-11 items-center rounded-lg sm:min-h-0"
+            >
               <BrandLogo variant="dark" showTagline />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-[#FCEAF1]/75">
@@ -86,11 +93,11 @@ export function Footer() {
             <h2 className="font-heading text-sm font-semibold tracking-wide text-white">
               Quick Links
             </h2>
-            <ul className="mt-3.5 space-y-2 text-sm">
+            <ul className="mt-1.5 space-y-0 text-sm sm:mt-3.5 sm:space-y-2">
               <li>
                 <Link
                   href="/"
-                  className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                  className={footerLinkClass}
                 >
                   Home
                 </Link>
@@ -98,7 +105,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/tools"
-                  className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                  className={footerLinkClass}
                 >
                   All Tools
                 </Link>
@@ -106,7 +113,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/fancy-text-generator"
-                  className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                  className={footerLinkClass}
                 >
                   Fancy Text Generator
                 </Link>
@@ -114,7 +121,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                  className={footerLinkClass}
                 >
                   About
                 </Link>
@@ -122,7 +129,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                  className={footerLinkClass}
                 >
                   Contact
                 </Link>
@@ -131,7 +138,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="/blog"
-                    className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                    className={footerLinkClass}
                   >
                     Blog
                   </Link>
@@ -145,11 +152,11 @@ export function Footer() {
             <h2 className="font-heading text-sm font-semibold tracking-wide text-white">
               Legal
             </h2>
-            <ul className="mt-3.5 space-y-2 text-sm">
+            <ul className="mt-1.5 space-y-0 text-sm sm:mt-3.5 sm:space-y-2">
               <li>
                 <Link
                   href="/privacy-policy"
-                  className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                  className={footerLinkClass}
                 >
                   Privacy Policy
                 </Link>
@@ -157,7 +164,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/terms"
-                  className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                  className={footerLinkClass}
                 >
                   Terms of Use
                 </Link>
@@ -165,7 +172,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/disclaimer"
-                  className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                  className={footerLinkClass}
                 >
                   Disclaimer
                 </Link>
@@ -173,7 +180,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/cookie-policy"
-                  className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                  className={footerLinkClass}
                 >
                   Cookie Policy
                 </Link>
@@ -181,7 +188,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/accessibility"
-                  className="text-[#FCEAF1]/80 transition-colors hover:text-white"
+                  className={footerLinkClass}
                 >
                   Accessibility
                 </Link>
@@ -209,7 +216,7 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${BRAND_NAME} on ${item.name}`}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/12 text-white transition-colors hover:bg-white hover:text-[#52001F]"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/12 text-white transition-colors hover:bg-white hover:text-[#52001F] sm:h-10 sm:w-10"
                     >
                       <svg
                         width="18"

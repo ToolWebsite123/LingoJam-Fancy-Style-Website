@@ -112,7 +112,7 @@ export function PigLatinTool() {
           <button key={id} type="button" role="tab" aria-selected={tab === id} data-testid={`piglatin-tab-${id}`}
             onClick={() => setTab(id)} className={tab === id ? primary : btn}>{label}</button>
         ))}
-        {toast ? <span data-testid="piglatin-toast" className="self-center text-sm font-semibold text-brand-primary">{toast}</span> : null}
+        {toast ? <span role="status" aria-live="polite" data-testid="piglatin-toast" className="self-center text-sm font-semibold text-brand-primary">{toast}</span> : null}
       </div>
 
       {tab === "image" ? (

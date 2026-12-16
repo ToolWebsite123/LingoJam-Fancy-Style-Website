@@ -73,6 +73,7 @@
 }
 
 html {
+  overflow-x: clip;
   background-color: var(--bg-main);
   color: var(--text-main);
   scroll-padding-top: 5.5rem;
@@ -789,4 +790,29 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
     text-overflow: clip;
     overflow-wrap: anywhere;
   }
+}
+
+/* Part A item 12: no horizontal scroll + visible keyboard focus everywhere.
+   Unlayered so it wins over Tailwind's layered outline-none utilities on
+   interactive elements (text inputs keep their border/focus-within cues). */
+img,
+video,
+svg {
+  max-width: 100%;
+}
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="radio"]:focus-visible,
+[role="menuitem"]:focus-visible,
+[role="menuitemcheckbox"]:focus-visible,
+select:focus-visible,
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible,
+input[type="range"]:focus-visible,
+input[type="color"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
 }
