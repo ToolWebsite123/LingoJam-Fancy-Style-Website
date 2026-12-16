@@ -44,11 +44,11 @@ export function HomeHeroSearch() {
   }
 
   return (
-    <div ref={rootRef} className="relative w-full max-w-[520px]">
+    <div ref={rootRef} className="relative w-full lg:max-w-[520px]">
       <label htmlFor="home-hero-search" className="sr-only">
         Search text tools
       </label>
-      <div className="flex min-h-14 items-center gap-2 rounded-full border-2 border-[#DFC0CE] bg-white pr-2 pl-5 shadow-[0_14px_30px_-18px_rgba(128,15,58,0.45)] transition-colors focus-within:border-[#800F3A] dark:border-[#4a2b3a] dark:bg-[#21121a]">
+      <div className="flex min-h-14 items-center gap-2 rounded-full border-2 border-[#DFC0CE] bg-white pr-1.5 pl-4 sm:pr-2 sm:pl-5 shadow-[0_14px_30px_-18px_rgba(128,15,58,0.45)] transition-colors focus-within:border-[#800F3A] dark:border-[#4a2b3a] dark:bg-[#21121a]">
         <Search
           className="h-5 w-5 shrink-0 text-[#800F3A] dark:text-[#e8628f]"
           aria-hidden="true"
@@ -89,7 +89,7 @@ export function HomeHeroSearch() {
           type="button"
           data-testid="hero-search-button"
           onClick={goToFirst}
-          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full bg-[#800F3A] px-5 text-sm font-bold text-white transition-colors hover:bg-[#52001F] dark:bg-[#d94678] dark:hover:bg-[#e8628f]"
+          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full bg-[#800F3A] px-4 text-sm font-bold sm:px-5 text-white transition-colors hover:bg-[#52001F] dark:bg-[#d94678] dark:hover:bg-[#e8628f]"
         >
           Search
         </button>

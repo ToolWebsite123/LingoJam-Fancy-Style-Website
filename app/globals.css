@@ -562,6 +562,43 @@ html[data-theme="dark"] .text-slate-800 {
   animation: hero-caret-blink 0.9s steps(1, end) infinite;
 }
 
+
+/* Home hero layout: search owns a full-width row on mobile/tablet
+   (nothing beside it); illustration top-aligned with the text on
+   tablet/desktop instead of vertically centered low in the column. */
+.home-hero-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "intro"
+    "search"
+    "actions"
+    "illustration";
+}
+.hero-area-intro { grid-area: intro; }
+.hero-area-search { grid-area: search; }
+.hero-area-actions { grid-area: actions; }
+.hero-area-illustration { grid-area: illustration; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    grid-template-areas:
+      "intro illustration"
+      "search search"
+      "actions actions";
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    grid-template-areas:
+      "intro illustration"
+      "search illustration"
+      "actions illustration";
+  }
+}
+
 .hero-illustration-img {
   mix-blend-mode: multiply;
   -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%,

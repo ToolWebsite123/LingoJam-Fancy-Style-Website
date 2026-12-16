@@ -63,7 +63,7 @@ export function HomeHeroMiniGenerator() {
   return (
     <div
       data-testid="hero-mini-generator"
-      className="w-full max-w-[520px] rounded-3xl border border-[#F1DCE5] bg-white p-3.5 shadow-[0_16px_36px_-20px_rgba(128,15,58,0.35)] sm:p-4 dark:border-[#4a2b3a] dark:bg-[#21121a]"
+      className="w-full rounded-3xl lg:max-w-[520px] border border-[#F1DCE5] bg-white p-3.5 shadow-[0_16px_36px_-20px_rgba(128,15,58,0.35)] sm:p-4 dark:border-[#4a2b3a] dark:bg-[#21121a]"
     >
       <label htmlFor="hero-mini-input" className="sr-only">
         Type your name to preview fancy styles

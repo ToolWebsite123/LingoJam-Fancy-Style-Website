@@ -214,8 +214,8 @@ export default function HomePage() {
           />
         </svg>
 
-        <div className="relative mx-auto grid max-w-[1200px] items-center gap-6 px-4 pt-6 pb-10 sm:px-6 sm:pt-14 sm:pb-20 md:grid-cols-[1.02fr_0.98fr] md:gap-6 md:pt-10 md:pb-14 lg:grid-cols-[0.94fr_1.06fr] lg:gap-8 lg:pt-12 lg:pb-18">
-          <div className="min-w-0 max-w-xl space-y-4 sm:space-y-6">
+        <div className="home-hero-grid relative mx-auto grid max-w-[1200px] items-start gap-5 px-4 pt-6 pb-10 sm:px-6 sm:pt-10 sm:pb-16 md:gap-x-6 md:gap-y-5 md:pt-8 md:pb-14 lg:gap-x-8 lg:pt-8 lg:pb-16">
+          <div className="hero-area-intro min-w-0 max-w-xl space-y-4 sm:space-y-5">
             {/* Soft-pink pill badge */}
             <div>
               <span
@@ -255,15 +255,20 @@ export default function HomePage() {
               stylish styles live, and copy with one click. No sign-up needed.
             </p>
 
-            {/* Search bar before the CTAs and illustration (mobile order:
-                badge, title, intro, search, buttons, illustration) */}
-            <HomeHeroSearch />
+          </div>
 
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+          {/* Search owns its full-width row on mobile/tablet — nothing
+              sits beside it; CTAs/mini/explore stack below it. */}
+          <div className="hero-area-search min-w-0 w-full">
+            <HomeHeroSearch />
+          </div>
+
+          <div className="hero-area-actions min-w-0 max-w-xl space-y-4 sm:space-y-5 lg:max-w-none">
+            <div className="flex flex-col items-stretch gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center sm:gap-4">
               <Link
                 href="/fancy-text-generator"
                 data-testid="hero-fancy-text"
-                className="group inline-flex min-h-14 max-w-full items-center gap-2 rounded-full bg-[#800F3A] px-6 py-3.5 text-center text-sm font-bold tracking-wide text-white uppercase shadow-[0_16px_30px_-12px_rgba(128,15,58,0.55)] transition-colors hover:bg-[#52001F] sm:px-8 sm:text-base md:px-5 md:text-[13px] lg:px-8 lg:text-base"
+                className="group inline-flex min-h-14 w-full max-w-full items-center justify-center gap-2 rounded-full min-[480px]:w-auto bg-[#800F3A] px-6 py-3.5 text-center text-sm font-bold tracking-wide text-white uppercase shadow-[0_16px_30px_-12px_rgba(128,15,58,0.55)] transition-colors hover:bg-[#52001F] sm:px-8 sm:text-base md:px-5 md:text-[13px] lg:px-8 lg:text-base"
               >
                 <span>Fancy Text Generator</span>
                 <ArrowRight
@@ -275,7 +280,7 @@ export default function HomePage() {
               <Link
                 href="/tools"
                 data-testid="hero-browse-tools"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[#800F3A] px-6 py-3 text-sm font-semibold text-[#800F3A] transition-colors hover:bg-[#800F3A] hover:text-white sm:text-[15px]"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 min-[480px]:w-auto border-[#800F3A] px-6 py-3 text-sm font-semibold text-[#800F3A] transition-colors hover:bg-[#800F3A] hover:text-white sm:text-[15px]"
               >
                 <span>Browse All Tools</span>
               </Link>

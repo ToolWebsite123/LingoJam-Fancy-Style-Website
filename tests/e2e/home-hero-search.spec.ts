@@ -62,3 +62,49 @@ test.describe("Home hero structure", () => {
     await expect(page).toHaveURL(/\/fancy-text-generator$/);
   });
 });
+
+test.describe("Home hero search row + illustration alignment", () => {
+  test("mobile/tablet search is full-width alone in its row; desktop illustration raised", async ({
+    page,
+  }) => {
+    // Mobile 390 + 360: search spans the container, CTAs stack below.
+    for (const width of [390, 360]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/");
+      const searchWrap = page.locator(".hero-area-search");
+      const box = await searchWrap.boundingBox();
+      expect(box).toBeTruthy();
+      expect(box!.x).toBeLessThanOrEqual(17);
+      expect(box!.width).toBeGreaterThanOrEqual(width - 34);
+      const cta = await page.getByTestId("hero-fancy-text").boundingBox();
+      const browse = await page.getByTestId("hero-browse-tools").boundingBox();
+      expect(cta!.y).toBeGreaterThan(box!.y + box!.height);
+      // Buttons stacked cleanly below, not beside the search.
+      expect(browse!.y).toBeGreaterThan(cta!.y);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    }
+
+    // Tablet 768: illustration top-right, search full-width row below it.
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto("/");
+    const tabletSearch = await page.locator(".hero-area-search").boundingBox();
+    const tabletIll = await page
+      .getByTestId("home-hero-illustration")
+      .boundingBox();
+    const heading = await page.locator("#hero-heading").boundingBox();
+    expect(tabletSearch!.width).toBeGreaterThanOrEqual(768 - 50);
+    expect(tabletIll!.y).toBeLessThan(tabletSearch!.y);
+    expect(tabletIll!.y).toBeLessThan(heading!.y + 40);
+
+    // Desktop 1440: illustration raised to align with badge/title top.
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto("/");
+    const badge = await page.getByTestId("hero-badge").boundingBox();
+    const ill = await page.getByTestId("home-hero-illustration").boundingBox();
+    expect(ill!.y).toBeLessThanOrEqual(badge!.y + 24);
+    expect(ill!.x).toBeGreaterThan(700);
+  });
+});
