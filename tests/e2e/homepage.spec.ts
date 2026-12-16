@@ -131,6 +131,20 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       page.getByRole("heading", { name: "Font styles you can make" }),
     ).toBeVisible();
 
+    // Revised home content wording (Max, 16 Dec 2026)
+    await expect(page.getByTestId("home-content")).toContainText(
+      "Enter your words once, watch each style change as you type",
+    );
+    await expect(page.getByTestId("home-content")).toContainText(
+      "Each tool follows the same short routine",
+    );
+    await expect(page.getByTestId("home-content")).toContainText(
+      "Hit the copy icon beside your pick",
+    );
+    await expect(page.getByTestId("home-content")).not.toContainText(
+      "Type once, see every style update live",
+    );
+
     // Home illustrations (Max, 16 Dec 2026): lazy, alt text, intrinsic size
     for (const [testId, src] of [
       ["home-image-alphabet", "fancy-alphabet-letters.webp"],
@@ -150,6 +164,9 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
           img.evaluate((el) => (el as HTMLImageElement).naturalWidth),
         )
         .toBeGreaterThan(0);
+      const box = await img.boundingBox();
+      expect(box!.width).toBeLessThanOrEqual(721);
+      expect(box!.height).toBeLessThanOrEqual(box!.width * 0.57);
     }
     await expect(page.locator("#faq")).toHaveCount(1);
     const faqButton = page.getByRole("button", {

@@ -73,12 +73,12 @@ export const HOME_FAQ_ITEMS: readonly HomeFaqItem[] = [
 ];
 
 const STEPS = [
-  "Type or paste your text into the input box at the top of the page.",
-  "Scroll through the live previews and compare each font style: font names sit above every sample.",
-  "Tap the copy button next to the style you like. The styled text goes to your clipboard.",
-  "Open the app or site where you want to use it and tap the text field.",
-  "Paste the text: press Ctrl+V on Windows or Cmd+V on a Mac, or long-press the field on a phone and tap Paste.",
-  "Check how it looks before you save, because some fields reject certain characters.",
+  "Write the name, word or sentence you want to style in the box above.",
+  "Look down the preview list and pick a font style: font names are printed above every sample.",
+  "Hit the copy icon beside your pick, and the styled version lands on your clipboard.",
+  "Switch to the app or website where it will go and tap inside its text box.",
+  "Paste with Ctrl+V on Windows or Cmd+V on a Mac; on a phone, press and hold the box, then choose Paste.",
+  "Preview the result before saving, since some fields refuse certain characters.",
 ] as const;
 
 const TOOL_GROUPS = [
@@ -242,7 +242,7 @@ const inlineLink =
 
 /**
  * Decorative home illustration, full container width on mobile and
- * balanced (max 896px, centred) on desktop so text stays top-bottom.
+ * smaller (max 720px, centred, 16:9 crop) on desktop.
  * Intrinsic 1200x800 size is declared to avoid layout shift.
  */
 function HomeImage({
@@ -255,7 +255,7 @@ function HomeImage({
   testId: string;
 }) {
   return (
-    <figure className="mx-auto mt-10 w-full max-w-4xl">
+    <figure className="mx-auto mt-8 w-full max-w-[720px]">
       <Image
         data-testid={testId}
         src={src}
@@ -263,8 +263,8 @@ function HomeImage({
         width={1200}
         height={800}
         loading="lazy"
-        sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) calc(100vw - 48px), 896px"
-        className="h-auto w-full rounded-3xl border border-border-subtle bg-white object-cover shadow-[var(--shadow-list)]"
+        sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 800px) calc(100vw - 48px), 720px"
+        className="aspect-[16/9] h-auto w-full rounded-3xl border border-border-subtle bg-white object-cover shadow-[var(--shadow-list)]"
       />
     </figure>
   );
@@ -319,8 +319,9 @@ export function HomeContent() {
               <p>
                 LingoJam is a free font generator and text converter that
                 turns plain words into bold, cursive, gothic, bubble, tiny
-                and upside down styles. Type once, see every style update
-                live, and copy the one you like with a single tap. No sign-up
+                and upside down styles. Enter your words once, watch each
+                style change as you type, and grab the one you want in a
+                single tap. No sign-up
                 and no download are needed.
               </p>
               <p>
@@ -373,8 +374,8 @@ export function HomeContent() {
         <SectionHeading icon={Copy}>How to copy and paste fonts</SectionHeading>
         <Prose>
           <p>
-            Every tool works the same way, whether you want to style one word
-            or a full bio:
+            Each tool follows the same short routine, for a single word or a
+            whole bio:
           </p>
         </Prose>
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -404,8 +405,8 @@ export function HomeContent() {
             className="mt-0.5 h-6 w-6 shrink-0 text-brand-primary"
           />
           <p className="text-[15px] leading-relaxed text-text-secondary">
-            If the copy button does nothing on a phone, select the styled text
-            by hand and use your phone&apos;s own Copy option. Pages opened
+            When the copy icon fails on a phone, highlight the styled line
+            yourself and use the phone&apos;s built-in Copy option. Pages opened
             from a link inside Instagram or Facebook load in that app&apos;s
             built-in browser, which can block the copy button, so use its menu
             to open the page in Chrome or Safari.
