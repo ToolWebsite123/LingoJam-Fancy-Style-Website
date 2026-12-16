@@ -176,7 +176,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
 
     // Header Search & Favorites buttons present
     await expect(page.getByTestId("header-search-button")).toBeVisible();
-    await expect(page.getByTestId("header-favorites-button")).toHaveCount(0);
+    await expect(page.getByTestId("header-favorites-button")).toBeVisible(); // Part B item 1
 
     // Essential SEO metadata & valid Schema.org JSON-LD
     expect(await page.title()).toContain("LingoJam");

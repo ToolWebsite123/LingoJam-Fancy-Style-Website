@@ -49,6 +49,16 @@ export function initInstallPromptCapture(): void {
     return;
   }
   captureInitialized = true;
+  // The inline head script (app/layout.tsx) may have captured the event
+  // before hydration; adopt it so an early prompt is never missed.
+  const early = (
+    window as unknown as {
+      __ljInstallPrompt?: BeforeInstallPromptEvent | null;
+    }
+  ).__ljInstallPrompt;
+  if (early) {
+    setDeferredInstallPrompt(early);
+  }
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     setDeferredInstallPrompt(event as BeforeInstallPromptEvent);
@@ -81,3 +91,7 @@ export function resetInstallPromptForTesting(): void {
   deferredPrompt = null;
   captureInitialized = false;
 }
+
+/** Inline head script: stash beforeinstallprompt before hydration. */
+export const INSTALL_PROMPT_CAPTURE_SCRIPT =
+  "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__ljInstallPrompt=e;});";

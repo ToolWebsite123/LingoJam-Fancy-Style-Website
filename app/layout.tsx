@@ -9,6 +9,7 @@ import { PwaManager } from "@/components/PwaManager";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/seo/schema";
 import { THEME_INIT_INLINE_SCRIPT } from "@/lib/utils/theme";
+import { INSTALL_PROMPT_CAPTURE_SCRIPT } from "@/lib/utils/pwaInstall";
 import "./globals.css";
 
 /**
@@ -99,6 +100,9 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{ __html: THEME_INIT_INLINE_SCRIPT }}
+        />
+        <script
+          dangerouslySetInnerHTML={{ __html: INSTALL_PROMPT_CAPTURE_SCRIPT }}
         />
       </head>
       <body className="flex min-h-screen flex-col bg-bg-main text-text-main antialiased">
