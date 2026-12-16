@@ -27,9 +27,12 @@ export function HeaderSearchModal({ open, onClose }: HeaderSearchModalProps) {
       return;
     }
 
-    const focusTimer = requestAnimationFrame(() => {
-      inputRef.current?.focus();
-    });
+    const focusInput = () => {
+      inputRef.current?.focus({ preventScroll: true });
+      inputRef.current?.select();
+    };
+    const focusTimer = requestAnimationFrame(focusInput);
+    const focusFallback = window.setTimeout(focusInput, 60);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -40,6 +43,7 @@ export function HeaderSearchModal({ open, onClose }: HeaderSearchModalProps) {
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       cancelAnimationFrame(focusTimer);
+      window.clearTimeout(focusFallback);
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [open, onClose]);
@@ -94,7 +98,8 @@ export function HeaderSearchModal({ open, onClose }: HeaderSearchModalProps) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search tools"
-            className="min-h-11 min-w-0 flex-1 bg-transparent text-sm text-text-main placeholder:text-text-secondary/65 focus:outline-none focus-visible:outline-none sm:text-base"
+            autoFocus
+            className="min-h-11 min-w-0 flex-1 bg-transparent text-sm text-text-main placeholder:text-text-secondary/65 focus:outline-none sm:text-base"
           />
           <button
             type="button"

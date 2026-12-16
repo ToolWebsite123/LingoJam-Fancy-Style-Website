@@ -35,14 +35,18 @@ export function searchLocalCatalog(rawQuery: string): LocalSearchResults {
 
   if (query.length === 0) {
     return {
-      tools: liveTools.slice(0, 6).map((tool) => ({
-        kind: "tool",
-        id: tool.id,
-        title: tool.name,
-        subtitle: tool.shortDescription,
-        href: tool.url,
-        category: tool.category,
-      })),
+      // Popular list is tools only — the home entry ("/") is not a tool.
+      tools: liveTools
+        .filter((tool) => tool.url !== "/")
+        .slice(0, 6)
+        .map((tool) => ({
+          kind: "tool" as const,
+          id: tool.id,
+          title: tool.name,
+          subtitle: tool.shortDescription,
+          href: tool.url,
+          category: tool.category,
+        })),
       styles: TEXT_STYLES.slice(0, 6).map((style) => ({
         kind: "style",
         id: style.id,

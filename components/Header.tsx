@@ -72,6 +72,8 @@ export function Header() {
   const mobileMenuId = useId();
   const toolsMenuId = useId();
   const headerRef = useRef<HTMLElement | null>(null);
+  const searchTriggerRef = useRef<HTMLElement | null>(null);
+  const searchButtonRef = useRef<HTMLButtonElement | null>(null);
   const pathname = usePathname();
 
 
@@ -128,8 +130,19 @@ export function Header() {
   const selectedToolGroup =
     toolGroups.find((group) => group.id === activeToolGroupId) ?? toolGroups[0];
 
-  // Close menus on Escape, outside click, or Ctrl/Cmd+K shortcut
+  // Close menus on Escape / outside click; open search with Ctrl/Cmd+K or
+  // "/" (when not typing in a field). Focus returns to the trigger on close.
   useEffect(() => {
+    const isTypingTarget = (target: EventTarget | null) => {
+      const el = target as HTMLElement | null;
+      if (!el) return false;
+      return (
+        el.tagName === "INPUT" ||
+        el.tagName === "TEXTAREA" ||
+        el.tagName === "SELECT" ||
+        el.isContentEditable
+      );
+    };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         if (toolsMenuOpen) setToolsMenuOpen(false);
@@ -139,7 +152,33 @@ export function Header() {
         event.preventDefault();
         setToolsMenuOpen(false);
         setMobileMenuOpen(false);
-        setSearchOpen((prev) => !prev);
+        if (searchOpen) {
+          handleCloseSearch();
+        } else {
+          const active = document.activeElement as HTMLElement | null;
+          searchTriggerRef.current =
+            active && active !== document.body
+              ? active
+              : searchButtonRef.current;
+          setSearchOpen(true);
+        }
+      } else if (
+        event.key === "/" &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        !searchOpen &&
+        !isTypingTarget(event.target)
+      ) {
+        event.preventDefault();
+        setToolsMenuOpen(false);
+        setMobileMenuOpen(false);
+        const active = document.activeElement as HTMLElement | null;
+        searchTriggerRef.current =
+          active && active !== document.body
+            ? active
+            : searchButtonRef.current;
+        setSearchOpen(true);
       }
     };
 
@@ -159,7 +198,7 @@ export function Header() {
       window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handlePointerDown);
     };
-  }, [mobileMenuOpen, toolsMenuOpen]);
+  }, [mobileMenuOpen, toolsMenuOpen, searchOpen]);
 
   function handleToggleToolsMenu() {
     setToolsMenuOpen((prev) => {
@@ -170,10 +209,26 @@ export function Header() {
     });
   }
 
-  function handleOpenSearch() {
+  function handleOpenSearch(event?: { currentTarget: HTMLElement }) {
+    searchTriggerRef.current =
+      event?.currentTarget ?? searchButtonRef.current;
     setMobileMenuOpen(false);
     setToolsMenuOpen(false);
     setSearchOpen(true);
+  }
+
+  function handleCloseSearch() {
+    setSearchOpen(false);
+    const trigger = searchTriggerRef.current;
+    // Return focus to the element that opened search (Esc, close button,
+    // backdrop, or Ctrl/Cmd+K toggle). rAF waits for the modal to unmount.
+    requestAnimationFrame(() => {
+      if (trigger && trigger.isConnected) {
+        trigger.focus({ preventScroll: true });
+      } else {
+        searchButtonRef.current?.focus({ preventScroll: true });
+      }
+    });
   }
 
 
@@ -303,9 +358,11 @@ export function Header() {
           {/* Right Zone: Search Pill, Subtle Utility Icons, Single Primary CTA & Mobile Trigger */}
           <div className="flex shrink-0 items-center gap-1 justify-self-end sm:gap-1.5">
             <button
+              ref={searchButtonRef}
               type="button"
               onClick={handleOpenSearch}
-              aria-label="Search tools and styles"
+              aria-label="Search tools and styles (Ctrl+K or /)"
+              aria-keyshortcuts="Control+k Meta+k /"
               data-testid="header-search-button"
               className={cn(
                 "group h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary min-[380px]:h-11 min-[380px]:w-11 sm:h-9 sm:w-auto sm:gap-2 sm:border sm:border-border-subtle sm:bg-bg-subtle/45 sm:px-3 sm:hover:border-brand-primary/35 sm:hover:bg-bg-subtle",
@@ -721,10 +778,7 @@ export function Header() {
       ) : null}
 
       {searchOpen ? (
-        <HeaderSearchModal
-          open={searchOpen}
-          onClose={() => setSearchOpen(false)}
-        />
+        <HeaderSearchModal open={searchOpen} onClose={handleCloseSearch} />
       ) : null}
     </>
   );
