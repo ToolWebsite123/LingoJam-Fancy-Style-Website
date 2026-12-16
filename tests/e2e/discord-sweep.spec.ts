@@ -19,7 +19,7 @@ test.describe("discord font generator sweep", () => {
     await page.goto("/discord-fonts");
     await expect(page).toHaveTitle(/132 Copy & Paste/);
     await expect(page.getByTestId("hero-band")).toContainText("132");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect
       .poll(() =>
         page.evaluate(
@@ -48,9 +48,10 @@ test.describe("discord font generator sweep", () => {
     await page.getByTestId("category-menu").click();
     await page.getByTestId("safe-styles-toggle").click();
     await page.keyboard.press("Escape");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
 
     // Card click copies exact; panel section removed
+    if (await page.getByTestId("show-all-styles-button").count()) await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click()); // Part4: render beyond first 40
     await page.getByTestId("style-card-bold-sans").click();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(copied).toBe("𝗦𝗵𝗮𝗱𝗼𝘄 𝗙𝗼𝘅");

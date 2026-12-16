@@ -44,8 +44,9 @@ interface CompactStyleCardProps {
 
 /**
  * Short, wide compact style strip (Fancy Text Generator page).
- * Single horizontal row, ~68px tall: style name (left, 120px), preview
- * (center, ellipsis, no background box), small copy icon button (right).
+ * Single horizontal row, min 76px tall: style name (left, 120px), preview
+ * (center, wraps to 2 lines instead of ellipsis truncation, no background
+ * box), small copy icon button (right).
  * Click anywhere copies; border flashes green. Favorite / Share / Compare /
  * Download PNG live in a hover "⋯" menu. Risky styles get a ⚠️ after the
  * name with a hover tooltip. Copy/conversion logic is unchanged.
@@ -193,7 +194,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
       data-copy-state={copyState}
       onClick={handleCardClick}
       className={cn(
-        "group relative flex h-[68px] max-h-20 min-w-0 cursor-pointer items-center gap-2 rounded-xl border bg-white px-3 py-3 sm:gap-3 sm:px-4 transition-colors duration-150 hover:bg-[#fafafa] dark:bg-bg-card dark:hover:bg-bg-subtle/60",
+        "group relative flex min-h-[76px] min-w-0 cursor-pointer items-center gap-2 rounded-xl border bg-white px-3 py-3 sm:gap-3 sm:px-4 transition-colors duration-150 hover:bg-[#fafafa] dark:bg-bg-card dark:hover:bg-bg-subtle/60",
         deferRender && "style-card-perf",
         copyState === "copied"
           ? "border-emerald-500"
@@ -222,7 +223,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
         {showCharCount ? (
           <span
             data-testid={`char-count-${styleItem.id}`}
-            className="text-[11px] leading-none text-[#9ca3af] tabular-nums dark:text-text-secondary"
+            className="text-[11px] leading-none text-[#6b7280] tabular-nums dark:text-text-secondary"
           >
             {ffBudget
               ? `${countUnicodeCharacters(output)} vis · ${output.length} UTF-16`
@@ -248,11 +249,11 @@ export const CompactStyleCard = memo(function CompactStyleCard({
         ) : null}
       </div>
 
-      {/* Center: preview, single line, no background box */}
+      {/* Center: preview wraps to 2 lines (no ellipsis), no background box */}
       <p
         data-testid={`style-output-${styleItem.id}`}
         title={output}
-        className="font-unicode-preview min-w-0 flex-1 truncate text-[19px] leading-normal font-medium text-text-main sm:text-[21px]"
+        className="font-unicode-preview line-clamp-2 min-w-0 flex-1 text-[19px] leading-snug font-medium break-words whitespace-normal text-text-main sm:text-[21px]"
       >
         {output}
       </p>

@@ -8,6 +8,7 @@ import {
 } from "@/components/GeneratorModeTabs";
 import { PlatformPreview } from "@/components/PlatformPreview";
 import { cn } from "@/lib/utils/cn";
+import { BRAND_NAME } from "@/lib/site-config";
 import type { TextStyle } from "@/types/style";
 
 const FANCY_PRESETS = [
@@ -49,7 +50,7 @@ interface FancyGeneratorWithPreviewProps {
 export function FancyGeneratorWithPreview({
   styleIds,
   toolPath = "/fancy-text-generator",
-  defaultInputText = "LingoJam",
+  defaultInputText = BRAND_NAME,
   inputPlaceholder,
   curatedTitle,
   initialPreviewStyleId = "bold-sans",

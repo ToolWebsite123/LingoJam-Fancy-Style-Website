@@ -14,7 +14,7 @@ test.describe("whatsapp font generator sweep", () => {
     await page.goto("/whatsapp-fonts");
     await expect(page).toHaveTitle(/132 Copy & Paste/);
     await expect(page.getByTestId("hero-band")).toContainText("132");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 
     // Search
@@ -35,10 +35,11 @@ test.describe("whatsapp font generator sweep", () => {
     await page.getByTestId("category-menu").click();
     await page.getByTestId("safe-styles-toggle").click();
     await page.keyboard.press("Escape");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
 
     // Card click copies exact; panel section removed
     await page.getByTestId("whatsapp-shared-input").fill("Good Morning");
+    if (await page.getByTestId("show-all-styles-button").count()) await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click()); // Part4: render beyond first 40
     await page.getByTestId("style-card-bold-sans").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("𝗚𝗼𝗼𝗱 𝗠𝗼𝗿𝗻𝗶𝗻𝗴");
     await expect(page.getByTestId("whatsapp-preview-name")).toHaveCount(0);

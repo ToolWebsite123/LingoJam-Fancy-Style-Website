@@ -1,3 +1,5 @@
+import { BRAND_NAME } from "@/lib/site-config";
+
 /**
  * Renders styled Unicode text onto a canvas and downloads it as a PNG.
  * Client-only; returns false when canvas/download is unavailable.
@@ -42,7 +44,7 @@ export function downloadStylePng(text: string, styleName: string): boolean {
 
     ctx.font = `500 30px "Segoe UI", "Noto Sans", sans-serif`;
     ctx.fillStyle = "#800F3A";
-    ctx.fillText(`${styleName} · LingoJam`, width / 2, height - 84);
+    ctx.fillText(`${styleName} · ${BRAND_NAME}`, width / 2, height - 84);
 
     const link = document.createElement("a");
     link.download = `lingojam-${styleName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;

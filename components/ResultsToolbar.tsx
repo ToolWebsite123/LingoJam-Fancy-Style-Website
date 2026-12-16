@@ -103,7 +103,7 @@ export function ResultsToolbar({
       {/* Right: Style Search + Compact Sorting + Aa slider + Grid/List toggle */}
       <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto sm:gap-2.5">
         {showStyleSearch ? (
-          <div className="relative flex min-w-[150px] flex-1 items-center overflow-hidden rounded-xl border border-border-subtle bg-[#FFF8FB] transition-colors focus-within:border-brand-primary/50 focus-within:bg-bg-card sm:w-48 sm:flex-none">
+          <div className="relative flex min-w-[180px] flex-1 items-center overflow-hidden rounded-xl border border-border-subtle bg-[#FFF8FB] transition-colors focus-within:border-brand-primary/50 focus-within:bg-bg-card sm:w-48 sm:flex-none">
             <Search
               className="ml-2.5 h-3.5 w-3.5 shrink-0 text-text-secondary"
               aria-hidden="true"

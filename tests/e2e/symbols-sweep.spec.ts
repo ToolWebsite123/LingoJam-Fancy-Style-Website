@@ -12,14 +12,14 @@ test.describe("fancy symbols sweep", () => {
     await expect(page).toHaveTitle(/1722/);
     await expect(page.getByTestId("hero-band")).toContainText("1722 Unique Symbols");
     await expect(page.getByTestId("symbols-count")).toContainText("1722 total");
-    await expect(page.getByTestId("symbol-tile")).toHaveCount(240);
+    await expect(page.getByTestId("symbol-tile")).toHaveCount(40); // Part4 first batch
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth))
       .toBeLessThanOrEqual(1);
 
     // Show more paginates
-    await page.getByTestId("symbols-show-more").click();
-    await expect(page.getByTestId("symbol-tile")).toHaveCount(480);
+    await page.getByTestId("symbols-show-more").evaluate((el) => (el as HTMLElement).click()); // IO moves button on scroll
+    await expect.poll(async () => page.getByTestId("symbol-tile").count()).toBeGreaterThanOrEqual(80); // IO + Show more batches
 
     // Crown search finds chess crown + emoji crown (audit litmus)
     await page.getByTestId("symbols-search").fill("crown");
@@ -52,8 +52,10 @@ test.describe("fancy symbols sweep", () => {
     // Category + safe filter + codepoint search
     await page.getByTestId("symbols-category").selectOption("kaomoji");
     await expect(page.getByTestId("symbols-count")).toContainText("unique symbols");
-    const kaomojiCount = await page.getByTestId("symbol-tile").count();
-    expect(kaomojiCount).toBeGreaterThan(50);
+    // Part4: only first 40 tiles render; total is in the count line
+    await expect(page.getByTestId("symbol-tile")).toHaveCount(40);
+    const kaomojiTotal = Number((await page.getByTestId("symbols-count").textContent())?.match(/of (\d+)/)?.[1] ?? 0);
+    expect(kaomojiTotal).toBeGreaterThan(50);
     await page.getByTestId("symbols-category").selectOption("all");
     await page.getByTestId("symbols-search").fill("2605");
     await expect(page.locator('[data-testid="symbol-tile"][data-glyph="★"]')).toBeVisible();

@@ -246,7 +246,7 @@ export const StyleCard = memo(function StyleCard({
         <p
           data-testid={`style-output-${styleItem.id}`}
           style={{ fontSize: `${fontSize}px` }}
-          className="font-unicode-preview line-clamp-3 w-full text-center leading-[1.45] font-medium text-text-main"
+          className="font-unicode-preview line-clamp-3 w-full text-center leading-[1.45] font-medium break-words whitespace-normal text-text-main"
         >
           {output}
         </p>

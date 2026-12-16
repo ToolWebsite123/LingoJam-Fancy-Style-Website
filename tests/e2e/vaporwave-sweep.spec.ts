@@ -12,7 +12,7 @@ test.describe("vaporwave text generator sweep", () => {
     await page.goto("/vaporwave-text-generator");
     await expect(page).toHaveTitle(/132 Aesthetic Fullwidth Styles/);
     await expect(page.getByTestId("hero-band")).toContainText("132");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth))
       .toBeLessThanOrEqual(1);
@@ -39,7 +39,7 @@ test.describe("vaporwave text generator sweep", () => {
     await page.getByTestId("category-menu").click();
     await page.getByTestId("safe-styles-toggle").click();
     await page.keyboard.press("Escape");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await page.getByTestId("style-search-input").fill("japanese neon");
     await expect(page.getByTestId("style-card-vapor-jp-neon")).toBeVisible();
     await page.getByTestId("style-search-input").fill("");

@@ -1,4 +1,4 @@
-import { BRAND_CONFIG } from "@/lib/config/brand";
+import { BRAND_NAME } from "@/lib/site-config";
 import { cn } from "@/lib/utils/cn";
 
 interface BrandLogoProps {
@@ -9,7 +9,7 @@ interface BrandLogoProps {
 }
 
 /**
- * Refined LingoJam quill & serif wordmark driven by BRAND_CONFIG.
+ * Refined quill & serif wordmark driven by lib/site-config.
  */
 export function BrandLogo({
   className,
@@ -17,8 +17,11 @@ export function BrandLogo({
   variant = "light",
 }: BrandLogoProps) {
   const isDark = variant === "dark";
-  const brandName = BRAND_CONFIG.name;
-  const hasSplit = brandName === "LingoJam";
+  const brandName = BRAND_NAME;
+  // Two-tone split at the last internal capital ("Lingo"+"Jam"); a
+  // single-word brand name renders in one color.
+  const splitMatch = /^(.+?)([A-Z][a-z]*)$/.exec(brandName);
+  const hasSplit = Boolean(splitMatch);
 
   return (
     <span
@@ -63,11 +66,11 @@ export function BrandLogo({
             isDark ? "text-white" : "text-[#24121D]",
           )}
         >
-          {hasSplit ? (
+          {hasSplit && splitMatch ? (
             <>
-              Lingo
+              {splitMatch[1]}
               <span className={isDark ? "text-[#FCEAF1]" : "text-[#800F3A]"}>
-                Jam
+                {splitMatch[2]}
               </span>
             </>
           ) : (

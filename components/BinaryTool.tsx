@@ -5,6 +5,7 @@ import {
   ASCII_CHART, BINARY_SEPARATORS, FORMAT_DEFS, byteBreakdown, decodeBinary,
   formatBytes, textToBytes, type BinarySeparatorId,
 } from "@/lib/binary/binary";
+import { BRAND_NAME } from "@/lib/site-config";
 
 const btn = "min-h-10 cursor-pointer rounded-xl border border-border-subtle bg-white px-3 text-sm font-semibold text-text-main hover:border-brand-primary hover:text-brand-primary disabled:opacity-50";
 const primary = "min-h-10 cursor-pointer rounded-xl bg-brand-primary px-4 text-sm font-bold text-white disabled:opacity-50";
@@ -17,7 +18,7 @@ function download(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-const PRESETS = ["Hello 123", "Hi!", "😀سلام", "LingoJam 2026"] as const;
+const PRESETS = ["Hello 123", "Hi!", "😀سلام", `${BRAND_NAME} 2026`] as const;
 
 export function BinaryTool() {
   const [tab, setTab] = useState<"converter" | "image">("converter");

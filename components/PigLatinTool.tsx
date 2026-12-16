@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CursiveImageFonts, PIGLATIN_IMAGE_FONTS } from "@/components/CursiveImageFonts";
+import { BRAND_NAME } from "@/lib/site-config";
 import {
   ALPHABET_EXAMPLES, DIALECTS, EXAMPLES, PRACTICE_WORDS,
   breakdownPigLatin, decodePigLatin, encodePigLatin, encodeWord,
@@ -89,7 +90,7 @@ export function PigLatinTool() {
     if (line) lines.push(line);
     lines.slice(0, 5).forEach((l, i) => c.fillText(l, 600, 280 + i * 72));
     c.fillStyle = "#666"; c.font = "600 26px sans-serif";
-    c.fillText("Pig Latin Translator · LingoJam", 600, 580);
+    c.fillText(`Pig Latin Translator · ${BRAND_NAME}`, 600, 580);
     canvas.toBlob((b) => { if (b) download(b, "lingojam-pig-latin.png"); }, "image/png");
   };
 

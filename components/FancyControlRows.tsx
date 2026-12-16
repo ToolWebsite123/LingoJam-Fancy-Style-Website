@@ -97,7 +97,7 @@ export function StyleSearchSort(props: {
   const { styleQuery, onStyleQueryChange, sortMode, onSortModeChange } = props;
   return (
     <>
-      <div className="flex h-9 min-w-0 flex-1 items-center rounded-full border border-[#eee] bg-white transition-colors focus-within:border-brand-primary/50 max-sm:basis-[180px] sm:max-w-[260px] dark:border-white/10 dark:bg-transparent">
+      <div className="flex h-9 min-w-[180px] flex-1 items-center rounded-full border border-[#eee] bg-white transition-colors focus-within:border-brand-primary/50 sm:max-w-[260px] dark:border-white/10 dark:bg-transparent">
         <Search
           className="ml-3 h-4 w-4 shrink-0 text-text-secondary"
           aria-hidden="true"
@@ -310,8 +310,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
       <div className="ml-auto flex items-center gap-2 max-sm:contents">
         <button
           type="button"
-          role="tab"
-          aria-selected={activeCategory === "favorites"}
+          aria-pressed={activeCategory === "favorites"}
           aria-label="Favorites"
           title="Favorites"
           data-testid="category-pill-favorites"
@@ -330,8 +329,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
         </button>
         <button
           type="button"
-          role="tab"
-          aria-selected={activeCategory === "recent"}
+          aria-pressed={activeCategory === "recent"}
           aria-label="Recently Copied"
           title="Recently Copied"
           data-testid="category-pill-recent"

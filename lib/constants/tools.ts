@@ -2,7 +2,7 @@ import type {
   NavigationSectionId,
   ToolRegistryEntry,
 } from "@/types/generator";
-import { TEXT_STYLES } from "@/lib/unicode/registry";
+import { BRAND_NAME, TEXT_STYLE_COUNT } from "@/lib/site-config";
 
 /**
  * PRD Section 10.8 — Authoritative Master Tool Registry.
@@ -18,7 +18,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
   // Phase 2 (MVP Launch) — Clean Homepage Hub + Dedicated Full Fancy Text Generator
   {
     id: "main-fancy-text-generator",
-    name: "LingoJam Home",
+    name: `${BRAND_NAME} Home`,
     url: "/",
     category: "Main Generator",
     primaryKeyword: "creative text tools",
@@ -38,7 +38,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     isLive: true,
     navSection: "font-generator",
     shortDescription:
-      `Transform normal text into ${TEXT_STYLES.length} stylish Unicode fonts instantly in your browser.`
+      `Transform normal text into ${TEXT_STYLE_COUNT} stylish Unicode fonts instantly in your browser.`
   },
   {
     id: "cursive-font-generator",
@@ -426,13 +426,40 @@ export const LIVE_STATIC_PAGES: readonly StaticPageEntry[] = [
   { label: "Contact", url: "/contact" },
   { label: "Privacy Policy", url: "/privacy-policy" },
   { label: "Cookie Policy", url: "/cookie-policy" },
-  { label: "Terms", url: "/terms" },
+  { label: "Terms of Use", url: "/terms" },
   { label: "Disclaimer", url: "/disclaimer" },
   { label: "Accessibility", url: "/accessibility" },
 ];
 
 export function getLiveTools(): ToolRegistryEntry[] {
   return MASTER_TOOL_REGISTRY.filter((tool) => tool.isLive);
+}
+
+/**
+ * True number of live tools. The registry also contains the home page
+ * (url "/"), which is not a tool, so it is excluded — that home entry is
+ * why a naive registry/category sum reads 32 while there are 31 tools.
+ * Use this everywhere a tool count is displayed; never hardcode it.
+ */
+export const TOOL_COUNT = MASTER_TOOL_REGISTRY.filter(
+  (tool) => tool.isLive && tool.url !== "/",
+).length;
+
+/** Live tools grouped by nav section (home excluded), in nav order. */
+export interface ToolSection {
+  id: NavigationSectionId;
+  label: string;
+  tools: ToolRegistryEntry[];
+}
+
+export function getToolSections(): ToolSection[] {
+  return NAVIGATION_ORDER.filter((id) => id !== "home" && id !== "blog")
+    .map((id) => ({
+      id,
+      label: NAVIGATION_SECTION_LABELS[id],
+      tools: getLiveToolsBySection(id),
+    }))
+    .filter((section) => section.tools.length > 0);
 }
 
 export function getToolByUrl(url: string): ToolRegistryEntry | undefined {

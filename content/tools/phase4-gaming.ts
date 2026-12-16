@@ -1,6 +1,7 @@
 import type { CompatibilityTargetId } from "@/types/compatibility";
 import type { GamingCategoryId } from "@/lib/generators/gaming";
 import type { FaqEntry } from "@/lib/seo/schema";
+import { BRAND_NAME } from "@/lib/site-config";
 
 export type Phase4GamingSlug =
   | "free-fire-stylish-name"
@@ -184,7 +185,7 @@ export const PHASE4_GAMING_PAGES: Readonly<
       {
         question: "Is this tool affiliated with Roblox?",
         answer:
-          "No—LingoJam is an independent Unicode text utility and is not affiliated with Roblox Corporation.",
+          `No—${BRAND_NAME} is an independent Unicode text utility and is not affiliated with Roblox Corporation.`,
       },
     ],
     relatedToolUrls: [

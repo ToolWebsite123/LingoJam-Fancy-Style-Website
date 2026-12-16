@@ -14,12 +14,13 @@ test.describe("pubg bgmi stylish name sweep", () => {
     await page.goto("/pubg-stylish-name");
     await expect(page).toHaveTitle(/132 Styles That Fit 14/);
     await expect(page.getByTestId("hero-band")).toContainText("132");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect(page.getByTestId("pubg-honest-note")).toHaveCount(0);
     await expect(page.getByTestId("name-limit-platform")).toHaveValue("pubg-bgmi");
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 
     // Default input Shadow: bold-sans fits, dual count shown
+    if (await page.getByTestId("show-all-styles-button").count()) await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click()); // Part4: render beyond first 40
     await expect(page.getByTestId("ff-fits-bold-sans")).toContainText("✓ Fits 14");
     await expect(page.getByTestId("char-count-bold-sans")).toContainText("9 vis · 17 UTF-16");
 
@@ -31,7 +32,7 @@ test.describe("pubg bgmi stylish name sweep", () => {
     expect(fitsCount).toBeLessThan(132);
     await expect(page.getByTestId("ff-fits-count")).toContainText("styles shown");
     await page.getByTestId("ff-fits-only-toggle").click();
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await page.getByTestId("pubg-shared-input").fill("Shadow OP");
 
     // Category Pro = 22, Safe only = 12
@@ -47,7 +48,7 @@ test.describe("pubg bgmi stylish name sweep", () => {
     await page.getByTestId("category-menu").click();
     await page.getByTestId("safe-styles-toggle").click();
     await page.keyboard.press("Escape");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
 
     // Search
     await page.getByTestId("style-search-input").fill("fraktur");
@@ -55,6 +56,7 @@ test.describe("pubg bgmi stylish name sweep", () => {
     await page.getByTestId("style-search-input").fill("");
 
     // Card click copies exact; panel section removed
+    if (await page.getByTestId("show-all-styles-button").count()) await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click()); // Part4: render beyond first 40
     await page.getByTestId("style-card-bold-sans").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("𝗦𝗵𝗮𝗱𝗼𝘄 𝗢𝗣");
     await expect(page.getByTestId("pubg-preview-name")).toHaveCount(0);

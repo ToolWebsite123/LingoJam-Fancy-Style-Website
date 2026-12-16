@@ -327,7 +327,7 @@ export function CursiveAlphabet({
         key={key}
         type="button"
         data-testid={testId}
-        aria-label={ariaLabel}
+        aria-label={`${ariaLabel}: ${glyph} ${plain}`}
         title={`Copy ${glyph}`}
         onClick={() => handleCopy(key, glyph)}
         className={cn(

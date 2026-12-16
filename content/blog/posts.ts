@@ -2,11 +2,12 @@
  * PRD Section 10.7 — Blog Content Registry.
  *
  * Phase 3: Publishes the first 3 original, genuinely useful Unicode & social-typography
- * guides supporting live LingoJam.online tools:
+ * guides supporting the live tools:
  * 1. /blog/best-instagram-bio-fonts
  * 2. /blog/how-unicode-fancy-text-works
  * 3. /blog/why-fancy-text-shows-as-boxes
  */
+import { BRAND_NAME } from "@/lib/site-config";
 
 export interface BlogPost {
   slug: string;
@@ -101,14 +102,14 @@ export const BLOG_POSTS: readonly BlogPost[] = [
         heading: "The Famous 'Letterlike Holes' That Break Amateur Generators",
         paragraphs: [
           "Because certain math symbols—like Planck's constant italic ℎ (U+210E), script ℯ (U+212F), script ℬ (U+212C), Fraktur ℌ (U+210C), and double-struck ℝ (U+211D)—were added to Unicode years earlier in the Letterlike Symbols block, Unicode left their sequential slots inside the Mathematical Alphanumeric block intentionally unassigned.",
-          "Naive generators that add a fixed numeric offset to every letter accidentally output unassigned code points for words containing 'e', 'g', 'h', 'o', or 'R', causing ugly missing-character boxes. LingoJam explicitly patches every single Unicode Letterlike exception and verifies every alphabet with automated unit tests.",
+          `Naive generators that add a fixed numeric offset to every letter accidentally output unassigned code points for words containing 'e', 'g', 'h', 'o', or 'R', causing ugly missing-character boxes. ${BRAND_NAME} explicitly patches every single Unicode Letterlike exception and verifies every alphabet with automated unit tests.`,
         ],
       },
       {
         heading: "Why Non-Latin Scripts Like Urdu and Arabic Behave Differently",
         paragraphs: [
           "Unicode mathematical bold, italic, cursive, and Fraktur alphabets exist only for Latin letters (and some Greek letters). There is no Unicode 'Mathematical Bold Urdu' or 'Cursive Arabic' character block.",
-          "That is why honest Unicode tools never replace Urdu or Arabic letters with fake look-alikes. Instead, LingoJam preserves your original script intact and offers symmetrical Decorative and Fancy Symbols frames (such as ★, ♡, ꧁ ꧂, and 『 』) that wrap any language cleanly.",
+          `That is why honest Unicode tools never replace Urdu or Arabic letters with fake look-alikes. Instead, ${BRAND_NAME} preserves your original script intact and offers symmetrical Decorative and Fancy Symbols frames (such as ★, ♡, ꧁ ꧂, and 『 』) that wrap any language cleanly.`,
         ],
       },
     ],
@@ -267,7 +268,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
         heading: "The Clean Way to Style Urdu & Arabic Names",
         paragraphs: [
           "Instead of modifying the Urdu characters themselves, preserve the natural Arabic/Nastaliq script intact and frame it with balanced Unicode decorative brackets, crowns, stars, and dividers—for example: ꧁ علی ꧂, ★ حمزہ ★, or ✿ فاطمہ ✿.",
-          "Every Decorative and Symbols style on LingoJam keeps your Urdu or Arabic text completely untouched in the center while adding clean outer frames that work across WhatsApp, Instagram bios, TikTok, and gaming profiles.",
+          `Every Decorative and Symbols style on ${BRAND_NAME} keeps your Urdu or Arabic text completely untouched in the center while adding clean outer frames that work across WhatsApp, Instagram bios, TikTok, and gaming profiles.`,
         ],
       },
       {

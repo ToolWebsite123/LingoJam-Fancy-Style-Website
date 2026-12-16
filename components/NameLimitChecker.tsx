@@ -77,7 +77,7 @@ export function NameLimitChecker({ text, compact = false, defaultPlatform = "fre
           data-fits={result.fits ? "true" : "false"}
           className={cn(
             "inline-flex items-center gap-1 font-medium",
-            result.fits ? "text-emerald-600" : "text-rose-600",
+            result.fits ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400",
           )}
         >
           {result.fits ? (

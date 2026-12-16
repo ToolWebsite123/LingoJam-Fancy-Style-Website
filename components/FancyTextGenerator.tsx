@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { BackToTopButton } from "@/components/BackToTopButton";
+import { BRAND_NAME } from "@/lib/site-config";
 import {
   CompareStylesTray,
   MAX_COMPARE_STYLES,
@@ -114,18 +115,18 @@ const RANDOM_EXAMPLES = [
 ] as const;
 
 const QUICK_SAMPLE_PROMPTS = [
-  { label: "LingoJam", value: "LingoJam" },
+  { label: BRAND_NAME, value: BRAND_NAME },
   { label: "Aesthetic ✨", value: "Aesthetic ✨" },
   { label: "Pro Gamer", value: "Pro Gamer" },
   { label: "Hello World 2026", value: "Hello World 2026" },
 ] as const;
 
 const EMPTY_STATE_SPECIMENS = [
-  { label: "Bold Serif", preview: "𝐁𝐨𝐥𝐝", sample: "LingoJam" },
+  { label: "Bold Serif", preview: "𝐁𝐨𝐥𝐝", sample: BRAND_NAME },
   { label: "Cursive", preview: "𝒞𝓊𝓇𝓈𝒾𝓋ℯ", sample: "Aesthetic ✨" },
   { label: "Gothic", preview: "𝔊𝔬𝔱𝔥𝔦𝔠", sample: "Pro Gamer" },
   { label: "Bubble", preview: "Ⓑⓤⓑⓑⓛⓔ", sample: "Hello World 2026" },
-  { label: "Small Text", preview: "Sᴍᴀʟʟ Cᴀᴘs", sample: "LingoJam" },
+  { label: "Small Text", preview: "Sᴍᴀʟʟ Cᴀᴘs", sample: BRAND_NAME },
   { label: "Symbols", preview: "꧁ 𝓦𝓲𝓷𝓰𝓼 ꧂", sample: "Pro Gamer" },
 ] as const;
 
@@ -157,7 +158,7 @@ interface FancyTextGeneratorProps {
     label: string;
     styleIds: readonly string[];
   }[];
-  /** Cards shown before Load More on curated pages (default 12) */
+  /** Cards shown before Load More on curated pages (default 40) */
   initialVisibleCount?: number;
   /**
    * Cursive-page competitor options: global decoration picker (categories
@@ -185,7 +186,7 @@ interface FancyTextGeneratorProps {
 }
 
 /**
- * LingoJam.online Fancy Text Generator Studio.
+ * Fancy Text Generator Studio.
  *
  * - Cohesive Maroon / Soft Pink / White generated styles experience.
  * - Full catalog offers curated category filters, Recently Copied filter,
@@ -846,7 +847,7 @@ export function FancyTextGenerator({
           text={inputText}
           filePrefix="lingojam-fancy"
           ariaLabel="Fancy image fonts"
-          fallbackText="LingoJam"
+          fallbackText={BRAND_NAME}
           fonts={FANCY_IMAGE_FONTS}
           fontDir="fancy"
           genericFamily="sans-serif"
@@ -1233,7 +1234,7 @@ export function FancyTextGenerator({
             ) : activeToolPanel === "selected-words" ? (
               <SelectedWordsPanel
                 liveText={effectiveInputText}
-                styles={curatedStyles ?? TEXT_STYLES.slice(0, 60)}
+                styles={curatedStyles ?? TEXT_STYLES}
                 onCopied={() => showCopyToast("Selected-words text copied ✓")}
                 onClose={() => setActiveToolPanel(null)}
               />
@@ -1395,7 +1396,7 @@ export function FancyTextGenerator({
             ) : null}
 
             <StyleList
-              key={`${curatedStyles ? toolPath : activeCategory}-${styleQuery}-${sortMode}-${fitsOnly}`}
+              key={`${toolPath}-${activeCategory}-${activeCuratedGroup}-${styleQuery}-${sortMode}-${safeOnly}-${fitsOnly}`}
               styles={filteredStyles}
               liveText={effectiveInputText}
               toolPath={toolPath}

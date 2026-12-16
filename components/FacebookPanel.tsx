@@ -25,6 +25,7 @@ import {
 import { getStyleById } from "@/lib/unicode/registry";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { cn } from "@/lib/utils/cn";
+import { BRAND_NAME } from "@/lib/site-config";
 
 interface FacebookPanelProps {
   inputText: string;
@@ -53,7 +54,7 @@ const BIG_SIZE = 1080;
 export function FacebookPanel({ inputText, selectedStyleId }: FacebookPanelProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [bio, setBio] = useState("Digital creator ✨ | Karachi 🇵🇰");
-  const [pageName, setPageName] = useState("LingoJam Studio");
+  const [pageName, setPageName] = useState(`${BRAND_NAME} Studio`);
   const [groupName, setGroupName] = useState("Fancy Text Lovers");
   const [bgId, setBgId] = useState("fb-blue");
   const [fontSize, setFontSize] = useState(96);

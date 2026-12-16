@@ -10,6 +10,7 @@ import {
   Share2,
 } from "lucide-react";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
+import { BRAND_NAME } from "@/lib/site-config";
 import { cn } from "@/lib/utils/cn";
 import {
   buildShareStyleUrl,
@@ -116,7 +117,7 @@ export function ShareStyleMenu({
     }
     try {
       await navigator.share({
-        title: `${styleName} — LingoJam`,
+        title: `${styleName} — ${BRAND_NAME}`,
         text: styledOutput,
         url: getShareUrl(),
       });

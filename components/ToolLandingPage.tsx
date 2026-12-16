@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { BRAND_NAME } from "@/lib/site-config";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedTools } from "@/components/RelatedTools";
@@ -2851,7 +2852,6 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
           showUtilityStrip
           showSearch
           curatedFilterGroups={CURSIVE_FILTER_GROUPS}
-          initialVisibleCount={20}
         />
       ) : (
         <FancyTextGenerator
@@ -2931,7 +2931,7 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <PlatformPreview
               defaultPlatform={PLATFORM_PREVIEW_BY_SLUG[slug]!.mode}
-              initialText={config.examplePhrases[0] ?? "LingoJam Studio"}
+              initialText={config.examplePhrases[0] ?? `${BRAND_NAME} Studio`}
             />
             <CompatibilityChecker
               defaultTarget={PLATFORM_PREVIEW_BY_SLUG[slug]!.compatTarget}

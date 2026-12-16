@@ -6,6 +6,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { TEXT_STYLES } from "@/lib/unicode/registry";
 import { countUnicodeCharacters } from "@/lib/unicode/limits";
 import { cn } from "@/lib/utils/cn";
+import { BRAND_NAME } from "@/lib/site-config";
 
 export type PlatformPreviewMode =
   | "instagram-bio"
@@ -30,7 +31,7 @@ const PLATFORM_MODES: readonly {
     id: "instagram-bio",
     label: "Instagram Bio",
     handle: "@lingojam.creator",
-    displayName: "LingoJam Creator",
+    displayName: `${BRAND_NAME} Creator`,
     meta: "150-char bio layout",
     limit: 150,
     limitLabel: "Instagram bio limit",
@@ -39,7 +40,7 @@ const PLATFORM_MODES: readonly {
     id: "instagram-caption",
     label: "Instagram Caption",
     handle: "lingojam.creator",
-    displayName: "LingoJam Creator",
+    displayName: `${BRAND_NAME} Creator`,
     meta: "Feed caption preview",
     limit: 2200,
     limitLabel: "Instagram caption limit",
@@ -48,7 +49,7 @@ const PLATFORM_MODES: readonly {
     id: "discord-profile",
     label: "Discord Profile",
     handle: "lingojam_user",
-    displayName: "LingoJam",
+    displayName: BRAND_NAME,
     meta: "Display name & About Me",
     limit: 190,
     limitLabel: "Discord bio limit",
@@ -66,7 +67,7 @@ const PLATFORM_MODES: readonly {
     id: "tiktok-bio",
     label: "TikTok Bio",
     handle: "@lingojam_edits",
-    displayName: "LingoJam Edits",
+    displayName: `${BRAND_NAME} Edits`,
     meta: "80-char bio layout",
     limit: 80,
     limitLabel: "TikTok bio limit",
@@ -74,8 +75,8 @@ const PLATFORM_MODES: readonly {
   {
     id: "facebook",
     label: "Facebook",
-    handle: "LingoJam Studio",
-    displayName: "LingoJam Studio",
+    handle: `${BRAND_NAME} Studio`,
+    displayName: `${BRAND_NAME} Studio`,
     meta: "Profile intro preview",
     limit: 101,
     limitLabel: "Facebook intro limit",
@@ -84,7 +85,7 @@ const PLATFORM_MODES: readonly {
     id: "x-profile",
     label: "X Profile",
     handle: "@lingojam_online",
-    displayName: "LingoJam",
+    displayName: BRAND_NAME,
     meta: "Profile & bio layout",
     limit: 160,
     limitLabel: "X bio limit",

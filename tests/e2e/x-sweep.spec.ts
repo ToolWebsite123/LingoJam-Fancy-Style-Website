@@ -15,7 +15,7 @@ test.describe("x font generator sweep", () => {
     await page.goto("/x-fonts");
     await expect(page).toHaveTitle(/132 Copy & Paste/);
     await expect(page.getByTestId("hero-band")).toContainText("132");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 
     // Per-card weighted count: "Building in Public" bold-sans = 16 math letters x2 + 2 spaces
@@ -39,10 +39,11 @@ test.describe("x font generator sweep", () => {
     await page.getByTestId("category-menu").click();
     await page.getByTestId("safe-styles-toggle").click();
     await page.keyboard.press("Escape");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
 
     // Card click copies exact; panel section removed
     await page.getByTestId("x-shared-input").fill("Building in Public");
+    if (await page.getByTestId("show-all-styles-button").count()) await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click()); // Part4: render beyond first 40
     await page.getByTestId("style-card-bold-sans").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("𝗕𝘂𝗶𝗹𝗱𝗶𝗻𝗴 𝗶𝗻 𝗣𝘂𝗯𝗹𝗶𝗰");
     await expect(page.getByTestId("x-preview-name")).toHaveCount(0);

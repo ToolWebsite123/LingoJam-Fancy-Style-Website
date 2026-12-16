@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <LegalPageLayout
       title="Terms of Use"
-      breadcrumbLabel="Terms"
+      breadcrumbLabel="Terms of Use"
       path="/terms"
       subtitle={`Simple, plain-English terms for using ${BRAND_CONFIG.name}.`}
       lastUpdated="December 4, 2026"

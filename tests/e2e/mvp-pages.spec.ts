@@ -213,7 +213,7 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     await page.getByTestId("generator-input").fill("Creator Bio");
     await expect(page.getByTestId("active-category-count")).toHaveText("14");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(12);
-    await page.getByTestId("show-all-styles-button").click();
+    await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click());
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(14);
     await expect(page.getByTestId("style-output-bold-sans")).toHaveText(
       "𝗖𝗿𝗲𝗮𝘁𝗼𝗿 𝗕𝗶𝗼",

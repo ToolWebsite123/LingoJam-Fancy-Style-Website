@@ -11,11 +11,12 @@ test.describe("clan name generator sweep", () => {
     await page.goto("/clan-name-generator");
     await expect(page).toHaveTitle(/132 Styled Clan Names/);
     await expect(page.getByTestId("hero-band")).toContainText("132");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 
     // Default FF Guild /12: "Shadow Wolves" 13 visible = too long; PUBG clan rescues
     await expect(page.getByTestId("clan-game-selector")).toBeVisible();
+    if (await page.getByTestId("show-all-styles-button").count()) await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click()); // Part4: render beyond first 40
     await expect(page.getByTestId("ff-fits-bold-sans")).toContainText("Too long");
     await page.getByTestId("clan-game-pubg-clan").click();
     await expect(page.getByTestId("ff-fits-bold-sans")).toContainText("✓ Fits PUBG Clan 20");
@@ -30,7 +31,7 @@ test.describe("clan name generator sweep", () => {
     await page.getByTestId("ff-fits-only-toggle").click();
     expect(await page.locator('[data-testid^="style-card-"]').count()).toBeLessThan(132);
     await page.getByTestId("ff-fits-only-toggle").click();
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
 
     // Category Gothic 22, Safe 12, search
     await page.getByTestId("category-menu").click();
@@ -45,12 +46,13 @@ test.describe("clan name generator sweep", () => {
     await page.getByTestId("category-menu").click();
     await page.getByTestId("safe-styles-toggle").click();
     await page.keyboard.press("Escape");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await page.getByTestId("style-search-input").fill("fraktur");
     await expect(page.getByTestId("style-card-bold-fraktur")).toBeVisible();
     await page.getByTestId("style-search-input").fill("");
 
     // Card click copies exact; panel section removed (game selector stays)
+    if (await page.getByTestId("show-all-styles-button").count()) await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click()); // Part4: render beyond first 40
     await page.getByTestId("style-card-bold-sans").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("𝗦𝗵𝗮𝗱𝗼𝘄 𝗪𝗼𝗹𝘃𝗲𝘀");
     await expect(page.getByTestId("clan-preview-name")).toHaveCount(0);

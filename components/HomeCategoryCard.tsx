@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { cn } from "@/lib/utils/cn";
+import { toolsLabel } from "@/lib/utils/plural";
 
 export interface HomeCategoryCardProps {
   label: string;
@@ -8,6 +9,8 @@ export interface HomeCategoryCardProps {
   isActive: boolean;
   onClick: () => void;
   testId?: string;
+  /** id of the panel this card expands (aria-controls) */
+  controlsId?: string;
 }
 
 /**
@@ -20,13 +23,15 @@ export function HomeCategoryCard({
   isActive,
   onClick,
   testId,
+  controlsId,
 }: HomeCategoryCardProps) {
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-pressed={isActive}
-      aria-label={`${label} (${toolCount} tools)`}
+      aria-expanded={isActive}
+      aria-controls={controlsId}
+      aria-label={`${label} (${toolsLabel(toolCount)})`}
       data-testid={testId}
       className={cn(
         "group flex min-h-[118px] w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border px-4 py-5 text-center transition-all duration-150",

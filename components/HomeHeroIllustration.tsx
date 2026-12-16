@@ -18,6 +18,7 @@ export function HomeHeroIllustration() {
           width={950}
           height={730}
           preload={true}
+          fetchPriority="high"
           sizes="(max-width: 640px) 96vw, (max-width: 1024px) 540px, 640px"
           className="hero-illustration-img h-auto w-full object-contain"
         />

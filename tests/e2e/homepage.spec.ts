@@ -34,20 +34,16 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     // LingoJam branding in header & single H1 "Make Your Text More Creative"
     await expect(page.locator("header")).toContainText("LingoJam");
     await expect(page.getByTestId("hero-badge")).toContainText(
-      "Create & Share Translators",
+      "31 Free Text Tools",
     );
     const h1s = page.locator("h1");
     await expect(h1s).toHaveCount(1);
-    await expect(h1s.first()).toContainText("Create Your Own");
-    await expect(h1s.first()).toContainText("Translator Online");
-    await expect(page.getByTestId("hero-create-translator")).toBeVisible();
-    await expect(page.getByTestId("hero-create-translator")).toHaveAttribute(
+    await expect(h1s.first()).toContainText("Make Your Text");
+    await expect(h1s.first()).toContainText("More Creative");
+    await expect(page.getByTestId("hero-create-translator")).toHaveCount(0);
+    await expect(page.getByTestId("hero-browse-tools")).toHaveAttribute(
       "href",
-      "/create-translator",
-    );
-    await expect(page.getByTestId("hero-browse-translators")).toHaveAttribute(
-      "href",
-      "/translators",
+      "/tools",
     );
     await expect(page.getByTestId("hero-fancy-text")).toHaveAttribute(
       "href",
@@ -83,7 +79,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
         'header nav[aria-label="Primary navigation"] [data-nav-item="true"]',
       );
       const itemCount = await navItems.count();
-      expect(itemCount).toBe(7);
+      expect(itemCount).toBe(5);
       for (let i = 0; i < itemCount; i += 1) {
         const box = await navItems.nth(i).boundingBox();
         expect(box && box.height <= 44).toBe(true);
@@ -108,15 +104,10 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       await expect(page.getByTestId("header-explore-tools")).toHaveCount(0);
     }
 
-    // Popular Translators + Recently Updated (lingojam.com model, official fallback locally)
-    await expect(page.getByTestId("popular-translators-section")).toBeVisible();
-    const popularTranslators = page.locator('[data-testid^="popular-translator-"]');
-    expect(await popularTranslators.count()).toBeGreaterThanOrEqual(9);
-    await expect(page.getByTestId("popular-translator-uwu-speak")).toContainText("Official");
-    await expect(page.getByTestId("browse-more-translators")).toHaveAttribute("href", "/translators");
-    await expect(page.getByTestId("recent-translators-section")).toBeVisible();
-    const recentTranslators = page.locator('[data-testid^="recent-translator-"]');
-    expect(await recentTranslators.count()).toBeGreaterThanOrEqual(9);
+    // User-translator system removed (Max): no translator sections/links
+    await expect(page.getByTestId("popular-translators-section")).toHaveCount(0);
+    await expect(page.getByTestId("recent-translators-section")).toHaveCount(0);
+    await expect(page.locator('a[href="/create-translator"], a[href="/translators"]')).toHaveCount(0);
 
     // 6 Popular Tools cards
     const popularCards = page.locator('[data-testid^="popular-tool-"]');
@@ -249,7 +240,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(page.getByTestId("active-category-heading")).toHaveText(
       "Fancy Text Styles",
     );
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(24);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4 first batch
     await expect(page.getByTestId("character-count")).toHaveText("12 / 1,000");
     await expect(page.getByTestId("style-output-bold")).toHaveText(
       "𝐋𝐢𝐧𝐠𝐨 𝟐𝟎𝟐𝟔 🔥",
@@ -336,10 +327,10 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(page.getByTestId("empty-results-state")).toBeVisible();
     await page.getByTestId("clear-style-search").click();
 
-    // Load More increments from 24 -> 48, then Show all reveals all styles
-    await page.getByTestId("load-more-styles-button").click();
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(48);
-    await page.getByTestId("show-all-styles-button").click();
+    // Load More / IO batches add 40 at a time (40 -> 80+), then Show all reveals all styles
+    await page.getByTestId("load-more-styles-button").evaluate((el) => (el as HTMLElement).click()); // IO auto-batch moves button on scroll
+    await expect.poll(async () => page.locator('[data-testid^="style-card-"]').count()).toBeGreaterThanOrEqual(80);
+    await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click());
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(1626);
 
     // Global Header Search Modal searches both live tools and styles
@@ -556,7 +547,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("view-toggle-list").click();
     await page.keyboard.press("Escape");
     await expect(page.getByTestId("style-list")).toBeVisible();
-    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(24);
+    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(40); // Part4 first batch
 
     await page.getByTestId("favorite-style-bold").click();
     await page.getByTestId("favorite-style-script").click();
@@ -576,7 +567,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
 
     await page.getByTestId("category-pill-favorites").click();
     await expect(page.getByTestId("category-pill-favorites")).toHaveAttribute(
-      "aria-selected",
+      "aria-pressed",
       "true",
     );
     await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(2);
@@ -660,7 +651,10 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       "<𝐢𝐦𝐠 𝐬𝐫𝐜=𝐱",
     );
 
+    // Part 1: Favorite lives in the card ⋯ menu — open it first (menu closes on toggle, reopen to assert)
+    await page.getByTestId("style-menu-button-bold").click();
     await page.getByTestId("favorite-style-bold").click();
+    await page.getByTestId("style-menu-button-bold").click();
     await expect(page.getByTestId("favorite-style-bold")).toHaveAttribute(
       "data-favorited",
       "true",

@@ -13,7 +13,7 @@ test.describe("decorated text generator sweep", () => {
     expect(res?.status()).toBe(200);
     await expect(page).toHaveTitle(/132 Frames/);
     await expect(page.getByTestId("hero-band")).toContainText("132");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth))
       .toBeLessThanOrEqual(1);
@@ -35,7 +35,7 @@ test.describe("decorated text generator sweep", () => {
     await page.getByTestId("category-menu").click();
     await page.getByTestId("safe-styles-toggle").click();
     await page.keyboard.press("Escape");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await page.getByTestId("style-search-input").fill("royal wings");
     await expect(page.getByTestId("style-card-decor-royal-wings")).toBeVisible();
     await page.getByTestId("style-search-input").fill("");

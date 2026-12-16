@@ -22,7 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
-import { TEXT_STYLES } from "@/lib/unicode/registry";
+import { BRAND_NAME, SITE_DOMAIN, TEXT_STYLE_COUNT } from "@/lib/site-config";
 
 interface DemoSceneMeta {
   id: string;
@@ -36,7 +36,7 @@ interface DemoSceneMeta {
 const DEFAULT_SCENE: DemoSceneMeta = {
   id: "fancy-fonts",
   shortLabel: "Fancy Fonts",
-  title: `${TEXT_STYLES.length} Instant Unicode Font Styles`,
+  title: `${TEXT_STYLE_COUNT} Instant Unicode Font Styles`,
   subtitle: "Type once — Bold, Cursive, Gothic, Bubble & more update live",
   ctaLabel: "Try Fancy Text Generator",
   ctaHref: "/fancy-text-generator",
@@ -82,7 +82,7 @@ const DEMO_SCENES: readonly DemoSceneMeta[] = [
 const TICKS_PER_SCENE = 48;
 const TOTAL_TICKS = DEMO_SCENES.length * TICKS_PER_SCENE;
 
-const FANCY_DEMO_INPUT = "LingoJam";
+const FANCY_DEMO_INPUT = BRAND_NAME; // styled outputs below match the placeholder name
 const FANCY_STYLES = [
   { id: "bold", name: "Bold", output: "𝐋𝐢𝐧𝐠𝐨𝐉𝐚𝐦" },
   { id: "cursive", name: "Cursive Script", output: "𝐿𝑖𝑛𝑔𝑜𝐽𝑎𝑚" },
@@ -114,7 +114,7 @@ function formatTime(ticks: number): string {
 
 /**
  * Interactive "Watch Demo" trigger and complete 5-scene animated product demo player
- * for the LingoJam Hero section. Covers Fancy Fonts, Social Media Bios, Gaming Names,
+ * for the Hero section. Covers Fancy Fonts, Social Media Bios, Gaming Names,
  * Translators, and Custom Studio inside a sleek media-player modal.
  */
 export function HomeHeroWatchDemo() {
@@ -239,7 +239,7 @@ export function HomeHeroWatchDemo() {
                         id="hero-demo-title"
                         className="font-display truncate text-base font-bold text-[#24121D] sm:text-lg"
                       >
-                        LingoJam Complete Tour
+                        {BRAND_NAME} Complete Tour
                       </h2>
                       <p className="truncate text-xs text-[#70616A]">
                         Scene {sceneIndex + 1} of {DEMO_SCENES.length} &middot;{" "}
@@ -301,7 +301,7 @@ export function HomeHeroWatchDemo() {
                         <span className="h-2.5 w-2.5 rounded-full bg-[#D8B4C4]" />
                       </div>
                       <span className="rounded-full bg-white px-3 py-0.5 text-[11px] font-medium text-[#70616A]">
-                        lingojam.online{activeScene.ctaHref}
+                        {SITE_DOMAIN}{activeScene.ctaHref}
                       </span>
                       <span className="text-[11px] font-semibold text-[#800F3A]">
                         LIVE DEMO

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Clock, Heart, SearchX, Sparkles } from "lucide-react";
 import { CompactStyleCard } from "@/components/CompactStyleCard";
 import { StyleCard } from "@/components/StyleCard";
@@ -47,15 +47,18 @@ interface StyleListProps {
 }
 
 /**
- * Progressive lazy rendering for responsive 3-col desktop / 2-col tablet / 1-col mobile grids
- * and clean horizontal list view.
- * - Curated dedicated tool pages load 12 items initially (4 full 3-col rows).
- * - Full catalog loads 24 items initially (8 full 3-col rows) and loads 24 more per click,
- *   transforming ONLY the visible slice for snappy performance up to 1,000 characters.
+ * Progressive lazy rendering (Part 4, item 23): every tool page renders the
+ * first 40 styles initially, then IntersectionObserver batches of +40 as the
+ * sentinel approaches the viewport while scrolling, with a Load More button
+ * as fallback. Only the visible slice is transformed/rendered, so initial
+ * HTML/DOM stays bounded however large the filtered set is. Copy All,
+ * search/filter/category/safe/favorites/sort/decorate all operate on the
+ * full filtered set in the parent; a filter change remounts this list
+ * (key in FancyTextGenerator), resetting the visible count to 40.
  */
-export const INITIAL_LAZY_RENDER_COUNT = 12;
-export const FULL_CATALOG_LAZY_RENDER_COUNT = 24;
-const LOAD_MORE_INCREMENT = 24;
+export const INITIAL_LAZY_RENDER_COUNT = 40;
+export const FULL_CATALOG_LAZY_RENDER_COUNT = 40;
+export const LOAD_MORE_INCREMENT = 40;
 
 export function StyleList({
   styles,
@@ -82,6 +85,27 @@ export function StyleList({
   onBrowseAllClick,
 }: StyleListProps) {
   const [visibleCount, setVisibleCount] = useState<number>(initialVisibleCount);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const loadMore = useCallback(() => {
+    setVisibleCount((prev) => Math.min(prev + LOAD_MORE_INCREMENT, styles.length));
+  }, [styles.length]);
+
+  // Auto-batch while scrolling: when the sentinel nears the viewport, render
+  // the next 40. Re-arms after each batch (visibleCount dep) so continuous
+  // scrolling keeps loading; the Load More button remains as fallback.
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || visibleCount >= styles.length) return;
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) loadMore();
+      },
+      { rootMargin: "600px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [loadMore, styles.length, visibleCount]);
 
   const effectiveVisibleCount = Math.min(visibleCount, styles.length);
   const hasMore = effectiveVisibleCount < styles.length;
@@ -165,6 +189,7 @@ export function StyleList({
 
   return (
     <div id="style-results-panel" className="space-y-5">
+      <h2 className="sr-only">Generated styles</h2>
       {compactCards ? (
         <div
           data-testid="style-grid"
@@ -248,7 +273,10 @@ export function StyleList({
 
       {hasMore ? (
         <div
+          ref={sentinelRef}
           data-testid="lazy-load-sentinel"
+          data-visible-count={effectiveVisibleCount}
+          data-total-count={styles.length}
           className="flex flex-col items-center gap-3.5 rounded-2xl border border-border-subtle bg-bg-card px-4 py-5 text-center"
         >
           <div className="w-full max-w-xs space-y-2">
@@ -276,11 +304,7 @@ export function StyleList({
               <button
                 type="button"
                 data-testid="load-more-styles-button"
-                onClick={() =>
-                  setVisibleCount((prev) =>
-                    Math.min(prev + LOAD_MORE_INCREMENT, styles.length),
-                  )
-                }
+                onClick={loadMore}
                 className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#800F3A] px-6 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#52001F]"
               >
                 <ChevronDown className="h-4 w-4" aria-hidden="true" />

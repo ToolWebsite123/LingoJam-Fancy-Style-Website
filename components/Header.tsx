@@ -18,7 +18,6 @@ import {
   Gamepad2,
   Home,
   Info,
-  Languages,
   LayoutGrid,
   Mail,
   Menu,
@@ -35,7 +34,7 @@ import {
   IS_BLOG_LIVE,
 } from "@/lib/constants/tools";
 import { cn } from "@/lib/utils/cn";
-import { TEXT_STYLES } from "@/lib/unicode/registry";
+import { TEXT_STYLE_COUNT } from "@/lib/site-config";
 import type { ToolRegistryEntry } from "@/types/generator";
 
 const HeaderSearchModal = dynamic(
@@ -255,38 +254,6 @@ export function Header() {
               />
             </button>
 
-            <Link
-              href="/create-translator"
-              data-nav-item="true"
-              data-testid="nav-link-create-translator"
-              aria-current={pathname === "/create-translator" ? "page" : undefined}
-              onClick={() => setToolsMenuOpen(false)}
-              className={cn(
-                desktopNavLinkBase,
-                pathname === "/create-translator"
-                  ? "bg-brand-primary font-semibold text-white"
-                  : "bg-brand-primary/10 font-semibold text-brand-primary hover:bg-brand-primary hover:text-white",
-              )}
-            >
-              Create a Translator
-            </Link>
-
-            <Link
-              href="/translators"
-              data-nav-item="true"
-              data-testid="nav-link-translators"
-              aria-current={pathname === "/translators" ? "page" : undefined}
-              onClick={() => setToolsMenuOpen(false)}
-              className={cn(
-                desktopNavLinkBase,
-                pathname === "/translators"
-                  ? "bg-bg-subtle font-semibold text-brand-primary"
-                  : "font-semibold text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
-              )}
-            >
-              Translators
-            </Link>
-
             {IS_BLOG_LIVE ? (
               <Link
                 href="/blog"
@@ -481,7 +448,7 @@ export function Header() {
                           </p>
                         </div>
                         <Link
-                          href="/#explore-categories"
+                          href="/tools"
                           onClick={() => setToolsMenuOpen(false)}
                           className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-brand-primary transition-opacity hover:opacity-80"
                         >
@@ -552,7 +519,7 @@ export function Header() {
                           className="h-3.5 w-3.5 shrink-0"
                           aria-hidden="true"
                         />
-                        <span>All-in-One Fancy Text Studio ({TEXT_STYLES.length} styles)</span>
+                        <span>All-in-One Fancy Text Studio ({TEXT_STYLE_COUNT} styles)</span>
                         <ArrowRight
                           className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                           aria-hidden="true"
@@ -608,22 +575,6 @@ export function Header() {
                   >
                     <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Home</span>
-                  </Link>
-
-                  <Link
-                    href="/translators"
-                    data-testid="mobile-nav-translators"
-                    aria-current={pathname === "/translators" ? "page" : undefined}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={cn(
-                      "flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition-colors",
-                      pathname === "/translators"
-                        ? "border-brand-primary/30 bg-bg-subtle text-brand-primary"
-                        : "border-border-subtle bg-bg-card text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
-                    )}
-                  >
-                    <Languages className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Translators</span>
                   </Link>
 
                   {IS_BLOG_LIVE ? (
@@ -751,16 +702,6 @@ export function Header() {
                     );
                   })}
                 </div>
-
-                {/* Create Translator CTA */}
-                <Link
-                  href="/create-translator"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border-2 border-brand-primary px-4 text-sm font-bold text-brand-primary transition-colors hover:bg-brand-primary hover:text-white"
-                >
-                  <span>Create a Translator</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
 
                 {/* Single Primary CTA */}
                 <Link

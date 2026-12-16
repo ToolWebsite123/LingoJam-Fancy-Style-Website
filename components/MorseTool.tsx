@@ -283,7 +283,7 @@ export function MorseTool(){
             <h2 className="font-heading text-lg font-bold">Morse Styles ({filteredStyles.length})</h2>
             <div className="flex gap-2">
               <input data-testid="morse-style-search" value={styleSearch} onChange={e=>setStyleSearch(e.target.value)}
-                placeholder="Search styles…" className="min-h-10 rounded-xl border border-border-subtle px-3 text-sm" />
+                placeholder="Search styles…" className="min-h-10 min-w-[180px] rounded-xl border border-border-subtle px-3 text-sm" />
               <button type="button" className={btn} data-testid="morse-copy-all-styles"
                 onClick={()=>copy(filteredStyles.map((s,i)=>`${i+1}. ${s.name}: ${s.render(canonicalMorse)}`).join("\n"),"All styles copied ✓")}>Copy All</button>
             </div>

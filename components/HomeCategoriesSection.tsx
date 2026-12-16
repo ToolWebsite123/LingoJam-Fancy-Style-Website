@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ComponentType } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { HomeCategoryCard } from "@/components/HomeCategoryCard";
+import { toolsLabel } from "@/lib/utils/plural";
 
 export interface CategoryToolLink {
   name: string;
@@ -42,7 +43,7 @@ interface HomeCategoriesSectionProps {
 }
 
 /**
- * Clean 5-card Explore Categories row for the minimal LingoJam homepage.
+ * Clean 5-card Explore Categories row for the minimal homepage.
  * Starts collapsed to keep the homepage airy and minimal; clicking any category
  * smoothly opens its clean directory of live tool links right underneath.
  */
@@ -50,9 +51,25 @@ export function HomeCategoriesSection({
   categories,
 }: HomeCategoriesSectionProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const panelId = "home-category-tools-panel";
 
   const selectedCategory =
     categories.find((cat) => cat.id === selectedId) ?? null;
+
+  // When a category opens, smooth-scroll its tool list into view (the panel
+  // renders below the cards and can sit off-screen on mobile). Respect
+  // prefers-reduced-motion.
+  useEffect(() => {
+    if (!selectedId || !panelRef.current) return;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    panelRef.current.scrollIntoView({
+      behavior: reduced ? "auto" : "smooth",
+      block: "nearest",
+    });
+  }, [selectedId]);
 
   return (
     <div className="space-y-5">
@@ -68,12 +85,15 @@ export function HomeCategoriesSection({
               setSelectedId((prev) => (prev === cat.id ? null : cat.id))
             }
             testId={`home-category-${cat.id}`}
+            controlsId={panelId}
           />
         ))}
       </div>
 
       {selectedCategory ? (
         <div
+          ref={panelRef}
+          id={panelId}
           data-testid="home-category-tools-panel"
           className="rounded-2xl border border-[#F1DCE5] bg-white p-5 shadow-[0_12px_32px_-16px_rgba(128,15,58,0.16)] sm:p-6"
         >
@@ -83,7 +103,7 @@ export function HomeCategoriesSection({
                 {selectedCategory.label}
               </h3>
               <span className="rounded-full bg-[#FCEAF1] px-2.5 py-0.5 text-xs font-semibold text-[#800F3A] tabular-nums">
-                {selectedCategory.tools.length} tools
+                {toolsLabel(selectedCategory.tools.length)}
               </span>
             </div>
             <button

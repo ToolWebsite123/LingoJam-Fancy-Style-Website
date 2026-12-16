@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Compass } from "lucide-react";
-import { BRAND_CONFIG } from "@/lib/config/brand";
+import { BRAND_NAME } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: `Page Not Found | ${BRAND_CONFIG.name}`,
+  // absolute: layout template would otherwise append the brand a second time
+  title: { absolute: `Page Not Found | ${BRAND_NAME}` },
   description:
     "The page you requested could not be found. Return to the main Fancy Text Generator.",
   robots: {

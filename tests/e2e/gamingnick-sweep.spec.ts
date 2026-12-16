@@ -15,13 +15,14 @@ test.describe("gaming nickname generator sweep", () => {
     await page.goto("/gaming-name-generator");
     await expect(page).toHaveTitle(/132 Styles With Per-Game Fit Badges/);
     await expect(page.getByTestId("hero-band")).toContainText("132");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth))
       .toBeLessThanOrEqual(1);
 
     // Default game Free Fire /12, input Shadow Wolf (11 visible): fits badge
     await expect(page.getByTestId("gn-game-selector")).toBeVisible();
+    if (await page.getByTestId("show-all-styles-button").count()) await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click()); // Part4: render beyond first 40
     await expect(page.getByTestId("ff-fits-bold-sans")).toContainText("✓ Fits FF 12");
 
     // Switch game: badge follows budget (Discord 32, Xbox 12)
@@ -46,7 +47,7 @@ test.describe("gaming nickname generator sweep", () => {
     const fitsCount = await page.locator('[data-testid^="style-card-"]').count();
     expect(fitsCount).toBeLessThan(132);
     await page.getByTestId("ff-fits-only-toggle").click();
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await page.getByTestId("gn-game-discord").click();
     await expect(page.getByTestId("ff-fits-bold-sans")).toContainText("✓ Fits Discord 32");
     await page.getByTestId("gn-game-free-fire").click();
@@ -65,7 +66,7 @@ test.describe("gaming nickname generator sweep", () => {
     await page.getByTestId("category-menu").click();
     await page.getByTestId("safe-styles-toggle").click();
     await page.keyboard.press("Escape");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
 
     // Search
     await page.getByTestId("style-search-input").fill("fraktur");
@@ -73,6 +74,7 @@ test.describe("gaming nickname generator sweep", () => {
     await page.getByTestId("style-search-input").fill("");
 
     // Card click copies exact; panel section removed (game selector stays)
+    if (await page.getByTestId("show-all-styles-button").count()) await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click()); // Part4: render beyond first 40
     await page.getByTestId("style-card-bold-sans").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("𝗦𝗵𝗮𝗱𝗼𝘄 𝗪𝗼𝗹𝗳");
     await expect(page.getByTestId("gn-preview-name")).toHaveCount(0);

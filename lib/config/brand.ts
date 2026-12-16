@@ -1,51 +1,19 @@
 /**
- * CENTRAL BRAND CONFIGURATION — Single Source of Truth (PRD v1.7)
- *
- * All brand text, domain, contact email, tagline, and logo details live here
- * so Header, Footer, Metadata, Sitemap, Manifest, and Schema.org stay synced.
+ * CENTRAL BRAND CONFIGURATION — derived from lib/site-config.ts, the single
+ * source of truth for brand name, domain, contact email, and social links.
+ * Edit identity values there, never here.
  */
+import { BRAND_NAME, CONTACT_EMAIL, SITE_URL } from "@/lib/site-config";
 
-const DEFAULT_BRAND_NAME = "LingoJam";
-const DEFAULT_SITE_URL = "https://lingojam.online";
-const DEFAULT_CONTACT_EMAIL = "hello@lingojam.online";
-
-function normalizeSiteUrl(rawUrl: string | undefined): string {
-  const candidate = rawUrl?.trim();
-  if (!candidate) {
-    return DEFAULT_SITE_URL;
-  }
-
-  try {
-    const parsed = new URL(candidate);
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-      return DEFAULT_SITE_URL;
-    }
-    return parsed.origin;
-  } catch {
-    return DEFAULT_SITE_URL;
-  }
-}
-
-function sanitizeText(raw: string | undefined, fallback: string): string {
-  const value = raw?.trim();
-  return value && value.length > 0 ? value : fallback;
-}
-
-const resolvedName = sanitizeText(
-  process.env.NEXT_PUBLIC_BRAND_NAME,
-  DEFAULT_BRAND_NAME,
-);
-const resolvedSiteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
-const resolvedContactEmail = sanitizeText(
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL,
-  DEFAULT_CONTACT_EMAIL,
-);
+const resolvedName = BRAND_NAME;
+const resolvedSiteUrl = SITE_URL;
+const resolvedContactEmail = CONTACT_EMAIL;
 
 export const BRAND_CONFIG = {
   /** Approved primary brand name */
   name: resolvedName,
-  /** Final brand approved per PRD v1.7 */
-  isPlaceholderBrand: false,
+  /** Placeholder until Max gives the new brand name (see site-config) */
+  isPlaceholderBrand: true,
   /** Short product descriptor */
   shortName: resolvedName,
   tagline: "Modern Fancy Text Generator & Unicode Typography Studio",

@@ -1001,7 +1001,6 @@ export function CursiveTool({
             showUtilityStrip
             showSearch
             curatedFilterGroups={curatedFilterGroups}
-            initialVisibleCount={styleIds.length}
             inputText={inputText}
             onInputTextChange={setInputText}
             onStyleCardClick={handleStyleCardClick}

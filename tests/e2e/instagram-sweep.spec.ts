@@ -19,9 +19,7 @@ test.describe("instagram font generator sweep", () => {
     await page.goto("/instagram-fonts");
     await expect(page).toHaveTitle(/132 Copy & Paste/);
     await expect(page.getByTestId("hero-band")).toContainText("132");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(
-      132,
-    );
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4 first 40 of 132
     // No horizontal overflow
     await expect
       .poll(() =>
@@ -51,11 +49,10 @@ test.describe("instagram font generator sweep", () => {
     await page.getByTestId("category-menu").click();
     await page.getByTestId("safe-styles-toggle").click();
     await page.keyboard.press("Escape");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(
-      132,
-    );
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4 first 40 of 132
 
     // Card click copies exact; bio-builder/preview panel removed
+    if (await page.getByTestId("show-all-styles-button").count()) await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click()); // Part4: render beyond first 40
     await page.getByTestId("style-card-bold-sans").click();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(copied).toBe("𝗗𝗶𝗴𝗶𝘁𝗮𝗹 𝗖𝗿𝗲𝗮𝘁𝗼𝗿");

@@ -2,6 +2,7 @@ import type { ToolPageConfig } from "@/content/tools/mvp-tools";
 import { ZALGO_STYLE_IDS } from "@/lib/zalgo/groups";
 import { VAPORWAVE_STYLE_IDS } from "@/lib/vaporwave/groups";
 import { MIRROR_STYLE_IDS } from "@/lib/mirror/groups";
+import { BRAND_NAME } from "@/lib/site-config";
 
 export type Phase3ToolSlug =
   | "small-caps-generator"
@@ -255,7 +256,7 @@ export const PHASE3_TOOL_PAGES: Readonly<
     ],
     faqs: [
       {
-        question: "Why does LingoJam cap Zalgo at 10 combining marks per character?",
+        question: `Why does ${BRAND_NAME} cap Zalgo at 10 combining marks per character?`,
         answer:
           "Extreme Zalgo generators stack dozens of diacritics onto every letter, which can slow down mobile phones, trigger anti-spam filters, or overlap surrounding app buttons. Capping at 10 marks keeps the spooky look while protecting browser performance.",
       },
@@ -627,7 +628,7 @@ export const PHASE3_TOOL_PAGES: Readonly<
     url: "/decorated-text-generator",
     shortTitle: "Decorated Text Generator",
     categoryLabel: "Text Styles",
-    seoTitle: "Decorated Text Generator – 132 Frames + Custom Prefix & Suffix Builder | LingoJam",
+    seoTitle: "Decorated Text Generator – 132 Frames + Custom Prefix & Suffix Builder",
     seoDescription:
       "Wrap any name or bio in 132 royal, cute, dark, gaming and aesthetic frames — or build your own custom prefix and suffix with symbols. Copy and paste anywhere, free.",
     h1: "Decorated Text Generator",

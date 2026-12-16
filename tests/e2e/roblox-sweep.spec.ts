@@ -14,12 +14,13 @@ test.describe("roblox username generator sweep", () => {
     await page.goto("/roblox-username-generator");
     await expect(page).toHaveTitle(/132 Display Styles That Fit 20/);
     await expect(page.getByTestId("hero-band")).toContainText("132");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth))
       .toBeLessThanOrEqual(1);
 
     // Default input Shadow Blox (11 visible): fits 20 badge
+    if (await page.getByTestId("show-all-styles-button").count()) await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click()); // Part4: render beyond first 40
     await expect(page.getByTestId("ff-fits-bold-sans")).toContainText("✓ Fits 20");
 
     // Long input: too-long badge + fits-only filter narrows
@@ -29,7 +30,7 @@ test.describe("roblox username generator sweep", () => {
     const fitsCount = await page.locator('[data-testid^="style-card-"]').count();
     expect(fitsCount).toBeLessThan(132);
     await page.getByTestId("ff-fits-only-toggle").click();
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await page.getByTestId("roblox-shared-input").fill("Shadow Blox");
 
     // Category Cute = 22, Safe only = 12
@@ -45,7 +46,7 @@ test.describe("roblox username generator sweep", () => {
     await page.getByTestId("category-menu").click();
     await page.getByTestId("safe-styles-toggle").click();
     await page.keyboard.press("Escape");
-    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(132);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
 
     // Search
     await page.getByTestId("style-search-input").fill("fraktur");
@@ -53,6 +54,7 @@ test.describe("roblox username generator sweep", () => {
     await page.getByTestId("style-search-input").fill("");
 
     // Card click copies exact; panel section removed
+    if (await page.getByTestId("show-all-styles-button").count()) await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click()); // Part4: render beyond first 40
     await page.getByTestId("style-card-bold-sans").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("𝗦𝗵𝗮𝗱𝗼𝘄 𝗕𝗹𝗼𝘅");
     await expect(page.getByTestId("rb-preview-display")).toHaveCount(0);
