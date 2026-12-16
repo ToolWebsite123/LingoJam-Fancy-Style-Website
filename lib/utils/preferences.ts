@@ -1,5 +1,11 @@
 import { getStyleById } from "@/lib/unicode/registry";
+import {
+  FAVORITES_STORAGE_KEY,
+  notifyFavoritesChanged,
+} from "@/lib/utils/favorites";
 import { safeGetStorageItem, safeSetStorageItem } from "@/lib/utils/storage";
+
+export { FAVORITES_STORAGE_KEY } from "@/lib/utils/favorites";
 
 export type GeneratorViewMode = "grid" | "list";
 
@@ -11,7 +17,6 @@ export interface UserPreferencesSnapshot {
   viewMode: GeneratorViewMode;
 }
 
-export const FAVORITES_STORAGE_KEY = "lingojam-favorites";
 export const RECENTLY_COPIED_STORAGE_KEY = "lingojam-recently-copied";
 export const RECENT_HISTORY_STORAGE_KEY = "lingojam-recent-history";
 export const FONT_SIZE_STORAGE_KEY = "lingojam-font-size";
@@ -99,6 +104,7 @@ export function saveFavoriteStyleIds(ids: readonly string[]): boolean {
     favoriteIds: [...ids],
   };
   notifyListeners();
+  notifyFavoritesChanged(ids);
   return ok;
 }
 

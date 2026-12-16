@@ -16,6 +16,7 @@ import {
   ChevronDown,
   ChevronRight,
   Gamepad2,
+  Heart,
   Home,
   Info,
   LayoutGrid,
@@ -34,8 +35,22 @@ import {
   IS_BLOG_LIVE,
 } from "@/lib/constants/tools";
 import { cn } from "@/lib/utils/cn";
+import {
+  FAVORITES_CHANGED_EVENT,
+  FAVORITES_STORAGE_KEY,
+  parseStoredFavoriteIds,
+} from "@/lib/utils/favorites";
+import { safeGetStorageItem } from "@/lib/utils/storage";
 import { TEXT_STYLE_COUNT } from "@/lib/site-config";
 import type { ToolRegistryEntry } from "@/types/generator";
+
+const FavoritesDrawer = dynamic(
+  () =>
+    import("@/components/FavoritesDrawer").then(
+      (mod) => mod.FavoritesDrawer,
+    ),
+  { ssr: false },
+);
 
 const HeaderSearchModal = dynamic(
   () =>
@@ -61,6 +76,8 @@ interface ToolMenuGroup {
  */
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [favoritesOpen, setFavoritesOpen] = useState(false);
+  const [favoritesCount, setFavoritesCount] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   const [toolsMenuOpen, setToolsMenuOpen] = useState(false);
   const [activeToolGroupId, setActiveToolGroupId] =
@@ -74,7 +91,40 @@ export function Header() {
   const headerRef = useRef<HTMLElement | null>(null);
   const searchTriggerRef = useRef<HTMLElement | null>(null);
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
+  const favoritesButtonRef = useRef<HTMLButtonElement | null>(null);
   const pathname = usePathname();
+
+  // Favorites badge count: initial localStorage read (try/catch-safe),
+  // same-tab changes via the favorites-changed event (card hearts, drawer),
+  // cross-tab via the storage event. Parsing here is registry-free; the
+  // drawer itself lists registry-validated styles.
+  useEffect(() => {
+    const readCount = () =>
+      setFavoritesCount(
+        parseStoredFavoriteIds(safeGetStorageItem(FAVORITES_STORAGE_KEY))
+          .length,
+      );
+    readCount();
+    const handleChanged = (event: Event) => {
+      const ids = (event as CustomEvent<readonly string[]>).detail;
+      if (Array.isArray(ids)) {
+        setFavoritesCount(ids.length);
+      } else {
+        readCount();
+      }
+    };
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === FAVORITES_STORAGE_KEY || event.key === null) {
+        readCount();
+      }
+    };
+    window.addEventListener(FAVORITES_CHANGED_EVENT, handleChanged);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      window.removeEventListener(FAVORITES_CHANGED_EVENT, handleChanged);
+      window.removeEventListener("storage", handleStorage);
+    };
+  }, []);
 
 
   const fontTools = getLiveToolsBySection("font-generator");
@@ -214,7 +264,21 @@ export function Header() {
       event?.currentTarget ?? searchButtonRef.current;
     setMobileMenuOpen(false);
     setToolsMenuOpen(false);
+    setFavoritesOpen(false);
     setSearchOpen(true);
+  }
+
+  function handleOpenFavorites() {
+    setMobileMenuOpen(false);
+    setToolsMenuOpen(false);
+    setFavoritesOpen(true);
+  }
+
+  function handleCloseFavorites() {
+    setFavoritesOpen(false);
+    requestAnimationFrame(() => {
+      favoritesButtonRef.current?.focus({ preventScroll: true });
+    });
   }
 
   function handleCloseSearch() {
@@ -385,6 +449,37 @@ export function Header() {
               aria-hidden="true"
               className="mx-0.5 hidden h-5 w-px bg-border-subtle lg:block"
             />
+
+            <button
+              ref={favoritesButtonRef}
+              type="button"
+              onClick={handleOpenFavorites}
+              aria-label={
+                favoritesCount > 0
+                  ? `Favorites, ${favoritesCount} saved`
+                  : "Favorites"
+              }
+              aria-haspopup="dialog"
+              aria-expanded={favoritesOpen}
+              data-testid="header-favorites-button"
+              className="relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary min-[380px]:h-11 min-[380px]:w-11 lg:h-9 lg:w-9"
+            >
+              <Heart
+                className={cn(
+                  "h-[18px] w-[18px] shrink-0",
+                  favoritesCount > 0 && "fill-current text-brand-primary",
+                )}
+                aria-hidden="true"
+              />
+              {favoritesCount > 0 ? (
+                <span
+                  data-testid="header-favorites-count"
+                  className="absolute top-0.5 right-0.5 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#800F3A] px-1 text-[10px] leading-none font-bold text-white tabular-nums"
+                >
+                  {favoritesCount}
+                </span>
+              ) : null}
+            </button>
 
             <ThemeToggle />
 
@@ -779,6 +874,10 @@ export function Header() {
 
       {searchOpen ? (
         <HeaderSearchModal open={searchOpen} onClose={handleCloseSearch} />
+      ) : null}
+
+      {favoritesOpen ? (
+        <FavoritesDrawer open={favoritesOpen} onClose={handleCloseFavorites} />
       ) : null}
     </>
   );

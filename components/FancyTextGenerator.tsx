@@ -58,6 +58,7 @@ import {
   MAX_INPUT_LENGTH,
 } from "@/lib/unicode/limits";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
+import { publishCurrentText } from "@/lib/utils/currentText";
 import {
   getStyleById,
   styleMatchesCategory,
@@ -282,6 +283,12 @@ export function FancyTextGenerator({
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Publish the live input to the shared current-text store so the header
+  // Favorites drawer previews saved styles with the current text.
+  useEffect(() => {
+    publishCurrentText(inputText);
+  }, [inputText]);
 
   // Fire privacy-safe tool_opened once when visiting a tool page (PRD Section 15.1)
   useEffect(() => {

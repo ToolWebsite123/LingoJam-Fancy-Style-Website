@@ -12,6 +12,7 @@ import {
   toScript,
 } from "@/lib/unicode/transforms";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
+import { publishCurrentText } from "@/lib/utils/currentText";
 import { cn } from "@/lib/utils/cn";
 
 const MINI_STYLES = [
@@ -39,6 +40,12 @@ export function HomeHeroMiniGenerator() {
     },
     [],
   );
+
+  useEffect(() => {
+    if (input.trim().length > 0) {
+      publishCurrentText(input);
+    }
+  }, [input]);
 
   const displayText = input.trim() || "Your Name";
   const seeAllHref = input.trim()
