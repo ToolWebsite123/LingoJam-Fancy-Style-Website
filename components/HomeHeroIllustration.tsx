@@ -9,7 +9,7 @@ export function HomeHeroIllustration() {
   return (
     <div
       data-testid="home-hero-illustration"
-      className="relative mx-auto flex w-full max-w-[460px] items-center justify-center select-none sm:max-w-[540px] lg:max-w-[640px]"
+      className="relative mx-auto flex w-full max-w-[260px] items-center justify-center select-none sm:max-w-[540px] md:max-w-[430px] lg:max-w-[640px]"
     >
       <div className="hero-illustration-stage w-full">
         <Image
@@ -19,8 +19,8 @@ export function HomeHeroIllustration() {
           height={730}
           preload={true}
           fetchPriority="high"
-          sizes="(max-width: 640px) 96vw, (max-width: 1024px) 540px, 640px"
-          className="hero-illustration-img h-auto w-full object-contain"
+          sizes="(max-width: 640px) 260px, (max-width: 1024px) 430px, 640px"
+          className="hero-illustration-img mx-auto h-auto max-h-[200px] w-auto max-w-full object-contain sm:max-h-none sm:w-full"
         />
       </div>
     </div>

@@ -73,8 +73,14 @@ export function HomeCategoriesSection({
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+      {/* Flex-wrap + justify-center keeps the last row centered/balanced
+          (5 cards: 2+2+1 mobile, 3+2 tablet, one row desktop) */}
+      <div className="flex flex-wrap justify-center gap-3.5 lg:gap-4">
         {categories.map((cat) => (
+          <div
+            key={cat.id}
+            className="min-w-0 basis-[calc(50%-0.4375rem)] sm:basis-[calc(33.333%-0.5834rem)] lg:basis-[calc(20%-0.8rem)]"
+          >
           <HomeCategoryCard
             key={cat.id}
             label={cat.label}
@@ -87,6 +93,7 @@ export function HomeCategoriesSection({
             testId={`home-category-${cat.id}`}
             controlsId={panelId}
           />
+          </div>
         ))}
       </div>
 

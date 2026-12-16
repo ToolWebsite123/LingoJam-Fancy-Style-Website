@@ -23,8 +23,8 @@ test.describe("Home hero structure", () => {
     // Search above the CTA buttons on every viewport.
     expect(searchBox!.y).toBeLessThan(ctaBox!.y);
     const viewport = page.viewportSize();
-    if (viewport && viewport.width < 1024) {
-      // Mobile/tablet: illustration comes after the search bar.
+    if (viewport && viewport.width < 768) {
+      // Mobile: illustration comes after the search bar (768+ is two-column).
       expect(illustrationBox!.y).toBeGreaterThan(searchBox!.y);
     }
 

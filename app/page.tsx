@@ -14,6 +14,7 @@ import {
   type HomeCategoryGroup,
 } from "@/components/HomeCategoriesSection";
 import { HomeHeroIllustration } from "@/components/HomeHeroIllustration";
+import { HomeHeroMiniGenerator } from "@/components/HomeHeroMiniGenerator";
 import { HomeHeroSearch } from "@/components/HomeHeroSearch";
 import { HomeHeroWatchDemo } from "@/components/HomeHeroWatchDemo";
 import { HomeToolCard } from "@/components/HomeToolCard";
@@ -187,7 +188,7 @@ export default function HomePage() {
         })}
       />
 
-      {/* 1. Spacious White Minimal Hero Section (No generator input box or font previews) */}
+      {/* 1. Spacious White Minimal Hero Section with mini live generator */}
       <section
         aria-labelledby="hero-heading"
         data-testid="home-hero"
@@ -213,8 +214,8 @@ export default function HomePage() {
           />
         </svg>
 
-        <div className="relative mx-auto grid max-w-[1200px] items-center gap-6 px-4 pt-6 pb-10 sm:px-6 sm:pt-14 sm:pb-20 lg:grid-cols-[0.94fr_1.06fr] lg:gap-8 lg:pt-12 lg:pb-18">
-          <div className="max-w-xl space-y-4 sm:space-y-6">
+        <div className="relative mx-auto grid max-w-[1200px] items-center gap-6 px-4 pt-6 pb-10 sm:px-6 sm:pt-14 sm:pb-20 md:grid-cols-[1.02fr_0.98fr] md:gap-6 md:pt-10 md:pb-14 lg:grid-cols-[0.94fr_1.06fr] lg:gap-8 lg:pt-12 lg:pb-18">
+          <div className="min-w-0 max-w-xl space-y-4 sm:space-y-6">
             {/* Soft-pink pill badge */}
             <div>
               <span
@@ -242,7 +243,7 @@ export default function HomePage() {
 
             <h1
               id="hero-heading"
-              className="font-display text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-[#24121D] min-[380px]:text-[35px] sm:text-[48px] lg:text-[54px]"
+              className="font-display text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-[#24121D] min-[380px]:text-[35px] sm:text-[48px] md:text-[40px] lg:text-[54px]"
             >
               <span className="block">Make Your Text</span>
               <span className="block text-[#800F3A]">More Creative</span>
@@ -262,7 +263,7 @@ export default function HomePage() {
               <Link
                 href="/fancy-text-generator"
                 data-testid="hero-fancy-text"
-                className="group inline-flex min-h-14 items-center gap-2 rounded-full bg-[#800F3A] px-8 py-3.5 text-base font-bold tracking-wide text-white uppercase shadow-[0_16px_30px_-12px_rgba(128,15,58,0.55)] transition-colors hover:bg-[#52001F]"
+                className="group inline-flex min-h-14 max-w-full items-center gap-2 rounded-full bg-[#800F3A] px-6 py-3.5 text-center text-sm font-bold tracking-wide text-white uppercase shadow-[0_16px_30px_-12px_rgba(128,15,58,0.55)] transition-colors hover:bg-[#52001F] sm:px-8 sm:text-base md:px-5 md:text-[13px] lg:px-8 lg:text-base"
               >
                 <span>Fancy Text Generator</span>
                 <ArrowRight
@@ -279,6 +280,8 @@ export default function HomePage() {
                 <span>Browse All Tools</span>
               </Link>
             </div>
+
+            <HomeHeroMiniGenerator />
 
             <div className="flex flex-wrap items-center gap-4">
               <Link

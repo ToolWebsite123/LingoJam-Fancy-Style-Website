@@ -34,7 +34,7 @@ export function HomeCategoryCard({
       aria-label={`${label} (${toolsLabel(toolCount)})`}
       data-testid={testId}
       className={cn(
-        "group flex min-h-[118px] w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border px-4 py-5 text-center transition-all duration-150",
+        "group flex h-full min-h-[118px] w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border px-4 py-5 text-center transition-all duration-150",
         isActive
           ? "border-[#800F3A] bg-[#FCEAF1] ring-2 ring-[#800F3A]/15"
           : "border-[#F1DCE5] bg-[#FCEAF1]/65 hover:border-[#800F3A]/45 hover:bg-[#FCEAF1]",

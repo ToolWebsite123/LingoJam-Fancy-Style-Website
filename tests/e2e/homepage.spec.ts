@@ -67,7 +67,12 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("hero-demo-close").click();
     await expect(page.getByTestId("hero-demo-modal")).toHaveCount(0);
 
-    // Homepage MUST NOT contain generator input box or generated font styles
+    // Homepage has the hero mini live generator, not the full generator
+    await expect(page.getByTestId("hero-mini-generator")).toBeVisible();
+    await expect(page.getByTestId("hero-mini-input")).toHaveAttribute(
+      "placeholder",
+      "Type your name…",
+    );
     await expect(page.getByTestId("generator-input")).toHaveCount(0);
     await expect(page.getByTestId("style-grid")).toHaveCount(0);
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(0);
