@@ -18,11 +18,9 @@ import {
   Gamepad2,
   Home,
   Info,
-  Languages,
   LayoutGrid,
   Mail,
   Menu,
-  Plus,
   RefreshCw,
   Search,
   Share2,
@@ -185,7 +183,7 @@ export function Header() {
 
 
   const desktopNavLinkBase =
-    "inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-2 text-sm whitespace-nowrap transition-colors xl:px-3.5";
+    "inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-2 text-sm whitespace-nowrap transition-colors xl:px-3.5";
 
   return (
     <>
@@ -305,36 +303,6 @@ export function Header() {
             >
               Contact
             </Link>
-
-            <Link
-              href="/translators"
-              data-nav-item="true"
-              data-testid="nav-link-translators"
-              aria-current={pathname === "/translators" ? "page" : undefined}
-              onClick={() => setToolsMenuOpen(false)}
-              className={cn(
-                desktopNavLinkBase,
-                pathname === "/translators"
-                  ? "bg-bg-subtle font-semibold text-brand-primary"
-                  : "font-medium text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
-              )}
-            >
-              Translators
-            </Link>
-
-            <Link
-              href="/create-translator"
-              data-nav-item="true"
-              data-testid="nav-link-create-translator"
-              aria-label="Create a Translator"
-              aria-current={pathname === "/create-translator" ? "page" : undefined}
-              onClick={() => setToolsMenuOpen(false)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#800F3A] px-3 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#52001F] dark:bg-brand-primary dark:hover:bg-brand-primary-strong xl:px-4"
-            >
-              <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="xl:hidden">Create</span>
-              <span className="hidden xl:inline">Create a Translator</span>
-            </Link>
           </nav>
 
           {/* Right Zone: Search Pill, Subtle Utility Icons, Single Primary CTA & Mobile Trigger */}
@@ -353,7 +321,7 @@ export function Header() {
                 className="h-[18px] w-[18px] shrink-0 sm:h-4 sm:w-4"
                 aria-hidden="true"
               />
-              <span className="hidden text-xs font-medium text-text-secondary transition-colors group-hover:text-brand-primary sm:inline lg:hidden xl:inline">
+              <span className="hidden text-xs font-medium text-text-secondary transition-colors group-hover:text-brand-primary sm:inline">
                 Search tools
               </span>
               <kbd className="hidden rounded-md border border-border-subtle bg-bg-card px-1.5 py-0.5 font-sans text-[10px] font-semibold tracking-tight text-text-secondary xl:inline-flex">
@@ -657,33 +625,6 @@ export function Header() {
                   >
                     <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Contact</span>
-                  </Link>
-
-                  <Link
-                    href="/translators"
-                    data-testid="mobile-nav-link-translators"
-                    aria-current={pathname === "/translators" ? "page" : undefined}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={cn(
-                      "flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition-colors",
-                      pathname === "/translators"
-                        ? "border-brand-primary/30 bg-bg-subtle text-brand-primary"
-                        : "border-border-subtle bg-bg-card text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
-                    )}
-                  >
-                    <Languages className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Translators</span>
-                  </Link>
-
-                  <Link
-                    href="/create-translator"
-                    data-testid="mobile-nav-link-create-translator"
-                    aria-current={pathname === "/create-translator" ? "page" : undefined}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex min-h-11 items-center gap-2 rounded-xl border border-transparent bg-[#800F3A] px-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#52001F] dark:bg-brand-primary dark:hover:bg-brand-primary-strong"
-                  >
-                    <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Create a Translator</span>
                   </Link>
                 </div>
 
