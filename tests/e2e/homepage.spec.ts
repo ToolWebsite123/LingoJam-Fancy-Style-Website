@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator Studio", () => {
-  test("loads clean minimal Maroon/Pink/White homepage with no generator input box, 6 Popular Tools, 5 Categories, 4 Benefits, no FAQ section, dark maroon footer, SEO metadata, and zero console errors", async ({
+  test("loads clean minimal Maroon/Pink/White homepage with no generator input box, 6 Popular Tools, 5 Categories, 4 Benefits, home content sections + FAQ accordion, dark maroon footer, SEO metadata, and zero console errors", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -162,11 +162,29 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       "Copy with One Click",
     );
 
-    // FAQ section removed from the home page for now (Max, 15 Dec 2026)
-    await expect(page.locator("#faq")).toHaveCount(0);
+    // Home content doc sections + FAQ accordion (Max, 16 Dec 2026)
+    await expect(page.getByTestId("home-content")).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: /frequently asked questions/i }),
-    ).toHaveCount(0);
+      page.getByRole("heading", {
+        name: "LingoJam Font Generator: Copy and Paste Fonts for Any Text",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "How to copy and paste fonts" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Font styles you can make" }),
+    ).toBeVisible();
+    await expect(page.locator("#faq")).toHaveCount(1);
+    const faqButton = page.getByRole("button", {
+      name: "Is this site the same as lingojam.com?",
+    });
+    await faqButton.scrollIntoViewIfNeeded();
+    await faqButton.click();
+    await expect(faqButton).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#faq")).toContainText(
+      "independent site of free text and font tools",
+    );
 
     // Dark maroon footer (#52001F -> rgb(82, 0, 31))
     const footerBg = await page
@@ -179,7 +197,9 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(page.getByTestId("header-favorites-button")).toBeVisible(); // Part B item 1
 
     // Essential SEO metadata & valid Schema.org JSON-LD
-    expect(await page.title()).toContain("LingoJam");
+    expect(await page.title()).toBe(
+      "LingoJam Font Generator Free: Copy and Paste Different Fonts",
+    );
     const metaDesc = await page
       .locator('meta[name="description"]')
       .getAttribute("content");
@@ -198,6 +218,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
         "Organization",
         "WebSite",
         "WebApplication",
+        "FAQPage",
       ]),
     );
 

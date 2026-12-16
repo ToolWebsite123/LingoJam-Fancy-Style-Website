@@ -17,15 +17,22 @@ import { HomeHeroIllustration } from "@/components/HomeHeroIllustration";
 import { HomeHeroMiniGenerator } from "@/components/HomeHeroMiniGenerator";
 import { HomeHeroSearch } from "@/components/HomeHeroSearch";
 import { HomeHeroWatchDemo } from "@/components/HomeHeroWatchDemo";
+import { HomeContent, HOME_FAQ_ITEMS } from "@/components/HomeContent";
 import { HomeToolCard } from "@/components/HomeToolCard";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_NAME } from "@/lib/site-config";
 import { getLiveToolsBySection } from "@/lib/constants/tools";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { buildWebApplicationSchema } from "@/lib/seo/schema";
+import {
+  buildFaqSchema,
+  buildWebApplicationSchema,
+} from "@/lib/seo/schema";
 
-const HOMEPAGE_TITLE = `${BRAND_NAME} – Fancy Text & Font Generator`;
-const HOMEPAGE_DESCRIPTION = `Make your text more creative with free fancy text, font, social media and gaming name tools. Type, preview stylish styles live, and copy with one click — no sign-up.`;
+/* Meta from Max's home page content doc (16 Dec 2026). */
+const HOMEPAGE_TITLE =
+  "LingoJam Font Generator Free: Copy and Paste Different Fonts";
+const HOMEPAGE_DESCRIPTION =
+  "LingoJam font generator free: see different fonts and fun fonts, then copy and paste them into any bio or chat.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: HOMEPAGE_TITLE,
@@ -187,6 +194,7 @@ export default function HomePage() {
           path: "/",
         })}
       />
+      <JsonLd data={buildFaqSchema(HOME_FAQ_ITEMS)} />
 
       {/* 1. Spacious White Minimal Hero Section with mini live generator */}
       <section
@@ -435,8 +443,10 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
       </div>
+
+      {/* 5. Home page content (Max's doc, 16 Dec 2026) */}
+      <HomeContent />
     </div>
   );
 }
