@@ -5,6 +5,7 @@ import { ConsentManager } from "@/components/ConsentManager";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { PwaManager } from "@/components/PwaManager";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/seo/schema";
 import { THEME_INIT_INLINE_SCRIPT } from "@/lib/utils/theme";
@@ -119,6 +120,7 @@ export default function RootLayout({
 
         <Footer />
         <ConsentManager />
+        <PwaManager />
         <ChunkErrorReloader />
       </body>
     </html>

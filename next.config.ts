@@ -48,6 +48,18 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      {
+        // Service worker script must never be HTTP-cached, or browsers can
+        // be trapped on an old caching strategy (Part B item 3).
+        source: "/sw.js",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+          { key: "Service-Worker-Allowed", value: "/" },
+        ],
+      },
     ];
   },
   async redirects() {

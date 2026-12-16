@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CookiePreferencesButton } from "@/components/CookiePreferencesButton";
+import { InstallAppButton } from "@/components/InstallAppButton";
 import {
   BRAND_NAME,
   activeSocialLinks,
@@ -86,6 +87,7 @@ export function Footer() {
               Simple, fast, browser-based Unicode text tools for social bios,
               gaming tags, and creative writing.
             </p>
+            <InstallAppButton />
           </div>
 
           {/* Column 2: Quick Links */}
