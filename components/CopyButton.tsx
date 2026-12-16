@@ -16,6 +16,7 @@ interface CopyButtonProps {
   size?: "sm" | "md";
   fullWidth?: boolean;
   className?: string;
+  wrapperClassName?: string;
   onCopied?: (ok: boolean, errorMessage?: string) => void;
   testId?: string;
 }
@@ -36,6 +37,7 @@ export function CopyButton({
   size = "sm",
   fullWidth = false,
   className,
+  wrapperClassName,
   onCopied,
   testId,
 }: CopyButtonProps) {
@@ -113,7 +115,7 @@ export function CopyButton({
         : "min-h-11 px-3.5 py-1.5 text-xs gap-1.5 rounded-xl border font-medium";
 
   return (
-    <span className={cn("inline-flex items-center", fullWidth && "w-full")}>
+    <span className={cn("inline-flex items-center", fullWidth && "w-full", wrapperClassName)}>
       <button
         type="button"
         onClick={handleCopy}

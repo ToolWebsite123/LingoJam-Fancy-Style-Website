@@ -327,8 +327,8 @@ export function CustomStyleBuilder({
         </div>
 
         {/* One shared input for both tabs */}
-        <div className="mt-4 flex min-w-0 items-center gap-2 sm:gap-3">
-          <div className="relative flex min-w-0 flex-1 items-center rounded-2xl border-2 border-brand-primary/60 bg-bg-main transition-all duration-150 focus-within:border-brand-primary focus-within:shadow-[0_0_0_3px_rgba(217,70,120,0.12)]">
+        <div className="mt-4 flex min-w-0 flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-3">
+          <div className="relative flex min-w-0 flex-1 basis-full items-center rounded-2xl border-2 border-brand-primary/60 bg-bg-main sm:basis-auto transition-all duration-150 focus-within:border-brand-primary focus-within:shadow-[0_0_0_3px_rgba(217,70,120,0.12)]">
             <span
               aria-hidden="true"
               className="ml-2.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#800F3A] text-white min-[480px]:flex sm:ml-3"
@@ -372,7 +372,8 @@ export function CustomStyleBuilder({
             size="md"
             testId="custom-builder-copy"
             disabled={!output}
-            className="shrink-0"
+            wrapperClassName="min-w-0 flex-1 sm:flex-none"
+            className="min-h-12 w-full rounded-full sm:w-auto"
           />
         </div>
 

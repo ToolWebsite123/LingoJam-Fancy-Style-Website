@@ -80,9 +80,9 @@ export function StickyInputBar({
       className="relative border-y border-border-subtle bg-white/95"
     >
       <div className="mx-auto max-w-[1200px] px-3 py-2.5 sm:px-6 sm:py-3">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          {/* Elevated studio live input container */}
-          <div className="command-bar-surface relative flex min-w-0 flex-1 items-center rounded-2xl border-2 border-brand-primary/35 bg-bg-card transition-all duration-150 hover:border-brand-primary/60 focus-within:border-brand-primary focus-within:shadow-[0_0_0_3px_rgba(217,70,120,0.12),0_6px_16px_-10px_rgba(128,15,58,0.25)]">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-3">
+          {/* Elevated studio live input container — full-width own row on mobile */}
+          <div className="command-bar-surface relative flex min-w-0 flex-1 basis-full items-center rounded-2xl sm:basis-auto border-2 border-brand-primary/35 bg-bg-card transition-all duration-150 hover:border-brand-primary/60 focus-within:border-brand-primary focus-within:shadow-[0_0_0_3px_rgba(217,70,120,0.12),0_6px_16px_-10px_rgba(128,15,58,0.25)]">
             <label htmlFor="fancy-text-input" className="sr-only">
               Type any name, word, or sentence
             </label>
@@ -271,7 +271,8 @@ export function StickyInputBar({
             size="md"
             onCopied={onCopyAllResult}
             testId="copy-all-button"
-            className="min-h-[48px] rounded-full border-transparent bg-[#800F3A] hover:bg-[#52001F] px-3 text-xs font-bold text-white shadow-[0_6px_16px_-8px_rgba(128,15,58,0.45)] transition-transform hover:scale-[1.03]  disabled:opacity-50 disabled:hover:scale-100 sm:min-h-[50px] sm:px-6 sm:text-sm"
+            wrapperClassName="min-w-0 flex-1 sm:flex-none"
+            className="min-h-[48px] w-full rounded-full sm:w-auto border-transparent bg-[#800F3A] hover:bg-[#52001F] px-3 text-xs font-bold text-white shadow-[0_6px_16px_-8px_rgba(128,15,58,0.45)] transition-transform hover:scale-[1.03]  disabled:opacity-50 disabled:hover:scale-100 sm:min-h-[50px] sm:px-6 sm:text-sm"
           />
           {onShare ? (
             <button
@@ -281,7 +282,7 @@ export function StickyInputBar({
               aria-label="Share"
               title="Share"
               data-testid="share-button"
-              className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-bold text-brand-primary transition-colors hover:border-brand-primary/50 hover:bg-bg-subtle disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[50px] sm:px-5 sm:text-sm"
+              className="inline-flex min-h-[48px] min-w-[52px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-4 text-xs font-bold text-brand-primary transition-colors hover:border-brand-primary/50 hover:bg-bg-subtle disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[50px] sm:min-w-0 sm:px-5 sm:text-sm"
             >
               <Share2 className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Share</span>
