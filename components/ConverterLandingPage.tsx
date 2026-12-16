@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowRight, Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConverterToolClient } from "@/components/ConverterToolClient";
 import { JsonLd } from "@/components/JsonLd";
@@ -13,7 +12,6 @@ import {
   type Phase5TranslatorSlug,
 } from "@/content/tools/phase5-translators";
 import { BRAND_CONFIG } from "@/lib/config/brand";
-import { getToolByUrl } from "@/lib/constants/tools";
 import { buildWebApplicationSchema } from "@/lib/seo/schema";
 
 interface ConverterLandingPageProps {
@@ -26,12 +24,6 @@ interface ConverterLandingPageProps {
 export function ConverterLandingPage({ slug }: ConverterLandingPageProps) {
   const config = getTranslatorPageConfig(slug);
 
-  const relatedTools = config.relatedToolUrls
-    .map((url) => getToolByUrl(url))
-    .filter(
-      (tool): tool is NonNullable<typeof tool> =>
-        tool !== undefined && tool.isLive && tool.url !== config.url,
-    );
 
   if (slug === "morse-code-translator" || slug === "pig-latin-translator" || slug === "binary-text-converter" || slug === "text-repeater") {
     const isMorse = slug === "morse-code-translator";
@@ -109,44 +101,7 @@ export function ConverterLandingPage({ slug }: ConverterLandingPageProps) {
 
       <ConverterToolClient slug={slug} placeholder={config.inputPlaceholder} />
 
-      <div className="mx-auto max-w-[680px] px-4 pt-2 pb-14 sm:px-6 sm:pb-20">
-        {relatedTools.length > 0 ? (
-          <section
-            aria-labelledby="related-tools-heading"
-            className="space-y-5 border-t border-border-subtle pt-8"
-          >
-            <h2
-              id="related-tools-heading"
-              className="font-heading text-2xl font-bold tracking-[-0.02em] text-text-main sm:text-[28px]"
-            >
-              Related Tools
-            </h2>
-            <ul className="divide-y divide-border-subtle border-y border-border-subtle">
-              {relatedTools.map((tool) => (
-                <li key={tool.id}>
-                  <Link
-                    href={tool.url}
-                    className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
-                  >
-                    <div className="min-w-0">
-                      <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
-                        {tool.name}
-                      </span>
-                      <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
-                        {tool.shortDescription}
-                      </span>
-                    </div>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-      </div>
+      <RelatedTools urls={config.relatedToolUrls} excludeUrl={config.url} />
     </div>
   );
 }

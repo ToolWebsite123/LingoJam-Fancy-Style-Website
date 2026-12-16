@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { CursiveAlphabet } from "@/components/CursiveAlphabet";
 import { FancyGeneratorWithPreview } from "@/components/FancyGeneratorWithPreview";
 import { RelatedTools } from "@/components/RelatedTools";
 import { FancyContent, FANCY_FAQ_ITEMS } from "@/components/FancyContent";
@@ -126,8 +125,9 @@ export default function FancyTextGeneratorPage() {
       {/* Live generator + synced platform preview (shared lifted state) */}
       <FancyGeneratorWithPreview withImageFonts />
 
-      <CursiveAlphabet variant="fancy" />
+      <FancyContent />
 
+      {/* Related Tools last, directly before the footer */}
       <RelatedTools
         urls={[
           "/cursive-font-generator",
@@ -138,8 +138,6 @@ export default function FancyTextGeneratorPage() {
         ]}
         excludeUrl="/fancy-text-generator"
       />
-
-      <FancyContent />
     </div>
   );
 }

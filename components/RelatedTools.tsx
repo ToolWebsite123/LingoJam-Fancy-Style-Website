@@ -3,8 +3,9 @@ import { ArrowRight } from "lucide-react";
 import { getToolByUrl } from "@/lib/constants/tools";
 
 /**
- * Shared Related Tools section (curated tool pages + Fancy Text Generator)
- * so every fancy-standard page ends with the same internal-link block.
+ * Shared Related Tools section (curated tool pages + Fancy Text Generator).
+ * Always the last section on the page, directly before the footer:
+ * full-width container with a card grid instead of a narrow list.
  */
 export function RelatedTools({
   urls,
@@ -25,10 +26,10 @@ export function RelatedTools({
   }
 
   return (
-    <div className="mx-auto max-w-[680px] px-4 pt-2 pb-14 sm:px-6 sm:pb-20">
+    <div className="mx-auto w-full max-w-[1200px] px-4 pt-2 pb-14 sm:px-6 sm:pb-20 lg:px-8">
       <section
         aria-labelledby="related-tools-heading"
-        className="space-y-5 border-t border-border-subtle pt-8"
+        className="space-y-6 border-t border-border-subtle pt-10"
       >
         <h2
           id="related-tools-heading"
@@ -36,23 +37,29 @@ export function RelatedTools({
         >
           Related Tools
         </h2>
-        <ul className="divide-y divide-border-subtle border-y border-border-subtle">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {relatedTools.map((tool) => (
             <li key={tool.id}>
               <Link
                 href={tool.url}
-                className="group -mx-3 flex min-h-12 items-center justify-between gap-4 rounded-xl px-3 py-3.5 transition-colors hover:bg-[#F3F1FF]"
+                className="group flex h-full items-start gap-4 rounded-2xl border border-border-subtle bg-bg-main p-5 transition-all hover:-translate-y-0.5 hover:border-brand-primary/50 hover:bg-brand-primary/[0.04] hover:shadow-[0_12px_32px_-16px_rgba(128,15,58,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
               >
-                <div className="min-w-0">
-                  <span className="block font-heading text-sm font-semibold text-text-main transition-colors group-hover:text-brand-primary sm:text-base">
+                <span
+                  aria-hidden="true"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-primary/10 font-heading text-lg font-bold text-brand-primary transition-colors group-hover:bg-brand-primary group-hover:text-white"
+                >
+                  {tool.name.charAt(0)}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-heading text-base font-semibold text-text-main transition-colors group-hover:text-brand-primary">
                     {tool.name}
                   </span>
-                  <span className="mt-0.5 block text-xs text-text-secondary sm:text-sm">
+                  <span className="mt-1 block text-sm leading-relaxed text-text-secondary">
                     {tool.shortDescription}
                   </span>
-                </div>
+                </span>
                 <ArrowRight
-                  className="h-4 w-4 shrink-0 text-text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-brand-primary"
+                  className="mt-1 h-4 w-4 shrink-0 text-text-secondary transition-all group-hover:translate-x-1 group-hover:text-brand-primary"
                   aria-hidden="true"
                 />
               </Link>
