@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { BlogListing } from "@/components/BlogListing";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { getAllBlogPosts } from "@/content/blog/posts";
+import { blogCategoryForSlug } from "@/lib/blog/listing";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
@@ -23,7 +25,7 @@ export default function BlogListingPage() {
   const allPosts = getAllBlogPosts();
 
   return (
-    <div className="mx-auto max-w-[680px] space-y-10 px-4 py-10 sm:px-6 sm:py-16">
+    <div className="mx-auto max-w-5xl space-y-10 px-4 py-10 sm:px-6 sm:py-16">
       <div className="space-y-4 border-b border-border-subtle/80 pb-8">
         <Breadcrumbs
           items={[
@@ -74,26 +76,17 @@ export default function BlogListingPage() {
           </div>
         </section>
       ) : (
-        <ul className="divide-y divide-border-subtle/70 border-y border-border-subtle/70">
-          {allPosts.map((post) => (
-            <li key={post.slug}>
-              <Link
-                href={`/blog/${post.slug}`}
-                className="group block py-5 transition-colors"
-              >
-                <p className="text-xs text-text-secondary">
-                  {post.datePublished} · {post.readingTimeMinutes} min read
-                </p>
-                <h2 className="mt-1 font-heading text-xl font-bold text-text-main transition-colors group-hover:text-brand-primary-soft">
-                  {post.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                  {post.description}
-                </p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <BlogListing
+          posts={allPosts.map((post) => ({
+            slug: post.slug,
+            title: post.title,
+            description: post.description,
+            datePublished: post.datePublished,
+            readingTimeMinutes: post.readingTimeMinutes,
+            ogImage: post.ogImage,
+            category: blogCategoryForSlug(post.slug),
+          }))}
+        />
       )}
     </div>
   );
