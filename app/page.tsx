@@ -9,8 +9,6 @@ import {
 } from "lucide-react";
 import { HomeHeroIllustration } from "@/components/HomeHeroIllustration";
 import { HomeHeroMiniGenerator } from "@/components/HomeHeroMiniGenerator";
-import { HomeHeroSearch } from "@/components/HomeHeroSearch";
-import { HomeHeroWatchDemo } from "@/components/HomeHeroWatchDemo";
 import { HomeContent, HOME_FAQ_ITEMS } from "@/components/HomeContent";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_NAME } from "@/lib/site-config";
@@ -137,11 +135,6 @@ export default function HomePage() {
 
           </div>
 
-          {/* Search owns its full-width row on mobile/tablet — nothing
-              sits beside it; CTAs/mini/explore stack below it. */}
-          <div className="hero-area-search min-w-0 w-full">
-            <HomeHeroSearch />
-          </div>
 
           <div className="hero-area-actions min-w-0 max-w-xl space-y-4 sm:space-y-5 lg:max-w-none">
             <div className="flex flex-col items-stretch gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center sm:gap-4">
@@ -157,90 +150,39 @@ export default function HomePage() {
                 />
               </Link>
 
-              <Link
-                href="/tools"
-                data-testid="hero-browse-tools"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 min-[480px]:w-auto border-[#800F3A] px-6 py-3 text-sm font-semibold text-[#800F3A] transition-colors hover:bg-[#800F3A] hover:text-white sm:text-[15px]"
-              >
-                <span>Browse All Tools</span>
-              </Link>
             </div>
 
             <HomeHeroMiniGenerator />
 
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/tools"
-                data-testid="hero-explore-all-tools"
-                className="inline-flex min-h-11 items-center text-sm font-semibold text-[#800F3A] underline-offset-4 hover:underline"
-              >
-                Explore all text tools
-              </Link>
-              <HomeHeroWatchDemo />
-            </div>
           </div>
 
           <HomeHeroIllustration />
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1200px] space-y-20 px-4 pb-8 sm:px-6 sm:space-y-24">
-        {/* 2. Why Choose us? (4 benefits) */}
-        <section
-          id="why-choose"
-          aria-labelledby="why-choose-heading"
-          data-testid="why-choose-section"
-          className="scroll-mt-24 rounded-3xl border border-[#F1DCE5] bg-white px-6 py-10 sm:px-8 sm:py-12"
-        >
-          <div className="grid items-center gap-10 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-8">
-            <div className="space-y-4">
-              <h2
-                id="why-choose-heading"
-                className="font-display text-3xl leading-[1.15] font-bold tracking-[-0.02em] text-[#24121D]"
+      {/* Trust line — Why Choose points arranged as one thin row */}
+      <section
+        id="why-choose"
+        aria-label="Why choose LingoJam"
+        data-testid="why-choose-section"
+        className="mx-auto max-w-[1200px] scroll-mt-24 px-4 sm:px-6"
+      >
+        <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-y border-[#F1DCE5] py-4">
+          {WHY_CHOOSE_BENEFITS.map((benefit) => {
+            const Icon = benefit.icon;
+            return (
+              <li
+                key={benefit.title}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#24121D]"
+                title={benefit.description}
               >
-                Why Choose
-                <br />
-                <span className="text-[#800F3A]">{BRAND_NAME}?</span>
-              </h2>
-              <p className="text-sm text-[#70616A]">
-                Simple. Fast. Free. Always.
-              </p>
-              <Link
-                href="/about"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#800F3A] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#52001F]"
-              >
-                <span>Learn More</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#F1DCE5]">
-              {WHY_CHOOSE_BENEFITS.map((benefit) => {
-                const Icon = benefit.icon;
-                return (
-                  <div
-                    key={benefit.title}
-                    className="flex flex-col items-center space-y-2.5 text-center lg:px-5"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FCEAF1] text-[#800F3A]"
-                    >
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <h3 className="font-heading text-sm font-bold text-[#24121D]">
-                      {benefit.title}
-                    </h3>
-                    <p className="max-w-[160px] text-xs leading-relaxed text-[#70616A]">
-                      {benefit.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      </div>
+                <Icon className="h-4 w-4 text-[#800F3A]" aria-hidden="true" />
+                {benefit.title}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       {/* 3. Home page content (Max's doc, 16 Dec 2026) */}
       <HomeContent />

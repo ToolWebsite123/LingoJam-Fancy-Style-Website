@@ -41,31 +41,15 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(h1s.first()).toContainText("Make Your Text");
     await expect(h1s.first()).toContainText("More Creative");
     await expect(page.getByTestId("hero-create-translator")).toHaveCount(0);
-    await expect(page.getByTestId("hero-browse-tools")).toHaveAttribute(
-      "href",
-      "/tools",
-    );
+    await expect(page.getByTestId("hero-browse-tools")).toHaveCount(0);
     await expect(page.getByTestId("hero-fancy-text")).toHaveAttribute(
       "href",
       "/fancy-text-generator",
     );
-    await expect(page.getByTestId("hero-explore-all-tools")).toBeVisible();
-    await expect(page.getByTestId("hero-watch-demo")).toBeVisible();
+    await expect(page.getByTestId("hero-fancy-text")).toHaveCount(0);
+    await expect(page.getByTestId("hero-watch-demo")).toHaveCount(0);
     await expect(page.getByTestId("home-hero-illustration")).toBeVisible();
 
-    // Interactive Watch Demo opens a complete 5-scene walkthrough modal, switches chapters, and closes cleanly
-    await page.getByTestId("hero-watch-demo").click();
-    await expect(page.getByTestId("hero-demo-modal")).toBeVisible();
-    await page.getByTestId("demo-chapter-gaming-names").click();
-    await expect(page.getByTestId("hero-demo-modal")).toContainText(
-      "Pro Gaming & Clan Nicknames",
-    );
-    await page.getByTestId("demo-chapter-translators").click();
-    await expect(page.getByTestId("hero-demo-modal")).toContainText(
-      "Text Converters & Translators",
-    );
-    await page.getByTestId("hero-demo-close").click();
-    await expect(page.getByTestId("hero-demo-modal")).toHaveCount(0);
 
     // Homepage has the hero mini live generator, not the full generator
     await expect(page.getByTestId("hero-mini-generator")).toBeVisible();
@@ -701,7 +685,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(mobileNav).toHaveCount(0);
 
     const heroCtaBox = await page
-      .getByTestId("hero-explore-all-tools")
+      .getByTestId("hero-fancy-text")
       .boundingBox();
     expect(heroCtaBox && heroCtaBox.height >= 44).toBe(true);
   });

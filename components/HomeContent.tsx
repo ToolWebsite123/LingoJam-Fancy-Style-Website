@@ -279,7 +279,7 @@ export function HomeContent() {
     <div data-testid="home-content">
       {/* Intro — doc H1 rendered as styled H2 (single H1 stays in hero) */}
       <Section id="font-generator">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="space-y-8">
           <div>
             <SectionHeading icon={Type}>
               LingoJam Font Generator: Copy and Paste Fonts for Any Text
@@ -304,7 +304,7 @@ export function HomeContent() {
           </div>
           <div
             aria-hidden="true"
-            className="home-float grid grid-cols-2 gap-3"
+            className="home-float grid grid-cols-2 gap-3 sm:grid-cols-4"
           >
             {["𝗕𝗼𝗹𝗱", "𝒮𝒸𝓇𝒾𝓅𝓉", "𝔊𝔬𝔱𝔥𝔦𝔠", "Ⓑⓤⓑⓑⓛⓔ"].map((sample) => (
               <div
@@ -322,18 +322,18 @@ export function HomeContent() {
         <SectionHeading icon={Sparkles}>
           What LingoJam Online does
         </SectionHeading>
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="max-w-3xl space-y-4">
           {[
             "The site works as a font changer for places that only accept plain text, such as an Instagram bio, a Discord name or a game chat. It swaps each normal letter for a lookalike character, so 𝗕𝗼𝗹𝗱 and 𝒮𝒸𝓇𝒾𝓅𝓉 are really different characters, not a new typeface. That is why the result survives copy and paste: the app shows the characters in its own font, and the shape comes along with them.",
             "The site groups its tools into fancy text, social media, gaming names and text converters, so you can jump straight to the style you need. Each tool page has an input box, a live preview and a copy button. Nothing has to be installed, and the tools work on phones, tablets and desktop browsers.",
             "LingoJam text styles also work as a quick text maker for short pieces: a name, a caption, a heading or a long text copy paste for a post. The English text converter changes only the letters a to z and A to Z, so numbers, emojis and punctuation usually stay as they are.",
           ].map((text) => (
-            <article
+            <p
               key={text.slice(0, 24)}
-              className="rounded-3xl border border-border-subtle bg-bg-card p-6 text-[15px] leading-relaxed text-text-secondary shadow-[var(--shadow-list)] transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="text-[15px] leading-relaxed text-text-secondary"
             >
               {text}
-            </article>
+            </p>
           ))}
         </div>
       </Section>

@@ -9,9 +9,8 @@ import { expect, test } from "@playwright/test";
 test("home: tool count, explore link, no translator system, footer", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("hero-badge")).toContainText("Free Text Tools");
-  const explore = page.getByTestId("hero-explore-all-tools");
-  await expect(explore).toContainText("Explore all text tools");
-  await expect(explore).toHaveAttribute("href", "/tools");
+  await expect(page.getByTestId("hero-explore-all-tools")).toHaveCount(0);
+  await expect(page.getByTestId("hero-search-input")).toHaveCount(0);
 
   await expect(page.getByTestId("popular-translators-section")).toHaveCount(0);
   await expect(page.locator('a[href="/create-translator"], a[href="/translators"]')).toHaveCount(0);
