@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 /**
  * Part 1 smoke: centralized config effects, true tool count, /tools page,
- * home category aria/scroll, footer social hidden, Terms of Use label,
+ * footer social hidden, Terms of Use label,
  * single-brand 404 title. Translator system removed — its URLs 404.
  */
 
@@ -27,17 +27,11 @@ test("home: tool count, explore link, no translator system, footer", async ({ pa
   await expect(footer.getByText("Connect With Us")).toHaveCount(0);
 });
 
-test("home category card: aria-expanded/controls + panel opens", async ({ page }) => {
+test("home: Popular Tools and Explore Categories sections removed", async ({ page }) => {
   await page.goto("/");
-  const card = page.getByTestId("home-category-fancy-text-tools");
-  await expect(card).toHaveAttribute("aria-expanded", "false");
-  await expect(card).toHaveAttribute("aria-controls", "home-category-tools-panel");
-  await card.click();
-  await expect(card).toHaveAttribute("aria-expanded", "true");
-  const panel = page.getByTestId("home-category-tools-panel");
-  await expect(panel).toBeVisible();
-  await expect(panel).toContainText("10 tools");
-  await expect(panel).toBeInViewport();
+  await expect(page.getByTestId("popular-tools-section")).toHaveCount(0);
+  await expect(page.getByTestId("explore-categories-section")).toHaveCount(0);
+  await expect(page.getByTestId("why-choose-section")).toBeVisible();
 });
 
 test("/tools: grouped directory with working filter", async ({ page }) => {

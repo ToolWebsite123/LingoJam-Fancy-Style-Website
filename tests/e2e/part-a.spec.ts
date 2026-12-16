@@ -107,7 +107,7 @@ test.describe("Part A items 1-9 and 12", () => {
     await expect(page).toHaveURL(/\/fancy-text-generator\?text=Alex/);
     await expect(page.getByTestId("generator-input")).toHaveValue("Alex");
 
-    // Mobile: illustration capped ~200px, last category card centered
+    // Mobile: illustration capped ~200px; categories section removed
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     const mobileIllustration = await page
@@ -116,12 +116,7 @@ test.describe("Part A items 1-9 and 12", () => {
     expect(mobileIllustration).toBeTruthy();
     expect(mobileIllustration!.height).toBeLessThanOrEqual(205);
 
-    const cards = page.locator('[data-testid^="home-category-"]');
-    await expect(cards).toHaveCount(5);
-    const lastBox = await cards.nth(4).boundingBox();
-    expect(lastBox).toBeTruthy();
-    const lastCenter = lastBox!.x + lastBox!.width / 2;
-    expect(Math.abs(lastCenter - 195)).toBeLessThan(24);
+    await expect(page.getByTestId("explore-categories-section")).toHaveCount(0);
   });
 
   test("7: Image Fonts preload first 4 and mark fonts loaded", async ({

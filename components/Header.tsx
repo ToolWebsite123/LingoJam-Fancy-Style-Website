@@ -852,7 +852,7 @@ export function Header() {
 
                 {/* Single Primary CTA */}
                 <Link
-                  href="/#popular-tools"
+                  href="/tools"
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-[#800F3A] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#52001F]"
                 >

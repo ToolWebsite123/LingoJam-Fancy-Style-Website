@@ -1,27 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowLeftRight,
   ArrowRight,
-  ArrowUpDown,
   Copy,
   ShieldCheck,
   Smartphone,
   Zap,
 } from "lucide-react";
-import {
-  HomeCategoriesSection,
-  type HomeCategoryGroup,
-} from "@/components/HomeCategoriesSection";
 import { HomeHeroIllustration } from "@/components/HomeHeroIllustration";
 import { HomeHeroMiniGenerator } from "@/components/HomeHeroMiniGenerator";
 import { HomeHeroSearch } from "@/components/HomeHeroSearch";
 import { HomeHeroWatchDemo } from "@/components/HomeHeroWatchDemo";
 import { HomeContent, HOME_FAQ_ITEMS } from "@/components/HomeContent";
-import { HomeToolCard } from "@/components/HomeToolCard";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_NAME } from "@/lib/site-config";
-import { getLiveToolsBySection } from "@/lib/constants/tools";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   buildFaqSchema,
@@ -39,65 +31,6 @@ export const metadata: Metadata = buildPageMetadata({
   description: HOMEPAGE_DESCRIPTION,
   path: "/",
 });
-
-const POPULAR_TOOLS = [
-  {
-    id: "fancy-text",
-    href: "/fancy-text-generator",
-    title: "Fancy Text Generator",
-    description: "Create stylish text",
-    icon: (
-      <span className="font-display text-xl leading-none font-bold">Aa</span>
-    ),
-  },
-  {
-    id: "bold-text",
-    href: "/bold-font-generator",
-    title: "Bold Text Generator",
-    description: "Make your text bold",
-    icon: (
-      <span className="font-display text-2xl leading-none font-extrabold">
-        B
-      </span>
-    ),
-  },
-  {
-    id: "cursive-text",
-    href: "/cursive-font-generator",
-    title: "Cursive Text Generator",
-    description: "Add elegance to text",
-    icon: (
-      <span className="font-display text-xl leading-none font-semibold italic">
-        Aa
-      </span>
-    ),
-  },
-  {
-    id: "small-text",
-    href: "/small-text-generator",
-    title: "Small Text Generator",
-    description: "Tiny text styles",
-    icon: (
-      <span className="font-heading text-2xl leading-none font-extrabold">
-        a
-      </span>
-    ),
-  },
-  {
-    id: "reverse-text",
-    href: "/mirror-text-generator",
-    title: "Mirror & Reverse Text Generator",
-    description: "Flip your text",
-    icon: <ArrowLeftRight className="h-5 w-5" />,
-  },
-  {
-    id: "upside-down-text",
-    href: "/upside-down-text",
-    title: "Upside Down Text Generator",
-    description: "Turn text upside down",
-    icon: <ArrowUpDown className="h-5 w-5" />,
-  },
-] as const;
 
 const WHY_CHOOSE_BENEFITS = [
   {
@@ -124,67 +57,6 @@ const WHY_CHOOSE_BENEFITS = [
 
 
 export default function HomePage() {
-  const fontTools = getLiveToolsBySection("font-generator");
-  const textTools = getLiveToolsBySection("text-styles");
-  const socialTools = getLiveToolsBySection("social-media");
-  const gamingTools = getLiveToolsBySection("gaming-names");
-  const translatorTools = getLiveToolsBySection("text-translators");
-
-  const exploreCategories: HomeCategoryGroup[] = [
-    {
-      id: "fancy-text-tools",
-      label: "Fancy Text Tools",
-      iconKey: "star",
-      tools: fontTools.map((t) => ({
-        name: t.name,
-        href: t.url,
-        description: t.shortDescription,
-      })),
-    },
-    {
-      id: "social-media-tools",
-      label: "Social Media Tools",
-      iconKey: "share",
-      tools: socialTools.map((t) => ({
-        name: t.name,
-        href: t.url,
-        description: t.shortDescription,
-      })),
-    },
-    {
-      id: "gaming-text-tools",
-      label: "Gaming Text Tools",
-      iconKey: "gamepad",
-      tools: gamingTools.map((t) => ({
-        name: t.name,
-        href: t.url,
-        description: t.shortDescription,
-      })),
-    },
-    {
-      id: "text-converter-tools",
-      label: "Text Converter Tools",
-      iconKey: "refresh",
-      tools: translatorTools.map((t) => ({
-        name: t.name,
-        href: t.url,
-        description: t.shortDescription,
-      })),
-    },
-    {
-      id: "more-tools",
-      label: "More Tools",
-      iconKey: "grid",
-      // Tools only — the Blog link lives in the footer. Counting it here
-      // made the category cards sum to 32 instead of the true tool count.
-      tools: textTools.map((t) => ({
-        name: t.name,
-        href: t.url,
-        description: t.shortDescription,
-      })),
-    },
-  ];
-
   return (
     <div className="w-full bg-bg-main">
       <JsonLd
@@ -313,82 +185,7 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-[1200px] space-y-20 px-4 pb-8 sm:px-6 sm:space-y-24">
-        {/* 2. Popular Tools (6 clean cards) */}
-        <section
-          id="popular-tools"
-          aria-labelledby="popular-tools-heading"
-          data-testid="popular-tools-section"
-          className="scroll-mt-24 space-y-8"
-        >
-          <div className="space-y-2 text-center">
-            <div className="flex items-center justify-center gap-4">
-              <span
-                aria-hidden="true"
-                className="hidden h-px w-14 bg-[#DFC0CE] sm:block"
-              />
-              <h2
-                id="popular-tools-heading"
-                className="font-display text-2xl font-bold tracking-[-0.015em] text-[#24121D] sm:text-[30px]"
-              >
-                Popular <span className="text-[#800F3A]">Tools</span>
-              </h2>
-              <span
-                aria-hidden="true"
-                className="hidden h-px w-14 bg-[#DFC0CE] sm:block"
-              />
-            </div>
-            <p className="text-sm text-[#70616A] sm:text-[15px]">
-              Your favorite text tools, all in one place
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {POPULAR_TOOLS.map((tool) => (
-              <HomeToolCard
-                key={tool.id}
-                href={tool.href}
-                title={tool.title}
-                description={tool.description}
-                icon={tool.icon}
-                testId={`popular-tool-${tool.id}`}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* 3. Explore Categories (5 clean category cards) */}
-        <section
-          id="explore-categories"
-          aria-labelledby="explore-categories-heading"
-          data-testid="explore-categories-section"
-          className="scroll-mt-24 space-y-8"
-        >
-          <div className="space-y-2 text-center">
-            <div className="flex items-center justify-center gap-4">
-              <span
-                aria-hidden="true"
-                className="hidden h-px w-14 bg-[#DFC0CE] sm:block"
-              />
-              <h2
-                id="explore-categories-heading"
-                className="font-display text-2xl font-bold tracking-[-0.015em] text-[#24121D] sm:text-[30px]"
-              >
-                Explore <span className="text-[#800F3A]">Categories</span>
-              </h2>
-              <span
-                aria-hidden="true"
-                className="hidden h-px w-14 bg-[#DFC0CE] sm:block"
-              />
-            </div>
-            <p className="text-sm text-[#70616A] sm:text-[15px]">
-              Find the perfect tool for your creative needs
-            </p>
-          </div>
-
-          <HomeCategoriesSection categories={exploreCategories} />
-        </section>
-
-        {/* 4. Why Choose us? (4 benefits) */}
+        {/* 2. Why Choose us? (4 benefits) */}
         <section
           id="why-choose"
           aria-labelledby="why-choose-heading"
@@ -445,7 +242,7 @@ export default function HomePage() {
         </section>
       </div>
 
-      {/* 5. Home page content (Max's doc, 16 Dec 2026) */}
+      {/* 3. Home page content (Max's doc, 16 Dec 2026) */}
       <HomeContent />
     </div>
   );

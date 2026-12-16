@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator Studio", () => {
-  test("loads clean minimal Maroon/Pink/White homepage with no generator input box, 6 Popular Tools, 5 Categories, 4 Benefits, home content sections + FAQ accordion, dark maroon footer, SEO metadata, and zero console errors", async ({
+  test("loads clean minimal Maroon/Pink/White homepage with no generator input box, no Popular Tools/Categories sections, 4 Benefits, home content sections + FAQ accordion, dark maroon footer, SEO metadata, and zero console errors", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -114,39 +114,11 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(page.getByTestId("recent-translators-section")).toHaveCount(0);
     await expect(page.locator('a[href="/create-translator"], a[href="/translators"]')).toHaveCount(0);
 
-    // 6 Popular Tools cards
-    const popularCards = page.locator('[data-testid^="popular-tool-"]');
-    await expect(popularCards).toHaveCount(6);
-    await expect(page.getByTestId("popular-tool-fancy-text")).toContainText(
-      "Fancy Text Generator",
-    );
-    await expect(page.getByTestId("popular-tool-bold-text")).toContainText(
-      "Bold Text Generator",
-    );
-    await expect(page.getByTestId("popular-tool-cursive-text")).toContainText(
-      "Cursive Text Generator",
-    );
-    await expect(page.getByTestId("popular-tool-small-text")).toContainText(
-      "Small Text Generator",
-    );
-    await expect(page.getByTestId("popular-tool-reverse-text")).toContainText(
-      "Mirror & Reverse Text Generator",
-    );
-    await expect(
-      page.getByTestId("popular-tool-upside-down-text"),
-    ).toContainText("Upside Down Text");
-
-    // 5 Explore Categories cards — clicking expands real working tool links
-    const categoryCards = page.locator('[data-testid^="home-category-"]');
-    await expect(categoryCards).toHaveCount(5);
-    await expect(page.getByTestId("home-category-tools-panel")).toHaveCount(0);
-    await page.getByTestId("home-category-social-media-tools").click();
-    await expect(page.getByTestId("home-category-tools-panel")).toBeVisible();
-    await expect(page.getByTestId("home-category-tools-panel")).toContainText(
-      "Instagram Font Generator",
-    );
-    await page.getByTestId("close-category-panel").click();
-    await expect(page.getByTestId("home-category-tools-panel")).toHaveCount(0);
+    // Popular Tools + Explore Categories removed (Max, 16 Dec 2026)
+    await expect(page.getByTestId("popular-tools-section")).toHaveCount(0);
+    await expect(page.getByTestId("explore-categories-section")).toHaveCount(0);
+    await expect(page.locator('[data-testid^="popular-tool-"]')).toHaveCount(0);
+    await expect(page.locator('[data-testid^="home-category-"]')).toHaveCount(0);
 
     // Why Choose LingoJam? (4 benefits)
     await expect(page.getByTestId("why-choose-section")).toContainText(
@@ -226,7 +198,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     expect(failedRequests).toEqual([]);
   });
 
-  test("navigates from homepage Fancy Text Generator card to /fancy-text-generator and runs full automatic typing-to-results-to-copy workflow", async ({
+  test("navigates from homepage Fancy Text Generator CTA to /fancy-text-generator and runs full automatic typing-to-results-to-copy workflow", async ({
     page,
     context,
   }) => {
@@ -234,8 +206,8 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/");
 
-    // Click Popular Tool #1 -> /fancy-text-generator
-    await page.getByTestId("popular-tool-fancy-text").click();
+    // Click hero CTA -> /fancy-text-generator
+    await page.getByTestId("hero-fancy-text").click();
     await expect(page).toHaveURL(/\/fancy-text-generator$/);
 
     // Clearing the input shows the empty state, NO Generate button
