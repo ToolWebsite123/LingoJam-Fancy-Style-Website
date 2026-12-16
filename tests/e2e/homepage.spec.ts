@@ -130,6 +130,27 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(
       page.getByRole("heading", { name: "Font styles you can make" }),
     ).toBeVisible();
+
+    // Home illustrations (Max, 16 Dec 2026): lazy, alt text, intrinsic size
+    for (const [testId, src] of [
+      ["home-image-alphabet", "fancy-alphabet-letters.webp"],
+      ["home-image-gaming", "gaming-legend-name.webp"],
+      ["home-image-phone-bio", "instagram-bio-fonts-phone.webp"],
+    ] as const) {
+      const img = page.getByTestId(testId);
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toBeVisible();
+      await expect(img).toHaveAttribute("loading", "lazy");
+      await expect(img).toHaveAttribute("width", "1200");
+      await expect(img).toHaveAttribute("height", "800");
+      expect(await img.getAttribute("alt")).toBeTruthy();
+      expect(await img.getAttribute("src")).toContain(src);
+      await expect
+        .poll(() =>
+          img.evaluate((el) => (el as HTMLImageElement).naturalWidth),
+        )
+        .toBeGreaterThan(0);
+    }
     await expect(page.locator("#faq")).toHaveCount(1);
     const faqButton = page.getByRole("button", {
       name: "Is this site the same as lingojam.com?",

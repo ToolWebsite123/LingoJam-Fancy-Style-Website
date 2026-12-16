@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -239,6 +240,36 @@ function Prose({ children }: { children: ReactNode }) {
 const inlineLink =
   "font-semibold text-brand-primary underline decoration-brand-primary/40 underline-offset-4 transition-colors hover:decoration-brand-primary";
 
+/**
+ * Decorative home illustration, full container width on mobile and
+ * balanced (max 896px, centred) on desktop so text stays top-bottom.
+ * Intrinsic 1200x800 size is declared to avoid layout shift.
+ */
+function HomeImage({
+  src,
+  alt,
+  testId,
+}: {
+  src: string;
+  alt: string;
+  testId: string;
+}) {
+  return (
+    <figure className="mx-auto mt-10 w-full max-w-4xl">
+      <Image
+        data-testid={testId}
+        src={src}
+        alt={alt}
+        width={1200}
+        height={800}
+        loading="lazy"
+        sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) calc(100vw - 48px), 896px"
+        className="h-auto w-full rounded-3xl border border-border-subtle bg-white object-cover shadow-[var(--shadow-list)]"
+      />
+    </figure>
+  );
+}
+
 function StyledTable({
   caption,
   head,
@@ -423,7 +454,12 @@ export function HomeContent() {
             where they tend to display well:
           </p>
         </Prose>
-        <div className="mt-8">
+        <HomeImage
+          testId="home-image-alphabet"
+          src="/images/home/fancy-alphabet-letters.webp"
+          alt="Fancy alphabet letters A to Z in burgundy and pink script, gothic, bubble and bold styles with a feather quill"
+        />
+        <div className="mt-10">
           <StyledTable
             caption="Font styles you can make"
             head={["Style", "Sample", "Good for", "Watch out for"]}
@@ -479,6 +515,11 @@ export function HomeContent() {
             </li>
           ))}
         </ul>
+        <HomeImage
+          testId="home-image-gaming"
+          src="/images/home/gaming-legend-name.webp"
+          alt="Stylish gaming nickname LEGEND in burgundy letters with a crown, gaming headset and controller"
+        />
       </Section>
 
       <Section id="profile-fields">
@@ -491,7 +532,12 @@ export function HomeContent() {
             their own rules. Instagram shows the pattern clearly:
           </p>
         </Prose>
-        <div className="mt-8">
+        <HomeImage
+          testId="home-image-phone-bio"
+          src="/images/home/instagram-bio-fonts-phone.webp"
+          alt="Phone showing an Instagram profile with a stylish aesthetic bio in fancy fonts, surrounded by burgundy letter tiles"
+        />
+        <div className="mt-10">
           <StyledTable
             caption="Which Instagram profile fields accept styled text"
             head={["Instagram field", "Styled text accepted?", "Limit"]}
