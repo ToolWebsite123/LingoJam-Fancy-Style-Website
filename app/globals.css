@@ -319,6 +319,13 @@ html[data-theme="dark"] .text-slate-800 {
       padding-inline: 1rem;
     }
   }
+  /* Part A item 11: compact ~64px one-row cards on mobile */
+  @media (max-width: 639px) {
+    .cc-card {
+      min-height: 64px;
+      padding-block: 0.5rem;
+    }
+  }
   .cc-label {
     display: flex;
     width: 88px;
@@ -968,6 +975,13 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
     overflow: visible;
     text-overflow: clip;
     overflow-wrap: anywhere;
+  }
+}
+
+/* Part A item 11: anchored/focused content clears navbar + sticky chip bar */
+@media (max-width: 639px) {
+  html {
+    scroll-padding-top: 7.5rem;
   }
 }
 

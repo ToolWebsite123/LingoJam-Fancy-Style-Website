@@ -1060,13 +1060,21 @@ export function FancyTextGenerator({
               />
             ) : null}
 
-            {/* Curated filter chips (non-cursive curated pages) */}
+            {/* Curated filter chips + decorate strip: on mobile one sticky
+                horizontal chip bar under the navbar while scrolling results
+                (Part A item 11); desktop keeps the two stacked rows. */}
+            {(curatedStyles && curatedFilterGroups && !cursiveOptions) ||
+            (showUtilityStrip && !cursiveOptions) ? (
+              <div
+                data-sticky-filter-bar="true"
+                className="tabs-scroll-hidden flex flex-col gap-4 max-sm:sticky max-sm:top-16 max-sm:z-30 max-sm:-mx-4 max-sm:flex-row max-sm:flex-nowrap max-sm:items-center max-sm:gap-1.5 max-sm:overflow-x-auto max-sm:bg-bg-main/95 max-sm:px-4 max-sm:py-2 max-sm:backdrop-blur-md"
+              >
             {curatedStyles && curatedFilterGroups && !cursiveOptions ? (
               <div
                 role="tablist"
                 aria-label="Filter styles"
                 data-testid="curated-filter-strip"
-                className="tabs-scroll-hidden flex items-center gap-1.5 overflow-x-auto pb-1"
+                className="tabs-scroll-hidden flex items-center gap-1.5 overflow-x-auto pb-1 max-sm:shrink-0 max-sm:overflow-x-visible max-sm:pb-0"
               >
                 {curatedFilterGroups.map((group) => {
                   const isActive = activeCuratedGroup === group.id;
@@ -1112,7 +1120,7 @@ export function FancyTextGenerator({
             {showUtilityStrip && !cursiveOptions ? (
               <div
                 data-testid="quick-decorate-strip"
-                className="tabs-scroll-hidden flex items-center gap-1.5 overflow-x-auto pb-0.5"
+                className="tabs-scroll-hidden flex items-center gap-1.5 overflow-x-auto pb-0.5 max-sm:shrink-0 max-sm:overflow-x-visible max-sm:pb-0"
               >
                 <button
                   type="button"
@@ -1218,6 +1226,8 @@ export function FancyTextGenerator({
                   })}
                 </div>
                 ) : null}
+              </div>
+            ) : null}
               </div>
             ) : null}
 

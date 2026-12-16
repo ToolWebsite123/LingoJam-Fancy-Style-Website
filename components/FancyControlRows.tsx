@@ -56,6 +56,15 @@ export const fancyTabClass = (active: boolean) =>
       : "bg-transparent text-text-secondary hover:bg-[#f5f5f5] hover:text-text-main dark:hover:bg-white/5",
   );
 
+/**
+ * Part A item 11: on mobile the Category/Popular/Decorate filter row is a
+ * sticky horizontal chip bar under the navbar (top-16 = 64px header) while
+ * scrolling results; it scrolls away with the results section and never
+ * covers content below it. Desktop layout is unchanged.
+ */
+export const stickyFilterBarClass =
+  "flex flex-wrap items-center gap-2 tabs-scroll-hidden max-sm:sticky max-sm:top-16 max-sm:z-30 max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:bg-bg-main/95 max-sm:px-4 max-sm:py-2 max-sm:backdrop-blur-md";
+
 export const fancyToolbarButtonClass =
   "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#eee] bg-white px-3 text-sm font-medium whitespace-nowrap text-text-main transition-colors hover:bg-[#f5f5f5] dark:border-white/10 dark:bg-transparent dark:hover:bg-white/5";
 
@@ -97,7 +106,7 @@ export function StyleSearchSort(props: {
   const { styleQuery, onStyleQueryChange, sortMode, onSortModeChange } = props;
   return (
     <>
-      <div className="flex h-9 min-w-[180px] flex-1 items-center rounded-full border border-[#eee] bg-white transition-colors focus-within:border-brand-primary/50 sm:max-w-[260px] dark:border-white/10 dark:bg-transparent">
+      <div className="flex h-9 min-w-[180px] flex-1 items-center rounded-full max-sm:w-[170px] max-sm:flex-none border border-[#eee] bg-white transition-colors focus-within:border-brand-primary/50 sm:max-w-[260px] dark:border-white/10 dark:bg-transparent">
         <Search
           className="ml-3 h-4 w-4 shrink-0 text-text-secondary"
           aria-hidden="true"
@@ -205,7 +214,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
       : cn(fancyToolbarButtonClass, "relative w-9 justify-center px-0");
 
   return (
-    <div data-testid="results-toolbar" className="flex flex-wrap items-center gap-2 max-sm:justify-between">
+    <div data-testid="results-toolbar" data-sticky-filter-bar="true" className={stickyFilterBarClass}>
       <StyleSearchSort
         styleQuery={styleQuery}
         onStyleQueryChange={onStyleQueryChange}

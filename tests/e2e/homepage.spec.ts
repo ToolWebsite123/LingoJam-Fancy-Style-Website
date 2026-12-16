@@ -563,10 +563,13 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
 
     await page.getByTestId("view-toggle-list").click();
     await page.keyboard.press("Escape");
-    await expect(page.getByTestId("style-list")).toBeVisible();
-    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(40); // Part4 first batch
+    // Compact-card pages render list view as one-column compact cards
+    await expect(page.getByTestId("style-grid")).toBeVisible();
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4 first batch
 
+    await page.getByTestId("style-menu-button-bold").click();
     await page.getByTestId("favorite-style-bold").click();
+    await page.getByTestId("style-menu-button-script").click();
     await page.getByTestId("favorite-style-script").click();
     await expect(page.getByTestId("category-pill-favorites")).toContainText("2");
 
@@ -580,14 +583,14 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("customize-menu").click();
     await expect(page.getByTestId("font-size-value")).toHaveText("26px");
     await page.keyboard.press("Escape");
-    await expect(page.getByTestId("style-list")).toBeVisible();
+    await expect(page.getByTestId("style-grid")).toBeVisible();
 
     await page.getByTestId("category-pill-favorites").click();
     await expect(page.getByTestId("category-pill-favorites")).toHaveAttribute(
       "aria-pressed",
       "true",
     );
-    await expect(page.locator('[data-testid^="style-row-"]')).toHaveCount(2);
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(2);
 
     await page.getByTestId("customize-menu").click();
     await page.getByTestId("view-toggle-grid").click();

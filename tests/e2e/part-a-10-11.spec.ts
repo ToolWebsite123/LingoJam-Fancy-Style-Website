@@ -89,3 +89,98 @@ test.describe("part A 10 windowed show-all", () => {
     );
   });
 });
+
+/** Part A item 11: mobile ~64px one-row cards + sticky filter chip bar. */
+test.describe("part A 11 mobile cards + sticky chip bar", () => {
+  test("mobile: 64px compact cards, copy right, sticky bar usable while scrolling", async ({
+    page,
+  }) => {
+    test.skip(
+      (page.viewportSize()?.width ?? 0) >= 640,
+      "mobile-only behavior",
+    );
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.goto("/fancy-text-generator");
+    const firstCard = page.locator('[data-testid^="style-card-"]').first();
+    await expect(firstCard).toBeVisible();
+    const cardBox = await firstCard.boundingBox();
+    expect(cardBox).not.toBeNull();
+    expect(Math.round(cardBox!.height)).toBeGreaterThanOrEqual(62);
+    expect(Math.round(cardBox!.height)).toBeLessThanOrEqual(68);
+    // Copy button on the right of the same row
+    const copyBox = await page
+      .locator('[data-testid^="copy-style-"]')
+      .first()
+      .boundingBox();
+    expect(copyBox!.x).toBeGreaterThan(cardBox!.x + cardBox!.width / 2);
+    expect(Math.abs(copyBox!.y - cardBox!.y)).toBeLessThan(cardBox!.height);
+
+    // Scroll deep into results: filter bar sticks under the 64px navbar
+    await page.evaluate(() => window.scrollTo(0, 1600));
+    const bar = page.locator('[data-sticky-filter-bar="true"]');
+    await expect
+      .poll(async () => Math.round((await bar.boundingBox())?.y ?? -1))
+      .toBe(64);
+    // Category (incl. Popular) usable while stuck
+    await page.getByTestId("category-menu").click();
+    await page.getByTestId("category-pill-popular").click();
+    await expect(page.locator('[data-testid^="style-card-"]').first()).toBeVisible();
+    // Decorate usable while stuck (scroll bar horizontally if needed)
+    await page.evaluate(() => window.scrollTo(0, 1600));
+    await page.getByTestId("decorate-menu").click();
+    await expect(page.getByTestId("decorate-pill-none")).toBeVisible();
+    await page.keyboard.press("Escape");
+    // No horizontal page scroll
+    const hScroll = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(hScroll).toBeLessThanOrEqual(1);
+    expect(errors).toEqual([]);
+  });
+
+  test("mobile curated: sticky bar sticks, list cards ~64px copy right", async ({
+    page,
+  }) => {
+    test.skip(
+      (page.viewportSize()?.width ?? 0) >= 640,
+      "mobile-only behavior",
+    );
+    await page.goto("/instagram-fonts");
+    await expect(page.locator('[data-testid^="style-card-"]').first()).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 1400));
+    const bar = page.locator('[data-sticky-filter-bar="true"]');
+    await expect
+      .poll(async () => Math.round((await bar.boundingBox())?.y ?? -1))
+      .toBe(64);
+    // List view compact cards stay one-row ~64px
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.getByTestId("customize-menu").click();
+    await page.getByTestId("view-toggle-list").click();
+    await page.keyboard.press("Escape");
+    const row = page.locator('[data-testid^="style-card-"]').first();
+    await expect(row).toBeVisible();
+    const rowBox = await row.boundingBox();
+    expect(Math.round(rowBox!.height)).toBeGreaterThanOrEqual(62);
+    expect(Math.round(rowBox!.height)).toBeLessThanOrEqual(72);
+  });
+
+  test("desktop: cards and toolbar unchanged (76px, not sticky)", async ({
+    page,
+  }) => {
+    test.skip(
+      (page.viewportSize()?.width ?? 0) < 640,
+      "desktop-only check",
+    );
+    await page.goto("/fancy-text-generator");
+    const firstCard = page.locator('[data-testid^="style-card-"]').first();
+    await expect(firstCard).toBeVisible();
+    const cardBox = await firstCard.boundingBox();
+    expect(Math.round(cardBox!.height)).toBeGreaterThanOrEqual(74);
+    expect(Math.round(cardBox!.height)).toBeLessThanOrEqual(80);
+    const position = await page
+      .locator('[data-sticky-filter-bar="true"]')
+      .evaluate((el) => getComputedStyle(el).position);
+    expect(position).not.toBe("sticky");
+  });
+});
