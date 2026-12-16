@@ -35,6 +35,8 @@ function Toast({ message }: { message: string | null }) {
   return (
     <div
       role="status"
+      aria-live="polite"
+      data-floating-toast="true"
       className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#24121D] px-4 py-2 text-sm font-semibold text-white shadow-lg"
     >
       {message}

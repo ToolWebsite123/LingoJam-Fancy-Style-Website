@@ -837,6 +837,7 @@ export function CustomStyleBuilder({
           role="status"
           aria-live="polite"
           data-testid="custom-toast"
+          data-floating-toast="true"
           className="copy-toast-enter pointer-events-none fixed bottom-6 left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#52001F] px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white shadow-lg"
         >
           <Check className="h-4 w-4 text-[#F294B4]" aria-hidden="true" />

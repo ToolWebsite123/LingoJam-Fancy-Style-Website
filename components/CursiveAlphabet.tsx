@@ -742,6 +742,7 @@ export function CursiveAlphabet({
           role="status"
           aria-live="polite"
           data-testid="alphabet-toast"
+          data-floating-toast="true"
           className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#2B0A18] px-4 py-2 text-sm font-semibold text-white shadow-lg"
         >
           {toast}

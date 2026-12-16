@@ -1461,6 +1461,7 @@ export function FancyTextGenerator({
           role="status"
           aria-live="polite"
           data-testid="copy-toast"
+          data-floating-toast="true"
           className="copy-toast-enter pointer-events-none fixed bottom-6 left-1/2 z-50 inline-flex items-center gap-2 rounded-full bg-[#52001F] px-4 py-2.5 text-sm font-medium text-white shadow-lg"
         >
           <span

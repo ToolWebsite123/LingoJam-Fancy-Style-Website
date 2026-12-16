@@ -76,6 +76,8 @@ html {
   background-color: var(--bg-main);
   color: var(--text-main);
   scroll-padding-top: 5.5rem;
+  /* Keep anchored/focused copy buttons clear of the floating back-to-top */
+  scroll-padding-bottom: 6.5rem;
 }
 
 body {
