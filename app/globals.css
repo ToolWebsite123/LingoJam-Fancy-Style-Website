@@ -754,3 +754,17 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 @layer components {
   select option { background: var(--bg-card); color: var(--text-main); }
 }
+
+/* Image Fonts loading skeleton (Part A item 7) */
+@keyframes fontSkeletonShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.font-skeleton-shimmer {
+  background: linear-gradient(100deg, var(--bg-subtle) 40%, var(--bg-card-hover) 50%, var(--bg-subtle) 60%);
+  background-size: 200% 100%;
+  animation: fontSkeletonShimmer 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .font-skeleton-shimmer { animation: none; }
+}

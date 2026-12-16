@@ -639,7 +639,11 @@ export function CursiveImageFonts({
   const [size, setSize] = useState<number>(defaultSize);
   const [backgroundId, setBackgroundId] =
     useState<BackgroundId>(initialBackgroundId);
-  const [fontsReady, setFontsReady] = useState<boolean>(false);
+  const [loadedFontKeys, setLoadedFontKeys] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const fontsReady = loadedFontKeys.size >= fonts.length;
+  const fontKey = (font: CursiveImageFont) => `${fontDir}/${font.slug}`;
   const [rotated, setRotated] = useState<boolean>(allowRotate);
   const [textGradient, setTextGradient] = useState<boolean>(allowGradient);
   const [flipped, setFlipped] = useState<boolean>(allowFlip);
@@ -656,18 +660,39 @@ export function CursiveImageFonts({
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Fonts are self-hosted (OFL woff2 in /public/fonts/cursive) and only
-  // fetched when this tab renders the previews that use them.
+  // Fonts are self-hosted (OFL woff2) and only fetched when this tab
+  // renders. Part A item 7: preload the first 4 visible fonts first, then
+  // load the rest; each card shows a skeleton until its own
+  // document.fonts.load resolves.
   useEffect(() => {
     let cancelled = false;
-    const loads = fonts.map((font) =>
+    const loadOne = (font: CursiveImageFont) =>
       document.fonts
-        .load(`${font.style ?? "normal"} ${font.weight} 48px "${font.family}"`, text || "Hello")
-        .catch(() => []),
-    );
-    Promise.all(loads).then(() => {
-      if (!cancelled) {
-        setFontsReady(true);
+        .load(
+          `${font.style ?? "normal"} ${font.weight} 48px "${font.family}"`,
+          text || "Hello",
+        )
+        .catch(() => [])
+        .then(() => {
+          if (!cancelled) {
+            setLoadedFontKeys((prev) => {
+              const next = new Set(prev);
+              next.add(`${fontDir}/${font.slug}`);
+              return next;
+            });
+          }
+        });
+    const firstVisible = fonts.slice(0, 4);
+    const rest = fonts.slice(4);
+    void Promise.all(firstVisible.map(loadOne)).then(() => {
+      if (cancelled) return;
+      const loadRest = () => {
+        if (!cancelled) rest.forEach((font) => void loadOne(font));
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(loadRest, { timeout: 800 });
+      } else {
+        window.setTimeout(loadRest, 120);
       }
     });
     return () => {
@@ -885,6 +910,16 @@ export function CursiveImageFonts({
       className="mx-auto max-w-[1200px] space-y-4 px-4 pt-4 pb-12 sm:px-6 sm:pb-14"
     >
       <style>{fontFaceCss}</style>
+      {fonts.slice(0, 4).map((font) => (
+        <link
+          key={`preload-${fontKey(font)}`}
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+          href={`/fonts/${fontDir}/${font.slug}.woff2`}
+        />
+      ))}
       {/* Controls card — text comes from the one shared input above the tabs */}
       <div className="rounded-3xl border border-border-subtle bg-bg-card p-4 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)] sm:p-5">
 
@@ -1048,11 +1083,20 @@ export function CursiveImageFonts({
             className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-card transition-all duration-150 hover:-translate-y-0.5 hover:border-brand-primary/40 hover:shadow-[0_16px_32px_-20px_rgba(82,0,31,0.45)]"
           >
             <div
-              className="flex min-h-[104px] items-center justify-center overflow-hidden px-4 py-4"
+              data-font-loaded={loadedFontKeys.has(fontKey(font)) ? "true" : "false"}
+              className="relative flex min-h-[104px] items-center justify-center overflow-hidden px-4 py-4"
               style={{ background: previewBg }}
             >
+              {!loadedFontKeys.has(fontKey(font)) ? (
+                <span
+                  aria-hidden="true"
+                  data-testid="image-font-skeleton"
+                  className="font-skeleton-shimmer absolute inset-x-8 top-1/2 h-9 -translate-y-1/2 rounded-full"
+                />
+              ) : null}
               <span
                 data-testid="image-font-preview"
+                aria-hidden={!loadedFontKeys.has(fontKey(font))}
                 style={{
                   fontFamily: `"${font.family}", ${genericFamily}`,
                   fontWeight: font.weight,
@@ -1068,7 +1112,12 @@ export function CursiveImageFonts({
                   transform: flipped ? "scaleX(-1)" : rotated ? "rotate(180deg)" : undefined,
                   display: "inline-block",
                 }}
-                className="max-w-full truncate text-center"
+                className={cn(
+                  "max-w-full truncate text-center transition-opacity duration-200",
+                  loadedFontKeys.has(fontKey(font))
+                    ? "opacity-100"
+                    : "opacity-0",
+                )}
               >
                 {previewText}
               </span>
