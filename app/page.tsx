@@ -14,6 +14,7 @@ import {
   type HomeCategoryGroup,
 } from "@/components/HomeCategoriesSection";
 import { HomeHeroIllustration } from "@/components/HomeHeroIllustration";
+import { HomeHeroSearch } from "@/components/HomeHeroSearch";
 import { HomeHeroWatchDemo } from "@/components/HomeHeroWatchDemo";
 import { HomeToolCard } from "@/components/HomeToolCard";
 import { JsonLd } from "@/components/JsonLd";
@@ -212,8 +213,8 @@ export default function HomePage() {
           />
         </svg>
 
-        <div className="relative mx-auto grid max-w-[1200px] items-center gap-8 px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20 lg:grid-cols-[0.94fr_1.06fr] lg:gap-8 lg:pt-12 lg:pb-18">
-          <div className="max-w-xl space-y-5 sm:space-y-6">
+        <div className="relative mx-auto grid max-w-[1200px] items-center gap-6 px-4 pt-6 pb-10 sm:px-6 sm:pt-14 sm:pb-20 lg:grid-cols-[0.94fr_1.06fr] lg:gap-8 lg:pt-12 lg:pb-18">
+          <div className="max-w-xl space-y-4 sm:space-y-6">
             {/* Soft-pink pill badge */}
             <div>
               <span
@@ -253,7 +254,11 @@ export default function HomePage() {
               stylish styles live, and copy with one click. No sign-up needed.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1 sm:gap-4">
+            {/* Search bar before the CTAs and illustration (mobile order:
+                badge, title, intro, search, buttons, illustration) */}
+            <HomeHeroSearch />
+
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <Link
                 href="/fancy-text-generator"
                 data-testid="hero-fancy-text"
