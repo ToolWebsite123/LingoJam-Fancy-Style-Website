@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
@@ -2549,6 +2550,10 @@ import { getStyleById } from "@/lib/unicode/registry";
 
 interface ToolLandingPageProps {
   slug: LiveStyleToolSlug;
+  /** Page content sections, rendered after the alphabet, before Related Tools. */
+  children?: ReactNode;
+  /** Hide the hero intro paragraph (pages whose content has its own intro). */
+  hideHeroIntro?: boolean;
 }
 
 /**
@@ -2556,7 +2561,11 @@ interface ToolLandingPageProps {
  * Compact accent hero band, live tool workspace above the fold, and
  * Related Tools below (content-writing sections removed per owner request).
  */
-export function ToolLandingPage({ slug }: ToolLandingPageProps) {
+export function ToolLandingPage({
+  slug,
+  children,
+  hideHeroIntro = false,
+}: ToolLandingPageProps) {
   const config = getStyleToolConfig(slug);
 
   const primaryStyles = config.styleIds
@@ -2679,9 +2688,11 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
                                     : "Cursive Font"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
-              <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
-                {config.intro}
-              </p>
+              {hideHeroIntro ? null : (
+                <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
+                  {config.intro}
+                </p>
+              )}
               <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5 text-xs font-semibold sm:gap-2">
                 {[
                   { icon: Zap, label: "Instant preview" },
@@ -2941,7 +2952,9 @@ export function ToolLandingPage({ slug }: ToolLandingPageProps) {
         </div>
       ) : null}
 
-      {/* Related Live Tools */}
+      {children}
+
+      {/* Related Live Tools — last, directly before the footer */}
       <RelatedTools urls={config.relatedToolUrls} excludeUrl={config.url} />
     </div>
   );
