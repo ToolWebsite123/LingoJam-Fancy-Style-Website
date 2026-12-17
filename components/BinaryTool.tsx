@@ -244,13 +244,13 @@ export function BinaryTool() {
                   <tbody className="font-mono">
                     {rows.slice(0, 200).map((r, i) => (
                       <tr key={i} className="border-b border-border-subtle/60">
-                        <td className="py-1.5 pr-3 font-sans font-bold">{r.displayChar}</td>
-                        <td className="py-1.5 pr-3">{r.codepoint}</td>
-                        <td className="py-1.5 pr-3">{r.bytes.length}</td>
-                        <td className="py-1.5 pr-3">{r.binary}</td>
-                        <td className="py-1.5 pr-3">{r.hex}</td>
-                        <td className="py-1.5 pr-3">{r.octal}</td>
-                        <td className="py-1.5">{r.decimal}</td>
+                        <td data-label="Char" className="py-1.5 pr-3 font-sans font-bold">{r.displayChar}</td>
+                        <td data-label="Code Point" className="py-1.5 pr-3">{r.codepoint}</td>
+                        <td data-label="UTF-8 Bytes" className="py-1.5 pr-3">{r.bytes.length}</td>
+                        <td data-label="Binary" className="py-1.5 pr-3">{r.binary}</td>
+                        <td data-label="Hex" className="py-1.5 pr-3">{r.hex}</td>
+                        <td data-label="Octal" className="py-1.5 pr-3">{r.octal}</td>
+                        <td data-label="Decimal" className="py-1.5">{r.decimal}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -1066,27 +1066,64 @@ summary:focus-visible {
   .home-reveal, .home-float { animation: none; }
 }
 
-/* Mobile content tables: fit width, no horizontal scroll (17 Dec 2026).
-   Desktop keeps min-width columns; on phones the table becomes fixed-layout
-   with wrapping text and compact padding so nothing is cut off. */
+/* Mobile content tables: stacked cards, no columns side by side
+   (17 Dec 2026, Max: "mobile device ma ek line ma 3 row nahi honi chahiye").
+   Desktop keeps the normal multi-column table. On phones each body row
+   becomes one stacked card: every cell is a full-width line showing its
+   column header as a small label (data-label, injected by
+   withTableDataLabels / set directly in BinaryTool) above the value.
+   No horizontal scroll, nothing cut off. */
 @media (max-width: 639px) {
   .content-table-wrap { overflow-x: visible; }
   .content-table {
+    display: block;
     min-width: 0 !important;
     width: 100%;
-    table-layout: fixed;
-    font-size: 12.5px;
-    line-height: 1.45;
+    font-size: 14px;
+    line-height: 1.55;
   }
-  .content-table th,
-  .content-table td {
-    padding: 10px 8px !important;
+  /* Header row is repeated as per-cell labels; keep it for screen readers. */
+  .content-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .content-table tbody { display: block; }
+  .content-table tbody tr {
+    display: block;
+    padding: 12px 16px 14px;
+  }
+  .content-table tbody tr:first-child { border-top: 0; }
+  .content-table tbody th,
+  .content-table tbody td {
+    display: block;
+    width: 100%;
+    padding: 5px 0 !important;
+    border: 0;
     white-space: normal !important;
     overflow-wrap: anywhere;
     word-break: break-word;
-    vertical-align: top;
+    text-align: left;
   }
-  .content-table thead th { font-size: 12px; }
-  /* styled sample cells: smaller so script/bold samples wrap inside column */
-  .content-table td.text-lg { font-size: 15px !important; }
+  .content-table tbody th::before,
+  .content-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 1px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brand-primary);
+  }
+  /* First cell is the row title: slightly larger. */
+  .content-table tbody th:first-child,
+  .content-table tbody td:first-child { font-size: 15px; }
+  /* Styled sample cells wrap full width instead of nowrap column. */
+  .content-table td.text-lg { font-size: 18px !important; }
 }

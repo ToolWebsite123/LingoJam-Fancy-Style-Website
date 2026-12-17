@@ -19,6 +19,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { HomeFaqAccordion, type HomeFaqItem } from "./HomeFaqAccordion";
+import { withTableDataLabels } from "./contentTableLabels";
 
 /**
  * Cursive Font Generator page content supplied by Max (17 Dec 2026).
@@ -279,7 +280,7 @@ function StyledTable({
             ))}
           </tr>
         </thead>
-        <tbody>{children}</tbody>
+        <tbody>{withTableDataLabels(children, head)}</tbody>
       </table>
     </div>
   );

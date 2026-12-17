@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { HomeFaqAccordion, type HomeFaqItem } from "./HomeFaqAccordion";
+import { withTableDataLabels } from "./contentTableLabels";
 
 /**
  * Home page content supplied by Max (Google Doc "LingoJam Home Page
@@ -294,7 +295,7 @@ function StyledTable({
             ))}
           </tr>
         </thead>
-        <tbody>{children}</tbody>
+        <tbody>{withTableDataLabels(children, head)}</tbody>
       </table>
     </div>
   );
