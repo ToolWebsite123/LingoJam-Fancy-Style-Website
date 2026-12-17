@@ -19,6 +19,8 @@ export const NAME_LIMIT_PLATFORMS = [
   { id: "discord", label: "Discord nickname", limit: 32 },
   { id: "whatsapp", label: "WhatsApp name", limit: 25 },
   { id: "instagram-bio", label: "Instagram bio", limit: 150 },
+  { id: "tiktok-nickname", label: "TikTok nickname", limit: 30 },
+  { id: "tiktok-bio", label: "TikTok bio", limit: 80 },
 ] as const;
 
 export type NameLimitPlatformId = (typeof NAME_LIMIT_PLATFORMS)[number]["id"];
@@ -41,7 +43,9 @@ export function NameLimitChecker({ text, compact = false, defaultPlatform = "fre
 
 
   if (compact) {
-    const shortLabel = platform.label.replace(/ (name|nickname|bio)$/, "");
+    const shortLabel = platform.id.startsWith("tiktok")
+      ? platform.label
+      : platform.label.replace(/ (name|nickname|bio)$/, "");
     const explanation = `Most fancy letters count double in games (UTF-16). Visible characters: ${result.visibleCount}. Counts as ${result.utf16Count} of ${result.limit} for ${platform.label}. Paste your styled name above to check its exact count before saving it in-game.`;
     return (
       <div
@@ -67,7 +71,9 @@ export function NameLimitChecker({ text, compact = false, defaultPlatform = "fre
         >
           {NAME_LIMIT_PLATFORMS.map((entry) => (
             <option key={entry.id} value={entry.id}>
-              {entry.label.replace(/ (name|nickname|bio)$/, "")}
+              {entry.id.startsWith("tiktok")
+                ? entry.label
+                : entry.label.replace(/ (name|nickname|bio)$/, "")}
             </option>
           ))}
         </select>
