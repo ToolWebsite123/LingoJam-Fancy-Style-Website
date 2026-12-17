@@ -188,14 +188,8 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
         );
       }
 
-      // Substantial original content & FAQs
+      // Example phrases for live previews
       expect(config.examplePhrases.length).toBeGreaterThanOrEqual(3);
-      expect(config.howItWorks.length).toBeGreaterThanOrEqual(2);
-      expect(config.howToUse.length).toBeGreaterThanOrEqual(3);
-      expect(config.useCases.length).toBeGreaterThanOrEqual(3);
-      expect(config.compatibility.length).toBeGreaterThanOrEqual(2);
-      expect(config.limitations.length).toBeGreaterThanOrEqual(2);
-      expect(config.faqs.length).toBeGreaterThanOrEqual(3);
 
       // Dedicated Open Graph PNG exists on disk under /public/og/
       const ogDiskPath = path.join(process.cwd(), "public", config.ogImage);

@@ -90,7 +90,6 @@ describe("Gaming Name Generators & 6 Gaming Landing Pages (PRD Section 7)", () =
       const entry = getToolByUrl(config.url);
       expect(entry?.isLive).toBe(true);
       expect(entry?.phase).toBe(4);
-      expect(config.faqs.length).toBeGreaterThanOrEqual(4);
 
       const ogPath = path.join(process.cwd(), "public", config.ogImage);
       expect(fs.existsSync(ogPath), `Missing gaming OG: ${ogPath}`).toBe(true);

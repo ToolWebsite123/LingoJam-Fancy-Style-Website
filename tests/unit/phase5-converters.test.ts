@@ -158,9 +158,6 @@ describe("Phase 5 Translator Page Configs, Metadata & OG Assets", () => {
       descriptions.add(config.seoDescription);
       h1s.add(config.h1);
 
-      expect(config.examples.length).toBeGreaterThanOrEqual(3);
-      expect(config.howItWorks.length).toBeGreaterThanOrEqual(2);
-      expect(config.faqs.length).toBeGreaterThanOrEqual(3);
       expect(config.relatedToolUrls.length).toBeGreaterThanOrEqual(4);
 
       for (const relatedUrl of config.relatedToolUrls) {

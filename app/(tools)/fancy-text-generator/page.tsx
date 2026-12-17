@@ -96,12 +96,6 @@ export default function FancyTextGeneratorPage() {
               Fancy Text <span className="fancy-gradient-word">Generator</span>
             </h1>
 
-            <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
-              Type once, get stylish Unicode fonts for Instagram,
-              TikTok, Discord, gaming tags, and creative bios — copy in one
-              click, or download real fancy display fonts as PNG images.
-            </p>
-
             <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5 text-xs font-semibold sm:gap-2">
               {[
                 { icon: Zap, label: "Instant preview" },

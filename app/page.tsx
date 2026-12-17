@@ -127,12 +127,6 @@ export default function HomePage() {
               <span className="block text-[#800F3A]">More Creative</span>
             </h1>
 
-            <p className="max-w-[440px] pt-1 text-base leading-relaxed text-[#70616A] sm:text-[17px]">
-              Welcome to {BRAND_NAME} — free fancy text, font,
-              social media and gaming name tools. Type your text, preview
-              stylish styles live, and copy with one click. No sign-up needed.
-            </p>
-
           </div>
 
 

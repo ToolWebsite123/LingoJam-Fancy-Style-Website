@@ -1,4 +1,3 @@
-import type { FaqEntry } from "@/lib/seo/schema";
 import { UPSIDE_DOWN_STYLE_IDS } from "@/lib/upsidedown/groups";
 
 export type MvpToolSlug =
@@ -32,12 +31,6 @@ export interface ToolPageConfig<TSlug extends string = MvpToolSlug> {
   ogImage: `/og/${TSlug}.png`;
   /** Short phrases transformed live from TEXT_STYLES for the Examples section */
   examplePhrases: readonly string[];
-  howItWorks: readonly string[];
-  howToUse: readonly string[];
-  useCases: readonly string[];
-  compatibility: readonly string[];
-  limitations: readonly string[];
-  faqs: readonly FaqEntry[];
   /** 4–5 contextual internal links (strictly live tool URLs + "/") */
   relatedToolUrls: readonly string[];
 }
@@ -192,51 +185,6 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     ogImage: "/og/cursive-font-generator.png",
     examplePhrases: ["Always Dreaming", "Hello World", "Est. 2026"],
-    howItWorks: [
-      "Instead of installing a downloadable cursive font file, this generator maps standard English letters (A–Z and a–z) to Mathematical Script and Mathematical Bold Script Unicode code points.",
-      "Our engine explicitly patches all eleven Unicode Letterlike Symbol exceptions (including ℬ, ℰ, ℱ, ℋ, ℐ, ℒ, ℳ, ℛ, ℯ, ℊ, and ℴ) so cursive words never show missing glyph boxes from broken offsets.",
-    ],
-    howToUse: [
-      "Enter or paste your phrase (up to 1,000 characters) in the box above.",
-      "Watch every cursive and calligraphy script style update live locally in your browser.",
-      "Click any box or copy icon to copy the script style you like, then paste it into your bio, caption, or message.",
-    ],
-    useCases: [
-      "Aesthetic Instagram bios, display names, and story highlights.",
-      "Signature-style quotes on Facebook, X, and Pinterest descriptions.",
-      "Soft decorative headers in Discord server channels and personal notes.",
-      "Short greeting lines in WhatsApp messages and status updates.",
-    ],
-    compatibility: [
-      "Bold Cursive (Mathematical Bold Script) uses a contiguous Unicode block and generally renders consistently across modern iOS, Android, Windows, and macOS devices.",
-      "Light Cursive Script mixes Mathematical Script with Letterlike Symbols; slight stroke-weight differences can appear on some Android fonts.",
-    ],
-    limitations: [
-      "Unicode script alphabets exist for Latin letters only. Digits (0–9), punctuation, emoji, and non-Latin scripts such as Urdu or Arabic stay in their original form.",
-      "Screen readers frequently struggle to pronounce mathematical script characters naturally—use normal plain text for critical links or announcements.",
-    ],
-    faqs: [
-      {
-        question: "Why do cursive letters like e, g, and o sometimes look slightly different?",
-        answer:
-          "In the Unicode standard, several script characters (such as ℯ, ℊ, ℴ, and ℋ) were assigned earlier in the Letterlike Symbols block rather than the Mathematical Alphanumeric block. Some operating systems pull those glyphs from a slightly different fallback font.",
-      },
-      {
-        question: "Can I use copied cursive text in my Instagram bio?",
-        answer:
-          "Yes. Because the output is standard Unicode text rather than an image or font file, you can paste it directly into your Instagram name field, bio, or captions.",
-      },
-      {
-        question: "Does cursive conversion change numbers or emoji?",
-        answer:
-          "No. Unicode does not define cursive digits, so numbers, punctuation, whitespace, and emoji pass through safely without corruption.",
-      },
-      {
-        question: "Does cursive text work for Urdu or Arabic names?",
-        answer:
-          "No—Unicode script letters only exist for Latin A–Z. If you enter Urdu or Arabic text, your original letters are preserved intact, and decorative styles like Sparkle Cursive add borders around them.",
-      },
-    ],
     relatedToolUrls: [
       "/",
       "/italic-font-generator",
@@ -394,51 +342,6 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     ogImage: "/og/bold-font-generator.png",
     examplePhrases: ["Breaking News 2026", "Important Update", "Bold Style"],
-    howItWorks: [
-      "Many social platforms strip HTML bold tags and lack rich-text formatting in bios or comments. This tool replaces Latin letters and numbers with Mathematical Bold and Sans-Serif Bold Unicode glyphs.",
-      "Because these characters are part of standard Unicode text, they keep their thick visual weight anywhere plain Unicode text is accepted.",
-    ],
-    howToUse: [
-      "Type or paste up to 1,000 characters into the text box above.",
-      "Preview serif, sans-serif, italic, and Fraktur bold variants updating live as you type.",
-      "Click any bold box or its copy icon to copy immediately and paste into posts, bios, or profiles.",
-    ],
-    useCases: [
-      "Creating clear section headings inside LinkedIn, Facebook, and Instagram captions.",
-      "Highlighting a display name or role in a social media bio.",
-      "Drawing attention to dates, prices, or calls to action in plain-text announcements.",
-      "Styling profile headers on Discord and YouTube descriptions.",
-    ],
-    compatibility: [
-      "Bold (Serif) and Bold Sans support both Latin letters (A–Z, a–z) and digits (0–9) with strong visual consistency across Windows, macOS, iOS, and modern Android.",
-      "Bold Italic and Bold Fraktur map Latin letters cleanly while keeping numbers in standard readable form.",
-    ],
-    limitations: [
-      "Bold Unicode letters are visual mathematical symbols, not semantic HTML <strong> elements. Search engines and screen readers may not index or read them as normal words.",
-      "Non-Latin scripts (such as Urdu, Arabic, or Hindi) do not have mathematical bold Unicode equivalents and are preserved untouched.",
-    ],
-    faqs: [
-      {
-        question: "What is the difference between Bold and Bold Sans?",
-        answer:
-          "Bold uses Mathematical Bold Serif characters (with traditional decorative strokes at letter ends), while Bold Sans uses clean geometric sans-serif letters that blend closely with modern mobile app UI fonts.",
-      },
-      {
-        question: "Do numbers become bold too?",
-        answer:
-          "Yes—both Bold (Serif) and Bold Sans include bold Unicode digits 0–9. Bold Italic and Bold Gothic keep digits in plain form because Unicode does not define bold-italic digits.",
-      },
-      {
-        question: "Should I bold an entire paragraph with Unicode?",
-        answer:
-          "No. Keep Unicode bold to short titles or a few words so your post stays readable and accessible to people using screen readers.",
-      },
-      {
-        question: "Is my entered text sent to any server?",
-        answer:
-          "Never. Every conversion happens locally inside your browser.",
-      },
-    ],
     relatedToolUrls: [
       "/",
       "/italic-font-generator",
@@ -590,50 +493,6 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     ogImage: "/og/italic-font-generator.png",
     examplePhrases: ["Less is more.", "Thoughts & Notes", "Stay Curious"],
-    howItWorks: [
-      "This tool converts standard Latin letters into Mathematical Italic, Sans-Serif Italic, and Bold Italic Unicode characters right in your browser.",
-      "It uses the official Unicode Planck Constant character (U+210E, ℎ) for lowercase italic 'h' because the sequential slot U+1D455 is unassigned in Unicode—preventing missing boxes in words like 'the' or 'hello'.",
-    ],
-    howToUse: [
-      "Enter or paste your quote or caption into the input box above.",
-      "Browse serif, sans-serif, and bold italic options updating live as you type.",
-      "Click any box or copy icon to copy immediately, then paste into your favorite app.",
-    ],
-    useCases: [
-      "Formatting book quotes, lyrics, and subtle captions on Instagram and X.",
-      "Adding gentle emphasis inside comments where Markdown italics are unavailable.",
-      "Creating minimalist profile taglines on TikTok, Facebook, and Discord.",
-    ],
-    compatibility: [
-      "Italic, Sans Italic, Bold Italic, and Sans Bold Italic support all uppercase and lowercase Latin letters (A–Z, a–z) on modern smartphones and desktop browsers.",
-      "Numbers, punctuation, line breaks, and emoji remain preserved without alteration.",
-    ],
-    limitations: [
-      "Unicode italic characters are designed for mathematical notation and do not carry semantic emphasis for screen readers.",
-      "Non-Latin alphabets (including Urdu and Arabic) are not converted into slanted Unicode glyphs and remain preserved as typed.",
-    ],
-    faqs: [
-      {
-        question: "Why do some italic generators break the lowercase letter 'h'?",
-        answer:
-          "In Unicode, the sequential code point where italic 'h' would normally sit (U+1D455) is unassigned because italic 'h' already existed at U+210E (ℎ). Our engine maps lowercase 'h' directly to U+210E so words display properly.",
-      },
-      {
-        question: "Which italic style looks cleanest on Instagram?",
-        answer:
-          "Sans Italic blends smoothly with Instagram's sans-serif interface font, while Serif Italic gives quotes a classic bookish look.",
-      },
-      {
-        question: "Can I adjust the preview size or switch between Grid and List view?",
-        answer:
-          "Yes. Use the Aa slider in the toolbar to scale previews from 14px to 28px, or switch between Grid and List layouts anytime.",
-      },
-      {
-        question: "Does italic text affect punctuation or emoji?",
-        answer:
-          "No. All punctuation marks, spaces, and complex emoji stay completely intact.",
-      },
-    ],
     relatedToolUrls: [
       "/",
       "/bold-font-generator",
@@ -785,50 +644,6 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     ogImage: "/og/gothic-font-generator.png",
     examplePhrases: ["Dark Knight", "Shadow Realm", "Royal Crown"],
-    howItWorks: [
-      "This generator converts English letters into Mathematical Fraktur and Mathematical Bold Fraktur Unicode glyphs—the visual blackletter style often called Gothic or Old English lettering.",
-      "It handles every Unicode Letterlike Symbol exception in Fraktur (ℭ, ℌ, ℑ, ℜ, ℨ) and Double-Struck (ℂ, ℍ, ℕ, ℙ, ℚ, ℝ, ℤ) so capital letters never break.",
-    ],
-    howToUse: [
-      "Type a short word, handle, or heading into the input field above.",
-      "Preview Gothic Fraktur, Bold Gothic, and Double-Struck variants updating live in your browser.",
-      "Click any box to copy and paste it into your profile bio, nickname, or server name.",
-    ],
-    useCases: [
-      "Edgy aesthetic usernames and display names on Discord, Instagram, and TikTok.",
-      "Gothic and vintage-inspired bio headers, music playlists, and creative titles.",
-      "Stand-out clan labels paired with ornamental Unicode symbols.",
-    ],
-    compatibility: [
-      "Bold Gothic (Mathematical Bold Fraktur) is contiguous in Unicode and renders consistently on most modern Android, iOS, macOS, and Windows systems.",
-      "Double-Struck also transforms digits 0–9 cleanly.",
-    ],
-    limitations: [
-      "Important distinction: Gothic / Fraktur transforms Latin letters visually—it does NOT translate modern English into the historical Old English (Anglo-Saxon) language.",
-      "Some letters (such as Fraktur uppercase I, J, or S) can look unfamiliar in long paragraphs, so Gothic works best for short titles and names.",
-    ],
-    faqs: [
-      {
-        question: "Does Gothic text translate English into historical Old English?",
-        answer:
-          "No. This tool applies a visual blackletter (Fraktur) Unicode character style to modern Latin letters; it does not change grammar or translate words into Anglo-Saxon Old English.",
-      },
-      {
-        question: "Why is Bold Gothic sometimes easier to read than regular Gothic?",
-        answer:
-          "Bold Gothic uses thicker strokes and a single contiguous Unicode block, which makes characters look more uniform on small mobile screens.",
-      },
-      {
-        question: "Will Gothic characters work in every video game username?",
-        answer:
-          "Not always. Many games restrict extended Unicode blocks in player names. Always test your copied name inside the specific game.",
-      },
-      {
-        question: "What happens if I enter Urdu or Arabic words?",
-        answer:
-          "Your Urdu or Arabic letters stay completely preserved unchanged. You can copy the symbol-framed variants below the Fraktur rows to decorate non-Latin names.",
-      },
-    ],
     relatedToolUrls: [
       "/",
       "/bold-font-generator",
@@ -980,50 +795,6 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     ogImage: "/og/bubble-text-generator.png",
     examplePhrases: ["Bubble Tea", "Cute Name", "Est. 2026"],
-    howItWorks: [
-      "Unicode Enclosed Alphanumerics provide circled, negative-circled, parenthesized and squared letters and digits as real text characters.",
-      "Caps-only alphabets (black bubble, squared, filled squared) force lowercase letters to capitals, so no plain letters leak through. The Decorate digits menu can write whole numbers as single glyphs (10 → ⑩).",
-    ],
-    howToUse: [
-      "Type a name, word or number into the box above.",
-      "Compare Classic Bubble, Black & Square and Decorated styles live; use Safe only for plain circled letters.",
-      "Click any card to copy it, then paste into your bio, nickname or message.",
-    ],
-    useCases: [
-      "Cute Instagram and TikTok display names, bios and story highlights.",
-      "Numbered steps and badges (① ② ③, ⑩) in posts and Discord rules.",
-      "Kawaii party labels, playlists and gaming nicknames.",
-    ],
-    compatibility: [
-      "Plain circled letters (Ⓐ–Ⓩ, ⓐ–ⓩ, ⓪–⑨) have the widest support and keep uppercase vs lowercase — they are the Safe only set.",
-      "Black bubble, squared and filled squared are capitals-only in Unicode; some apps render A, B, O and P as colour emoji tiles, so test before saving a name.",
-    ],
-    limitations: [
-      "Parenthesized digits exist for 1–9 (whole numbers to 20); a lone 0 stays plain in that style.",
-      "Screen readers may announce each enclosed letter separately, so keep bubble text short.",
-    ],
-    faqs: [
-      {
-        question: "Why do black bubble and squared letters become capitals?",
-        answer:
-          "Unicode only defines capital glyphs for negative-circled, squared and negative-squared letters, so lowercase letters are automatically forced to capitals instead of leaking through as plain text.",
-      },
-      {
-        question: "Can I write 10 as one bubble number?",
-        answer:
-          "Yes — open Decorate and set Digits to Whole numbers: 10 becomes ⑩, circled and parenthesized numbers work up to 20, black and double-circled up to 10, and larger numbers stay digit by digit.",
-      },
-      {
-        question: "Why did A, B, O or P turn into a colour emoji?",
-        answer:
-          "Some apps give filled-squared A, B, O and P emoji presentation (blood types, parking). Use plain circled or outline squared letters for a uniform monochrome look.",
-      },
-      {
-        question: "Can I turn bubble text back into plain text?",
-        answer:
-          "Yes — paste it into the box and choose Fancy → Plain text from the ⋯ menu; enclosed letters and whole numbers like ⑩ convert back to normal letters and digits.",
-      },
-    ],
     relatedToolUrls: [
       "/",
       "/cursive-font-generator",
@@ -1175,50 +946,6 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     ogImage: "/og/small-text-generator.png",
     examplePhrases: ["tiny name", "cute bio", "Est. 2026"],
-    howItWorks: [
-      "Unicode modifier letters shrink Latin text into raised superscript and lowered subscript glyphs; digits convert to ⁰–⁹ and ₀–₉.",
-      "Unicode has no superscript q (the tiny lookalike ᑫ is used consistently) and only a partial subscript alphabet — Subscript Filled completes words with labelled lookalikes instead of leaking full-size letters silently.",
-    ],
-    howToUse: [
-      "Type a name, bio line or footnote into the box above.",
-      "Compare Superscript, Subscript and Decorated tiny styles live; use Safe only for the most complete superscript set.",
-      "Click any card to copy it, then paste into your bio, caption or message.",
-    ],
-    useCases: [
-      "Clean, understated Instagram and TikTok bio subtitles (location, pronouns, est. 2026).",
-      "Miniature footnotes, credits, exponents and chemical formulas (H₂O) in plain text.",
-      "Subtle role labels or dividers in Discord server descriptions.",
-    ],
-    compatibility: [
-      "Superscript letters and digits display reliably on virtually all modern phones and browsers — the Safe only set.",
-      "Subscript supports all digits (₀–₉) and only the lowercase letters Unicode defines (a, e, h, i, j, k, l, m, n, o, p, r, s, t, u, v, x).",
-    ],
-    limitations: [
-      "Unicode never added subscript b, c, d, f, g, q, w, y or z, or superscript q — q uses ᑫ and Subscript Filled uses labelled tiny lookalikes.",
-      "Very tiny text can be hard to read for users with low vision, so avoid it for long sentences. Small capitals live on the Small Caps Generator page.",
-    ],
-    faqs: [
-      {
-        question: "Why did some letters not shrink in Subscript mode?",
-        answer:
-          "Unicode only defines subscript characters for specific letters used in math and phonetics (plus all digits 0–9). Unsupported letters stay full-size in pure Subscript styles; choose Subscript Filled to complete the word with tiny lookalikes.",
-      },
-      {
-        question: "What happens to the letter q in superscript?",
-        answer:
-          "Unicode has no superscript q, so every superscript style here uses the tiny lookalike ᑫ consistently instead of leaving a full-size q in the middle of your text.",
-      },
-      {
-        question: "What is the difference between Small Text and Small Caps?",
-        answer:
-          "Small Text makes letters truly tiny (superscript, subscript and miniature glyphs), while Small Caps keeps letters on the baseline as miniature capitals. Use the Small Caps Generator for that look.",
-      },
-      {
-        question: "Can I turn tiny text back into plain text?",
-        answer:
-          "Yes — paste it into the box and choose Fancy → Plain text from the ⋯ menu; superscript, subscript and tiny letters convert back to normal text.",
-      },
-    ],
     relatedToolUrls: [
       "/small-caps-generator",
       "/fancy-text-generator",
@@ -1243,50 +970,6 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     styleIds: UPSIDE_DOWN_STYLE_IDS,
     ogImage: "/og/upside-down-text.png",
     examplePhrases: ["Hello World!", "Plot Twist?", "Turn me over"],
-    howItWorks: [
-      "Flipping text upside down takes two steps: mapping each Latin letter, digit, and punctuation mark (like ! → ¡ and ? → ¿) to its closest inverted Unicode glyph, then reversing the character order so the flipped line reads properly when rotated 180 degrees.",
-      "Our engine reverses by Unicode grapheme clusters (not raw UTF-16 code units), so complex emoji like family groups or country flags stay intact instead of splitting into broken symbols.",
-    ],
-    howToUse: [
-      "Type or paste the text you want to flip in the box above.",
-      "Watch Upside Down, Mirror, and Reversed variations update live in your browser.",
-      "Click the Upside Down box to copy and paste it into chats, comments, or profiles.",
-    ],
-    useCases: [
-      "Playful social media comments, jokes, and puzzle answers hidden upside down.",
-      "Eye-catching Discord nicknames or quirky status lines.",
-      "Reversing text cleanly without breaking multi-code-point emoji.",
-    ],
-    compatibility: [
-      "Most inverted lowercase letters (ɐ, q, ɔ, p, ǝ, ɟ, ɥ, ᴉ, ɯ, u, ɹ, ʇ, ʌ, ʍ, ʎ) display reliably across modern operating systems.",
-      "A few uppercase inverted symbols (like 𐐒 or ᗡ) come from extended Unicode scripts and may vary slightly across older fonts.",
-    ],
-    limitations: [
-      "Upside-down text relies on approximate look-alike characters from multiple Unicode blocks (such as IPA extensions), not real 180-degree CSS rotation.",
-      "Screen readers cannot read inverted Unicode letters as normal words—keep upside-down text for fun, non-critical messages.",
-    ],
-    faqs: [
-      {
-        question: "Why does Upside Down Text also reverse the order of letters?",
-        answer:
-          "If you rotate a normal sentence 180 degrees, the last letter moves to the front. Reversing the character order after flipping each glyph makes the text readable when turned upside down.",
-      },
-      {
-        question: "Will flipping text break emoji like 🔥 or 👨‍👩‍👧‍👦?",
-        answer:
-          "No. Our engine splits text by Unicode grapheme clusters before reversing, keeping surrogate pairs and multi-part emoji completely intact.",
-      },
-      {
-        question: "What is the difference between Upside Down and Mirror Text?",
-        answer:
-          "Upside Down flips text vertically (180 degrees), while Mirror Text approximates a left-to-right horizontal reflection.",
-      },
-      {
-        question: "Do punctuation marks flip too?",
-        answer:
-          "Common marks like ! (¡), ? (¿), brackets, parentheses, and periods are flipped automatically.",
-      },
-    ],
     relatedToolUrls: [
       "/mirror-text-generator",
       "/zalgo-text-generator",
@@ -1330,51 +1013,6 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     ogImage: "/og/fancy-symbols.png",
     examplePhrases: ["Nova", "Aesthetic", "سلام دنیا"],
-    howItWorks: [
-      "Every symbol below is a standard Unicode character or short symbol pair, grouped by theme so you can find hearts, stars, arrows, and crowns quickly.",
-      "Clicking a symbol copies it to your clipboard, ready to paste into bios, names, chats, and captions in any language.",
-    ],
-    howToUse: [
-      "Browse the symbol groups below — hearts, stars, crowns, frames, arrows, and kaomoji.",
-      "Click any symbol to copy it instantly.",
-      "Paste it into profiles, bios, channels, names, or games. To wrap your own text in frames, use the Decorated Text Generator.",
-    ],
-    useCases: [
-      "Framing stylish social media display names and bio section headers.",
-      "Decorating Urdu, Arabic, or multilingual names without corrupting connected script letters.",
-      "Adding clean brackets (『 』, 【 】) to Discord channel names and server rules.",
-      "Creating distinctive clan emblems and profile signatures.",
-    ],
-    compatibility: [
-      "Classic Stars (★), Outline Hearts (♡), Corner Brackets (『』), and Heavy Brackets (【】) enjoy broad support across iOS, Android, Windows, macOS, and social apps.",
-      "Ornate script brackets such as ꧁ ꧂, ༺ ༻, ༒, and 亗 depend on the viewer's device having coverage for Javanese, Tibetan, or CJK symbol fonts.",
-    ],
-    limitations: [
-      "Game username fields often enforce strict character-length caps and may block certain decorative Unicode symbols—always preview inside the game before confirming a rename.",
-      "Overusing stacked symbols can make handles harder to search or mention.",
-    ],
-    faqs: [
-      {
-        question: "Do Fancy Symbols work with Urdu and Arabic names?",
-        answer:
-          "Yes. Every symbol and decorative frame preserves your exact Urdu or Arabic characters without altering or disconnecting letters.",
-      },
-      {
-        question: "Which symbols are safest across both iPhone and Android?",
-        answer:
-          "Stars (★), outline hearts (♡), corner brackets (『』), lenticular brackets (【】), arrows (➤), and chess crowns (♔) render consistently on almost every modern phone.",
-      },
-      {
-        question: "Why did ꧁ ꧂ or ༺ ༻ show as boxes on an older device?",
-        answer:
-          "Those ornate brackets belong to the Javanese and Tibetan Unicode blocks. Older phones without those language font files installed fall back to an empty box.",
-      },
-      {
-        question: "How do I put symbols around my name or text?",
-        answer:
-          "Copy symbols from this library and paste them around your text, or use the Decorated Text Generator to wrap your text in ready-made frames automatically.",
-      },
-    ],
     relatedToolUrls: [
       "/decorated-text-generator",
       "/upside-down-text",
@@ -1534,50 +1172,6 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     ogImage: "/og/instagram-fonts.png",
     examplePhrases: ["Digital Creator", "Welcome to my feed", "New post live"],
-    howItWorks: [
-      "Instagram does not let you upload custom font files into bios or captions, so Instagram font generators transform standard Latin letters into visually styled Unicode symbols.",
-      "All transformations run locally in your browser—never paste passwords or private info into any online tool, and note that our generator never transmits your text to a server.",
-    ],
-    howToUse: [
-      "Type your Instagram bio line, display name, or caption hook into the input box above.",
-      "Preview the styles best suited for Instagram's layout updating live in real time.",
-      "Tap or click your favorite box to copy it, open Instagram → Edit Profile (or your caption), and paste.",
-    ],
-    useCases: [
-      "Highlighting your Name field and key bio lines so visitors scan your profile quickly.",
-      "Adding clean small-caps headers above links, locations, or contact details.",
-      "Styling first-line caption hooks and highlight cover descriptions.",
-    ],
-    compatibility: [
-      "Bold Sans, Sans Italic, Small Caps, Bold Cursive, and Bubble styles generally display cleanly on modern iOS and Android versions of the Instagram app.",
-      "Always preview your bio on your phone after saving, as Instagram occasionally trims very wide fullwidth lines or counts certain complex symbols differently toward bio limits.",
-    ],
-    limitations: [
-      "Instagram's search works best on plain text—avoid styling searchable keywords in your Name field if you want people to find your account easily by search.",
-      "Screen readers may skip or misread stylized Unicode bios. Keep essential info like business hours, email, or accessibility notes in normal readable text.",
-    ],
-    faqs: [
-      {
-        question: "Will using fancy Unicode fonts hurt my Instagram reach or get me banned?",
-        answer:
-          "Using standard Unicode characters does not violate Instagram's rules, though overly decorative text can be harder for viewers and screen readers to read. Use fancy styles sparingly for headings or short highlights.",
-      },
-      {
-        question: "Which Instagram font styles look cleanest on iPhone and Android?",
-        answer:
-          "Bold Sans, Sans Italic, Small Caps, and Bold Cursive are among the cleanest and most consistent across both iOS and Android.",
-      },
-      {
-        question: "Does Instagram count fancy Unicode letters normally in the 150-character bio limit?",
-        answer:
-          "Mathematical Unicode letters are astral-plane characters (2 UTF-16 code units each), so some apps count them as 2 characters toward strict bio limits. Keep bio lines concise.",
-      },
-      {
-        question: "Can I use Instagram fonts for my @username?",
-        answer:
-          "No. Instagram @handles only allow plain lowercase letters, numbers, periods, and underscores. Use fancy Unicode text in your Name field, Bio, Captions, and Comments instead.",
-      },
-    ],
     relatedToolUrls: [
       "/tiktok-fonts",
       "/whatsapp-fonts",
@@ -1737,50 +1331,6 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ],
     ogImage: "/og/discord-fonts.png",
     examplePhrases: ["Shadow Fox", "Server Admin", "announcements"],
-    howItWorks: [
-      "Discord supports Markdown (**bold**, *italic*) inside chat messages, but NOT inside Display Names, Server Names, Role Titles, or Channel Names. Unicode fancy text fills that gap using standard Unicode characters.",
-      "Every transformation happens locally in your browser with safe input and combining-mark limits so Discord chats stay clean and responsive.",
-    ],
-    howToUse: [
-      "Type your Discord display name, role title, or channel heading above.",
-      "Browse Discord-friendly Unicode styles and bracket dividers updating live as you type.",
-      "Click any box to copy, then paste directly into Discord User Settings → Profiles or Server Settings.",
-    ],
-    useCases: [
-      "Organizing server categories and text channels with crisp 『 』 or 【 】 brackets and Small Caps.",
-      "Styling your global Display Name or server-specific Nickname.",
-      "Creating clean headings in your Discord About Me profile section.",
-    ],
-    compatibility: [
-      "Small Caps, Monospace, Bold Sans, Corner Brackets (『』), and Heavy Brackets (【】) are widely popular in Discord servers and render clearly on Windows, macOS, Linux, iOS, and Android.",
-      "Discord automatically lowercases and hyphenates certain ASCII text in text-channel names, whereas Unicode Small Caps and brackets often stay visually distinct.",
-    ],
-    limitations: [
-      "Many Discord moderation bots and server rules require mentionable plain-text nicknames so members can easily @ping you. Check your server's nickname policy first.",
-      "Discord usernames (@handle) only allow lowercase Latin letters, numbers, underscores, and periods—use fancy fonts in your Display Name, Server Nickname, or About Me bio instead.",
-    ],
-    faqs: [
-      {
-        question: "Why use Unicode fonts on Discord if Discord already has Markdown?",
-        answer:
-          "Discord Markdown works inside messages and bios, but it does not work in Display Names, Server Nicknames, Channel Names, or Role Titles. Unicode styles let you customize those fields cleanly.",
-      },
-      {
-        question: "Which styles work best for Discord channel names?",
-        answer:
-          "Small Caps paired with Corner Brackets (『』) or Heavy Brackets (【】) keep channel lists tidy, scannable, and readable on both desktop and mobile.",
-      },
-      {
-        question: "Will people still be able to @mention me if I style my Display Name?",
-        answer:
-          "People can always mention you by your plain @username, though some servers prefer plain-text nicknames so typing the first few letters of your display name auto-completes easily.",
-      },
-      {
-        question: "Is Glitch text safe to paste into Discord?",
-        answer:
-          "Our Glitch style caps combining marks strictly at 3 marks per character (well below our 10-mark safety ceiling) so it won't freeze chat windows, though individual servers may still moderate Zalgo/glitch messages.",
-      },
-    ],
     relatedToolUrls: [
       "/instagram-fonts",
       "/tiktok-fonts",
