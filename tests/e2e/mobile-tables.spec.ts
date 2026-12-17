@@ -7,6 +7,7 @@ const PAGES = [
   "/bold-font-generator",
   "/italic-font-generator",
   "/gothic-font-generator",
+  "/bubble-text-generator",
   "/binary-text-converter",
 ];
 
