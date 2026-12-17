@@ -1,3 +1,5 @@
+import type { Phase4GamingSlug } from "@/content/tools/phase4-gaming";
+
 export type GamingArticleBlock =
   | { type: "p" | "h3"; text: string }
   | { type: "ul" | "ol"; items: string[] }
@@ -10,7 +12,7 @@ export interface GamingArticle {
   images: { src: string; alt: string }[];
 }
 
-export const GAMING_ARTICLES: Record<string, GamingArticle> = {
+export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
   "free-fire-stylish-name": {
     "sections": [
       {
