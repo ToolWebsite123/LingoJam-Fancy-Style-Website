@@ -14,21 +14,21 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("instagram font generator page", () => {
-  it("lists 132 curated styles, registry 1795, unique outputs", () => {
+  it("lists 144 curated styles, registry 1795, unique outputs", () => {
     const config = getStyleToolConfig("instagram-fonts");
-    expect(config.styleIds).toHaveLength(132);
-    expect(new Set(config.styleIds).size).toBe(132);
+    expect(config.styleIds).toHaveLength(144);
+    expect(new Set(config.styleIds).size).toBe(144);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
     expect(TEXT_STYLES.length).toBe(1795);
-    expect(config.seoTitle).toContain("132 Copy & Paste");
+    expect(config.seoTitle).toContain("144 Copy & Paste");
     expect(config.relatedToolUrls).toContain("/tiktok-fonts");
     for (const sample of ["Hello World 2026", "Hi BHRZ egho 019! 🔥"]) {
       const outputs = config.styleIds.map((id) =>
         getStyleById(id)!.transform(sample),
       );
-      expect(new Set(outputs).size, sample).toBe(132);
+      expect(new Set(outputs).size, sample).toBe(144);
     }
   });
 
@@ -46,6 +46,9 @@ describe("instagram font generator page", () => {
       "aesthetic-spaced",
       "monospace",
       "fullwidth",
+      "small-caps-spaced-all",
+      "monospace-caps",
+      "fullwidth-caps",
     ]) {
       expect(getStyleCompatibility(getStyleById(id)!).level, id).toBe(
         "safe",
@@ -58,6 +61,9 @@ describe("instagram font generator page", () => {
       "regional-indicator",
       "zalgo",
       "upside-down",
+      "underline",
+      "strikethrough",
+      "subscript",
     ]) {
       expect(getStyleCompatibility(getStyleById(id)!).level, id).toBe(
         "risky",

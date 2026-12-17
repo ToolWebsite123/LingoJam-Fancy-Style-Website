@@ -2389,6 +2389,9 @@ const INSTAGRAM_FILTER_GROUPS = [
       "retro-wave-frame",
       "dotted-space",
       "heart-between",
+      "small-caps-spaced-all",
+      "monospace-caps",
+      "fullwidth-caps",
     ],
   },
   {
@@ -2451,6 +2454,9 @@ const INSTAGRAM_FILTER_GROUPS = [
       "sparkle-italic",
       "heart-italic",
       "moon-italic",
+      "double-struck",
+      "gothic",
+      "bold-fraktur",
     ],
   },
   {
@@ -2482,6 +2488,9 @@ const INSTAGRAM_FILTER_GROUPS = [
       "heart-small-caps",
       "butterfly-small-caps",
       "ig-flower-bio",
+      "bubble-alternating-case",
+      "parenthesized-spaced",
+      "tiny-spaced",
     ],
   },
   {
@@ -2520,6 +2529,9 @@ const INSTAGRAM_FILTER_GROUPS = [
       "ig-coffee-bio",
       "ig-travel-bio",
       "ig-music-bio",
+      "underline",
+      "strikethrough",
+      "subscript",
     ],
   },
   {
@@ -2538,6 +2550,9 @@ const INSTAGRAM_FILTER_GROUPS = [
       "aesthetic-spaced",
       "monospace",
       "fullwidth",
+      "small-caps-spaced-all",
+      "monospace-caps",
+      "fullwidth-caps",
     ],
   },
 ] as const;
