@@ -1073,6 +1073,22 @@ summary:focus-visible {
    column header as a small label (data-label, injected by
    withTableDataLabels / set directly in BinaryTool) above the value.
    No horizontal scroll, nothing cut off. */
+/* Desktop/tablet content tables fit their column (incl. beside a right-side
+   image): no horizontal scroll, text wraps instead of cutting off. */
+@media (min-width: 640px) {
+  .content-table-wrap { overflow-x: visible; }
+  .content-table {
+    min-width: 0 !important;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .content-table th,
+  .content-table td {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
 @media (max-width: 639px) {
   .content-table-wrap { overflow-x: visible; }
   .content-table {

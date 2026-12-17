@@ -407,8 +407,8 @@ export function BoldContent() {
           </div>
           <BoldImage
             testId="bold-image-sale"
-            src="/images/bold/bold-big-sale-headline.webp"
-            alt="Big Sale in heavy burgundy bold lettering with a megaphone, in burgundy and pink"
+            src="/images/bold/bold-sale-megaphone-announcement.webp"
+            alt="Big Sale 50 percent off in heavy burgundy bold lettering with a megaphone and shopping bag, in burgundy and pink"
           />
         </div>
       </Section>
@@ -703,8 +703,8 @@ export function BoldContent() {
           </div>
           <BoldImage
             testId="bold-image-social"
-            src="/images/bold/bold-social-post-phone.webp"
-            alt="Love This So Much in bold lettering beside a phone chat and a social post, in burgundy and pink"
+            src="/images/bold/bold-love-this-social-post.webp"
+            alt="Love This in bold burgundy lettering beside a phone social post with hearts and a thumbs up, in burgundy and pink"
           />
         </div>
         <div className="mt-8">
