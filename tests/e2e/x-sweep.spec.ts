@@ -50,8 +50,8 @@ test.describe("x font generator sweep", () => {
     await expect(page.getByTestId("x-thread-summary")).toHaveCount(0);
     await expect(page.getByTestId("x-username-input")).toHaveCount(0);
 
-    // Alphabet code points
-    await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
+    // No alphabet section (removed per Max)
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
 
     // Recipe
     await page.locator('[data-testid^="x-recipe-thread-hook"]:visible').click();

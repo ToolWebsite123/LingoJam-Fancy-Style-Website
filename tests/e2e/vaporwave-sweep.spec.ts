@@ -97,14 +97,8 @@ test.describe("vaporwave text generator sweep", () => {
     await expect(page.getByTestId("vaporwave-shared-input")).toHaveValue("Midnight Drive");
     await page.getByTestId("vaporwave-shared-input").fill("Aesthetic Dream 123");
 
-    // Alphabet tabs + codepoints + numbers
-    await expect(page.getByTestId("vaporwave-alphabet")).toBeVisible();
-    await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
-    await page.getByTestId("alphabet-tab-numbers").click();
-    await expect(page.getByTestId("alphabet-number-fullwidth-2")).toBeVisible();
-    await expect(page.getByTestId("alphabet-number-vapor-spaced-2")).toBeVisible();
-    await page.getByTestId("alphabet-tab-vapor-spaced").click();
-    await expect(page.getByTestId("alphabet-letter-vapor-spaced-a")).toBeVisible();
+    // No alphabet section (removed per Max) + numbers
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
 
     // Image tab: 24 retro fonts, gradient bg default, gradient text toggle, PNG+SVG
     await page.getByTestId("vaporwave-tab-image").click();

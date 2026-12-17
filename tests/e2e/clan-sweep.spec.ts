@@ -59,8 +59,8 @@ test.describe("clan name generator sweep", () => {
     await expect(page.getByTestId("clan-tag-input")).toHaveCount(0);
     await expect(page.locator('[data-testid^="clan-idea-"]')).toHaveCount(0);
 
-    // Alphabet codepoints + recipe
-    await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
+    // No alphabet section (removed per Max) + recipe
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
     await page.locator('[data-testid^="clan-recipe-cute-clan"]:visible').click();
     await expect(page.getByTestId("clan-shared-input")).toHaveValue("Mochi Club");
     await page.getByTestId("clan-shared-input").fill("Shadow Wolves");

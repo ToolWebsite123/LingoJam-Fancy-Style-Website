@@ -60,8 +60,8 @@ test.describe("free fire stylish name sweep", () => {
     await expect(page.getByTestId("ff-preview-name")).toHaveCount(0);
     await expect(page.getByTestId("ff-mode-counter")).toHaveCount(0);
 
-    // Alphabet code points
-    await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
+    // No alphabet section (removed per Max)
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
 
     // Recipe
     await page.locator('[data-testid^="freefire-recipe-pro-name"]:visible').click();

@@ -45,8 +45,8 @@ test.describe("facebook font generator sweep", () => {
     await expect(page.getByTestId("facebook-preview-name")).toHaveCount(0);
     await expect(page.getByTestId("facebook-bigtext-canvas")).toHaveCount(0);
 
-    // Alphabet code points
-    await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
+    // No alphabet section (removed per Max)
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
 
     // Recipe
     await page.locator('[data-testid^="facebook-recipe-birthday-post"]:visible').click();

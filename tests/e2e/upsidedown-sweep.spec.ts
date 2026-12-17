@@ -59,16 +59,8 @@ test.describe("upside down text generator sweep", () => {
     await page.getByTestId("upside-decode-use-flipped").click();
     await expect(page.getByTestId("upside-decode-output")).toContainText("Hello World 123");
 
-    // Alphabet tabs + codepoints + copy whole alphabet correct order
-    await expect(page.getByTestId("upsidedown-alphabet")).toBeVisible();
-    await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
-    await page.getByTestId("alphabet-copy-all-flip-safe").click();
-    const alpha = await page.evaluate(() => navigator.clipboard.readText());
-    expect(alpha.startsWith("∀ᙠƆᗡƎ")).toBe(true);
-    await page.getByTestId("alphabet-tab-numbers").click();
-    await expect(page.getByTestId("alphabet-number-flip-safe-2")).toBeVisible();
-    await page.getByTestId("alphabet-tab-flip-closest").click();
-    await expect(page.getByTestId("alphabet-letter-flip-closest-l")).toBeVisible();
+    // No alphabet section (removed per Max)
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
 
     // Recipe + preset
     await page.locator('[data-testid^="upsidedown-recipe-secret-message"]:visible').click();

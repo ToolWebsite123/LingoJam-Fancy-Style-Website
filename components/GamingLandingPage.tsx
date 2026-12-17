@@ -1,7 +1,6 @@
 import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { GamingNameGenerator } from "@/components/GamingNameGenerator";
-import { CursiveAlphabet } from "@/components/CursiveAlphabet";
 import { CursiveTool } from "@/components/CursiveTool";
 import { RelatedTools } from "@/components/RelatedTools";
 import {
@@ -104,7 +103,6 @@ export function GamingLandingPage({ slug }: GamingLandingPageProps) {
           curatedFilterGroups={filterGroups}
           variant={isClan ? "clan" : isGamingNick ? "gamingnick" : isRoblox ? "roblox" : isPubg ? "pubg" : "freefire"}
         />
-        <CursiveAlphabet variant={isClan ? "clan" : isGamingNick ? "gamingnick" : isRoblox ? "roblox" : isPubg ? "pubg" : "freefire"} />
         <RelatedTools urls={config.relatedToolUrls} excludeUrl={config.url} />
       </div>
     );

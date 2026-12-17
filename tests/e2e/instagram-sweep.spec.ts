@@ -60,11 +60,8 @@ test.describe("instagram font generator sweep", () => {
     await expect(page.getByTestId("instagram-preview-name")).toHaveCount(0);
     await expect(page.getByText("Copy Full Bio")).toHaveCount(0);
 
-    // Alphabet tabs with code points
-    await expect(page.getByTestId("instagram-alphabet")).toBeVisible();
-    await expect(
-      page.locator('[data-testid^="alphabet-codepoint-"]').first(),
-    ).toContainText("U+");
+    // No alphabet section (removed per Max)
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
 
     // Image fonts tab: 24 cards, PNG + SVG buttons
     await page.getByTestId("instagram-tab-image").click();

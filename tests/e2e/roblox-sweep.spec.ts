@@ -61,8 +61,8 @@ test.describe("roblox username generator sweep", () => {
     await expect(page.getByTestId("rb-username-input")).toHaveCount(0);
     await expect(page.locator('[data-testid^="rb-idea-"]')).toHaveCount(0);
 
-    // Alphabet code points + recipe
-    await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
+    // No alphabet section (removed per Max) + recipe
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
     await page.locator('[data-testid^="roblox-recipe-cute-avatar"]:visible').click();
     await expect(page.getByTestId("roblox-shared-input")).toHaveValue("Mochi");
     await page.getByTestId("roblox-shared-input").fill("Shadow Blox");

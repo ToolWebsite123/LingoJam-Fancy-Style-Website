@@ -81,8 +81,8 @@ test.describe("gaming nickname generator sweep", () => {
     await expect(page.getByTestId("gn-clan-tag-input")).toHaveCount(0);
     await expect(page.locator('[data-testid^="gn-idea-"]')).toHaveCount(0);
 
-    // Alphabet code points + recipe
-    await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
+    // No alphabet section (removed per Max) + recipe
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
     await page.locator('[data-testid^="gamingnick-recipe-cute-name"]:visible').click();
     await expect(page.getByTestId("gamingnick-shared-input")).toHaveValue("Mochi");
     await page.getByTestId("gamingnick-shared-input").fill("Shadow Wolf");

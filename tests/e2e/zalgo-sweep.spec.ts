@@ -108,13 +108,8 @@ test.describe("zalgo & glitch text generator sweep", () => {
     ]);
     expect(svgDownload.suggestedFilename()).toMatch(/\.svg$/);
 
-    // Alphabet tabs + codepoints
-    await expect(page.getByTestId("zalgo-alphabet")).toBeVisible();
-    await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
-    await page.getByTestId("alphabet-tab-numbers").click();
-    await expect(page.getByTestId("alphabet-number-zalgo-2")).toBeVisible();
-    await page.getByTestId("alphabet-tab-zalgo-heavy").click();
-    await expect(page.getByTestId("alphabet-letter-zalgo-heavy-a")).toBeVisible();
+    // No alphabet section (removed per Max)
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
 
     // Recipe + preset
     await page.locator('[data-testid^="zalgo-recipe-creeping-caption"]:visible').click();

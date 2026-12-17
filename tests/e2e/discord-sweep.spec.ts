@@ -59,10 +59,8 @@ test.describe("discord font generator sweep", () => {
     await expect(page.getByTestId("discord-username-input")).toHaveCount(0);
     await expect(page.getByTestId("discord-ansi-copy")).toHaveCount(0);
 
-    // Alphabet code points
-    await expect(
-      page.locator('[data-testid^="alphabet-codepoint-"]').first(),
-    ).toContainText("U+");
+    // No alphabet section (removed per Max)
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
 
     // Recipe sets text + category
     await page.locator('[data-testid^="discord-recipe-gaming-name"]:visible').click();

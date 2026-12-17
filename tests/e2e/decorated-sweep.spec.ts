@@ -90,10 +90,8 @@ test.describe("decorated text generator sweep", () => {
     await expect(page.getByTestId("decorated-shared-input")).toHaveValue("Welcome");
     await page.getByTestId("decorated-shared-input").fill("Decorated Text");
 
-    // Alphabet tabs + codepoints
-    await expect(page.getByTestId("decorated-alphabet")).toBeVisible();
-    await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
-    await page.getByTestId("alphabet-tab-numbers").click();
+    // No alphabet section (removed per Max)
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
 
     // Image tab: 24 fonts, frame picker, PNG+SVG framed
     await page.getByTestId("decorated-tab-image").click();

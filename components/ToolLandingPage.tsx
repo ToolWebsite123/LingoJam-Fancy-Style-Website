@@ -29,10 +29,6 @@ const FancyGeneratorWithPreview = dynamic(() =>
   ),
 );
 
-const CursiveAlphabet = dynamic(() =>
-  import("@/components/CursiveAlphabet").then((mod) => mod.CursiveAlphabet),
-);
-
 const CursiveTool = dynamic(() =>
   import("@/components/CursiveTool").then((mod) => mod.CursiveTool),
 );
@@ -2872,46 +2868,6 @@ export function ToolLandingPage({
           toolPath={config.url}
         />
       )}
-
-      {slug === "cursive-font-generator" ? (
-        <CursiveAlphabet />
-      ) : slug === "bold-font-generator" ? (
-        <CursiveAlphabet variant="bold" />
-      ) : slug === "italic-font-generator" ? (
-        <CursiveAlphabet variant="italic" />
-      ) : slug === "gothic-font-generator" ? (
-        <CursiveAlphabet variant="gothic" />
-      ) : slug === "bubble-text-generator" ? (
-        <CursiveAlphabet variant="bubble" />
-      ) : slug === "small-text-generator" ? (
-        <CursiveAlphabet variant="small" />
-      ) : slug === "small-caps-generator" ? (
-        <CursiveAlphabet variant="small-caps" />
-      ) : slug === "monospace-font-generator" ? (
-        <CursiveAlphabet variant="monospace" />
-      ) : slug === "instagram-fonts" ? (
-        <CursiveAlphabet variant="instagram" />
-      ) : slug === "discord-fonts" ? (
-        <CursiveAlphabet variant="discord" />
-      ) : slug === "tiktok-fonts" ? (
-        <CursiveAlphabet variant="tiktok" />
-      ) : slug === "whatsapp-fonts" ? (
-        <CursiveAlphabet variant="whatsapp" />
-      ) : slug === "facebook-fonts" ? (
-        <CursiveAlphabet variant="facebook" />
-      ) : slug === "x-fonts" ? (
-        <CursiveAlphabet variant="x" />
-      ) : slug === "upside-down-text" ? (
-        <CursiveAlphabet variant="upsidedown" />
-      ) : slug === "zalgo-text-generator" ? (
-        <CursiveAlphabet variant="zalgo" />
-      ) : slug === "vaporwave-text-generator" ? (
-        <CursiveAlphabet variant="vaporwave" />
-      ) : slug === "mirror-text-generator" ? (
-        <CursiveAlphabet variant="mirror" />
-      ) : slug === "decorated-text-generator" ? (
-        <CursiveAlphabet variant="decorated" />
-      ) : null}
 
       {/* Small Text <-> Small Caps cross-link (differentiated pages) */}
       {slug === "small-text-generator" ? (

@@ -62,8 +62,8 @@ test.describe("pubg bgmi stylish name sweep", () => {
     await expect(page.getByTestId("pubg-preview-name")).toHaveCount(0);
     await expect(page.getByTestId("pubg-mode-counter")).toHaveCount(0);
 
-    // Alphabet code points
-    await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
+    // No alphabet section (removed per Max)
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
 
     // Recipe
     await page.locator('[data-testid^="pubg-recipe-pro-name"]:visible').click();

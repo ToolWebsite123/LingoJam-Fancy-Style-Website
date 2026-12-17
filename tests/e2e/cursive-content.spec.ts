@@ -64,17 +64,15 @@ test.describe("Cursive Font Generator page content", () => {
     ).toBeVisible();
 
     // Alphabet tool section kept; Related Tools after content
-    await expect(page.getByTestId("cursive-alphabet")).toBeVisible();
     const order = await page.evaluate(() => {
-      const alphabet = document.querySelector('[data-testid="cursive-alphabet"]');
       const contentEl = document.querySelector('[data-testid="cursive-content"]');
       const related = document.querySelector(
         '[aria-labelledby="related-tools-heading"]',
       );
-      if (!alphabet || !contentEl || !related) return "missing";
+      if (!contentEl || !related) return "missing";
       const pos = (a: Element, b: Element) =>
         Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-      return pos(alphabet, contentEl) && pos(contentEl, related)
+      return pos(contentEl, related)
         ? "ok"
         : "wrong-order";
     });

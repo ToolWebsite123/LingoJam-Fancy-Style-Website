@@ -89,12 +89,8 @@ test.describe("mirror & reverse text generator sweep", () => {
     await expect(page.getByTestId("mirror-shared-input")).toHaveValue("AMBULANCE");
     await page.getByTestId("mirror-shared-input").fill("Mirror Text 123");
 
-    // Alphabet tabs + codepoints + mirror digits honest
-    await expect(page.getByTestId("mirror-alphabet")).toBeVisible();
-    await expect(page.locator('[data-testid^="alphabet-codepoint-"]').first()).toContainText("U+");
-    await page.getByTestId("alphabet-tab-numbers").click();
-    await expect(page.getByTestId("alphabet-number-mirror-3")).toBeVisible();
-    await expect(page.getByTestId("mirror-alphabet")).toContainText("stay plain");
+    // No alphabet section (removed per Max) + mirror digits honest
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
 
     // Image tab: 24 fonts, flip toggle on, PNG+SVG exact flip
     await page.getByTestId("mirror-tab-image").click();

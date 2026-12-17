@@ -62,10 +62,8 @@ test.describe("tiktok font generator sweep", () => {
     await expect(page.getByText("Copy Full Bio")).toHaveCount(0);
     await expect(page.getByText("LIVE PROFILE PREVIEW")).toHaveCount(0);
 
-    // Alphabet code points
-    await expect(
-      page.locator('[data-testid^="alphabet-codepoint-"]').first(),
-    ).toContainText("U+");
+    // No alphabet section (removed per Max)
+    await expect(page.locator('[data-testid^="alphabet-"]')).toHaveCount(0);
 
     // Recipe sets text + category
     await page.locator('[data-testid^="tiktok-recipe-gaming-name"]:visible').click();
