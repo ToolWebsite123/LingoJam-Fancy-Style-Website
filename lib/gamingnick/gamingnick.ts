@@ -3,7 +3,7 @@ import { GAMINGNICK_FILTER_GROUPS} from "@/lib/gamingnick/groups";
 
 export { GAMINGNICK_FILTER_GROUPS};
 
-/** All 132 curated gaming nickname style ids (6 groups × 22, safe excluded). */
+/** All 144 curated gaming nickname style ids (6 groups × 24, safe excluded). */
 export const GAMINGNICK_STYLE_IDS: readonly string[] = GAMINGNICK_FILTER_GROUPS.filter(
 (group) => group.id!== "all" && group.id!== "safe",
 ).flatMap((group) => [...group.styleIds]);

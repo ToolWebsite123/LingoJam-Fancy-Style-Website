@@ -34,12 +34,12 @@ export const PHASE4_GAMING_PAGES: Readonly<
     slug: "free-fire-stylish-name",
     url: "/free-fire-stylish-name",
     shortTitle: "Free Fire Stylish Name Generator",
-    seoTitle: "Free Fire Stylish Name Generator – 132 Styles That Fit 12 Characters + 24 PNG Image Fonts",
+    seoTitle: "Free Fire Stylish Name Generator for Free Fire Nickname Style",
     seoDescription:
-      "132 copy-and-paste Free Fire stylish names with a 12-character budget badge on every card and fits-only filter — plus 24 PNG/SVG gaming image fonts.",
+      "Free Fire stylish name generator for free fire nickname style and ff name style, free fire name change.",
     h1: "Free Fire Stylish Name Generator",
     intro:
-      "Style your Free Fire nickname, guild name and bio with 132 pro, gothic, bold, cute, aesthetic and framed Unicode fonts — every card shows whether it fits the 12-character budget.",
+      "Style your Free Fire nickname, guild name and bio with 144 pro, gothic, bold, cute, aesthetic and framed Unicode fonts — every card shows whether it fits the 12-character budget.",
     inputPlaceholder: "Type your Free Fire nickname (keep it short!)...",
     defaultCategory: "stylish",
     defaultCompatTarget: "free-fire",
@@ -58,12 +58,12 @@ export const PHASE4_GAMING_PAGES: Readonly<
     slug: "pubg-stylish-name",
     url: "/pubg-stylish-name",
     shortTitle: "PUBG & BGMI Stylish Name Generator",
-    seoTitle: "PUBG & BGMI Stylish Name Generator – 132 Styles That Fit 14 Characters + 24 PNG Image Fonts",
+    seoTitle: "PUBG Name Generator: Nickname Style, Symbols, BGMI Name",
     seoDescription:
-      "132 copy-and-paste PUBG Mobile and BGMI stylish names with a 14-character budget badge on every card (some sources say 16 — unverified in-game) and fits-only filter — plus 24 PNG/SVG gaming image fonts.",
+      "PUBG name generator for pubg nickname style, pubg symbols, bgmi name and pubg font for boys girls.",
     h1: "PUBG & BGMI Stylish Name Generator",
     intro:
-      "Style your PUBG Mobile and BGMI nickname, clan name and bio with 132 pro, gothic, bold, cute, aesthetic and framed Unicode fonts — every card shows whether it fits the 14-character budget.",
+      "Style your PUBG Mobile and BGMI nickname, clan name and bio with 144 pro, gothic, bold, cute, aesthetic and framed Unicode fonts — every card shows whether it fits the 14-character budget.",
     inputPlaceholder: "Type your PUBG/BGMI nickname (keep it short!)...",
     defaultCategory: "pro-player",
     defaultCompatTarget: "pubg-bgmi",
@@ -82,12 +82,12 @@ export const PHASE4_GAMING_PAGES: Readonly<
     slug: "roblox-username-generator",
     url: "/roblox-username-generator",
     shortTitle: "Roblox Username Generator",
-    seoTitle: "Roblox Username Generator – 132 Display Styles That Fit 20 + 24 PNG Image Fonts",
+    seoTitle: "Roblox Username Generator: Rare Roblox Font Generator Text",
     seoDescription:
-      "132 copy-and-paste Roblox display name styles with a fits-20 badge and filter — plus 24 PNG/SVG blocky image fonts.",
+      "Roblox username generator with rare ideas, font text styles and display names copy and paste rules.",
     h1: "Roblox Username Generator",
     intro:
-      "Style your Roblox Display Name, bio and group text with 132 pro, gothic, bold, cute, aesthetic and framed Unicode fonts — every card shows whether it fits 20 characters.",
+      "Style your Roblox Display Name, bio and group text with 144 pro, gothic, bold, cute, aesthetic and framed Unicode fonts — every card shows whether it fits 20 characters.",
     inputPlaceholder: "Type your Roblox display name (e.g. Shadow Blox)...",
     defaultCategory: "cool",
     defaultCompatTarget: "android",
@@ -98,7 +98,7 @@ export const PHASE4_GAMING_PAGES: Readonly<
       "/clan-name-generator",
       "/discord-fonts",
       "/bubble-text-generator",
-      "/",
+      "/fancy-text-generator",
     ],
   },
 
@@ -106,12 +106,12 @@ export const PHASE4_GAMING_PAGES: Readonly<
     slug: "gaming-name-generator",
     url: "/gaming-name-generator",
     shortTitle: "Gaming Nickname Generator",
-    seoTitle: "Gaming Nickname Generator – 132 Styles With Per-Game Fit Badges + 24 PNG Image Fonts",
+    seoTitle: "Gaming Name Generator: Cool Gamertag and Fancy Names",
     seoDescription:
-      "132 copy-and-paste gaming nicknames with per-game fit badges (Free Fire 12, PUBG/BGMI 14, Roblox 20, Discord 32, Xbox 12, Steam 32) and fits-only filter — plus 24 PNG/SVG gaming image fonts.",
+      "Gaming name generator for a stylish name, fancy names, cool name and nickname style for gaming.",
     h1: "Gaming Nickname Generator",
     intro:
-      "Style your gamer tag with 132 pro, gothic, bold, cute, aesthetic and framed Unicode fonts — pick your game and every card shows whether the nickname fits its character budget.",
+      "Style your gamer tag with 144 pro, gothic, bold, cute, aesthetic and framed Unicode fonts — pick your game and every card shows whether the nickname fits its character budget.",
     inputPlaceholder: "Type your gamer tag (e.g. Shadow Wolf)...",
     defaultCategory: "all",
     defaultCompatTarget: "discord",
@@ -123,7 +123,6 @@ export const PHASE4_GAMING_PAGES: Readonly<
       "/roblox-username-generator",
       "/clan-name-generator",
       "/discord-fonts",
-      "/fancy-text-generator",
     ],
   },
 
@@ -131,12 +130,12 @@ export const PHASE4_GAMING_PAGES: Readonly<
     slug: "clan-name-generator",
     url: "/clan-name-generator",
     shortTitle: "Clan Name Generator",
-    seoTitle: "Clan Name Generator – 132 Styled Clan Names + 24 PNG Logo Fonts",
+    seoTitle: "Clan Name Generator: Cool Gaming and Fantasy Clan Names",
     seoDescription:
-      "132 copy-and-paste styled clan names with per-game fit badges (Free Fire Guild 12, PUBG Clan 20, Discord Server 100) — plus 24 PNG/SVG logo image fonts.",
+      "Clan name generator for good cool gaming names, fantasy and viking clan names, letter tags and mottos.",
     h1: "Clan Name Generator – Guild Tags & Squad Names",
     intro:
-      "Style your clan name with 132 elite, gothic, bold, cute, aesthetic and framed Unicode fonts — every card shows whether it fits your game's clan budget.",
+      "Style your clan name with 144 elite, gothic, bold, cute, aesthetic and framed Unicode fonts — every card shows whether it fits your game's clan budget.",
     inputPlaceholder: "Enter your clan name (e.g. Shadow Wolves)...",
     defaultCategory: "clan",
     defaultCompatTarget: "discord",
@@ -148,7 +147,6 @@ export const PHASE4_GAMING_PAGES: Readonly<
       "/pubg-stylish-name",
       "/roblox-username-generator",
       "/discord-fonts",
-      "/fancy-text-generator",
     ],
   },
 };

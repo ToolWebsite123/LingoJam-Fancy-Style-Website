@@ -3,6 +3,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { GamingNameGenerator } from "@/components/GamingNameGenerator";
 import { CursiveTool } from "@/components/CursiveTool";
 import { RelatedTools } from "@/components/RelatedTools";
+import { GamingContent } from "@/components/GamingContent";
+import { GAMING_ARTICLES } from "@/content/gaming-articles";
 import {
   FREEFIRE_FILTER_GROUPS,
   FREEFIRE_STYLE_IDS,
@@ -17,7 +19,7 @@ import {
   type Phase4GamingSlug,
 } from "@/content/tools/phase4-gaming";
 import { BRAND_CONFIG } from "@/lib/config/brand";
-import { buildWebApplicationSchema } from "@/lib/seo/schema";
+import { buildFaqSchema, buildWebApplicationSchema } from "@/lib/seo/schema";
 
 interface GamingLandingPageProps {
   slug: Phase4GamingSlug;
@@ -77,9 +79,6 @@ export function GamingLandingPage({ slug }: GamingLandingPageProps) {
                 {isClan ? "Clan Name" : isGamingNick ? "Gaming Nickname" : isRoblox ? "Roblox Username" : isPubg ? "PUBG & BGMI Stylish Name" : "Free Fire Stylish Name"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
-              <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
-                {config.intro}
-              </p>
               <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5 text-xs font-semibold sm:gap-2">
                 {[
                   { icon: Zap, label: "Instant preview" },
@@ -103,6 +102,8 @@ export function GamingLandingPage({ slug }: GamingLandingPageProps) {
           curatedFilterGroups={filterGroups}
           variant={isClan ? "clan" : isGamingNick ? "gamingnick" : isRoblox ? "roblox" : isPubg ? "pubg" : "freefire"}
         />
+        <JsonLd data={buildFaqSchema(GAMING_ARTICLES[slug].faq)} />
+        <GamingContent slug={slug} />
         <RelatedTools urls={config.relatedToolUrls} excludeUrl={config.url} />
       </div>
     );

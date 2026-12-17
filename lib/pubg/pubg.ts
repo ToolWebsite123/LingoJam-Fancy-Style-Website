@@ -5,7 +5,7 @@ import { INVISIBLE_SPACES, trimSuggestion, type FfSymbol} from "@/lib/freefire/f
 export { PUBG_FILTER_GROUPS, INVISIBLE_SPACES, trimSuggestion};
 export type PubgSymbol = FfSymbol;
 
-/** All 132 curated PUBG/BGMI style ids (6 groups x 22, safe excluded). */
+/** All 144 curated PUBG/BGMI style ids (6 groups x 24, safe excluded). */
 export const PUBG_STYLE_IDS: readonly string[] = PUBG_FILTER_GROUPS.filter(
 (group) => group.id!== "all" && group.id!== "safe",
 ).flatMap((group) => [...group.styleIds]);

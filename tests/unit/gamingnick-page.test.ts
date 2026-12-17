@@ -20,19 +20,19 @@ import { getStyleCompatibility} from "@/lib/unicode/compatibility";
 import { countUnicodeCharacters} from "@/lib/unicode/limits";
 
 describe("gaming nickname generator page", () => {
-it("132 curated styles in 6 groups of 22, registry unchanged, unique outputs", () => {
-expect(GAMINGNICK_STYLE_IDS).toHaveLength(132);
-expect(new Set(GAMINGNICK_STYLE_IDS).size).toBe(132);
+it("144 curated styles in 6 groups of 24, registry unchanged, unique outputs", () => {
+expect(GAMINGNICK_STYLE_IDS).toHaveLength(144);
+expect(new Set(GAMINGNICK_STYLE_IDS).size).toBe(144);
 for (const id of GAMINGNICK_STYLE_IDS) expect(getStyleById(id), id).toBeDefined();
 expect(TEXT_STYLES.length).toBe(1795);
 const groups = GAMINGNICK_FILTER_GROUPS.filter((g) => g.id!== "all" && g.id!== "safe");
 expect(groups.map((g) => g.id)).toEqual(["pro", "gothic", "bold", "cute", "aesthetic", "framed"]);
-for (const group of groups) expect(group.styleIds, group.id).toHaveLength(22);
+for (const group of groups) expect(group.styleIds, group.id).toHaveLength(24);
 const config = getGamingPageConfig("gaming-name-generator");
-expect(config.seoTitle).toContain("132 Styles With Per-Game Fit Badges");
+expect(config.seoTitle).toBe("Gaming Name Generator: Cool Gamertag and Fancy Names");
 for (const sample of ["Shadow Wolf", "Hello World 2026", "Hi BHRZ egho 019!"]) {
 const outputs = GAMINGNICK_STYLE_IDS.map((id) => getStyleById(id)!.transform(sample));
-expect(new Set(outputs).size, sample).toBe(132);
+expect(new Set(outputs).size, sample).toBe(144);
 }
 });
 

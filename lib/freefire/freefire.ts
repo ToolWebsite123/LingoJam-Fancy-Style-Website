@@ -3,7 +3,7 @@ import { FREEFIRE_FILTER_GROUPS} from "@/lib/freefire/groups";
 
 export { FREEFIRE_FILTER_GROUPS};
 
-/** All 132 curated Free Fire style ids (6 groups × 22, safe group excluded). */
+/** All 144 curated Free Fire style ids (6 groups × 24, safe group excluded). */
 export const FREEFIRE_STYLE_IDS: readonly string[] =
 FREEFIRE_FILTER_GROUPS.filter(
 (group) => group.id!== "all" && group.id!== "safe",

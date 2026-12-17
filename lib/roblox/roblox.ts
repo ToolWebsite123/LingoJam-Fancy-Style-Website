@@ -3,7 +3,7 @@ import { ROBLOX_FILTER_GROUPS} from "@/lib/roblox/groups";
 
 export { ROBLOX_FILTER_GROUPS};
 
-/** All 132 curated Roblox display style ids (6 groups × 22, safe excluded). */
+/** All 144 curated Roblox display style ids (6 groups × 24, safe excluded). */
 export const ROBLOX_STYLE_IDS: readonly string[] = ROBLOX_FILTER_GROUPS.filter(
 (group) => group.id!== "all" && group.id!== "safe",
 ).flatMap((group) => [...group.styleIds]);

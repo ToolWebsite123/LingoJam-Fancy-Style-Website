@@ -29,12 +29,13 @@ export function buildToolMetadata(slug: LiveStyleToolSlug): Metadata {
 /** Generates unique Metadata API objects for every dedicated Gaming Name Generator page. */
 export function buildGamingMetadata(slug: Phase4GamingSlug): Metadata {
   const config = getGamingPageConfig(slug);
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title: config.seoTitle,
     description: config.seoDescription,
     path: config.url,
     ogImage: config.ogImage,
   });
+  return { ...metadata, title: { absolute: config.seoTitle } };
 }
 
 /** Generates unique Metadata API objects for every dedicated Translator/Converter page. */

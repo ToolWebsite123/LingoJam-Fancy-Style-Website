@@ -26,6 +26,8 @@ export const ROBLOX_FILTER_GROUPS = [
       "cyber-glitch",
       "phantom-glitch",
       "static-wave",
+      "royal-bracket-bold",
+      "bold-italic-frame",
     ],
   },
   {
@@ -54,6 +56,8 @@ export const ROBLOX_FILTER_GROUPS = [
       "medieval-crest",
       "nordic-runic",
       "runic-gothic-mix",
+      "royal-blackletter",
+      "gothic-underline",
     ],
   },
   {
@@ -82,6 +86,8 @@ export const ROBLOX_FILTER_GROUPS = [
       "quote-bold",
       "wing-bold",
       "bold-fire-words",
+      "bold-underline",
+      "bold-strike",
     ],
   },
   {
@@ -110,6 +116,8 @@ export const ROBLOX_FILTER_GROUPS = [
       "moon-bubble",
       "flower-bubble",
       "bubble-frame",
+      "parenthesized",
+      "halo-circled",
     ],
   },
   {
@@ -138,6 +146,8 @@ export const ROBLOX_FILTER_GROUPS = [
       "starlight-frame",
       "blossom-frame",
       "retro-wave-frame",
+      "italic-spaced",
+      "spaced-script",
     ],
   },
   {
@@ -166,6 +176,8 @@ export const ROBLOX_FILTER_GROUPS = [
       "upside-down",
       "mirror-text",
       "double-struck",
+      "star-decorated",
+      "heart-decorated",
     ],
   },
   {

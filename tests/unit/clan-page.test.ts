@@ -12,18 +12,18 @@ import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 import { countUnicodeCharacters } from "@/lib/unicode/limits";
 
 describe("clan name generator page", () => {
-  it("132 styles 6x22 registry 1795 unique outputs", () => {
-    expect(CLAN_STYLE_IDS).toHaveLength(132);
-    expect(new Set(CLAN_STYLE_IDS).size).toBe(132);
+  it("144 styles 6x24 registry 1795 unique outputs", () => {
+    expect(CLAN_STYLE_IDS).toHaveLength(144);
+    expect(new Set(CLAN_STYLE_IDS).size).toBe(144);
     for (const id of CLAN_STYLE_IDS) expect(getStyleById(id), id).toBeDefined();
     expect(TEXT_STYLES.length).toBe(1795);
     const groups = CLAN_FILTER_GROUPS.filter(g => g.id !== "all" && g.id !== "safe");
     expect(groups.map(g => g.id)).toEqual(["pro","gothic","bold","cute","aesthetic","framed"]);
-    for (const g of groups) expect(g.styleIds, g.id).toHaveLength(22);
-    expect(getGamingPageConfig("clan-name-generator").seoTitle).toContain("132 Styled Clan Names");
+    for (const g of groups) expect(g.styleIds, g.id).toHaveLength(24);
+    expect(getGamingPageConfig("clan-name-generator").seoTitle).toBe("Clan Name Generator: Cool Gaming and Fantasy Clan Names");
     for (const sample of ["Shadow Wolves","Hello World 2026","Hi BHRZ egho 019!"]) {
       const out = CLAN_STYLE_IDS.map(id => getStyleById(id)!.transform(sample));
-      expect(new Set(out).size, sample).toBe(132);
+      expect(new Set(out).size, sample).toBe(144);
     }
   });
   it("safe 12 honest, risky enclosed/zalgo", () => {

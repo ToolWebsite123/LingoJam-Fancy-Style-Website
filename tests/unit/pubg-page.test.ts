@@ -21,21 +21,21 @@ import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 import { countUnicodeCharacters } from "@/lib/unicode/limits";
 
 describe("pubg bgmi stylish name page", () => {
-  it("132 curated styles in 6 groups of 22, registry 1795, unique outputs", () => {
-    expect(PUBG_STYLE_IDS).toHaveLength(132);
-    expect(new Set(PUBG_STYLE_IDS).size).toBe(132);
+  it("144 curated styles in 6 groups of 24, registry 1795, unique outputs", () => {
+    expect(PUBG_STYLE_IDS).toHaveLength(144);
+    expect(new Set(PUBG_STYLE_IDS).size).toBe(144);
     for (const id of PUBG_STYLE_IDS) expect(getStyleById(id), id).toBeDefined();
     expect(TEXT_STYLES.length).toBe(1795);
     const groups = PUBG_FILTER_GROUPS.filter((g) => g.id !== "all" && g.id !== "safe");
     expect(groups.map((g) => g.id)).toEqual(["pro", "gothic", "bold", "cute", "aesthetic", "framed"]);
-    for (const group of groups) expect(group.styleIds, group.id).toHaveLength(22);
+    for (const group of groups) expect(group.styleIds, group.id).toHaveLength(24);
     const config = getGamingPageConfig("pubg-stylish-name");
-    expect(config.seoTitle).toContain("132 Styles That Fit 14");
-    expect(config.seoDescription).toContain("some sources say 16");
+    expect(config.seoTitle).toBe("PUBG Name Generator: Nickname Style, Symbols, BGMI Name");
+    expect(config.seoDescription).toContain("pubg symbols");
     expect(config.relatedToolUrls).toContain("/free-fire-stylish-name");
     for (const sample of ["Shadow OP", "Hello World 2026", "Hi BHRZ egho 019!"]) {
       const outputs = PUBG_STYLE_IDS.map((id) => getStyleById(id)!.transform(sample));
-      expect(new Set(outputs).size, sample).toBe(132);
+      expect(new Set(outputs).size, sample).toBe(144);
     }
   });
 
