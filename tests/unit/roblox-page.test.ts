@@ -24,7 +24,7 @@ describe("roblox username generator page", () => {
     expect(ROBLOX_STYLE_IDS).toHaveLength(132);
     expect(new Set(ROBLOX_STYLE_IDS).size).toBe(132);
     for (const id of ROBLOX_STYLE_IDS) expect(getStyleById(id), id).toBeDefined();
-    expect(TEXT_STYLES.length).toBe(1651);
+    expect(TEXT_STYLES.length).toBe(1795);
     const groups = ROBLOX_FILTER_GROUPS.filter((g) => g.id !== "all" && g.id !== "safe");
     expect(groups.map((g) => g.id)).toEqual(["pro", "gothic", "bold", "cute", "aesthetic", "framed"]);
     for (const group of groups) expect(group.styleIds, group.id).toHaveLength(22);

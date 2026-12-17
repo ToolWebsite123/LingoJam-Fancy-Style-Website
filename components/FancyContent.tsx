@@ -38,7 +38,7 @@ export const FANCY_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "How many styles does this fancy text generator have?",
     answer:
-      "It shows 1,626 copy-paste styles plus 24 image fonts, and the category menu lets you narrow them down quickly.",
+      "It shows 1,795 copy-paste styles plus 24 image fonts, and the category menu lets you narrow them down quickly.",
   },
   {
     question:
@@ -267,7 +267,7 @@ export function FancyContent() {
             <Prose>
               <p>
                 This fancy text generator turns one line of plain typing into
-            1,626 copy-paste styles, from bold and cursive to bubble, gothic
+            1,795 copy-paste styles, from bold and cursive to bubble, gothic
             and glitch. Each result is ordinary text, so it pastes into an
             Instagram bio, a Discord name, a game tag or a chat. There is no
             sign-up, and 24 image fonts are there for looks that text alone

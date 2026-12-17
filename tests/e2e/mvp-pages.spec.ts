@@ -360,28 +360,27 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
-    // Custom Style Builder dedicated route
+    // Custom Style Builder dedicated route (standard tool-page structure)
     await page.goto("/custom-style-builder");
     await expect(page.locator("h1")).toContainText("Custom Style Generator");
-    await expect(page.getByTestId("custom-style-builder")).toBeVisible();
-    await page.getByTestId("custom-builder-input").fill("Nova");
-    await page.getByTestId("custom-builder-style").selectOption("bold");
-    await expect(page.getByTestId("custom-builder-output")).toHaveText(
-      "꧁ 𝐍𝐨𝐯𝐚 ꧂",
-    );
-    await page.getByTestId("builder-border-corner").click();
-    await expect(page.getByTestId("custom-builder-output")).toHaveText(
-      "『𝐍𝐨𝐯𝐚』",
-    );
-    await page.getByTestId("builder-preset-gaming").click();
-    await expect(page.getByTestId("custom-builder-output")).toContainText("亗");
-    await expect(page.getByTestId("custom-builder-output")).toContainText("꧁");
-    await page.getByTestId("custom-builder-copy").click();
+    await expect(page.getByTestId("hero-band")).toContainText("144");
+    await expect(page.getByTestId("custom-tool-card")).toBeVisible();
+    await page.getByTestId("custom-shared-input").fill("Nova");
+    await expect(
+      page.getByTestId("style-card-custom-alpha-bold"),
+    ).toContainText("𝐍𝐨𝐯𝐚 ✧");
+    await page.getByTestId("style-card-custom-framed-bold").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
       "꧁",
     );
-    await page.getByTestId("custom-builder-reset").click();
-    await expect(page.getByTestId("custom-builder-input")).toHaveValue("Player");
+    await page
+      .locator('[data-testid^="custom-recipe-gaming"]:visible')
+      .first()
+      .click();
+    await expect(page.getByTestId("custom-shared-input")).toHaveValue(
+      "Shadow Fox 07",
+    );
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(36);
 
     // Removed Social Bio Previewer 301-redirects to Fancy Text Generator
     await page.goto("/social-bio-previewer");

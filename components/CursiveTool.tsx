@@ -41,6 +41,7 @@ import {
   VAPORWAVE_IMAGE_FONTS,
   MIRROR_IMAGE_FONTS,
   DECORATED_IMAGE_FONTS,
+  FANCY_IMAGE_FONTS,
   ITALIC_IMAGE_FONTS,
   MONOSPACE_IMAGE_FONTS,
   SMALL_CAPS_IMAGE_FONTS,
@@ -85,7 +86,7 @@ interface CursiveToolProps {
     styleIds: readonly string[];
   }[];
   /** "bold"/"italic" reuse this shell with own presets/defaults/image fonts */
-  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram" | "discord" | "tiktok" | "whatsapp" | "facebook" | "x" | "freefire" | "pubg" | "roblox" | "gamingnick" | "clan" | "upsidedown" | "zalgo" | "vaporwave" | "mirror" | "decorated";
+  variant?: "cursive" | "bold" | "italic" | "gothic" | "bubble" | "small" | "small-caps" | "monospace" | "instagram" | "discord" | "tiktok" | "whatsapp" | "facebook" | "x" | "freefire" | "pubg" | "roblox" | "gamingnick" | "clan" | "upsidedown" | "zalgo" | "vaporwave" | "mirror" | "decorated" | "custom";
 }
 
 
@@ -496,6 +497,25 @@ const DECORATED_RECIPES = [
   { id: "channel-header", label: "Channel Header", text: "Announcements", decorationId: "none", groupId: "framed" },
 ] as const;
 
+const CUSTOM_PRESETS = [
+  "Player One",
+  "Dream Big",
+  "Est. 2026",
+  "Shadow Fox",
+  "Hello Beautiful",
+  "Nova",
+] as const;
+
+/** Custom recipes: old builder recipes as text + decoration + category. */
+const CUSTOM_RECIPES = [
+  { id: "royal", label: "Royal", text: "King Arthur", decorationId: "crown", groupId: "framed" },
+  { id: "gaming", label: "Gaming", text: "Shadow Fox 07", decorationId: "warrior", groupId: "framed" },
+  { id: "aesthetic", label: "Aesthetic", text: "dreamer", decorationId: "soft-heart", groupId: "spaced" },
+  { id: "hacker", label: "Hacker", text: "root access", decorationId: "brackets", groupId: "alphabets" },
+  { id: "cute", label: "Cute", text: "Bubble Tea", decorationId: "cute-heart", groupId: "symbols" },
+  { id: "minimal", label: "Minimal", text: "Design Studio", decorationId: "signature-line", groupId: "spaced" },
+] as const;
+
 const BOLD_PRESETS = [
   "Breaking News",
   "Important",
@@ -536,12 +556,15 @@ export function CursiveTool({
   const isVaporwave = variant === "vaporwave";
   const isMirror = variant === "mirror";
   const isDecorated = variant === "decorated";
+  const isCustom = variant === "custom";
   const [clanGameId, setClanGameId] = useState<ClanGameId>("free-fire-guild");
   const clanGame = getClanGame(clanGameId);
   const [gnGameId, setGnGameId] = useState<GnGameId>("free-fire");
   const gnGame = getGnGame(gnGameId);
   const prefix = variant;
-  const presets = isDecorated
+  const presets = isCustom
+    ? CUSTOM_PRESETS
+    : isDecorated
     ? DECORATED_PRESETS
     : isMirror
     ? MIRROR_PRESETS
@@ -589,10 +612,10 @@ export function CursiveTool({
                                 ? FREEFIRE_PRESETS
                               : CURSIVE_EXAMPLE_PRESETS;
   const [inputText, setInputText] = useState<string>(
-    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : isWhatsApp ? "Good Morning" : isFacebook ? "Big Announcement" : isX ? "Building in Public" : isDecorated ? "Decorated Text" : isMirror ? "Mirror Text 123" : isVaporwave ? "Aesthetic Dream 123" : isZalgo ? "Glitch Text 123" : isUpside ? "Hello World 123" : isClan ? "Shadow Wolves" : isGamingNick ? "Shadow Wolf" : isRoblox ? "Shadow Blox" : isPubg ? "Shadow OP" : isFreeFire ? "Shadow" : "Hello Beautiful",
+    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : isWhatsApp ? "Good Morning" : isFacebook ? "Big Announcement" : isX ? "Building in Public" : isCustom ? "Player One" : isDecorated ? "Decorated Text" : isMirror ? "Mirror Text 123" : isVaporwave ? "Aesthetic Dream 123" : isZalgo ? "Glitch Text 123" : isUpside ? "Hello World 123" : isClan ? "Shadow Wolves" : isGamingNick ? "Shadow Wolf" : isRoblox ? "Shadow Blox" : isPubg ? "Shadow OP" : isFreeFire ? "Shadow" : "Hello Beautiful",
   );
   const [previewStyleId, setPreviewStyleId] = useState<string>(
-    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : isSmallCaps ? "small-text" : isMonospace ? "monospace" : isInstagram ? "bold-script" : isDiscord ? "bold-sans" : isTikTok ? "bold-sans" : isWhatsApp ? "bold-script" : isFacebook ? "bold-sans" : isX ? "bold-sans" : isDecorated ? "decor-royal-wings" : isMirror ? "mirror-text" : isVaporwave ? "vapor-spaced-1" : isZalgo ? "zalgo-light-pair" : isUpside ? "flip-safe" : isPubg || isFreeFire || isRoblox || isGamingNick || isClan ? "bold-sans" : "bold-script",
+    isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : isSmallCaps ? "small-text" : isMonospace ? "monospace" : isInstagram ? "bold-script" : isDiscord ? "bold-sans" : isTikTok ? "bold-sans" : isWhatsApp ? "bold-script" : isFacebook ? "bold-sans" : isX ? "bold-sans" : isCustom ? "custom-framed-bold-script" : isDecorated ? "decor-royal-wings" : isMirror ? "mirror-text" : isVaporwave ? "vapor-spaced-1" : isZalgo ? "zalgo-light-pair" : isUpside ? "flip-safe" : isPubg || isFreeFire || isRoblox || isGamingNick || isClan ? "bold-sans" : "bold-script",
   );
   const [tab, setTab] = useState<GeneratorMode>("copy");
   const [activeRecipeId, setActiveRecipeId] = useState<string | null>(null);
@@ -677,13 +700,13 @@ export function CursiveTool({
   }, [showFeedback]);
 
   const handleRandom = useCallback(() => {
-    const pool = isDecorated ? DECORATED_PRESETS : isMirror ? MIRROR_PRESETS : isVaporwave ? VAPORWAVE_PRESETS : isZalgo ? ZALGO_PRESETS : isUpside ? UPSIDE_PRESETS : isClan ? CLAN_PRESETS : isGamingNick ? GAMINGNICK_PRESETS : isRoblox ? ROBLOX_PRESETS : isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : isSmallCaps ? SMALL_CAPS_PRESETS : isMonospace ? MONOSPACE_PRESETS : isInstagram ? INSTAGRAM_PRESETS : isDiscord ? DISCORD_PRESETS : isTikTok ? TIKTOK_PRESETS : isWhatsApp ? WHATSAPP_PRESETS : isFacebook ? FACEBOOK_PRESETS : isX ? X_PRESETS : isPubg ? PUBG_PRESETS : isFreeFire ? FREEFIRE_PRESETS : RANDOM_EXAMPLES;
+    const pool = isCustom ? CUSTOM_PRESETS : isDecorated ? DECORATED_PRESETS : isMirror ? MIRROR_PRESETS : isVaporwave ? VAPORWAVE_PRESETS : isZalgo ? ZALGO_PRESETS : isUpside ? UPSIDE_PRESETS : isClan ? CLAN_PRESETS : isGamingNick ? GAMINGNICK_PRESETS : isRoblox ? ROBLOX_PRESETS : isBold ? BOLD_PRESETS : isItalic ? ITALIC_PRESETS : isGothic ? GOTHIC_PRESETS : isBubble ? BUBBLE_PRESETS : isSmall ? SMALL_PRESETS : isSmallCaps ? SMALL_CAPS_PRESETS : isMonospace ? MONOSPACE_PRESETS : isInstagram ? INSTAGRAM_PRESETS : isDiscord ? DISCORD_PRESETS : isTikTok ? TIKTOK_PRESETS : isWhatsApp ? WHATSAPP_PRESETS : isFacebook ? FACEBOOK_PRESETS : isX ? X_PRESETS : isPubg ? PUBG_PRESETS : isFreeFire ? FREEFIRE_PRESETS : RANDOM_EXAMPLES;
     const candidates = pool.filter((item) => item !== inputText);
     const picked =
       candidates[Math.floor(Math.random() * candidates.length)] ??
       pool[0];
     setInputText(picked);
-  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall, isSmallCaps, isMonospace, isInstagram, isDiscord, isTikTok, isWhatsApp, isFacebook, isX, isFreeFire, isPubg, isRoblox, isGamingNick, isClan, isUpside, isZalgo, isVaporwave, isMirror, isDecorated]);
+  }, [inputText, isBold, isItalic, isGothic, isBubble, isSmall, isSmallCaps, isMonospace, isInstagram, isDiscord, isTikTok, isWhatsApp, isFacebook, isX, isFreeFire, isPubg, isRoblox, isGamingNick, isClan, isUpside, isZalgo, isVaporwave, isMirror, isDecorated, isCustom]);
 
   const handleCopyInvisible = useCallback(async () => {
     const result = await copyTextToClipboard(INVISIBLE_CHARACTER);
@@ -733,7 +756,7 @@ export function CursiveTool({
             ))}
           </div>
 
-          {variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" || variant === "whatsapp" || variant === "facebook" || variant === "x" || variant === "freefire" || variant === "pubg" || variant === "roblox" || variant === "gamingnick" || variant === "clan" || variant === "upsidedown" || variant === "zalgo" || variant === "vaporwave" || variant === "mirror" || variant === "decorated" ? (
+          {variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" || variant === "whatsapp" || variant === "facebook" || variant === "x" || variant === "freefire" || variant === "pubg" || variant === "roblox" || variant === "gamingnick" || variant === "clan" || variant === "upsidedown" || variant === "zalgo" || variant === "vaporwave" || variant === "mirror" || variant === "decorated" || variant === "custom" ? (
             <div
               className="tabs-scroll-hidden -mx-1 mt-1.5 flex items-center gap-1 overflow-x-auto px-1 py-0.5 sm:mx-0 sm:mt-2 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:py-0"
               aria-label={`${variant} recipes`}
@@ -742,7 +765,7 @@ export function CursiveTool({
               <span className="shrink-0 text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
                 Recipes:
               </span>
-              {(isDecorated ? DECORATED_RECIPES : isMirror ? MIRROR_RECIPES : isVaporwave ? VAPORWAVE_RECIPES : isZalgo ? ZALGO_RECIPES : isUpside ? UPSIDE_RECIPES : isClan ? CLAN_RECIPES : isGamingNick ? GAMINGNICK_RECIPES : isRoblox ? ROBLOX_RECIPES : isPubg ? PUBG_RECIPES : isFreeFire ? FREEFIRE_RECIPES : isX ? X_RECIPES : isFacebook ? FACEBOOK_RECIPES : isWhatsApp ? WHATSAPP_RECIPES : isTikTok ? TIKTOK_RECIPES : isDiscord ? DISCORD_RECIPES : isInstagram ? INSTAGRAM_RECIPES : isMonospace ? MONOSPACE_RECIPES : isSmallCaps ? SMALL_CAPS_RECIPES : CURSIVE_RECIPES).map((recipe) => (
+              {(isCustom ? CUSTOM_RECIPES : isDecorated ? DECORATED_RECIPES : isMirror ? MIRROR_RECIPES : isVaporwave ? VAPORWAVE_RECIPES : isZalgo ? ZALGO_RECIPES : isUpside ? UPSIDE_RECIPES : isClan ? CLAN_RECIPES : isGamingNick ? GAMINGNICK_RECIPES : isRoblox ? ROBLOX_RECIPES : isPubg ? PUBG_RECIPES : isFreeFire ? FREEFIRE_RECIPES : isX ? X_RECIPES : isFacebook ? FACEBOOK_RECIPES : isWhatsApp ? WHATSAPP_RECIPES : isTikTok ? TIKTOK_RECIPES : isDiscord ? DISCORD_RECIPES : isInstagram ? INSTAGRAM_RECIPES : isMonospace ? MONOSPACE_RECIPES : isSmallCaps ? SMALL_CAPS_RECIPES : CURSIVE_RECIPES).map((recipe) => (
                 <button
                   key={recipe.id}
                   type="button"
@@ -1036,7 +1059,7 @@ export function CursiveTool({
           <FancyTextGenerator
             styleIds={styleIds}
             toolPath={toolPath}
-            defaultInputText={isDecorated ? "Decorated Text" : isMirror ? "Mirror Text 123" : isVaporwave ? "Aesthetic Dream 123" : isZalgo ? "Glitch Text 123" : isUpside ? "Hello World 123" : isClan ? "Shadow Wolves" : isGamingNick ? "Shadow Wolf" : isRoblox ? "Shadow Blox" : isPubg ? "Shadow OP" : isFreeFire ? "Shadow" : isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : isWhatsApp ? "Good Morning" : isFacebook ? "Big Announcement" : isX ? "Building in Public" : "Hello Beautiful"}
+            defaultInputText={isCustom ? "Player One" : isDecorated ? "Decorated Text" : isMirror ? "Mirror Text 123" : isVaporwave ? "Aesthetic Dream 123" : isZalgo ? "Glitch Text 123" : isUpside ? "Hello World 123" : isClan ? "Shadow Wolves" : isGamingNick ? "Shadow Wolf" : isRoblox ? "Shadow Blox" : isPubg ? "Shadow OP" : isFreeFire ? "Shadow" : isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : isWhatsApp ? "Good Morning" : isFacebook ? "Big Announcement" : isX ? "Building in Public" : "Hello Beautiful"}
             inputPlaceholder={inputPlaceholder}
             curatedTitle={curatedTitle}
             compactCards
@@ -1060,7 +1083,7 @@ export function CursiveTool({
                 {renderTryRecipes("-mobile")}
               </div>
             }
-            recipeSignal={variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" || variant === "whatsapp" || variant === "facebook" || variant === "x" || variant === "freefire" || variant === "pubg" || variant === "roblox" || variant === "gamingnick" || variant === "clan" || variant === "upsidedown" || variant === "zalgo" || variant === "vaporwave" || variant === "mirror" || variant === "decorated" ? recipeSignal : null}
+            recipeSignal={variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" || variant === "whatsapp" || variant === "facebook" || variant === "x" || variant === "freefire" || variant === "pubg" || variant === "roblox" || variant === "gamingnick" || variant === "clan" || variant === "upsidedown" || variant === "zalgo" || variant === "vaporwave" || variant === "mirror" || variant === "decorated" || variant === "custom" ? recipeSignal : null}
           />
 
           {isDecorated ? (
@@ -1098,7 +1121,18 @@ export function CursiveTool({
           </section>
           )}
         </>
-      ) : isDecorated ? (
+      ) : isCustom ? (
+          <CursiveImageFonts
+            text={inputText}
+            fonts={FANCY_IMAGE_FONTS}
+            fontDir="fancy"
+            filePrefix="lingojam-custom"
+            ariaLabel="Mixed display image fonts"
+            fallbackText="Player One"
+            genericFamily="sans-serif"
+            note="Mixed Display fonts as images — 24 display typefaces to download as PNG or SVG for logos, thumbnails and print. For Instagram/TikTok bios use the Copy & Paste tab, because bios need text, not pictures."
+          />
+        ) : isDecorated ? (
           <CursiveImageFonts
             text={inputText}
             fonts={DECORATED_IMAGE_FONTS}

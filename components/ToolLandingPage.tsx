@@ -43,6 +43,7 @@ import { ZALGO_FILTER_GROUPS } from "@/lib/zalgo/groups";
 import { VAPORWAVE_FILTER_GROUPS } from "@/lib/vaporwave/groups";
 import { MIRROR_FILTER_GROUPS } from "@/lib/mirror/groups";
 import { DECORATED_FILTER_GROUPS } from "@/lib/decorated/groups";
+import { CUSTOM_FILTER_GROUPS } from "@/lib/custom/groups";
 import { SYMBOL_COUNT } from "@/lib/symbols/count";
 
 const PLATFORM_PREVIEW_BY_SLUG: Partial<
@@ -78,6 +79,7 @@ const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
   "vaporwave-text-generator",
   "mirror-text-generator",
   "decorated-text-generator",
+  "custom-style-builder",
 ]);
 
 const ITALIC_FILTER_GROUPS = [
@@ -2681,6 +2683,8 @@ export function ToolLandingPage({
                                                     ? "Mirror & Reverse Text"
                                                     : slug === "decorated-text-generator"
                                                       ? "Decorated Text"
+                                                      : slug === "custom-style-builder"
+                                                        ? "Custom Style"
                                     : "Cursive Font"}{" "}
                 <span className="fancy-gradient-word">Generator</span>
               </h1>
@@ -2763,7 +2767,8 @@ export function ToolLandingPage({
       slug === "zalgo-text-generator" ||
       slug === "vaporwave-text-generator" ||
       slug === "mirror-text-generator" ||
-      slug === "decorated-text-generator" ? (
+      slug === "decorated-text-generator" ||
+      slug === "custom-style-builder" ? (
         <CursiveTool
           styleIds={config.styleIds}
           toolPath={config.url}
@@ -2806,6 +2811,8 @@ export function ToolLandingPage({
                                               ? MIRROR_FILTER_GROUPS
                                               : slug === "decorated-text-generator"
                                                 ? DECORATED_FILTER_GROUPS
+                                                : slug === "custom-style-builder"
+                                                  ? CUSTOM_FILTER_GROUPS
                                 : CURSIVE_FILTER_GROUPS
           }
           variant={
@@ -2845,6 +2852,8 @@ export function ToolLandingPage({
                                               ? "mirror"
                                               : slug === "decorated-text-generator"
                                                 ? "decorated"
+                                                : slug === "custom-style-builder"
+                                                  ? "custom"
                                 : "cursive"
           }
         />

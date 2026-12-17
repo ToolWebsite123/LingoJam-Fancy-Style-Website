@@ -375,7 +375,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     isLive: true,
     navSection: "font-generator",
     shortDescription:
-      "Combine borders, prefixes, suffixes, accent symbols, and Unicode alphabets live.",
+      "144 custom style presets from 36 alphabets, plus frames, symbols and word mixing.",
   },
   // Part B — Urdu stylish text + multi-platform Bio Builder (Live)
   {

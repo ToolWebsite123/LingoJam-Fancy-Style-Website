@@ -54,12 +54,12 @@ export const CUSTOM_STYLE_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "Why do digits look different from letters?",
     answer:
-      "Digits follow the digit setting, not the alphabet, because many styled alphabets have no matching numbers. Choose match, plain, superscript, subscript or circled so numbers sit well beside the letters. Years such as 2026 are the usual test.",
+      "Digits follow the Digits setting in the toolbar, not the alphabet, because many styled alphabets have no matching numbers. Choose plain, bold, double-struck, superscript, subscript or circled so numbers sit well beside the letters. Years such as 2026 are the usual test.",
   },
   {
     question: "Is my typed text stored or sent anywhere?",
     answer:
-      "According to the page copy, your words stay on your device while you build. Named saves live in local browser storage, and clearing browser data deletes them.",
+      "Your words stay on your device while you build. Favourite styles live in local browser storage, and clearing browser data deletes them.",
   },
   {
     question: "What does custom font copy paste mean here?",
@@ -240,21 +240,21 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "Type your words once, then layer a base alphabet, a frame, symbols, spacing and marks until the result looks like yours. The builder offers 36 base alphabets, 31 frames and about 30 symbol choices for the start and end of a line, plus your own custom fields. TRY samples load Player One, Dream Big, Est. 2026, Shadow Fox, Hello Beautiful and Nova."
+              "Type your words once and 144 preset styles appear as cards: 36 base alphabets, each in four treatments — Alphabets with a signature sparkle, Framed in royal wings, Symbols between stars, and Spaced with letter spacing. Use the category menu to narrow the grid, or search by style name. TRY samples load Player One, Dream Big, Est. 2026, Shadow Fox, Hello Beautiful and Nova."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Recipes named Royal, Gaming, Aesthetic, Hacker, Cute and Minimal apply a ready-made combination in one tap. Random Mix shuffles a new combination when you want a surprise, and Reset returns every control to its starting point. A Variations grid shows your text across all 36 base alphabets so you can compare before copying."
+              "Recipes named Royal, Gaming, Aesthetic, Hacker, Cute and Minimal apply a ready-made combination of text, frame and category in one tap. Then make it yours: the Decorate menu wraps every card in a frame, the Customize menu adds symbols, mixes words or styles selected words, and the Case and Digits menus adjust capitalisation and numbers."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "You can save named styles in your browser, and a share link carries a style to another device. The page states that typed text is never sent to a server."
+              "Tap the heart on any card to keep it in Favourites, and the Share button copies a link that carries your text and chosen style to another device. Typed text is never sent to a server."
             }
           </p>
         </Prose>
@@ -322,7 +322,7 @@ export function CustomStyleContent() {
             </span>
             <p className="relative text-[15px] leading-relaxed text-text-secondary">
               {
-                "Choose one of the 36 base alphabets, then add a frame and start or end symbols. Adjust spacing from 0 to 3 and pick a case option."
+                "Browse the 144 preset cards, or narrow them with the Alphabets, Framed, Symbols and Spaced categories. The Safe only filter keeps the plainest, most compatible styles."
               }
             </p>
           </li>
@@ -341,7 +341,7 @@ export function CustomStyleContent() {
             </span>
             <p className="relative text-[15px] leading-relaxed text-text-secondary">
               {
-                "Add stackable marks if you want an effect, up to 10 layers, and set digits to match, plain, superscript, subscript or circled."
+                "Make it yours with the toolbar: Decorate adds a frame to every card, Customize adds symbols or mixes words, and Case and Digits adjust capitalisation and numbers."
               }
             </p>
           </li>
@@ -360,7 +360,7 @@ export function CustomStyleContent() {
             </span>
             <p className="relative text-[15px] leading-relaxed text-text-secondary">
               {
-                "Copy the result, save it under a name, or copy a share link. Paste it into the destination and check it there before saving a profile."
+                "Copy the result, favourite it for later, or copy a share link. Paste it into the destination and check it there before saving a profile."
               }
             </p>
           </li>
@@ -387,7 +387,7 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "Think of a style as stacked layers. The base alphabet sets letter shapes, the frame wraps the line, symbols decorate the ends, and marks sit on top."
+              "Think of a style as stacked layers. The base alphabet sets letter shapes, the frame wraps the line, and symbols decorate the ends."
             }
           </p>
         </Prose>
@@ -397,28 +397,28 @@ export function CustomStyleContent() {
         >
           <tr className={rowClass}>
             <td className={firstCellClass}>{"Base alphabet"}</td>
-            <td className={cellClass}>{"36 alphabets"}</td>
+            <td className={cellClass}>{"36 alphabets, 144 presets"}</td>
             <td className={cellClass}>
               {"Letter shapes, such as bold, script, circled or small"}
             </td>
           </tr>
           <tr className={rowClass}>
             <td className={firstCellClass}>{"Frame"}</td>
-            <td className={cellClass}>{"31 frames"}</td>
+            <td className={cellClass}>{"Framed presets + Decorate menu"}</td>
             <td className={cellClass}>
               {"Brackets, wings, crowns and borders around the line"}
             </td>
           </tr>
           <tr className={rowClass}>
             <td className={firstCellClass}>{"Symbols"}</td>
-            <td className={cellClass}>{"About 30, plus custom fields"}</td>
+            <td className={cellClass}>{"Symbol presets + Customize symbols"}</td>
             <td className={cellClass}>
               {"Prefix and suffix marks at both ends"}
             </td>
           </tr>
           <tr className={rowClass}>
             <td className={firstCellClass}>{"Spacing"}</td>
-            <td className={cellClass}>{"0 to 3"}</td>
+            <td className={cellClass}>{"Spaced presets"}</td>
             <td className={cellClass}>{"Gaps between letters"}</td>
           </tr>
           <tr className={rowClass}>
@@ -427,16 +427,16 @@ export function CustomStyleContent() {
             <td className={cellClass}>{"Capitalisation before styling"}</td>
           </tr>
           <tr className={rowClass}>
-            <td className={firstCellClass}>{"Marks"}</td>
-            <td className={cellClass}>{"10 stackable marks"}</td>
+            <td className={firstCellClass}>{"Word mixing"}</td>
+            <td className={cellClass}>{"Mix Words + selected words"}</td>
             <td className={cellClass}>
-              {"Lines, dots and effects over letters"}
+              {"Different styles inside one line"}
             </td>
           </tr>
           <tr className={rowClass}>
             <td className={firstCellClass}>{"Digits"}</td>
             <td className={cellClass}>
-              {"Match, plain, super, sub or circled"}
+              {"Plain, bold, super, sub or circled"}
             </td>
             <td className={cellClass}>{"How numbers such as 2026 appear"}</td>
           </tr>
@@ -444,21 +444,21 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "A cool font maker result usually comes from restraint: one strong alphabet, one frame, and no extra marks. Stacking all 10 marks makes letters hard to read and can break in apps with weak font support. The Variations grid helps you spot the cleanest base before decorating."
+              "A cool font maker result usually comes from restraint: one strong alphabet, one frame, and few extra symbols. Piling on decorations makes letters hard to read and can break in apps with weak font support. The Alphabets category shows your text across all 36 base alphabets so you can spot the cleanest base before decorating."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "There is no per-word or per-letter mixing here, so one alphabet applies to the whole line. Build each part separately if you want two alphabets in one name."
+              "Want two alphabets in one line? The Customize menu can mix words or style only the words you select, so a bold first name can sit beside a script surname."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "A custom font style also needs a sensible alphabet choice for the destination. Script and mathematical alphabets look rich on new phones but fail first in older games, while bold, circled and small alphabets survive in more places. Frames add width, symbols add counted characters, and marks add risk, so the safest build is usually the plainest one that still looks distinct. Save a safe version beside the decorated version, then paste the safe one wherever the decorated line breaks."
+              "A custom font style also needs a sensible alphabet choice for the destination. Script and mathematical alphabets look rich on new phones but fail first in older games, while bold, circled and small alphabets survive in more places. Frames add width, symbols add counted characters and risk, so the safest build is usually the plainest one that still looks distinct. Favourite a safe version beside the decorated version, then paste the safe one wherever the decorated line breaks."
             }
           </p>
         </Prose>
@@ -470,7 +470,7 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "Recipes give a starting point to adjust layer by layer. Royal suits crowns, Gaming favours bold shapes, and Aesthetic leans on soft symbols and wide spacing."
+              "Recipes give a starting point to adjust with the Decorate and Customize menus. Royal suits crowns, Gaming favours bold shapes, and Aesthetic leans on soft symbols and wide spacing."
             }
           </p>
         </Prose>
@@ -486,7 +486,7 @@ export function CustomStyleContent() {
           <tr className={rowClass}>
             <td className={firstCellClass}>{"Soft bio line"}</td>
             <td className={cellClass}>{"Aesthetic or Cute"}</td>
-            <td className={cellClass}>{"Reduce marks, widen spacing"}</td>
+            <td className={cellClass}>{"Fewer symbols, wider spacing"}</td>
           </tr>
           <tr className={rowClass}>
             <td className={firstCellClass}>{"Formal heading"}</td>
@@ -602,7 +602,7 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "Chat apps deserve a separate test, because a line can survive in a bio yet break inside a message thread on another phone. Send the styled line to yourself first, open it on a second device if you can, and check that brackets, symbols and marks still sit where you placed them. If one layer shifts or vanishes, simplify that layer rather than rebuilding the whole style."
+              "Chat apps deserve a separate test, because a line can survive in a bio yet break inside a message thread on another phone. Send the styled line to yourself first, open it on a second device if you can, and check that brackets and symbols still sit where you placed them. If one layer shifts or vanishes, simplify that layer rather than rebuilding the whole style."
             }
           </p>
         </Prose>
@@ -771,7 +771,7 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "Boxes appear when a device or game lacks a drawing for that character. Mathematical and decorated alphabets fail more often than plain bold or small capitals. Remove marks first, then try a simpler base alphabet, and test on the target app."
+              "Boxes appear when a device or game lacks a drawing for that character. Mathematical and decorated alphabets fail more often than plain bold or small capitals. Remove the frame and symbols first, then try a simpler base alphabet, and test on the target app."
             }
           </p>
         </Prose>
@@ -855,7 +855,7 @@ export function CustomStyleContent() {
             </span>
             <span className="text-[15px] leading-relaxed text-text-secondary sm:text-base">
               {
-                "Change one layer at a time. You will learn which frame or mark caused a box or overflow."
+                "Change one layer at a time. You will learn which frame or symbol caused a box or overflow."
               }
             </span>
           </li>
@@ -868,7 +868,7 @@ export function CustomStyleContent() {
             </span>
             <span className="text-[15px] leading-relaxed text-text-secondary sm:text-base">
               {
-                "Reuse a saved style across profiles for a recognisable look, and share the link instead of rebuilding."
+                "Reuse a favourite style across profiles for a recognisable look, and share the link instead of rebuilding."
               }
             </span>
           </li>

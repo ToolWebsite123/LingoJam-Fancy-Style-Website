@@ -24,10 +24,10 @@ test.describe("part A 10 windowed show-all", () => {
       .evaluate((el) => (el as HTMLElement).click());
     const grid = page.getByTestId("style-grid");
     await expect(grid).toHaveAttribute("data-windowed", "true");
-    await expect(grid).toHaveAttribute("data-total-count", "1651");
+    await expect(grid).toHaveAttribute("data-total-count", "1795");
     const domCount = await page.locator('[data-testid^="style-card-"]').count();
     expect(domCount).toBeGreaterThan(10);
-    expect(domCount).toBeLessThan(200); // windowed, not 1651
+    expect(domCount).toBeLessThan(200); // windowed, not 1795
 
     // Full scroll height preserved by spacers
     const gridHeight = await grid.evaluate((el) => el.scrollHeight);

@@ -9,11 +9,11 @@ test.describe("part4 lazy rendering", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/fancy-text-generator");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40);
-    await expect(page.getByTestId("lazy-load-sentinel")).toHaveAttribute("data-total-count", "1651");
+    await expect(page.getByTestId("lazy-load-sentinel")).toHaveAttribute("data-total-count", "1795");
     // Copy All copies full filtered set, not just visible 40
     await page.getByTestId("copy-all-button").click();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
-    expect(copied.split("\n\n").length).toBe(1651);
+    expect(copied.split("\n\n").length).toBe(1795);
     // Scroll sentinel into view -> IO batch
     await page.getByTestId("lazy-load-sentinel").scrollIntoViewIfNeeded();
     await expect.poll(async () => page.locator('[data-testid^="style-card-"]').count()).toBeGreaterThanOrEqual(80);
@@ -21,7 +21,7 @@ test.describe("part4 lazy rendering", () => {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.getByTestId("style-search-input").fill("bold");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // reset from 80+, full-set matches >40
-    await expect(page.getByTestId("lazy-load-sentinel")).not.toHaveAttribute("data-total-count", "1651");
+    await expect(page.getByTestId("lazy-load-sentinel")).not.toHaveAttribute("data-total-count", "1795");
     await page.getByTestId("style-search-input").fill("");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40);
     expect(errors).toEqual([]);

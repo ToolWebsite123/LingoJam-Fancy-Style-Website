@@ -148,8 +148,8 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
 });
 
 describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 10.7, 10.8 & 11.2)", () => {
-  it("validates all 20 live style/platform tool pages against Master Tool Registry, TEXT_STYLES, unique SEO fields, and on-disk OG PNGs", () => {
-    expect(ALL_STYLE_TOOL_SLUGS).toHaveLength(20);
+  it("validates all 21 live style/platform tool pages against Master Tool Registry, TEXT_STYLES, unique SEO fields, and on-disk OG PNGs", () => {
+    expect(ALL_STYLE_TOOL_SLUGS).toHaveLength(21);
 
     const seoTitles = new Set<string>();
     const seoDescriptions = new Set<string>();
@@ -164,7 +164,7 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
       const registryEntry = getToolByUrl(config.url);
       expect(registryEntry).toBeDefined();
       expect(registryEntry?.isLive).toBe(true);
-      expect([2, 3, 4]).toContain(registryEntry?.phase);
+      expect([2, 3, 4, 5]).toContain(registryEntry?.phase);
 
       // Unique titles, descriptions, and H1s
       seoTitles.add(config.seoTitle);
@@ -204,9 +204,9 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
       expect(metadata.alternates?.canonical).toBe(buildCanonicalUrl(config.url));
     }
 
-    expect(seoTitles.size).toBe(20);
-    expect(seoDescriptions.size).toBe(20);
-    expect(h1s.size).toBe(20);
+    expect(seoTitles.size).toBe(21);
+    expect(seoDescriptions.size).toBe(21);
+    expect(h1s.size).toBe(21);
   });
 
   it("validates all 6 published Phase 3–6 blog articles, their OG PNGs, and related live tool links", () => {

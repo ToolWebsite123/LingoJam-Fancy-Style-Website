@@ -12,8 +12,8 @@ const PAGES = {
 } as const;
 
 describe("curated pages expanded to 120+ styles", () => {
-  it("each page lists 120-140 unique styles; registry is 1651", () => {
-    expect(TEXT_STYLES.length).toBe(1651);
+  it("each page lists 120-140 unique styles; registry is 1795", () => {
+    expect(TEXT_STYLES.length).toBe(1795);
     for (const [slug, count] of Object.entries(PAGES)) {
       const ids = MVP_TOOL_PAGES[slug as keyof typeof PAGES].styleIds;
       expect(ids.length, slug).toBe(count);

@@ -2,6 +2,7 @@ import type { ToolPageConfig } from "@/content/tools/mvp-tools";
 import { ZALGO_STYLE_IDS } from "@/lib/zalgo/groups";
 import { VAPORWAVE_STYLE_IDS } from "@/lib/vaporwave/groups";
 import { MIRROR_STYLE_IDS } from "@/lib/mirror/groups";
+import { CUSTOM_STYLE_IDS } from "@/lib/custom/groups";
 
 export type Phase3ToolSlug =
   | "small-caps-generator"
@@ -9,7 +10,8 @@ export type Phase3ToolSlug =
   | "vaporwave-text-generator"
   | "monospace-font-generator"
   | "mirror-text-generator"
-  | "decorated-text-generator";
+  | "decorated-text-generator"
+  | "custom-style-builder";
 
 /**
  * PRD Section 10.8 & 19 (Phase 3) — Complete original content & configuration
@@ -581,6 +583,30 @@ export const PHASE3_TOOL_PAGES: Readonly<
       "/mirror-text-generator",
       "/zalgo-text-generator",
       "/upside-down-text",
+    ],
+  },
+  "custom-style-builder": {
+    slug: "custom-style-builder",
+    url: "/custom-style-builder",
+    shortTitle: "Custom Style Generator",
+    categoryLabel: "Text Styles",
+    seoTitle: "Font Maker: Custom Font Creator Copy and Paste Online Free",
+    seoDescription:
+      "Font maker for custom fonts copy and paste, stylish font maker styles and custom font copy paste online free.",
+    h1: "Custom Style Generator",
+    intro:
+      "144 custom style presets — 36 base alphabets in alphabet, framed, symbol and spaced treatments — then make it yours with the Decorate and Customize menus. Copy and paste anywhere, free.",
+    inputPlaceholder: "Type a name or phrase to style your way...",
+    styleIds: CUSTOM_STYLE_IDS,
+    ogImage: "/og/custom-style-builder.png",
+    examplePhrases: ["Player One", "Dream Big", "Shadow Fox"],
+    relatedToolUrls: [
+      "/fancy-text-generator",
+      "/cursive-font-generator",
+      "/bold-font-generator",
+      "/gothic-font-generator",
+      "/bubble-text-generator",
+      "/decorated-text-generator",
     ],
   },
 };

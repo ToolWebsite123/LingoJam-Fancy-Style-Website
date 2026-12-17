@@ -7,14 +7,14 @@ import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 import { normalizeFancyUnicodeToPlain } from "@/lib/unicode/utilities";
 
 describe("small text generator page", () => {
-  it("lists 126 tiny styles, registry 1651, all ids resolve, outputs unique", () => {
+  it("lists 126 tiny styles, registry 1795, all ids resolve, outputs unique", () => {
     const config = getStyleToolConfig("small-text-generator");
     expect(config.styleIds).toHaveLength(126);
     expect(new Set(config.styleIds).size).toBe(126);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(1651);
+    expect(TEXT_STYLES.length).toBe(1795);
     expect(config.seoTitle).toContain("126 Superscript, Subscript & Tiny Styles");
     expect(config.relatedToolUrls).toContain("/small-caps-generator");
     for (const sample of ["Hello World 2026"]) {

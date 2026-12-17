@@ -303,6 +303,7 @@ import { ZALGO_STYLES } from "@/lib/zalgo/styles";
 import { VAPORWAVE_STYLES } from "@/lib/vaporwave/styles";
 import { MIRROR_STYLES } from "@/lib/mirror/styles";
 import { DECORATED_STYLES } from "@/lib/decorated/styles";
+import { CUSTOM_STYLES } from "@/lib/custom/styles";
 
 const EXAMPLE_INPUT = "Fancy Text";
 
@@ -12995,6 +12996,8 @@ export const TEXT_STYLES: readonly TextStyle[] = [
   ...MIRROR_STYLES.map((style) => createStyle(style)),
   // Decorated page expansion (+121 royal/cute/dark/gaming/aesthetic/framed -> registry 1626)
   ...DECORATED_STYLES.map((style) => createStyle(style)),
+  // Custom Style page presets (+144 = 36 base alphabets x 4 treatments -> registry 1795)
+  ...CUSTOM_STYLES.map((style) => createStyle(style)),
 ];
 
 /**

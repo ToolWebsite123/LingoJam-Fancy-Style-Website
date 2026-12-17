@@ -361,12 +361,12 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("clear-style-search").click();
 
     // Load More / IO batches add 40 at a time (40 -> 80+), then Show all
-    // windows the 1651 catalog (Part A 10): bounded DOM, full scroll height
+    // windows the 1795 catalog (Part A 10): bounded DOM, full scroll height
     await page.getByTestId("load-more-styles-button").evaluate((el) => (el as HTMLElement).click()); // IO auto-batch moves button on scroll
     await expect.poll(async () => page.locator('[data-testid^="style-card-"]').count()).toBeGreaterThanOrEqual(80);
     await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click());
     await expect(page.getByTestId("style-grid")).toHaveAttribute("data-windowed", "true");
-    await expect(page.getByTestId("style-grid")).toHaveAttribute("data-total-count", "1651");
+    await expect(page.getByTestId("style-grid")).toHaveAttribute("data-total-count", "1795");
     const windowedCount = await page.locator('[data-testid^="style-card-"]').count();
     expect(windowedCount).toBeGreaterThan(0);
     expect(windowedCount).toBeLessThan(200);

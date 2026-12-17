@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Custom Style Builder page content", () => {
-  test("meta, single H1, no hero intro, sections, 5 tables, links, images, FAQ11 schema, related order, builder works, no overflow", async ({
+  test("meta, single H1, no hero intro, sections, 5 tables, links, images, FAQ11 schema, related order, standard tool structure, no overflow", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -101,12 +101,42 @@ test.describe("Custom Style Builder page content", () => {
     expect(faqSchema).toBeTruthy();
     expect((faqSchema?.match(/"@type":"Question"/g) ?? []).length).toBe(11);
     await page.evaluate(() => window.scrollTo(0, 0));
-    const input = page.getByTestId("custom-builder-input");
+    // Standard tool-page structure: hero badge, TRY/RECIPES, cards grid,
+    // category filter, Decorate toolbar, image fonts tab, platform preview.
+    await expect(page.getByTestId("hero-band")).toContainText("144");
+    await expect(page.locator("body")).not.toContainText("BASE ALPHABET (36)");
+    await expect(page.getByTestId("custom-style-builder")).toHaveCount(0);
+    const input = page.getByTestId("custom-shared-input");
+    await expect(input).toHaveValue("Player One");
+    // First lazy batch (40) or all 144 if scrolling already loaded more.
+    await expect
+      .poll(() => page.locator('[data-testid^="style-card-"]').count())
+      .toBeGreaterThanOrEqual(40);
     await input.fill("Dream Big");
-    await expect(page.getByTestId("custom-builder-output")).not.toHaveText("");
-    await expect(page.getByTestId("custom-builder-output")).toContainText(
-      /Dream|𝓓|𝐃|𝒟/,
-    );
+    await expect(
+      page.getByTestId("style-card-custom-alpha-bold-script"),
+    ).toContainText("✧");
+    await page.getByTestId("category-menu").click();
+    await page.getByTestId("category-pill-framed").click();
+    await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(36);
+    await expect(
+      page.getByTestId("style-card-custom-framed-bold-script"),
+    ).toContainText("꧁");
+    await page.getByTestId("decorate-menu").click();
+    await page.getByTestId("decorate-pill-crown").click();
+    await page.keyboard.press("Escape");
+    await expect(
+      page.getByTestId("style-card-custom-framed-bold-script"),
+    ).toContainText("♛");
+    await page
+      .locator('[data-testid^="custom-recipe-royal"]:visible')
+      .first()
+      .click();
+    await expect(input).toHaveValue("King Arthur");
+    await expect(page.getByTestId("platform-preview")).toBeVisible();
+    await page.getByTestId("custom-tab-image").click();
+    await expect(page.locator('[data-testid^="image-font-card-"]')).toHaveCount(24);
+    await page.getByTestId("custom-tab-copy").click();
     const overflow = await page.evaluate(
       () =>
         document.documentElement.scrollWidth -
