@@ -203,7 +203,7 @@ const firstCellClass = "px-5 py-4 align-top font-bold text-text-main";
 export function MonospaceContent() {
   return (
     <div data-testid="monospace-content">
-      <Section id="top">
+      <Section id="monospace-font-generator-intro">
         <SectionHeading icon={Keyboard}>
           {"Monospace Font Generator"}
         </SectionHeading>
@@ -218,7 +218,7 @@ export function MonospaceContent() {
             </Prose>
             <Prose>
               <p>
-                <Link href="#top" className={inlineLink}>
+                <Link href="#tool" className={inlineLink}>
                   {"Back to the generator"}
                 </Link>
               </p>
@@ -465,7 +465,7 @@ export function MonospaceContent() {
               <th scope="row" className={firstCellClass}>
                 {"Boxed Monospace"}
               </th>
-              <td className={cellClass}></td>
+              <td className={cellClass}>{"𝙱⃞𝚘⃞𝚡⃞𝚎⃞𝚍⃞"}</td>
               <td className={cellClass}>{"Display names that need edges"}</td>
             </tr>
           </StyledTable>

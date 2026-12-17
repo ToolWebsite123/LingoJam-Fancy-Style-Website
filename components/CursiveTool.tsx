@@ -41,7 +41,7 @@ import {
   VAPORWAVE_IMAGE_FONTS,
   MIRROR_IMAGE_FONTS,
   DECORATED_IMAGE_FONTS,
-  FANCY_IMAGE_FONTS,
+  CUSTOM_IMAGE_FONTS,
   ITALIC_IMAGE_FONTS,
   MONOSPACE_IMAGE_FONTS,
   SMALL_CAPS_IMAGE_FONTS,
@@ -137,7 +137,7 @@ const BUBBLE_PRESETS = [
 ] as const;
 
 const SMALL_PRESETS = [
-  "tiny name",
+  "Hello Tiny 2026",
   "aesthetic",
   "cute bio",
   "footnote",
@@ -612,7 +612,7 @@ export function CursiveTool({
                                 ? FREEFIRE_PRESETS
                               : CURSIVE_EXAMPLE_PRESETS;
   const [inputText, setInputText] = useState<string>(
-    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : isWhatsApp ? "Good Morning" : isFacebook ? "Big Announcement" : isX ? "Building in Public" : isCustom ? "Player One" : isDecorated ? "Decorated Text" : isMirror ? "Mirror Text 123" : isVaporwave ? "Aesthetic Dream 123" : isZalgo ? "Glitch Text 123" : isUpside ? "Hello World 123" : isClan ? "Shadow Wolves" : isGamingNick ? "Shadow Wolf" : isRoblox ? "Shadow Blox" : isPubg ? "Shadow OP" : isFreeFire ? "Shadow" : "Hello Beautiful",
+    isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "Hello Tiny 2026" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : isWhatsApp ? "Good Morning" : isFacebook ? "Big Announcement" : isX ? "Building in Public" : isCustom ? "Player One" : isDecorated ? "Decorated Text" : isMirror ? "Mirror Text 123" : isVaporwave ? "Aesthetic Dream 123" : isZalgo ? "Glitch Text 123" : isUpside ? "Hello World 123" : isClan ? "Shadow Wolves" : isGamingNick ? "Shadow Wolf" : isRoblox ? "Shadow Blox" : isPubg ? "Shadow OP" : isFreeFire ? "Shadow" : "Hello Beautiful",
   );
   const [previewStyleId, setPreviewStyleId] = useState<string>(
     isBold ? "bold" : isItalic ? "italic" : isGothic ? "bold-fraktur" : isBubble ? "bubble" : isSmall ? "superscript" : isSmallCaps ? "small-text" : isMonospace ? "monospace" : isInstagram ? "bold-script" : isDiscord ? "bold-sans" : isTikTok ? "bold-sans" : isWhatsApp ? "bold-script" : isFacebook ? "bold-sans" : isX ? "bold-sans" : isCustom ? "custom-framed-bold-script" : isDecorated ? "decor-royal-wings" : isMirror ? "mirror-text" : isVaporwave ? "vapor-spaced-1" : isZalgo ? "zalgo-light-pair" : isUpside ? "flip-safe" : isPubg || isFreeFire || isRoblox || isGamingNick || isClan ? "bold-sans" : "bold-script",
@@ -630,7 +630,9 @@ export function CursiveTool({
     getter: () => "",
     disabled: true,
   });
-  const [copyAllDisabled, setCopyAllDisabled] = useState<boolean>(true);
+  const [copyAllDisabled, setCopyAllDisabled] = useState<boolean>(
+    () => inputText.trim().length === 0,
+  );
   const { recentInputs } = useSyncExternalStore(
     subscribePreferences,
     getPreferencesSnapshot,
@@ -799,7 +801,7 @@ export function CursiveTool({
   return (
     <>
       {/* Unified tool card: presets, tabs, one shared input, utilities */}
-      <div className="mx-auto max-w-[1200px] px-4 pt-5 sm:px-6">
+      <div id="tool" className="mx-auto max-w-[1200px] scroll-mt-24 px-4 pt-5 sm:px-6">
         <div
           data-testid={`${prefix}-tool-card`}
           className="rounded-3xl border border-border-subtle bg-bg-card p-4 shadow-[0_8px_20px_-14px_rgba(82,0,31,0.18)] sm:p-5"
@@ -1059,7 +1061,7 @@ export function CursiveTool({
           <FancyTextGenerator
             styleIds={styleIds}
             toolPath={toolPath}
-            defaultInputText={isCustom ? "Player One" : isDecorated ? "Decorated Text" : isMirror ? "Mirror Text 123" : isVaporwave ? "Aesthetic Dream 123" : isZalgo ? "Glitch Text 123" : isUpside ? "Hello World 123" : isClan ? "Shadow Wolves" : isGamingNick ? "Shadow Wolf" : isRoblox ? "Shadow Blox" : isPubg ? "Shadow OP" : isFreeFire ? "Shadow" : isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "tiny name" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : isWhatsApp ? "Good Morning" : isFacebook ? "Big Announcement" : isX ? "Building in Public" : "Hello Beautiful"}
+            defaultInputText={isCustom ? "Player One" : isDecorated ? "Decorated Text" : isMirror ? "Mirror Text 123" : isVaporwave ? "Aesthetic Dream 123" : isZalgo ? "Glitch Text 123" : isUpside ? "Hello World 123" : isClan ? "Shadow Wolves" : isGamingNick ? "Shadow Wolf" : isRoblox ? "Shadow Blox" : isPubg ? "Shadow OP" : isFreeFire ? "Shadow" : isBold ? "Make It Bold" : isItalic ? "Stay Curious" : isGothic ? "Dark Knight" : isBubble ? "Bubble Tea" : isSmall ? "Hello Tiny 2026" : isSmallCaps ? "Minimal Bio" : isMonospace ? "dev.mode 2026" : isInstagram ? "Digital Creator" : isDiscord ? "Shadow Fox" : isTikTok ? "new video live" : isWhatsApp ? "Good Morning" : isFacebook ? "Big Announcement" : isX ? "Building in Public" : "Hello Beautiful"}
             inputPlaceholder={inputPlaceholder}
             curatedTitle={curatedTitle}
             compactCards
@@ -1116,6 +1118,7 @@ export function CursiveTool({
                 onTextChange={setInputText}
                 selectedStyleId={previewStyleId}
                 onSelectedStyleIdChange={setPreviewStyleId}
+                styleIds={styleIds}
               />
             </div>
           </section>
@@ -1124,13 +1127,12 @@ export function CursiveTool({
       ) : isCustom ? (
           <CursiveImageFonts
             text={inputText}
-            fonts={FANCY_IMAGE_FONTS}
-            fontDir="fancy"
+            fonts={CUSTOM_IMAGE_FONTS}
             filePrefix="lingojam-custom"
             ariaLabel="Mixed display image fonts"
             fallbackText="Player One"
             genericFamily="sans-serif"
-            note="Mixed Display fonts as images — 24 display typefaces to download as PNG or SVG for logos, thumbnails and print. For Instagram/TikTok bios use the Copy & Paste tab, because bios need text, not pictures."
+            note="Mixed display fonts as images — 24 typefaces across script, gothic, bubble, bold, mono and caps families to download as PNG or SVG for logos, thumbnails and print. For Instagram/TikTok bios use the Copy & Paste tab, because bios need text, not pictures."
           />
         ) : isDecorated ? (
           <CursiveImageFonts

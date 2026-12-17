@@ -41,14 +41,15 @@ test.describe("Bubble Text Generator page content", () => {
       await expect(content).toContainText(heading);
     }
     await expect(content.locator("table")).toHaveCount(6);
-    for (const href of [
-      "/fancy-symbols",
-      "/instagram-fonts",
-      "/decorated-text-generator",
-      "#top",
-    ]) {
+    for (const href of ["/fancy-symbols", "#tool"]) {
       await expect(content.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
+    // Instagram Fonts is a Related Tools card (below the content).
+    await expect(
+      page.locator(
+        '[aria-labelledby="related-tools-heading"] a[href="/instagram-fonts"]',
+      ),
+    ).toBeVisible();
     await expect(page.getByText("Copy whole alphabet")).toHaveCount(0);
     const order = await page.evaluate(() => {
       const c = document.querySelector('[data-testid="bubble-content"]');

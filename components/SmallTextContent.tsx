@@ -201,7 +201,7 @@ const firstCellClass = "px-5 py-4 align-top font-bold text-text-main";
 export function SmallTextContent() {
   return (
     <div data-testid="small-text-content">
-      <Section id="top">
+      <Section id="small-text-generator-intro">
         <SectionHeading icon={CaseSensitive}>
           {"Small Text Generator"}
         </SectionHeading>
@@ -216,7 +216,7 @@ export function SmallTextContent() {
             </Prose>
             <Prose>
               <p>
-                <Link href="#top" className={inlineLink}>
+                <Link href="#tool" className={inlineLink}>
                   {"Jump back to the tool"}
                 </Link>
               </p>

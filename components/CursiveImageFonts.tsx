@@ -24,6 +24,8 @@ export interface CursiveImageFont {
   licence: string;
   /** Font style for @font-face/canvas (default normal) */
   style?: "italic" | "normal";
+  /** Override public/fonts subfolder for mixed sets (default: fontDir prop) */
+  dir?: string;
 }
 
 export const CURSIVE_IMAGE_FONTS: readonly CursiveImageFont[] = [
@@ -481,6 +483,38 @@ export const MIRROR_IMAGE_FONTS: readonly CursiveImageFont[] = FANCY_IMAGE_FONTS
  * set as fancy, self-hosted under public/fonts/decorated/). */
 export const DECORATED_IMAGE_FONTS: readonly CursiveImageFont[] = FANCY_IMAGE_FONTS;
 
+/** Mixed display image fonts for the Custom Style page — a page-specific
+ * cross-family set (script, gothic, bubble, bold, mono, caps, display)
+ * reusing the same verified OFL/Apache files from their home folders via
+ * each entry's dir, so no font file is duplicated. */
+export const CUSTOM_IMAGE_FONTS: readonly CursiveImageFont[] = [
+  { name: "Great Vibes", family: "Great Vibes", slug: "great-vibes", weight: 400, licence: "OFL", dir: "cursive" },
+  { name: "Pacifico", family: "Pacifico", slug: "pacifico", weight: 400, licence: "OFL", dir: "cursive" },
+  { name: "Dancing Script", family: "Dancing Script", slug: "dancing-script", weight: 600, licence: "OFL", dir: "cursive" },
+  { name: "Caveat", family: "Caveat", slug: "caveat", weight: 600, licence: "OFL", dir: "cursive" },
+  { name: "UnifrakturMaguntia", family: "UnifrakturMaguntia", slug: "unifrakturmaguntia", weight: 400, licence: "OFL", dir: "gothic" },
+  { name: "Pirata One", family: "Pirata One", slug: "pirata-one", weight: 400, licence: "OFL", dir: "gothic" },
+  { name: "Cinzel Decorative", family: "Cinzel Decorative", slug: "cinzel-decorative", weight: 700, licence: "OFL", dir: "gothic" },
+  { name: "MedievalSharp", family: "MedievalSharp", slug: "medievalsharp", weight: 400, licence: "OFL", dir: "gothic" },
+  { name: "Baloo 2", family: "Baloo 2", slug: "baloo-2", weight: 700, licence: "OFL", dir: "bubble" },
+  { name: "Chewy", family: "Chewy", slug: "chewy", weight: 400, licence: "Apache 2.0", dir: "bubble" },
+  { name: "Cherry Bomb One", family: "Cherry Bomb One", slug: "cherry-bomb-one", weight: 400, licence: "OFL", dir: "bubble" },
+  { name: "Comfortaa", family: "Comfortaa", slug: "comfortaa", weight: 700, licence: "OFL", dir: "bubble" },
+  { name: "Anton", family: "Anton", slug: "anton", weight: 400, licence: "OFL", dir: "bold" },
+  { name: "Archivo Black", family: "Archivo Black", slug: "archivo-black", weight: 400, licence: "OFL", dir: "bold" },
+  { name: "Bebas Neue", family: "Bebas Neue", slug: "bebas-neue", weight: 400, licence: "OFL", dir: "bold" },
+  { name: "Righteous", family: "Righteous", slug: "righteous", weight: 400, licence: "OFL", dir: "fancy" },
+  { name: "JetBrains Mono", family: "JetBrains Mono", slug: "jetbrains-mono", weight: 400, licence: "OFL", dir: "monospace" },
+  { name: "Space Mono", family: "Space Mono", slug: "space-mono", weight: 400, licence: "OFL", dir: "monospace" },
+  { name: "VT323", family: "VT323", slug: "vt323", weight: 400, licence: "OFL", dir: "monospace" },
+  { name: "Cinzel", family: "Cinzel", slug: "cinzel", weight: 700, licence: "OFL", dir: "small-caps" },
+  { name: "Playfair Display", family: "Playfair Display", slug: "playfair-display", weight: 700, licence: "OFL", dir: "small-caps" },
+  { name: "Marcellus", family: "Marcellus", slug: "marcellus", weight: 400, licence: "OFL", dir: "small-caps" },
+  { name: "Monoton", family: "Monoton", slug: "monoton", weight: 400, licence: "OFL", dir: "fancy" },
+  { name: "Lobster", family: "Lobster", slug: "lobster", weight: 400, licence: "OFL", dir: "fancy" },
+] as const;
+
+
 export const FREEFIRE_IMAGE_FONTS: readonly CursiveImageFont[] = [
   { name: "Black Ops One", family: "Black Ops One", slug: "black-ops-one", weight: 400, licence: "OFL" },
   { name: "Russo One", family: "Russo One", slug: "russo-one", weight: 400, licence: "OFL" },
@@ -632,7 +666,7 @@ export function CursiveImageFonts({
   const fontFaceCss = fonts
     .map(
       (font) =>
-        `@font-face{font-family:"${font.family}";src:url(/fonts/${fontDir}/${font.slug}.woff2) format("woff2");font-weight:${font.weight};font-style:${font.style ?? "normal"};font-display:swap;}`,
+        `@font-face{font-family:"${font.family}";src:url(/fonts/${font.dir ?? fontDir}/${font.slug}.woff2) format("woff2");font-weight:${font.weight};font-style:${font.style ?? "normal"};font-display:swap;}`,
     )
     .join("\n");
   const [color, setColor] = useState<string>(initialColor);
@@ -643,7 +677,7 @@ export function CursiveImageFonts({
     () => new Set(),
   );
   const fontsReady = loadedFontKeys.size >= fonts.length;
-  const fontKey = (font: CursiveImageFont) => `${fontDir}/${font.slug}`;
+  const fontKey = (font: CursiveImageFont) => `${font.dir ?? fontDir}/${font.slug}`;
   const [rotated, setRotated] = useState<boolean>(allowRotate);
   const [textGradient, setTextGradient] = useState<boolean>(allowGradient);
   const [flipped, setFlipped] = useState<boolean>(allowFlip);
@@ -677,7 +711,7 @@ export function CursiveImageFonts({
           if (!cancelled) {
             setLoadedFontKeys((prev) => {
               const next = new Set(prev);
-              next.add(`${fontDir}/${font.slug}`);
+              next.add(`${font.dir ?? fontDir}/${font.slug}`);
               return next;
             });
           }
@@ -830,7 +864,7 @@ export function CursiveImageFonts({
       let fontBase64 = fontBase64CacheRef.current.get(font.slug);
       if (!fontBase64) {
         try {
-          const response = await fetch(`/fonts/${fontDir}/${font.slug}.woff2`);
+          const response = await fetch(`/fonts/${font.dir ?? fontDir}/${font.slug}.woff2`);
           if (!response.ok) throw new Error("font fetch failed");
           fontBase64 = arrayBufferToBase64(await response.arrayBuffer());
           fontBase64CacheRef.current.set(font.slug, fontBase64);
@@ -917,7 +951,7 @@ export function CursiveImageFonts({
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
-          href={`/fonts/${fontDir}/${font.slug}.woff2`}
+          href={`/fonts/${font.dir ?? fontDir}/${font.slug}.woff2`}
         />
       ))}
       {/* Controls card — text comes from the one shared input above the tabs */}

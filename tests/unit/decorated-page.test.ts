@@ -23,8 +23,11 @@ describe("Decorated Text Generator page", () => {
       const outputs = DECORATED_STYLE_IDS.map((id) => getStyleById(id)!.transform(sample));
       expect(new Set(outputs).size, sample).toBe(132);
     }
-    // Whole-registry uniqueness on canonical sample
-    const all = TEXT_STYLES.map((s) => s.transform("Hi BHRZ egho 019! 🔥"));
+    // Whole-registry uniqueness on canonical sample (custom-alpha plain
+    // presets intentionally match their base alphabets)
+    const all = TEXT_STYLES.filter((s) => !s.id.startsWith("custom-alpha-")).map(
+      (s) => s.transform("Hi BHRZ egho 019! 🔥"),
+    );
     expect(new Set(all).size).toBe(all.length);
   });
 

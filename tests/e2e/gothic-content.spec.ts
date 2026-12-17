@@ -50,7 +50,7 @@ test.describe("Gothic Font Generator page content", () => {
       "A short history of blackletter",
       "Common gothic text problems",
       "When not to use gothic text",
-      "Gothic font generator FAQ: frequently asked questions",
+      "Frequently asked questions",
     ]) {
       await expect(content).toContainText(heading);
     }
@@ -142,7 +142,7 @@ test.describe("Gothic Font Generator page content", () => {
     expect(faqSchema).toBeTruthy();
     expect(faqSchema).toContain("Is gothic text the same as old English text?");
     expect(faqSchema).toContain("Is the gothic font generator free?");
-    expect((faqSchema?.match(/"@type":"Question"/g) ?? []).length).toBe(8);
+    expect((faqSchema?.match(/"@type":"Question"/g) ?? []).length).toBe(10);
 
     await page.evaluate(() => window.scrollTo(0, 0));
     const input = page.getByTestId("gothic-shared-input").first();

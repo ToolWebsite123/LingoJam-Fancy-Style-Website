@@ -202,7 +202,7 @@ function FancyImage({
   testId: string;
 }) {
   return (
-    <figure className="order-1 w-full md:order-2 md:max-w-[340px] lg:max-w-[460px]">
+    <figure className="order-2 w-full md:max-w-[340px] lg:max-w-[460px]">
       <Image
         data-testid={testId}
         src={src}
@@ -263,7 +263,7 @@ export function FancyContent() {
           Fancy Text Generator: Cool Fonts and Cute Fonts to Copy and Paste
         </SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
-          <div className="order-2 min-w-0 md:order-1">
+          <div className="order-1 min-w-0">
             <Prose>
               <p>
                 This fancy text generator turns one line of plain typing into
@@ -475,7 +475,7 @@ export function FancyContent() {
           Ideas for using fancy text
         </SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
-          <div className="order-2 min-w-0 md:order-1">
+          <div className="order-1 min-w-0">
             <Prose>
               <p>
                 Bios are the obvious use, but the same styled words work in

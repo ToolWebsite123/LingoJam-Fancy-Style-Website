@@ -66,6 +66,16 @@ export const GOTHIC_FAQ_ITEMS: readonly HomeFaqItem[] = [
       "No. LingoJam Online at lingojam.online is an independent site with its own tools, and it is not affiliated with lingojam.com.",
   },
   {
+    question: "Why do numbers stay plain in gothic text?",
+    answer:
+      "Unicode never defined Fraktur digits, so 0 to 9 have no gothic twins and pass through unchanged. If a line needs styled numbers, pair gothic letters with double-struck digits, or use an image font where the whole line is drawn in one typeface.",
+  },
+  {
+    question: "Why does gothic text show as boxes in some apps?",
+    answer:
+      "The app or device font has no glyph for those Fraktur characters, so it draws an empty box instead. Bold Fraktur styles travel best because they sit in one complete Unicode block; test a short line in the target app before saving a name.",
+  },
+  {
     question: "Is the gothic font generator free?",
     answer:
       "Yes. Every style and PNG or SVG download is free, with no sign-up or watermark. Avoid pasting passwords or private details into any online text tool.",
@@ -978,7 +988,7 @@ export function GothicContent() {
 
       <Section id="faq" tinted>
         <SectionHeading icon={MessageCircle}>
-          Gothic font generator FAQ: frequently asked questions
+          Frequently asked questions
         </SectionHeading>
         <HomeFaqAccordion items={GOTHIC_FAQ_ITEMS} />
       </Section>

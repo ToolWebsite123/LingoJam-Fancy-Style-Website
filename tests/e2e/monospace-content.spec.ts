@@ -48,7 +48,7 @@ test.describe("Monospace Font Generator page content", () => {
       "/fancy-text-generator",
       "/discord-fonts",
       "/small-text-generator",
-      "#top",
+      "#tool",
     ]) {
       await expect(content.locator(`a[href="${href}"]`).first()).toBeVisible();
     }

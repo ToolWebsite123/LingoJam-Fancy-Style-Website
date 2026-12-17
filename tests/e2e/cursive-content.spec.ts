@@ -60,7 +60,7 @@ test.describe("Cursive Font Generator page content", () => {
       content.locator('a[href="/bold-font-generator"]').first(),
     ).toBeVisible();
     await expect(
-      content.locator('a[href="#cursive-alphabet-heading"]').first(),
+      content.locator('a[href="#cursive-alphabet"]').first(),
     ).toBeVisible();
 
     // Alphabet tool section kept; Related Tools after content

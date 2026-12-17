@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     path: "/custom-style-builder",
-    ogImage: "/og/custom-style-builder.png",
+    ogImage: "/og/custom-style-builder.jpg",
   }),
   title: { absolute: PAGE_TITLE },
 };

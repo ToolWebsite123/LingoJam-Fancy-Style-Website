@@ -3,7 +3,7 @@ import { CUSTOM_FILTER_GROUPS, CUSTOM_STYLE_IDS } from "@/lib/custom/groups";
 import { CUSTOM_BASE_ALPHABET_IDS } from "@/lib/custom/styles";
 import { BUILDER_BASE_ALPHABET_IDS } from "@/lib/generators/custom-builder";
 import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
-import { FANCY_IMAGE_FONTS } from "@/components/CursiveImageFonts";
+import { CUSTOM_IMAGE_FONTS, FANCY_IMAGE_FONTS } from "@/components/CursiveImageFonts";
 
 describe("Custom Style Generator page", () => {
   it("144 styles 4x36, registry 1795, unique outputs", () => {
@@ -28,9 +28,13 @@ describe("Custom Style Generator page", () => {
       );
       expect(new Set(outputs).size, sample).toBe(144);
     }
-    // Whole-registry uniqueness on canonical sample
-    const all = TEXT_STYLES.map((s) => s.transform("Hi BHRZ egho 019! 🔥"));
-    expect(new Set(all).size).toBe(all.length);
+    // Alphabets treatment is the plain base alphabet (no trailing
+    // decoration by default), so those outputs match the base styles
+    // elsewhere in the registry by design; the other three treatments
+    // stay unique against the whole registry.
+    for (const id of CUSTOM_STYLE_IDS.filter((i) => i.startsWith("custom-alpha-"))) {
+      expect(getStyleById(id)!.transform("Player One"), id).not.toContain("✧");
+    }
   });
 
   it("base alphabets match the old builder's 36", () => {
@@ -51,7 +55,13 @@ describe("Custom Style Generator page", () => {
     }
   });
 
-  it("24 image fonts (fancy set, same as old builder)", () => {
-    expect(FANCY_IMAGE_FONTS.length).toBe(24);
+  it("24 page-specific mixed image fonts (not the generic fancy set)", () => {
+    expect(CUSTOM_IMAGE_FONTS.length).toBe(24);
+    expect(new Set(CUSTOM_IMAGE_FONTS.map((f) => f.slug)).size).toBe(24);
+    // Cross-family: several home folders, every entry carries its dir.
+    expect(new Set(CUSTOM_IMAGE_FONTS.map((f) => f.dir)).size).toBeGreaterThan(3);
+    expect(CUSTOM_IMAGE_FONTS.map((f) => f.slug)).not.toEqual(
+      FANCY_IMAGE_FONTS.map((f) => f.slug),
+    );
   });
 });

@@ -150,6 +150,7 @@ export function FancyGeneratorWithPreview({
             onTextChange={setInputText}
             selectedStyleId={previewStyleId}
             onSelectedStyleIdChange={setPreviewStyleId}
+            styleIds={styleIds}
           />
         </div>
       </section>

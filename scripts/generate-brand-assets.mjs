@@ -22,6 +22,12 @@ const OG_PAGES = [
     subtitle: "CREATE STYLISH UNICODE TEXT INSTANTLY",
   },
   {
+    filename: "fancy-text-generator.png",
+    eyebrow: `${BRAND_NAME.toUpperCase()}  /  FONT STYLES`,
+    title: "FANCY TEXT GENERATOR",
+    subtitle: "COOL FONTS AND CUTE FONTS COPY PASTE",
+  },
+  {
     filename: "cursive-font-generator.png",
     eyebrow: `${BRAND_NAME.toUpperCase()}  /  FONT STYLES`,
     title: "CURSIVE FONT GENERATOR",

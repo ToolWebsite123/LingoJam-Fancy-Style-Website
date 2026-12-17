@@ -31,10 +31,12 @@ describe("mirror & reverse text generator page", () => {
       const out = MIRROR_STYLE_IDS.map((id) => getStyleById(id)!.transform(sample));
       expect(new Set(out).size, sample).toBe(132);
     }
-    // Whole-registry uniqueness on the standard samples
+    // Whole-registry uniqueness on the standard samples (custom-alpha
+    // plain presets intentionally match their base alphabets)
     for (const sample of ["Hello World 2026"]) {
-      const out = TEXT_STYLES.map((s) => s.transform(sample));
-      expect(new Set(out).size).toBe(TEXT_STYLES.length);
+      const pool = TEXT_STYLES.filter((s) => !s.id.startsWith("custom-alpha-"));
+      const out = pool.map((s) => s.transform(sample));
+      expect(new Set(out).size).toBe(pool.length);
     }
   });
 

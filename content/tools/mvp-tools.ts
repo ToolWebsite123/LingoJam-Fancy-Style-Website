@@ -28,10 +28,10 @@ export interface ToolPageConfig<TSlug extends string = MvpToolSlug> {
   /** Ordered IDs from TEXT_STYLES featured on this dedicated tool page */
   styleIds: readonly string[];
   /** Dedicated Open Graph image path under /public/og/ */
-  ogImage: `/og/${TSlug}.png`;
+  ogImage: `/og/${TSlug}.png` | `/og/${TSlug}.jpg`;
   /** Short phrases transformed live from TEXT_STYLES for the Examples section */
   examplePhrases: readonly string[];
-  /** 4–5 contextual internal links (strictly live tool URLs + "/") */
+  /** 5 contextual internal links to live tool pages (no Home slot) */
   relatedToolUrls: readonly string[];
 }
 
@@ -186,7 +186,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ogImage: "/og/cursive-font-generator.png",
     examplePhrases: ["Always Dreaming", "Hello World", "Est. 2026"],
     relatedToolUrls: [
-      "/",
+      "/fancy-text-generator",
       "/italic-font-generator",
       "/bold-font-generator",
       "/instagram-fonts",
@@ -343,7 +343,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ogImage: "/og/bold-font-generator.png",
     examplePhrases: ["Breaking News 2026", "Important Update", "Bold Style"],
     relatedToolUrls: [
-      "/",
+      "/fancy-text-generator",
       "/italic-font-generator",
       "/gothic-font-generator",
       "/instagram-fonts",
@@ -494,7 +494,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ogImage: "/og/italic-font-generator.png",
     examplePhrases: ["Less is more.", "Thoughts & Notes", "Stay Curious"],
     relatedToolUrls: [
-      "/",
+      "/fancy-text-generator",
       "/bold-font-generator",
       "/cursive-font-generator",
       "/instagram-fonts",
@@ -645,7 +645,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ogImage: "/og/gothic-font-generator.png",
     examplePhrases: ["Dark Knight", "Shadow Realm", "Royal Crown"],
     relatedToolUrls: [
-      "/",
+      "/fancy-text-generator",
       "/bold-font-generator",
       "/fancy-symbols",
       "/discord-fonts",
@@ -796,7 +796,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
     ogImage: "/og/bubble-text-generator.png",
     examplePhrases: ["Bubble Tea", "Cute Name", "Est. 2026"],
     relatedToolUrls: [
-      "/",
+      "/fancy-text-generator",
       "/cursive-font-generator",
       "/bold-font-generator",
       "/instagram-fonts",

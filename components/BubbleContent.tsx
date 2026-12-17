@@ -204,7 +204,7 @@ const firstCellClass = "px-5 py-4 align-top font-bold text-text-main";
 export function BubbleContent() {
   return (
     <div data-testid="bubble-content">
-      <Section id="top">
+      <Section id="bubble-text-generator-intro">
         <SectionHeading icon={CircleDot}>
           {"Bubble Text Generator"}
         </SectionHeading>
@@ -219,7 +219,7 @@ export function BubbleContent() {
             </Prose>
             <Prose>
               <p>
-                <Link href="#top" className={inlineLink}>
+                <Link href="#tool" className={inlineLink}>
                   {"Jump back to the tool"}
                 </Link>
               </p>

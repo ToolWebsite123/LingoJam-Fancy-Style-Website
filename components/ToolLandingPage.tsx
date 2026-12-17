@@ -2685,8 +2685,8 @@ export function ToolLandingPage({
                                                       ? "Decorated Text"
                                                       : slug === "custom-style-builder"
                                                         ? "Custom Style"
-                                    : "Cursive Font"}{" "}
-                <span className="fancy-gradient-word">Generator</span>
+                                    : "Cursive Font"}
+                <span className="fancy-gradient-word"> Generator</span>
               </h1>
               {hideHeroIntro ? null : (
                 <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">

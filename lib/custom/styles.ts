@@ -47,12 +47,13 @@ type StyleConfig = Omit<TextStyle, "example">;
  * duplicated here because that module imports the registry — importing it
  * back would be circular; a unit test asserts the two lists match) crossed
  * with 4 treatments:
- *   Alphabets — base alphabet + signature sparkle
+ *   Alphabets — base alphabet as-is, no added decoration
  *   Framed    — royal wing frame ꧁༺✧ … ✧༻꧂
  *   Symbols   — star symbols ⋆✦ … ✦⋆
  *   Spaced    — letter-spaced inside · … ·
- * Each treatment carries a distinguishing wrap so no output duplicates an
- * existing registry style (whole-registry uniqueness is unit-tested).
+ * Framed/Symbols/Spaced carry distinguishing wraps. Alphabets is the
+ * plain base alphabet with no decoration added by default, so those
+ * outputs intentionally match the base styles elsewhere in the registry.
  * Further customising (frame/symbols/case/digits) happens through the
  * standard Decorate + Customize toolbar on the page.
  */
@@ -117,8 +118,8 @@ const TREATMENTS: readonly {
   {
     id: "alpha",
     label: "Custom",
-    apply: (styled) => buildDecorated(styled, "", " ✧"),
-    note: "Base alphabet with a signature sparkle; add a frame or symbols with the Decorate menu.",
+    apply: (styled) => styled,
+    note: "Plain base alphabet, nothing added; add a frame or symbols with the Decorate menu.",
   },
   {
     id: "framed",

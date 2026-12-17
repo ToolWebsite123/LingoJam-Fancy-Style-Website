@@ -313,7 +313,7 @@ export function CursiveContent() {
                 your words in 24 downloadable PNG fonts.
               </p>
               <p>
-                <Link href="#cursive-alphabet-heading" className={inlineLink}>
+                <Link href="#cursive-alphabet" className={inlineLink}>
                   Jump to the full cursive alphabet
                 </Link>{" "}
                 if you only need a single letter.

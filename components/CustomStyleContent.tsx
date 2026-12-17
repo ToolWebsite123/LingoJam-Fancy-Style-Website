@@ -194,7 +194,7 @@ const firstCellClass = "px-5 py-4 align-top font-bold text-text-main";
 export function CustomStyleContent() {
   return (
     <div data-testid="custom-style-content">
-      <Section id="top">
+      <Section id="custom-style-builder-intro">
         <SectionHeading icon={Palette}>{"Custom Style Builder"}</SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0 space-y-4">
@@ -207,7 +207,7 @@ export function CustomStyleContent() {
             </Prose>
             <Prose>
               <p>
-                <Link href="#top" className={inlineLink}>
+                <Link href="#tool" className={inlineLink}>
                   {"Jump back to the tool"}
                 </Link>
               </p>
@@ -240,7 +240,7 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "Type your words once and 144 preset styles appear as cards: 36 base alphabets, each in four treatments — Alphabets with a signature sparkle, Framed in royal wings, Symbols between stars, and Spaced with letter spacing. Use the category menu to narrow the grid, or search by style name. TRY samples load Player One, Dream Big, Est. 2026, Shadow Fox, Hello Beautiful and Nova."
+              "Type your words once and 144 preset styles appear as cards: 36 base alphabets, each in four treatments — Alphabets plain with nothing added, Framed in royal wings, Symbols between stars, and Spaced with letter spacing. Use the category menu to narrow the grid, or search by style name. TRY samples load Player One, Dream Big, Est. 2026, Shadow Fox, Hello Beautiful and Nova."
             }
           </p>
         </Prose>

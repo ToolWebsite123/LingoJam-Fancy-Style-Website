@@ -9,7 +9,6 @@ import { BRAND_CONFIG } from "@/lib/config/brand";
 import { TEXT_STYLES } from "@/lib/unicode/registry";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
-  buildBreadcrumbSchema,
   buildFaqSchema,
   buildWebApplicationSchema,
 } from "@/lib/seo/schema";
@@ -26,6 +25,7 @@ export const metadata: Metadata = {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     path: "/fancy-text-generator",
+    ogImage: "/og/fancy-text-generator.png",
   }),
   // Exact meta title from Max's content; no layout brand suffix.
   title: { absolute: PAGE_TITLE },
@@ -34,12 +34,6 @@ export const metadata: Metadata = {
 export default function FancyTextGeneratorPage() {
   return (
     <div className="fancy-v3 w-full bg-bg-main">
-      <JsonLd
-        data={buildBreadcrumbSchema([
-          { label: "Home", href: "/" },
-          { label: "Fancy Text Generator", href: "/fancy-text-generator" },
-        ])}
-      />
       <JsonLd data={buildFaqSchema(FANCY_FAQ_ITEMS)} />
       <JsonLd
         data={buildWebApplicationSchema({

@@ -39,7 +39,7 @@ test.describe("Custom Style Builder page content", () => {
       await expect(content).toContainText(heading);
     }
     await expect(content.locator("table")).toHaveCount(5);
-    for (const href of ["/instagram-fonts", "/fancy-text-generator", "#top"]) {
+    for (const href of ["/instagram-fonts", "/fancy-text-generator", "#tool"]) {
       await expect(content.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
     await expect(content).not.toContainText("Related tools");
@@ -113,9 +113,10 @@ test.describe("Custom Style Builder page content", () => {
       .poll(() => page.locator('[data-testid^="style-card-"]').count())
       .toBeGreaterThanOrEqual(40);
     await input.fill("Dream Big");
+    // Alphabets treatment: plain base alphabet, no trailing decoration.
     await expect(
-      page.getByTestId("style-card-custom-alpha-bold-script"),
-    ).toContainText("✧");
+      page.getByTestId("style-output-custom-alpha-bold-script"),
+    ).toHaveText("𝓓𝓻𝓮𝓪𝓶 𝓑𝓲𝓰");
     await page.getByTestId("category-menu").click();
     await page.getByTestId("category-pill-framed").click();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(36);

@@ -46,7 +46,7 @@ test.describe("Small Text Generator page content", () => {
       "/small-caps-generator",
       "/discord-fonts",
       "/fancy-text-generator",
-      "#top",
+      "#tool",
     ]) {
       await expect(content.locator(`a[href="${href}"]`).first()).toBeVisible();
     }

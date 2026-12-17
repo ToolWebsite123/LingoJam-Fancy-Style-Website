@@ -134,6 +134,12 @@ interface PlatformPreviewProps {
   onPlatformChange?: (platform: PlatformPreviewMode) => void;
   /** Hide the platform tabs + preview input (parent owns those controls) */
   hideControls?: boolean;
+  /**
+   * Page's own style ids for the style picker. When given, the dropdown
+   * lists only this page's styles (deduped by display name) instead of
+   * the full registry library.
+   */
+  styleIds?: readonly string[];
 }
 
 /**
@@ -151,6 +157,7 @@ export function PlatformPreview({
   platform: controlledPlatform,
   onPlatformChange,
   hideControls = false,
+  styleIds,
 }: PlatformPreviewProps) {
   const [internalPlatform, setInternalPlatform] =
     useState<PlatformPreviewMode>(defaultPlatform);
@@ -172,17 +179,35 @@ export function PlatformPreview({
     onSelectedStyleIdChange?.(styleId);
   };
 
-  // Synced mode: every registry style is selectable (card clicks land here).
-  // Standalone mode keeps the short curated picker.
-  const availableStyles = useMemo(
-    () =>
-      controlledText !== undefined
-        ? [...TEXT_STYLES]
-        : PREVIEW_STYLE_IDS.map((id) =>
-            TEXT_STYLES.find((s) => s.id === id),
-          ).filter((s): s is NonNullable<typeof s> => Boolean(s)),
-    [controlledText],
-  );
+  // Page-filtered picker: only this page's styles, deduped by display
+  // name (the registry reuses some names across families). The selected
+  // style is always kept so a card click never leaves the select blank.
+  // Standalone mode (no styleIds) keeps the short curated picker.
+  const availableStyles = useMemo(() => {
+    const pool =
+      styleIds && styleIds.length > 0
+        ? styleIds
+            .map((id) => TEXT_STYLES.find((s) => s.id === id))
+            .filter((s): s is NonNullable<typeof s> => Boolean(s))
+        : controlledText !== undefined
+          ? [...TEXT_STYLES]
+          : PREVIEW_STYLE_IDS.map((id) =>
+              TEXT_STYLES.find((s) => s.id === id),
+            ).filter((s): s is NonNullable<typeof s> => Boolean(s));
+    const seenNames = new Set<string>();
+    const deduped = pool.filter((style) => {
+      if (seenNames.has(style.name)) return false;
+      seenNames.add(style.name);
+      return true;
+    });
+    const selected = pool.find((s) => s.id === selectedStyleId);
+    if (selected && !deduped.some((s) => s.id === selected.id)) {
+      const clash = deduped.findIndex((s) => s.name === selected.name);
+      if (clash >= 0) deduped[clash] = selected;
+      else deduped.push(selected);
+    }
+    return deduped;
+  }, [styleIds, controlledText, selectedStyleId]);
 
   const activeStyle =
     availableStyles.find((s) => s.id === selectedStyleId) ?? availableStyles[0]!;
