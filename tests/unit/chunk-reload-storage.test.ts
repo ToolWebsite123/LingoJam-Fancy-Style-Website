@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { isChunkLoadError } from "@/lib/utils/chunkReload";
+import {
+  isChunkLoadError,
+  shouldAutoReload,
+} from "@/lib/utils/chunkReload";
 import {
   loadFavoriteStyleIds,
   loadRecentInputs,
@@ -41,6 +44,19 @@ describe("isChunkLoadError", () => {
     );
     expect(isChunkLoadError(null)).toBe(false);
     expect(isChunkLoadError(undefined)).toBe(false);
+  });
+});
+
+describe("shouldAutoReload guard (no Updating loop)", () => {
+  it("allows the first recovery and blocks repeats inside the window", () => {
+    const now = 1_000_000;
+    expect(shouldAutoReload(0, now)).toBe(true);
+    expect(shouldAutoReload(Number.NaN, now)).toBe(true);
+    // Recovery just tried and chunk still fails: do not loop.
+    expect(shouldAutoReload(now - 1_000, now)).toBe(false);
+    expect(shouldAutoReload(now - 59_999, now)).toBe(false);
+    // A later deploy in the same session may recover again.
+    expect(shouldAutoReload(now - 60_000, now)).toBe(true);
   });
 });
 

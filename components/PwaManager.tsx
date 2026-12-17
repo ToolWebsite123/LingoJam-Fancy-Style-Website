@@ -27,6 +27,7 @@ export function PwaManager() {
       }
       navigator.serviceWorker
         .register("/sw.js", { scope: "/", updateViaCache: "none" })
+        .then((registration) => registration.update().catch(() => undefined))
         .catch(() => {
           // Registration blocked (private mode, policy) — site works as-is.
         });

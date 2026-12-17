@@ -15,7 +15,9 @@
  *   available offline via the runtime page cache.
  */
 
-const VERSION = "v1";
+// v2: purge v1 caches, which could hold a poisoned static entry (an HTML
+// fallback cached under a JS/CSS URL) that made chunk recovery loop.
+const VERSION = "v2";
 const STATIC_CACHE = `lingojam-static-${VERSION}`;
 const PAGE_CACHE = `lingojam-pages-${VERSION}`;
 const KNOWN_CACHES = [STATIC_CACHE, PAGE_CACHE];
@@ -84,7 +86,16 @@ function isStaticAsset(url, request) {
 async function networkFirstPage(request, url) {
   const cache = await caches.open(PAGE_CACHE);
   try {
-    const response = await fetch(request);
+    // Chunk-recovery navigations carry __lingojam_refresh: bypass the HTTP
+    // cache entirely so stale HTML (with dead chunk references) cannot be
+    // served again.
+    const response = url.searchParams.has("__lingojam_refresh")
+      ? await fetch(url.pathname + url.search, {
+          cache: "no-store",
+          credentials: "same-origin",
+          headers: { accept: "text/html" },
+        })
+      : await fetch(request);
     if (response.ok) {
       // Cache by pathname only: ?text=/&style= variants share one entry.
       cache.put(url.pathname, response.clone()).catch(() => {});
@@ -102,14 +113,25 @@ async function networkFirstPage(request, url) {
   }
 }
 
+function isHtmlResponse(response) {
+  return (response.headers.get("content-type") || "").includes("text/html");
+}
+
 async function cacheFirstStatic(request) {
   const cache = await caches.open(STATIC_CACHE);
   const cached = await cache.match(request, { ignoreSearch: false });
   if (cached) {
-    return cached;
+    // Poison guard: an HTML document cached under a script/style/font/image
+    // URL (e.g. an SPA fallback for a deleted chunk) breaks every load.
+    // Drop it and fall through to the network instead of serving it forever.
+    if (!isHtmlResponse(cached)) {
+      return cached;
+    }
+    await cache.delete(request).catch(() => {});
   }
   const response = await fetch(request);
-  if (response.ok) {
+  // Never cache an HTML fallback as a static asset.
+  if (response.ok && !isHtmlResponse(response)) {
     cache.put(request, response.clone()).catch(() => {});
   }
   return response;

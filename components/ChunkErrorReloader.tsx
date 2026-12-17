@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import {
   isChunkLoadError,
   reloadOnceForStaleChunk,
+  stripRecoveryParam,
 } from "@/lib/utils/chunkReload";
 
 /**
@@ -14,6 +15,9 @@ import {
  */
 export function ChunkErrorReloader() {
   useEffect(() => {
+    // A successful load after chunk recovery: remove the one-off
+    // cache-bust parameter so share links stay clean.
+    stripRecoveryParam();
     const onError = (event: ErrorEvent) => {
       if (isChunkLoadError(event.error ?? event.message)) {
         reloadOnceForStaleChunk();

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import {
+  forceReloadForStaleChunk,
   isChunkLoadError,
   reloadOnceForStaleChunk,
 } from "@/lib/utils/chunkReload";
@@ -34,17 +35,28 @@ const SITE_STORAGE_KEYS = [
 export default function GlobalError({ error, reset }: ErrorPageProps) {
   const chunkError = isChunkLoadError(error);
   const [reloading, setReloading] = useState(chunkError);
+  const [autoRecoveryBlocked, setAutoRecoveryBlocked] = useState(false);
 
   useEffect(() => {
     console.error("[app-error-boundary]", error);
     if (chunkError) {
-      reloadOnceForStaleChunk();
+      // Only show "Updating…" when recovery really started. If the
+      // once-per-window guard blocks it (recovery already tried and the
+      // chunk still fails), say so and offer the manual clear-cache
+      // reload instead of leaving the user stuck on "Updating…".
+      const started = reloadOnceForStaleChunk();
+      const timer = window.setTimeout(() => {
+        setReloading(started);
+        setAutoRecoveryBlocked(!started);
+      }, 0);
+      return () => window.clearTimeout(timer);
     }
   }, [error, chunkError]);
 
   const hardReload = () => {
     setReloading(true);
-    window.location.reload();
+    setAutoRecoveryBlocked(false);
+    forceReloadForStaleChunk();
   };
 
   const resetSavedSettings = () => {
@@ -70,7 +82,9 @@ export default function GlobalError({ error, reset }: ErrorPageProps) {
 
       <p className="mt-3 max-w-md text-sm leading-relaxed text-text-secondary sm:text-base">
         {chunkError
-          ? "A newer version of the site was released while this tab was open. Reloading to load it — your text is never sent to a server."
+          ? autoRecoveryBlocked
+            ? "A newer version of the site was released while this tab was open, and the automatic update did not finish. Clear the saved site cache and reload to load the latest version — your text is never sent to a server."
+            : "A newer version of the site was released while this tab was open. Reloading to load it — your text is never sent to a server."
           : "An unexpected issue occurred while rendering this page. Your text is never sent to a server — try reloading the generator below."}
       </p>
 
@@ -81,7 +95,13 @@ export default function GlobalError({ error, reset }: ErrorPageProps) {
           className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-brand-primary/60 bg-brand-primary-strong px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-primary"
         >
           <RotateCcw className="h-4 w-4" aria-hidden="true" />
-          <span>{chunkError ? "Reload Page" : "Try Again"}</span>
+          <span>
+            {chunkError
+              ? autoRecoveryBlocked
+                ? "Clear Cache and Reload"
+                : "Reload Page"
+              : "Try Again"}
+          </span>
         </button>
 
         <Link

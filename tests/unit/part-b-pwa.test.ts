@@ -66,4 +66,12 @@ describe("Part B service worker strategy", () => {
     expect(sw).toContain('request.method !== "GET"');
     expect(sw).toContain("url.origin !== self.location.origin");
   });
+
+  it("purges v1 caches and never serves/caches HTML as a static asset", () => {
+    expect(sw).toContain('const VERSION = "v2"');
+    expect(sw).toContain("isHtmlResponse");
+    expect(sw).toContain("cache.delete(request)");
+    expect(sw).toContain("__lingojam_refresh");
+    expect(sw).toContain('cache: "no-store"');
+  });
 });
