@@ -2880,16 +2880,6 @@ export function ToolLandingPage({
             Try Small Caps Generator →
           </Link>
         </p>
-      ) : slug === "small-caps-generator" ? (
-        <p className="mx-auto max-w-[1000px] px-3 pb-8 text-center text-sm text-text-secondary sm:px-6">
-          Looking for superscript?{" "}
-          <Link
-            href="/small-text-generator"
-            className="font-semibold text-brand-primary hover:underline"
-          >
-            Try Small Text →
-          </Link>
-        </p>
       ) : null}
 
       {/* Platform Preview & Honest Compatibility Checker on Platform Tool Pages (PRD Section 5.1 & 5.2) */}

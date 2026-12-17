@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CustomStyleBuilder } from "@/components/CustomStyleBuilder";
+import {
+  CustomStyleContent,
+  CUSTOM_STYLE_FAQ_ITEMS,
+} from "@/components/CustomStyleContent";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedTools } from "@/components/RelatedTools";
 import { BRAND_CONFIG } from "@/lib/config/brand";
@@ -10,18 +14,23 @@ import { ALL_CURSIVE_DECORATIONS } from "@/lib/cursive/cursiveOptions";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildWebApplicationSchema,
 } from "@/lib/seo/schema";
 
-const PAGE_TITLE = `Custom Style Generator – Build Your Own Fancy Text (${BUILDER_BASE_ALPHABET_IDS.length} Alphabets, ${ALL_CURSIVE_DECORATIONS.length} Frames) + 24 PNG Image Fonts`;
+const PAGE_TITLE = "Font Maker: Custom Font Creator Copy and Paste Online Free";
 const PAGE_DESCRIPTION =
-  "Build your own fancy text style: pick a base alphabet, frame, letter spacing, case, stackable underline/strike marks, symbols and digit style — then copy, save, or share your custom style with a link. Free, no sign-up.";
+  "Font maker for custom fonts copy and paste, stylish font maker styles and custom font copy paste online free.";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  path: "/custom-style-builder",
-});
+export const metadata: Metadata = {
+  ...buildPageMetadata({
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    path: "/custom-style-builder",
+    ogImage: "/og/custom-style-builder.png",
+  }),
+  title: { absolute: PAGE_TITLE },
+};
 
 export default function CustomStyleBuilderPage() {
   return (
@@ -32,6 +41,7 @@ export default function CustomStyleBuilderPage() {
           { label: "Custom Style Generator", href: "/custom-style-builder" },
         ])}
       />
+      <JsonLd data={buildFaqSchema(CUSTOM_STYLE_FAQ_ITEMS)} />
       <JsonLd
         data={buildWebApplicationSchema({
           name: `${BRAND_CONFIG.name} Custom Style Generator`,
@@ -86,11 +96,6 @@ export default function CustomStyleBuilderPage() {
               Custom Style{" "}
               <span className="fancy-gradient-word">Generator</span>
             </h1>
-            <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
-              Build your own fancy text: alphabet, frame, letter spacing, case,
-              stackable marks and symbols — then copy it, save it, or share it
-              with a link.
-            </p>
             <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5 text-xs font-semibold sm:gap-2">
               {[
                 { icon: Zap, label: "Instant preview" },
@@ -116,6 +121,8 @@ export default function CustomStyleBuilderPage() {
       <div className="mx-auto max-w-[1200px] px-4 pt-5 pb-4 sm:px-6">
         <CustomStyleBuilder showPlatformPreview />
       </div>
+
+      <CustomStyleContent />
 
       <RelatedTools
         urls={[
