@@ -43,10 +43,10 @@ export function FacebookContent() {
   return (
     <div data-testid="facebook-content">
 <Section id="top">
-<SectionHeading icon={ThumbsUp}>{"Facebook Fonts"}</SectionHeading>
+<SectionHeading icon={ThumbsUp}>{"Facebook Fonts Generator"}</SectionHeading>
 <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10"><div className="order-1 min-w-0 space-y-4">
 <Prose><p>{"Facebook fonts turn an ordinary post headline, intro line or group title into lettering people notice while scrolling. Here you will find 132 paste-ready alphabets, 24 picture typefaces, a coloured-background post maker and counters for tight fields."}</p></Prose>
-<Prose><p><Link href="#tool" className={inlineLink}>{"Back to the generator"}</Link></p></Prose>
+<Prose><p><Link href="#tool" className={inlineLink}>{"Jump back to the tool"}</Link></p></Prose>
 </div>
 <FacebookImage testId="facebook-image-intro" src="/images/facebook/facebook-fonts-post-nameplate.webp" alt="Smartphone social post card beside letter bubbles with a Facebook Fonts Big Announcement nameplate, in burgundy and pink" />
 </div>
@@ -164,7 +164,7 @@ export function FacebookContent() {
 <Prose><p>{"Business Pages should protect search first: a plain Page name customers can type beats a decorated one nobody finds. Reposting an announcement? Carry it across via the "} <Link href="https://lingojam.online/instagram-fonts" className={inlineLink}>{"instagram fonts"}</Link> {" page."}</p></Prose>
 </Section>
 <Section id="faq" tinted>
-<SectionHeading icon={MessageCircle}>{"Common questions answered"}</SectionHeading>
+<SectionHeading icon={MessageCircle}>{"Frequently asked questions"}</SectionHeading>
 <HomeFaqAccordion items={FACEBOOK_FAQ_ITEMS} />
 </Section>
     </div>

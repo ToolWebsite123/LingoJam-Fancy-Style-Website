@@ -9,7 +9,7 @@ test.describe("X / Twitter Fonts page content", () => {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("body")).not.toContainText("Style your X posts, display name and bio with 132 bold, script, gothic, aesthetic, cute and decorated Unicode fonts");
     const content = page.getByTestId("x-content");
-    for (const heading of ["Twitter Fonts", "Twitter Fonts: Copy and Paste Styles for Posts and Bios", "What are twitter fonts and how do they work?", "How to use this twitter font generator", "Twitter font styles you can make", "Where styled text works on X", "Name, username, bio and post limits", "Bold, italic and native X options", "What font does Twitter use?", "Symbols, ideas and ready-made lines", "Image fonts, safety and tool features", "Common twitter font problems", "Tips for readable twitter fonts", "Common questions answered"]) {
+    for (const heading of ["X Fonts Generator", "Twitter Fonts: Copy and Paste Styles for Posts and Bios", "What are twitter fonts and how do they work?", "How to use this twitter font generator", "Twitter font styles you can make", "Where styled text works on X", "Name, username, bio and post limits", "Bold, italic and native X options", "What font does Twitter use?", "Symbols, ideas and ready-made lines", "Image fonts, safety and tool features", "Common twitter font problems", "Tips for readable twitter fonts", "Frequently asked questions"]) {
       await expect(content).toContainText(heading);
     }
     await expect(content.locator("table")).toHaveCount(2);

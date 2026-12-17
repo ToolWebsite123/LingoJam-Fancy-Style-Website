@@ -9,7 +9,7 @@ test.describe("WhatsApp Fonts page content", () => {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("body")).not.toContainText("Style your WhatsApp profile name, About line, status and group names with 132 bold, script, aesthetic, cute, gothic and decorated Unicode fonts.");
     const content = page.getByTestId("whatsapp-content");
-    for (const heading of ["WhatsApp Fonts","WhatsApp Font Generator: Copy and Paste Stylish Text","What is a WhatsApp font generator and how does it work?","How to use this whatsapp font generator","WhatsApp font styles you can make","Built-in WhatsApp formatting codes","Where styled text works on WhatsApp","Name, About and status rules","Symbols, names and ready-made ideas","Image fonts in this whatsapp font generator","Common WhatsApp font problems","Tips for readable WhatsApp fonts","Common questions answered"]) {
+    for (const heading of ["WhatsApp Fonts","WhatsApp Font Generator: Copy and Paste Stylish Text","What is a WhatsApp font generator and how does it work?","How to use this whatsapp font generator","WhatsApp font styles you can make","Built-in WhatsApp formatting codes","Where styled text works on WhatsApp","Name, About and status rules","Symbols, names and ready-made ideas","Image fonts in this whatsapp font generator","Common WhatsApp font problems","Tips for readable WhatsApp fonts","Frequently asked questions"]) {
       await expect(content).toContainText(heading);
     }
     await expect(content.locator("table")).toHaveCount(3);

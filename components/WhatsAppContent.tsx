@@ -47,7 +47,7 @@ export function WhatsAppContent() {
 <SectionHeading icon={MessageCircle}>{"WhatsApp Fonts"}</SectionHeading>
 <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10"><div className="order-1 min-w-0 space-y-4">
 <Prose><p>{"A whatsapp font generator turns a profile name, About line, status or group title into lettering that stands out in a long chat list. Here you get 132 alphabets ready to copy, 24 picture fonts for status artwork, and a plain explanation of the formatting codes WhatsApp already understands."}</p></Prose>
-<Prose><p><Link href="#tool" className={inlineLink}>{"Back to the generator"}</Link></p></Prose>
+<Prose><p><Link href="#tool" className={inlineLink}>{"Jump back to the tool"}</Link></p></Prose>
 <div aria-hidden="true" className="grid grid-cols-3 gap-3 text-center">{["\u{1D420}\u{1D428}\u{1D428}\u{1D41D} \u{1D40C}\u{1D428}\u{1D42B}\u{1D427}\u{1D422}\u{1D427}\u{1D420}", "\u{1D4A2}\u{1D4AA}\u{1D4AA}\u{1D4B9} \u{1D4A8}\u{1D4AA}\u{1D4BB}\u{1D4A9}\u{1D4BE}\u{1D4A9}\u{1D4BC}", "\u24BC\u24DE\u24DE\u24D3 \u24DC\u24DE\u24E1\u24DD\u24D8\u24DD\u24D6"].map((x) => (<div key={x} className="flex min-h-16 items-center justify-center rounded-3xl border border-border-subtle bg-bg-card px-2 text-base font-bold text-brand-primary shadow-[var(--shadow-list)]">{x}</div>))}</div>
 </div>
 <WhatsAppImage testId="whatsapp-image-intro" src="/images/whatsapp/whatsapp-fonts-profile-nameplate.webp" alt="Smartphone chat profile beside letter speech bubbles with a WhatsApp Fonts Good Morning nameplate, in burgundy and pink" />
@@ -168,7 +168,7 @@ export function WhatsAppContent() {
 <Prose><p>{"Screen readers often spell styled letters one by one or skip them, so never hide essential information inside decoration. A readable headline with a plain sentence under it respects every reader and still looks designed."}</p></Prose>
 </Section>
 <Section id="faq">
-<SectionHeading icon={MessageCircle}>{"Common questions answered"}</SectionHeading>
+<SectionHeading icon={MessageCircle}>{"Frequently asked questions"}</SectionHeading>
 <HomeFaqAccordion items={WHATSAPP_FAQ_ITEMS} />
 </Section>
     </div>

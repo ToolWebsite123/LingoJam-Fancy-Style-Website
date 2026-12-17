@@ -9,7 +9,7 @@ test.describe("TikTok Fonts page content", () => {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("body")).not.toContainText("Style your TikTok name, 80-character bio, captions and comments with 132 aesthetic, cute, bold, script, gaming and decorated Unicode fonts.");
     const content = page.getByTestId("tiktok-content");
-    for (const heading of ["TikTok Fonts","TikTok Fonts: TikTok Font Generator Copy and Paste","What are TikTok fonts?","How to use this generator","TikTok font styles you can make","Where styled text works on TikTok","Username, nickname and bio rules","Symbols, names and ready-made ideas","What font does TikTok use?","Image fonts for covers and graphics","Common TikTok font problems","Tips for readable TikTok fonts","Common questions answered"]) {
+    for (const heading of ["TikTok Fonts","TikTok Fonts: TikTok Font Generator Copy and Paste","What are TikTok fonts?","How to use this generator","TikTok font styles you can make","Where styled text works on TikTok","Username, nickname and bio rules","Symbols, names and ready-made ideas","What font does TikTok use?","Image fonts for covers and graphics","Common TikTok font problems","Tips for readable TikTok fonts","Frequently asked questions"]) {
       await expect(content).toContainText(heading);
     }
     await expect(content.locator("table")).toHaveCount(2);

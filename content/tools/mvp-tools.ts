@@ -1189,7 +1189,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
       "/whatsapp-fonts",
       "/facebook-fonts",
       "/x-fonts",
-      "/cursive-font-generator",
+      "/discord-fonts",
       "/fancy-text-generator",
     ],
   },
@@ -1349,6 +1349,7 @@ export const MVP_TOOL_PAGES: Readonly<Record<MvpToolSlug, ToolPageConfig>> = {
       "/whatsapp-fonts",
       "/facebook-fonts",
       "/x-fonts",
+      "/fancy-text-generator",
     ],
   },
 };

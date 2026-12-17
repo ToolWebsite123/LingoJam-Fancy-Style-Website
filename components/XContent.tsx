@@ -43,10 +43,10 @@ export function XContent() {
   return (
     <div data-testid="x-content">
 <Section id="top">
-<SectionHeading icon={AtSign}>{"Twitter Fonts"}</SectionHeading>
+<SectionHeading icon={AtSign}>{"X Fonts Generator"}</SectionHeading>
 <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10"><div className="order-1 min-w-0 space-y-4">
 <Prose><p>{"Twitter fonts give a headline, display name or bio a look the plain composer cannot. Here are 132 alphabets, weighted counters, a thread splitter and 24 picture typefaces for posts, names and bios."}</p></Prose>
-<Prose><p><Link href="#tool" className={inlineLink}>{"Back to the generator"}</Link></p></Prose>
+<Prose><p><Link href="#tool" className={inlineLink}>{"Jump back to the tool"}</Link></p></Prose>
 </div>
 <XImage testId="x-image-intro" src="/images/x/twitter-fonts-post-nameplate.webp" alt="Smartphone social post card beside letter bubbles with a Twitter Fonts Building in Public nameplate, in burgundy and pink" />
 </div>
@@ -167,7 +167,7 @@ export function XContent() {
 <Prose><p>{"Screen reader tests in 2025 found fake bold skipped by some readers and spelled out by others, so important information belongs in plain text beside the decoration."}</p></Prose>
 </Section>
 <Section id="faq" tinted>
-<SectionHeading icon={MessageCircle}>{"Common questions answered"}</SectionHeading>
+<SectionHeading icon={MessageCircle}>{"Frequently asked questions"}</SectionHeading>
 <HomeFaqAccordion items={X_FAQ_ITEMS} />
 </Section>
     </div>

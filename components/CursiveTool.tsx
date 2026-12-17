@@ -208,7 +208,7 @@ const INSTAGRAM_PRESETS = [
 const INSTAGRAM_RECIPES = [
   { id: "bio-heading", label: "Bio Heading", text: "Digital Creator", decorationId: "sparkles", groupId: "script" },
   { id: "aesthetic-bio", label: "Aesthetic Bio", text: "soft heart, loud dreams", decorationId: "soft-heart", groupId: "aesthetic" },
-  { id: "cute-name", label: "Cute Name", text: "hello cuties", decorationId: "flower", groupId: "cute" },
+  { id: "cute-name", label: "Cute Name", text: "Hello Cuties", decorationId: "flower", groupId: "cute" },
   { id: "attitude", label: "Attitude", text: "born to stand out", decorationId: "crown", groupId: "bold" },
   { id: "caption-hook", label: "Caption Hook", text: "new post live", decorationId: "hearts", groupId: "decorated" },
   { id: "minimal", label: "Minimal", text: "less, but better", decorationId: "none", groupId: "aesthetic" },
@@ -246,7 +246,7 @@ const TIKTOK_PRESETS = [
 const TIKTOK_RECIPES = [
   { id: "bio-heading", label: "Bio Heading", text: "daily videos", decorationId: "sparkles", groupId: "script" },
   { id: "aesthetic-bio", label: "Aesthetic Bio", text: "soft heart loud dreams", decorationId: "soft-heart", groupId: "aesthetic" },
-  { id: "cute-name", label: "Cute Name", text: "hello cuties", decorationId: "flower", groupId: "cute" },
+  { id: "cute-name", label: "Cute Name", text: "Hello Cuties", decorationId: "flower", groupId: "cute" },
   { id: "gaming-name", label: "Gaming Name", text: "Shadow Fox 07", decorationId: "warrior", groupId: "gaming" },
   { id: "caption-hook", label: "Caption Hook", text: "new video live", decorationId: "hearts", groupId: "decorated" },
   { id: "bold-name", label: "Bold Name", text: "born to stand out", decorationId: "crown", groupId: "bold" },
@@ -301,12 +301,12 @@ const X_PRESETS = [
 
 /** X recipes: context presets that set text + decoration + category. */
 const X_RECIPES = [
-  { id: "thread-hook", label: "Thread Hook", text: "5 lessons from building in public", decorationId: "none", groupId: "bold" },
+  { id: "thread-hook", label: "Thread Hook", text: "5 Lessons From Building in Public", decorationId: "none", groupId: "bold" },
   { id: "display-name", label: "Display Name", text: "Alex Builds", decorationId: "sparkles", groupId: "aesthetic" },
-  { id: "bio-line", label: "Bio Line", text: "designer & developer", decorationId: "none", groupId: "aesthetic" },
+  { id: "bio-line", label: "Bio Line", text: "Designer & Developer", decorationId: "none", groupId: "aesthetic" },
   { id: "announcement", label: "Announcement", text: "We just shipped v2", decorationId: "crown", groupId: "bold" },
   { id: "gothic-name", label: "Gothic Name", text: "Dark Knight", decorationId: "none", groupId: "gothic" },
-  { id: "cute-name", label: "Cute Name", text: "hello cuties", decorationId: "flower", groupId: "cute" },
+  { id: "cute-name", label: "Cute Name", text: "Hello Cuties", decorationId: "flower", groupId: "cute" },
 ] as const;
 
 const FREEFIRE_PRESETS = [
@@ -418,7 +418,7 @@ const UPSIDE_RECIPES = [
   { id: "joke-comment", label: "Joke Comment", text: "Plot Twist?", decorationId: "none", groupId: "true-flip" },
   { id: "secret-message", label: "Secret Message", text: "Meet me at 9", decorationId: "none", groupId: "backwards" },
   { id: "mirror-name", label: "Mirror Name", text: "Shadow Fox", decorationId: "brackets", groupId: "mirror" },
-  { id: "cute-bio", label: "Cute Bio", text: "hello cuties", decorationId: "soft-heart", groupId: "decorated" },
+  { id: "cute-bio", label: "Cute Bio", text: "Hello Cuties", decorationId: "soft-heart", groupId: "decorated" },
   { id: "framed-name", label: "Framed Name", text: "Dark Knight", decorationId: "crown", groupId: "framed" },
   { id: "fancy-flip", label: "Fancy Flip", text: "Stay Weird", decorationId: "sparkles", groupId: "fancy-flip" },
 ] as const;
@@ -492,7 +492,7 @@ const DECORATED_PRESETS = [
 /** Decorated recipes: context presets that set text + decoration + category. */
 const DECORATED_RECIPES = [
   { id: "royal-name", label: "Royal Name", text: "Shadow King", decorationId: "none", groupId: "royal" },
-  { id: "cute-bio", label: "Cute Bio", text: "hello cuties", decorationId: "none", groupId: "cute" },
+  { id: "cute-bio", label: "Cute Bio", text: "Hello Cuties", decorationId: "none", groupId: "cute" },
   { id: "dark-name", label: "Dark Name", text: "Dark Raven", decorationId: "none", groupId: "dark" },
   { id: "gaming-name", label: "Gaming Name", text: "Shadow OP", decorationId: "none", groupId: "gaming" },
   { id: "aesthetic-bio", label: "Aesthetic Bio", text: "soft dreams", decorationId: "none", groupId: "aesthetic" },
@@ -1116,10 +1116,11 @@ export function CursiveTool({
             <FacebookPanel inputText={inputText} selectedStyleId={previewStyleId} />
           ) : isX ? (
             <XPanel inputText={inputText} selectedStyleId={previewStyleId} />
-          ) : isInstagram || isDiscord || isTikTok || isWhatsApp || isFreeFire || isPubg || isRoblox || isGamingNick || isClan ? null : (
+          ) : isFreeFire || isPubg || isRoblox || isGamingNick || isClan ? null : (
           <section aria-label="Platform preview" className="fancy-band-preview mt-2">
             <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
               <PlatformPreview
+                defaultPlatform={isInstagram ? "instagram-bio" : isDiscord ? "discord-profile" : isTikTok ? "tiktok-bio" : isWhatsApp ? "whatsapp" : "instagram-bio"}
                 text={inputText}
                 onTextChange={setInputText}
                 selectedStyleId={previewStyleId}
@@ -1275,9 +1276,7 @@ export function CursiveTool({
             ariaLabel="X image fonts"
             fallbackText="Building in Public"
             genericFamily="sans-serif"
-            initialColor="#ffffff"
-            initialBackgroundId="dark"
-            note="Real bold and display fonts as images — white on dark by default for post images, profile headers and logos. Download PNG or SVG. For your display name, bio and posts use the Copy & Paste tab, because X fields need text, not pictures."
+            note="Real bold and display fonts as images — maroon on transparent by default for post images, profile headers and logos. Download PNG or SVG. For your display name, bio and posts use the Copy & Paste tab, because X fields need text, not pictures."
           />
         ) : isFacebook ? (
           <CursiveImageFonts
@@ -1310,9 +1309,7 @@ export function CursiveTool({
             ariaLabel="TikTok image fonts"
             fallbackText="new video live"
             genericFamily="sans-serif"
-            initialColor="#ffffff"
-            initialBackgroundId="dark"
-            note="Real bold, aesthetic and display fonts as images — white on dark by default for video overlays, cover text and logos. Download PNG or SVG. For your name, bio, captions and comments use the Copy & Paste tab, because TikTok fields need text, not pictures."
+            note="Real bold, aesthetic and display fonts as images — maroon on transparent by default for video overlays, cover text and logos. Download PNG or SVG. For your name, bio, captions and comments use the Copy & Paste tab, because TikTok fields need text, not pictures."
           />
         ) : isDiscord ? (
           <CursiveImageFonts
@@ -1323,9 +1320,7 @@ export function CursiveTool({
             ariaLabel="Discord image fonts"
             fallbackText="Shadow Fox"
             genericFamily="sans-serif"
-            initialColor="#ffffff"
-            initialBackgroundId="dark"
-            note="Real gaming and display fonts as images — white on dark by default for server banners, role icons, stream overlays and logos. Download PNG or SVG. For display names, nicknames and bios use the Copy & Paste tab, because Discord fields need text, not pictures."
+            note="Real gaming and display fonts as images — maroon on transparent by default for server banners, role icons, stream overlays and logos. Download PNG or SVG. For display names, nicknames and bios use the Copy & Paste tab, because Discord fields need text, not pictures."
           />
         ) : isInstagram ? (
           <CursiveImageFonts

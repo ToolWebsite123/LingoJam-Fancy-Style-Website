@@ -9,7 +9,7 @@ test.describe("Facebook Fonts page content", () => {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("body")).not.toContainText("Style your Facebook posts, 101-character intro bio, Page and group names with 132 bold, script, gothic, cute, aesthetic and decorated Unicode fonts.");
     const content = page.getByTestId("facebook-content");
-    for (const heading of ["Facebook Fonts", "Facebook Fonts: Copy and Paste Styles for Posts and Bios", "What are Facebook fonts and how do they work?", "How to use this facebook font generator", "Facebook font styles you can make", "Where styled text works on Facebook", "Name, username, bio and Page rules", "Bold, italic and native Facebook options", "What font does Facebook use?", "Symbols, ideas and ready-made lines", "Image fonts, safety and tool features", "Common Facebook font problems", "Tips for readable Facebook fonts", "Common questions answered"]) {
+    for (const heading of ["Facebook Fonts Generator", "Facebook Fonts: Copy and Paste Styles for Posts and Bios", "What are Facebook fonts and how do they work?", "How to use this facebook font generator", "Facebook font styles you can make", "Where styled text works on Facebook", "Name, username, bio and Page rules", "Bold, italic and native Facebook options", "What font does Facebook use?", "Symbols, ideas and ready-made lines", "Image fonts, safety and tool features", "Common Facebook font problems", "Tips for readable Facebook fonts", "Frequently asked questions"]) {
       await expect(content).toContainText(heading);
     }
     await expect(content.locator("table")).toHaveCount(2);

@@ -46,7 +46,7 @@ export function TikTokContent() {
 <SectionHeading icon={Clapperboard}>{"TikTok Fonts"}</SectionHeading>
 <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10"><div className="order-1 min-w-0 space-y-4">
 <Prose><p>{"TikTok fonts give a profile name, short bio, caption or comment a look that plain letters cannot. This page turns typed words into 132 copy and paste styles and 24 image fonts, then explains where each kind survives inside the app."}</p></Prose>
-<Prose><p><Link href="#tool" className={inlineLink}>{"Back to the generator"}</Link></p></Prose>
+<Prose><p><Link href="#tool" className={inlineLink}>{"Jump back to the tool"}</Link></p></Prose>
 <div aria-hidden="true" className="grid grid-cols-3 gap-3 text-center">{["𝐧𝐞𝐰 𝐯𝐢𝐝𝐞𝐨", "𝓃𝑒𝓌 𝓋𝒾𝒹𝑒𝑜", "ⓝⓔⓦ ⓥⓘⓓⓔⓞ"].map((x) => (<div key={x} className="flex min-h-16 items-center justify-center rounded-3xl border border-border-subtle bg-bg-card px-2 text-base font-bold text-brand-primary shadow-[var(--shadow-list)]">{x}</div>))}</div>
 </div>
 <TikTokImage testId="tiktok-image-intro" src="/images/tiktok/tiktok-fonts-profile-nameplate.webp" alt="Smartphone profile beside ring light and microphone with a TikTok Fonts daily edits nameplate, in burgundy and pink" />
@@ -172,7 +172,7 @@ export function TikTokContent() {
 <Prose><p>{"Our "} <Link href="https://lingojam.online/small-text-generator" className={inlineLink}>{"small text generator"}</Link> {" suits tiny bio dividers between profile lines."}</p></Prose>
 </Section>
 <Section id="faq" tinted>
-<SectionHeading icon={MessageCircle}>{"Common questions answered"}</SectionHeading>
+<SectionHeading icon={MessageCircle}>{"Frequently asked questions"}</SectionHeading>
 <HomeFaqAccordion items={TIKTOK_FAQ_ITEMS} />
 </Section>
     </div>

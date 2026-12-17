@@ -10,7 +10,7 @@ test.describe("Discord Fonts page content", () => {
     // hero intro hidden
     await expect(page.locator("body")).not.toContainText("132 gaming, gothic, bold and cute Unicode styles for your Discord display name, nickname, bio and channels.");
     const content = page.getByTestId("discord-content");
-    for (const heading of ["Discord Fonts","Discord Fonts: Discord Font Generator Copy and Paste","What are Discord fonts?","How to use this generator","Discord font styles you can make","Discord Markdown: formatting inside messages","Coloured text with ANSI code blocks","Where styled text works on Discord","Character limits and counting","Nitro name styles and server tags","Symbols, names and ready-made ideas","Image fonts for server graphics","Common Discord font problems","Tips for readable styled names","Common questions answered"]) {
+    for (const heading of ["Discord Fonts","Discord Fonts: Discord Font Generator Copy and Paste","What are Discord fonts?","How to use this generator","Discord font styles you can make","Discord Markdown: formatting inside messages","Coloured text with ANSI code blocks","Where styled text works on Discord","Character limits and counting","Nitro name styles and server tags","Symbols, names and ready-made ideas","Image fonts for server graphics","Common Discord font problems","Tips for readable styled names","Frequently asked questions"]) {
       await expect(content).toContainText(heading);
     }
     await expect(content.locator("table")).toHaveCount(3);
