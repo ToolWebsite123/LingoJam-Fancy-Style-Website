@@ -7,18 +7,17 @@ import { withTableDataLabels } from "./contentTableLabels";
 
 /** Facebook Fonts content, implemented 17 Dec 2026 from approved article md. */
 export const FACEBOOK_FAQ_ITEMS: readonly HomeFaqItem[] = [
-  { question: "How to change font on facebook?", answer: "Generate a style above, copy it, and paste it into a post, comment, intro or group name. No option retypes the whole interface for other people." },
-  { question: "How to bold on facebook?", answer: "Paste Unicode bold letters such as 𝐁𝐨𝐥𝐝 into the post. Facebook posts have no bold button, and asterisks remain visible." },
-  { question: "How to bold text in facebook?", answer: "Open the bold group, copy a card, and paste it as the headline. Keep the rest of the post plain for readability." },
-  { question: "How to change a font on facebook?", answer: "Pick the field first, then the style: intro bios and group names accept decoration, while profile names and usernames should stay plain. Paste, preview, then save." },
-  { question: "How to change font for facebook?", answer: "A font changer for facebook only changes the characters you paste, never the app itself. Choose a style here and paste it wherever typing is accepted." },
-  { question: "How to change font in facebook?", answer: "The steps are the same on phone and computer: type, choose, copy, paste. Check the result on mobile, where most readers will see it." },
-  { question: "Can I use a facebook name style in my profile name?", answer: "It is risky, because name standards ban symbols and unusual characters and changes are limited to once every 60 days. Put the style in your intro or nickname instead." },
-  { question: "How long can a Facebook bio be?", answer: "The intro bio holds about 101 characters as reported by many guides, and styled letters may count double. Count both ways before saving." },
-  { question: "Do these styles work in Messenger?", answer: "Yes, pasted styles work in Messenger messages, and some chats also support native codes like *bold*. Rendering can differ between mobile and desktop." },
-  { question: "Is a facebook font generator safe to use?", answer: "A generator should never ask for your Facebook password or login. This page runs in your browser and the result is plain text you paste yourself." },
+  { question: "How to change font on facebook?", answer: "Copy a card above and paste it into a post, comment, intro or group title. No setting retypes your whole profile, so the pasted characters are the change." },
+  { question: "How to bold on facebook?", answer: "Copy letters that are bold by construction, such as 𝐁𝐨𝐥𝐝. Personal posts have no bold button, and typed asterisks stay visible." },
+  { question: "How to bold text in facebook?", answer: "Open the bold category, copy a card that stays readable small, and paste it as the first line with plain text underneath." },
+  { question: "How to change a font on facebook?", answer: "Choose the destination first: intros and group names welcome decoration, profile names and usernames stay plain. Paste, preview on mobile, then save." },
+  { question: "How to change font for facebook?", answer: "A font changer for facebook swaps pasted characters and never touches the app itself. Copy a style into any field that accepts typing." },
+  { question: "How to change font in facebook?", answer: "Type, choose, copy, paste, on phone or computer. Judge the result on a phone, where nearly every reader will see it." },
+  { question: "Can I use a facebook name style in my profile name?", answer: "Expect a refusal: name rules reject symbols, and changes are spaced 60 days apart. Use the intro or nickname instead." },
+  { question: "How long can a Facebook bio be?", answer: "Guides report about 101 characters, with styled letters often counting double. Check both totals in the counters here before saving." },
+  { question: "Do these styles work in Messenger?", answer: "Yes, pasted alphabets work in Messenger, and some chats accept codes such as *bold*. Rendering differs slightly between app and desktop." },
+  { question: "Is a facebook font generator safe to use?", answer: "Safe tools ask only for your wording, never a password or login code. This page runs in your browser and hands you plain text." },
   { question: "Is LingoJam Online part of Facebook or lingojam.com?", answer: "No. LingoJam Online is an independent site, not part of Meta or Facebook, and not lingojam.com. Facebook is a trademark of Meta, and this tool is not affiliated with or endorsed by Meta." },
-
 ];
 function Section({ id, tinted = false, children }: { id: string; tinted?: boolean; children: ReactNode }) {
   return (<section id={id} className={`scroll-mt-24 ${tinted ? "bg-bg-subtle/60" : ""}`}><div className="home-reveal mx-auto w-full max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">{children}</div></section>);
@@ -130,10 +129,11 @@ export function FacebookContent() {
 </Section>
 <Section id="symbols-and-ideas" tinted>
 <SectionHeading icon={Star}>{"Symbols, ideas and ready-made lines"}</SectionHeading>
-<Prose><p>{"Decorate frames and Customize symbols add stars, hearts, crowns, flowers and brackets around any style. A facebook writing gif search usually wants animated lettering, which pasted text cannot do; a picture font saved as PNG is the closest honest option."}</p></Prose>
-<Prose><p>{"Ready-made post presets on this page build announcement, birthday, sale and question-hook lines from your own words. A sale preset keeps the offer styled and the price plain, and a question preset ends with a comment prompt that invites replies."}</p></Prose>
-<Prose><p>{"Spanish searches such as letras para facebook ask for the same styles, and the alphabets here cover Latin letters with accents in most groups. Urdu, Hindi and Arabic scripts lack decorative Unicode alphabets, so emoji frames carry the styling, and the "} <Link href="https://lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {" holds wider Latin alphabets."}</p></Prose>
-<Prose><p>{"Event titles, Marketplace headings and group announcements follow the same rule: decorate the title, keep location, price and date plain, and let readers act without decoding anything. One typo is worth naming: facebook front is almost always a mistyped search for the font tools on this page. The generator above is the destination either way."}</p></Prose>
+<Prose><p>{"Treat decoration as seasoning, not the meal. One crown over a birthday name draws the eye, while symbols on every word turn a message into a puzzle. Decorate frames and the Customize picker add that single accent, then stop."}</p></Prose>
+<Prose><p>{"Three patterns cover most posts. Style an event name and leave date and venue plain underneath. Put script on a birthday name and write the message normally below. Decorate a product line only, since fancy digits make prices easy to misread."}</p></Prose>
+<Prose><p>{"A facebook writing gif search points at moving letters, and pasted characters never move. Export a picture font as a PNG and animate that instead, or accept a still image with strong lettering."}</p></Prose>
+<Prose><p>{"A letras para facebook search asks for these same Latin alphabets, and most groups keep accents such as á or ñ. Urdu, Hindi and Arabic have no decorative Unicode alphabets, so emoji frames carry the styling there. The "} <Link href="https://lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {" carries a wider Latin set when an accent goes missing."}</p></Prose>
+<Prose><p>{"Group titles and Marketplace headings are tapped while scanning a list, so a decorated title needs a plain location and date beside it. A facebook front search is usually one mistyped letter, and the tools above are the destination."}</p></Prose>
 </Section>
 <Section id="image-fonts">
 <SectionHeading icon={ImageIcon}>{"Image fonts, safety and tool features"}</SectionHeading>
@@ -144,24 +144,24 @@ export function FacebookContent() {
 <Section id="common-problems" tinted>
 <SectionHeading icon={Wrench}>{"Common Facebook font problems"}</SectionHeading>
 <SubHeading>{"Why do some styles show as boxes on a phone?"}</SubHeading>
-<Prose><p>{"Older devices may lack glyphs for mathematical or decorated alphabets, so missing letters appear as empty squares. Pick a Safe only style, then check the post on a second phone before sharing it widely."}</p></Prose>
+<Prose><p>{"That handset has no drawing for those letters, so it prints a hollow square instead. Mathematical alphabets fail most on older Android builds. Turn Safe only on and check a plainer card on a cheaper phone first."}</p></Prose>
 <SubHeading>{"Why was my styled profile name rejected?"}</SubHeading>
-<Prose><p>{"Name standards ban symbols and unusual characters, and styled letters are unusual characters to the checker. Move the decoration to your intro, nickname or group name and keep the profile name plain."}</p></Prose>
+<Prose><p>{"The checker reads styled letters as symbols, which the name rules refuse. Keep the profile name in ordinary letters and move the fancy version into the intro line, where nobody checks it."}</p></Prose>
 <SubHeading>{"Why did my bio run out of space so fast?"}</SubHeading>
-<Prose><p>{"Styled letters can count double in field counters, so a 101 character intro may hold only about 50 styled letters. The dual counters here show both counts before you paste."}</p></Prose>
+<Prose><p>{"Each decorated character can count as two units, so a 101 character intro may hold only about 50 styled letters. The counters here show both totals. Trim decoration before wording, since one frame can cost several letters."}</p></Prose>
 <SubHeading>{"Why does search not find my styled post?"}</SubHeading>
-<Prose><p>{"Search indexes plain letters, while decorated characters carry different codepoints. Put the key words once in plain text in the post or caption so people can find it."}</p></Prose>
+<Prose><p>{"A mathematical 𝐒 is not the letter S to a search box, and styled hashtags fail the same way. Repeat the key words once in ordinary text and keep the decorated headline."}</p></Prose>
 <SubHeading>{"Why do asterisks show in my post?"}</SubHeading>
-<Prose><p>{"Personal posts have no Markdown formatting, so "} <code className={codeClass}>{"*bold*"}</code> {" stays literal. Paste Unicode bold letters instead, and save the codes for Messenger chats that support them."}</p></Prose>
+<Prose><p>{"Personal posts ignore Markdown, so "} <code className={codeClass}>{"*bold*"}</code> {" publishes exactly as typed. Paste letters that are already bold in Unicode, and save asterisk codes for Messenger chats that honour them."}</p></Prose>
 <SubHeading>{"Why did the coloured background disappear?"}</SubHeading>
-<Prose><p>{"The background option is for short text-only posts and drops when the text gets long or media is attached. Shorten the line, or download the big-text PNG from this page and post that image."}</p></Prose>
-<Prose><p>{"Group admins get the most from a styled announcement title followed by plain rules, dates and links, because members scan quickly and moderators can still search the thread later. Page owners can rotate one styled headline style each week so regular readers recognise the series at a glance."}</p></Prose>
+<Prose><p>{"That backdrop belongs to short text-only posts and vanishes when wording grows or a photo joins. Cut the line to a headline, or share the big-text PNG from this page instead."}</p></Prose>
+<Prose><p>{"Admins gain from one recognisable styled title above plain rules and dates: members spot the thread, and moderators can still search it later."}</p></Prose>
 </Section>
 <Section id="tips">
 <SectionHeading icon={Lightbulb}>{"Tips for readable Facebook fonts"}</SectionHeading>
-<Prose><p>{"Facebook fonts work best one line per post: style that line and let the rest stay plain. A styled hook with a plain body reads faster, searches better and survives screen readers, which may spell out symbol names or skip styled words entirely."}</p></Prose>
-<Prose><p>{"Preview on your smallest phone screen, and stick to a single alphabet per post. Cross-posters can reuse them via the "} <Link href="https://lingojam.online/instagram-fonts" className={inlineLink}>{"instagram fonts"}</Link> {" page."}</p></Prose>
-<Prose><p>{"For a business Page, keep the Page name plain and searchable, and spend the decoration on post headlines instead."}</p></Prose>
+<Prose><p>{"Judge the preview at phone size, at arm's length. If the styled line needs a second look, that alphabet is too ornate for a feed, however pretty it looks enlarged."}</p></Prose>
+<Prose><p>{"Give decoration one job per post. Facebook fonts earn their keep on the hook line, while prices, dates and instructions stay plain. That split protects accessibility, search and readability together, since assistive tools might read symbol labels aloud or pass over styled words."}</p></Prose>
+<Prose><p>{"Business Pages should protect search first: a plain Page name customers can type beats a decorated one nobody finds. Reposting an announcement? Carry it across via the "} <Link href="https://lingojam.online/instagram-fonts" className={inlineLink}>{"instagram fonts"}</Link> {" page."}</p></Prose>
 </Section>
 <Section id="faq" tinted>
 <SectionHeading icon={MessageCircle}>{"Common questions answered"}</SectionHeading>
