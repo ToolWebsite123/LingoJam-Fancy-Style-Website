@@ -1225,29 +1225,6 @@ export function BubbleContent() {
           {"Frequently asked questions"}
         </SectionHeading>
         <HomeFaqAccordion items={BUBBLE_FAQ_ITEMS} />
-        <Prose>
-          <div className="mt-8 space-y-4">
-            <p>
-              {"For platform-ready lines, the "}
-              <Link href="/instagram-fonts" className={inlineLink}>
-                {"Instagram fonts page"}
-              </Link>
-              {" gathers bio and caption styles."}
-            </p>
-            <p>
-              {
-                "A short ringed label from this bubble text generator pairs well with plainer styles on the site."
-              }
-            </p>
-            <p>
-              {"For heavier decoration, the "}
-              <Link href="/decorated-text-generator" className={inlineLink}>
-                {"decorated text generator"}
-              </Link>
-              {" adds frames and symbols around styled words."}
-            </p>
-          </div>
-        </Prose>
       </Section>
     </div>
   );
