@@ -5,6 +5,7 @@ const PAGES = [
   "/fancy-text-generator",
   "/cursive-font-generator",
   "/bold-font-generator",
+  "/italic-font-generator",
   "/binary-text-converter",
 ];
 
