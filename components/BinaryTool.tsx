@@ -232,8 +232,8 @@ export function BinaryTool() {
               <p className="mt-1 text-xs text-text-secondary">
                 One row per character — multi-byte rows are how UTF-8 stores emoji and Urdu.
               </p>
-              <div className="mt-3 overflow-x-auto">
-                <table data-testid="binary-breakdown" className="w-full min-w-[640px] text-left text-sm">
+              <div className="content-table-wrap mt-3 overflow-x-auto">
+                <table data-testid="binary-breakdown" className="content-table w-full min-w-[640px] text-left text-sm">
                   <thead>
                     <tr className="border-b border-border-subtle text-xs text-text-secondary uppercase">
                       <th className="py-2 pr-3">Char</th><th className="py-2 pr-3">Code Point</th>

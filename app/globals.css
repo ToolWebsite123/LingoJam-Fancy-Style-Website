@@ -1065,3 +1065,28 @@ summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .home-reveal, .home-float { animation: none; }
 }
+
+/* Mobile content tables: fit width, no horizontal scroll (17 Dec 2026).
+   Desktop keeps min-width columns; on phones the table becomes fixed-layout
+   with wrapping text and compact padding so nothing is cut off. */
+@media (max-width: 639px) {
+  .content-table-wrap { overflow-x: visible; }
+  .content-table {
+    min-width: 0 !important;
+    width: 100%;
+    table-layout: fixed;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .content-table th,
+  .content-table td {
+    padding: 10px 8px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    vertical-align: top;
+  }
+  .content-table thead th { font-size: 12px; }
+  /* styled sample cells: smaller so script/bold samples wrap inside column */
+  .content-table td.text-lg { font-size: 15px !important; }
+}

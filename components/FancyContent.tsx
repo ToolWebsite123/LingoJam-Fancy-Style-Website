@@ -228,8 +228,8 @@ function StyledTable({
   children: ReactNode;
 }) {
   return (
-    <div className="overflow-x-auto rounded-3xl border border-border-subtle bg-bg-card shadow-[var(--shadow-list)]">
-      <table className={`w-full ${minWidth} border-collapse text-left text-sm`}>
+    <div className="content-table-wrap overflow-x-auto rounded-3xl border border-border-subtle bg-bg-card shadow-[var(--shadow-list)]">
+      <table className={`content-table w-full ${minWidth} border-collapse text-left text-sm`}>
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="bg-[#800F3A] text-white">
