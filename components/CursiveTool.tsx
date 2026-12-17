@@ -58,6 +58,7 @@ import { VaporwavePanel } from "@/components/VaporwavePanel";
 import { MirrorPanel } from "@/components/MirrorPanel";
 import { DecoratedPanel } from "@/components/DecoratedPanel";
 import { FacebookPanel } from "@/components/FacebookPanel";
+import { XPanel } from "@/components/XPanel";
 import { getClanGame, CLAN_GAMES, type ClanGameId } from "@/lib/clan/clan";
 import { getGnGame, GN_GAMES, type GnGameId } from "@/lib/gamingnick/gamingnick";
 import { NameLimitChecker } from "@/components/NameLimitChecker";
@@ -998,7 +999,7 @@ export function CursiveTool({
           </div>
 
           {/* Compact name-limit line (same as Fancy page, under the input) */}
-          <NameLimitChecker text={inputText} compact defaultPlatform={variant === "instagram" ? "instagram-bio" : variant === "discord" ? "discord" : variant === "tiktok" ? "tiktok-nickname" : variant === "whatsapp" ? "whatsapp" : variant === "facebook" ? "facebook-bio" : isRoblox ? "roblox-display" : isPubg ? "pubg-bgmi" : "free-fire"} />
+          <NameLimitChecker text={inputText} compact defaultPlatform={variant === "instagram" ? "instagram-bio" : variant === "discord" ? "discord" : variant === "tiktok" ? "tiktok-nickname" : variant === "whatsapp" ? "whatsapp" : variant === "facebook" ? "facebook-bio" : variant === "x" ? "x-bio" : isRoblox ? "roblox-display" : isPubg ? "pubg-bgmi" : "free-fire"} />
         </div>
       </div>
 
@@ -1113,7 +1114,9 @@ export function CursiveTool({
             />
           ) : isFacebook ? (
             <FacebookPanel inputText={inputText} selectedStyleId={previewStyleId} />
-          ) : isInstagram || isDiscord || isTikTok || isWhatsApp || isX || isFreeFire || isPubg || isRoblox || isGamingNick || isClan ? null : (
+          ) : isX ? (
+            <XPanel inputText={inputText} selectedStyleId={previewStyleId} />
+          ) : isInstagram || isDiscord || isTikTok || isWhatsApp || isFreeFire || isPubg || isRoblox || isGamingNick || isClan ? null : (
           <section aria-label="Platform preview" className="fancy-band-preview mt-2">
             <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
               <PlatformPreview

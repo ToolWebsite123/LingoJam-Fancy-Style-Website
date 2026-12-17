@@ -22,6 +22,8 @@ export const NAME_LIMIT_PLATFORMS = [
   { id: "tiktok-nickname", label: "TikTok nickname", limit: 30 },
   { id: "tiktok-bio", label: "TikTok bio", limit: 80 },
   { id: "facebook-bio", label: "Facebook bio", limit: 101 },
+  { id: "x-bio", label: "X bio", limit: 160 },
+  { id: "x-name", label: "X display name", limit: 50 },
 ] as const;
 
 export type NameLimitPlatformId = (typeof NAME_LIMIT_PLATFORMS)[number]["id"];
