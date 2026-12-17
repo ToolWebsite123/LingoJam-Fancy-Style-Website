@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { ArticleContent } from "@/components/ArticleContent";
+import { REMAINING_ARTICLES } from "@/content/remaining-articles";
+import { buildFaqSchema } from "@/lib/seo/schema";
 import { RelatedTools } from "@/components/RelatedTools";
 import { UrduStylishText } from "@/components/UrduStylishText";
 import { BRAND_CONFIG } from "@/lib/config/brand";
@@ -12,15 +15,14 @@ import {
   buildWebApplicationSchema,
 } from "@/lib/seo/schema";
 
-const PAGE_TITLE = `Urdu Stylish Text Generator – ${URDU_VARIANTS.length} Kashida, Frame & Ornament Styles to Copy & Paste`;
-const PAGE_DESCRIPTION =
-  "Decorate Urdu names and phrases with kashida (ـ) stretching, royal frames, Islamic ornaments and symbols. RTL editor, honest joining-letter rules, copy-and-paste for WhatsApp, Instagram and Free Fire. Free, no sign-up.";
+const PAGE_TITLE = "Urdu Stylish Text Generator Copy and Paste Kashida Frames";
+const PAGE_DESCRIPTION = "Urdu stylish text generator copy and paste kashida frames ornaments for WhatsApp and Instagram free.";
 
-export const metadata: Metadata = buildPageMetadata({
+export const metadata: Metadata = { ...buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/urdu-stylish-text",
-});
+}), title: { absolute: PAGE_TITLE } };
 
 export default function UrduStylishTextPage() {
   return (
@@ -83,13 +85,7 @@ export default function UrduStylishTextPage() {
               Urdu Stylish Text{" "}
               <span className="fancy-gradient-word">Generator</span>
             </h1>
-            <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
-              <span dir="rtl" lang="ur">
-                اردو نام اور جملے سجائیں
-              </span>{" "}
-              — stretch joining letters with kashida, add royal frames and
-              Islamic ornaments, then copy and paste anywhere.
-            </p>
+            
             <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5 text-xs font-semibold sm:gap-2">
               {[
                 { icon: Zap, label: "Instant preview" },
@@ -112,10 +108,12 @@ export default function UrduStylishTextPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1200px] px-4 pt-5 pb-4 sm:px-6">
+      <div id="tool" className="mx-auto max-w-[1200px] scroll-mt-24 px-4 pt-5 pb-4 sm:px-6">
         <UrduStylishText />
       </div>
 
+      <JsonLd data={buildFaqSchema(REMAINING_ARTICLES["urdu-stylish-text"].faq)} />
+      <ArticleContent slug="urdu-stylish-text" />
       <RelatedTools
         urls={[
           "/fancy-text-generator",

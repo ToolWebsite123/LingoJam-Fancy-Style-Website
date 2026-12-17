@@ -3,6 +3,9 @@ import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { BioBuilder } from "@/components/BioBuilder";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { ArticleContent } from "@/components/ArticleContent";
+import { REMAINING_ARTICLES } from "@/content/remaining-articles";
+import { buildFaqSchema } from "@/lib/seo/schema";
 import { RelatedTools } from "@/components/RelatedTools";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { BIO_PLATFORMS, BIO_PRESETS } from "@/lib/bio/builder";
@@ -12,15 +15,14 @@ import {
   buildWebApplicationSchema,
 } from "@/lib/seo/schema";
 
-const PAGE_TITLE = `Bio Builder – Line-by-Line Fancy Bio Generator for Instagram, TikTok & Free Fire (${BIO_PRESETS.length} Presets)`;
-const PAGE_DESCRIPTION =
-  "Build a stylish bio line by line: per-line fancy fonts, emoji and symbol picker, dividers, live platform preview and honest character counters for Instagram, TikTok, Free Fire, Discord, X, Facebook and WhatsApp. Free, no sign-up.";
+const PAGE_TITLE = "Bio Builder Generator Copy and Paste Instagram TikTok Fancy";
+const PAGE_DESCRIPTION = "Bio builder generator copy and paste fancy lines with emoji dividers for Instagram, TikTok and Discord free.";
 
-export const metadata: Metadata = buildPageMetadata({
+export const metadata: Metadata = { ...buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/bio-builder",
-});
+}), title: { absolute: PAGE_TITLE } };
 
 export default function BioBuilderPage() {
   return (
@@ -79,11 +81,7 @@ export default function BioBuilderPage() {
             >
               Bio <span className="fancy-gradient-word">Builder</span>
             </h1>
-            <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
-              Build your bio line by line — fancy font per line, emoji,
-              dividers and a live preview with the real character limit for
-              Instagram, TikTok, Free Fire and more.
-            </p>
+            
             <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5 text-xs font-semibold sm:gap-2">
               {[
                 { icon: Zap, label: "Live preview" },
@@ -106,10 +104,12 @@ export default function BioBuilderPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1200px] px-4 pt-5 pb-4 sm:px-6">
+      <div id="tool" className="mx-auto max-w-[1200px] scroll-mt-24 px-4 pt-5 pb-4 sm:px-6">
         <BioBuilder />
       </div>
 
+      <JsonLd data={buildFaqSchema(REMAINING_ARTICLES["bio-builder"].faq)} />
+      <ArticleContent slug="bio-builder" />
       <RelatedTools
         urls={[
           "/instagram-fonts",

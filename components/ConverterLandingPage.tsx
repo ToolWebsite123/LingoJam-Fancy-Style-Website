@@ -16,12 +16,13 @@ import { buildWebApplicationSchema } from "@/lib/seo/schema";
 
 interface ConverterLandingPageProps {
   slug: Phase5TranslatorSlug;
+  children?: React.ReactNode;
 }
 
 /**
  * PRD Section 6 & 11.2 — Reusable Dedicated Translator & Converter Landing Page.
  */
-export function ConverterLandingPage({ slug }: ConverterLandingPageProps) {
+export function ConverterLandingPage({ slug, children }: ConverterLandingPageProps) {
   const config = getTranslatorPageConfig(slug);
 
 
@@ -46,7 +47,7 @@ export function ConverterLandingPage({ slug }: ConverterLandingPageProps) {
               <h1 id="hero-heading" className="font-display text-[30px] leading-[1.05] font-bold tracking-[-0.025em] sm:text-[44px]">
                 {isRepeater ? "Text" : isBinary ? "Binary Text" : isMorse ? "Morse Code" : "Pig Latin"} <span className="fancy-gradient-word">{isRepeater ? "Repeater" : isBinary ? "Converter" : "Translator"}</span>
               </h1>
-              <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">{config.intro}</p>
+              {children ? null : <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">{config.intro}</p>}
               <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5 text-xs font-semibold sm:gap-2">
                 {[{icon:Zap,label:"Instant preview"},{icon:Copy,label:"One-click copy"},{icon:ShieldCheck,label:"100% free"}].map(({icon:Icon,label})=>(
                   <span key={label} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[11px] whitespace-nowrap text-white backdrop-blur-sm sm:gap-1.5 sm:px-2.5 sm:text-xs">
@@ -57,7 +58,8 @@ export function ConverterLandingPage({ slug }: ConverterLandingPageProps) {
             </div>
           </div>
         </section>
-        {isRepeater ? <TextRepeaterTool /> : isBinary ? <BinaryTool /> : isMorse ? <MorseTool /> : <PigLatinTool />}
+        <div id="tool" className="scroll-mt-24">{isRepeater ? <TextRepeaterTool /> : isBinary ? <BinaryTool /> : isMorse ? <MorseTool /> : <PigLatinTool />}</div>
+        {children}
         <RelatedTools urls={config.relatedToolUrls} excludeUrl={config.url} />
       </div>
     );
