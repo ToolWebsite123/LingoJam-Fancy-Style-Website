@@ -19,11 +19,11 @@ import { getStyleCompatibility} from "@/lib/unicode/compatibility";
 import { countUnicodeCharacters} from "@/lib/unicode/limits";
 
 describe("free fire stylish name page", () => {
-it("132 curated styles in 6 groups of 22, registry unchanged 1626, unique outputs", () => {
+it("132 curated styles in 6 groups of 22, registry 1651, unique outputs", () => {
 expect(FREEFIRE_STYLE_IDS).toHaveLength(132);
 expect(new Set(FREEFIRE_STYLE_IDS).size).toBe(132);
 for (const id of FREEFIRE_STYLE_IDS) expect(getStyleById(id), id).toBeDefined();
-expect(TEXT_STYLES.length).toBe(1626);
+expect(TEXT_STYLES.length).toBe(1651);
 const groups = FREEFIRE_FILTER_GROUPS.filter((g) => g.id!== "all" && g.id!== "safe");
 expect(groups.map((g) => g.id)).toEqual(["pro", "gothic", "bold", "cute", "aesthetic", "framed"]);
 for (const group of groups) expect(group.styleIds, group.id).toHaveLength(22);

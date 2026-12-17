@@ -11,14 +11,14 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { DECORATED_IMAGE_FONTS } from "@/components/CursiveImageFonts";
 
 describe("Decorated Text Generator page", () => {
-  it("132 styles 6x22, registry 1626, unique outputs", () => {
+  it("132 styles 6x22, registry 1651, unique outputs", () => {
     expect(DECORATED_STYLE_IDS.length).toBe(132);
     expect(new Set(DECORATED_STYLE_IDS).size).toBe(132);
     for (const g of DECORATED_FILTER_GROUPS.slice(1, 7)) {
       expect(g.styleIds.length, g.id).toBe(22);
     }
     expect(DECORATED_FILTER_GROUPS.at(-1)!.styleIds.length).toBe(12);
-    expect(TEXT_STYLES.length).toBe(1626);
+    expect(TEXT_STYLES.length).toBe(1651);
     for (const sample of ["Decorated Text", "Hello World 2026", "Hi BHRZ egho 019! 🔥"]) {
       const outputs = DECORATED_STYLE_IDS.map((id) => getStyleById(id)!.transform(sample));
       expect(new Set(outputs).size, sample).toBe(132);

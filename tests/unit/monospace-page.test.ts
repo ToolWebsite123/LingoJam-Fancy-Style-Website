@@ -1,27 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { getStyleToolConfig } from "@/content/tools";
 import { MONOSPACE_IMAGE_FONTS } from "@/components/CursiveImageFonts";
-import { alignTable, buildMarkupOutputs } from "@/lib/monospace/markup";
 import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 import { normalizeFancyUnicodeToPlain } from "@/lib/unicode/utilities";
 
 describe("monospace font generator page", () => {
-  it("lists 130 monospace/fullwidth styles, registry 1626, unique outputs", () => {
+  it("lists 155 monospace/fullwidth styles, registry 1651, unique outputs", () => {
     const config = getStyleToolConfig("monospace-font-generator");
-    expect(config.styleIds).toHaveLength(130);
-    expect(new Set(config.styleIds).size).toBe(130);
+    expect(config.styleIds).toHaveLength(155);
+    expect(new Set(config.styleIds).size).toBe(155);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(1626);
-    expect(config.seoTitle).toContain("130 Copy & Paste");
+    expect(TEXT_STYLES.length).toBe(1651);
+    expect(config.seoTitle).toContain("155 Copy & Paste");
     expect(config.relatedToolUrls).toContain("/discord-fonts");
     for (const sample of ["Hello World 2026", "Hi BHRZ egho 019! 🔥"]) {
       const outputs = config.styleIds.map((id) =>
         getStyleById(id)!.transform(sample),
       );
-      expect(new Set(outputs).size, sample).toBe(130);
+      expect(new Set(outputs).size, sample).toBe(155);
     }
   });
 
@@ -42,6 +41,20 @@ describe("monospace font generator page", () => {
         "italic",
       );
     }
+  });
+
+  it("new terminal/code styles are exact and not marked safe", () => {
+    expect(getStyleById("monospace-chevron-prompt")!.transform("dev 2026")).toBe("❯ 𝚍𝚎𝚟 𝟸𝟶𝟸𝟼");
+    expect(getStyleById("monospace-env-var")!.transform("dev 2026")).toBe("${𝚍𝚎𝚟 𝟸𝟶𝟸𝟼}");
+    expect(getStyleById("monospace-function-call")!.transform("dev")).toBe("𝚍𝚎𝚟()");
+    expect(getStyleById("monospace-caps-dash-join")!.transform("dev 2026")).toBe("𝙳-𝙴-𝚅 𝟸-𝟶-𝟸-𝟼");
+    expect(getStyleById("monospace-comment-lowercase")!.transform("Dev 2026")).toBe("// 𝚍𝚎𝚟 𝟸𝟶𝟸𝟼");
+    for (const id of ["monospace-chevron-prompt", "monospace-double-box-frame", "monospace-asterisk-join"]) {
+      expect(getStyleCompatibility(getStyleById(id)!).level, id).toBe("usually");
+    }
+    const config = getStyleToolConfig("monospace-font-generator");
+    expect(config.seoDescription).not.toContain("markup");
+    expect(config.intro).not.toContain("markup");
   });
 
   it("safe set is plain mono/fullwidth; combining marks are risky", () => {
@@ -67,24 +80,7 @@ describe("monospace font generator page", () => {
     }
   });
 
-  it("markup outputs wrap Discord/WhatsApp/Markdown/HTML correctly", () => {
-    const outputs = buildMarkupOutputs("hello <world> & all");
-    const byId = Object.fromEntries(outputs.map((o) => [o.id, o.value]));
-    expect(byId.discord).toBe("```\nhello <world> & all\n```");
-    expect(byId.whatsapp).toBe("```hello <world> & all```");
-    expect(byId.markdown).toBe("`hello <world> & all`");
-    expect(byId.html).toBe(
-      "<code>hello &lt;world&gt; &amp; all</code>",
-    );
-  });
 
-  it("table aligner pads comma lines into aligned columns", () => {
-    expect(alignTable("Name, Score\nAli, 95\nSara, 100")).toBe(
-      "Name | Score\n-----+------\nAli  | 95\nSara | 100",
-    );
-    expect(alignTable("")).toBe("");
-    expect(alignTable("a,b,c\n1,2")).toBe("a   | b   | c\n----+-----+----\n1   | 2");
-  });
 
   it("Urdu and emoji pass through; decoder restores plain text", () => {
     const config = getStyleToolConfig("monospace-font-generator");

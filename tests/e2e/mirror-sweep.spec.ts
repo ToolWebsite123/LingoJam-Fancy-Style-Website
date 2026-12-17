@@ -133,7 +133,7 @@ test.describe("mirror & reverse text generator sweep", () => {
 
   test("regression built pages", async ({ page }) => {
     const pages: [string, RegExp][] = [
-      ["/fancy-text-generator", /1626|Fancy/],
+      ["/fancy-text-generator", /1651|Fancy/],
       ["/cursive-font-generator", /128/],
       ["/instagram-fonts", /132/],
       ["/discord-fonts", /132/],

@@ -20,12 +20,12 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("upside down text generator page", () => {
-  it("132 styles 6x22, registry 1626, unique outputs", () => {
+  it("132 styles 6x22, registry 1651, unique outputs", () => {
     expect(UPSIDE_DOWN_STYLE_IDS).toHaveLength(132);
     expect(new Set(UPSIDE_DOWN_STYLE_IDS).size).toBe(132);
     for (const id of UPSIDE_DOWN_STYLE_IDS)
       expect(getStyleById(id), id).toBeDefined();
-    expect(TEXT_STYLES.length).toBe(1626);
+    expect(TEXT_STYLES.length).toBe(1651);
     const groups = UPSIDE_DOWN_FILTER_GROUPS.filter(
       (g) => g.id !== "all" && g.id !== "safe",
     );

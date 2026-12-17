@@ -51,7 +51,6 @@ import {
   type GeneratorMode,
 } from "@/components/GeneratorModeTabs";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
-import { MonospaceMarkupPanel } from "@/components/MonospaceMarkupPanel";
 import { UpsideDownPanel } from "@/components/UpsideDownPanel";
 import { ZalgoPanel } from "@/components/ZalgoPanel";
 import { VaporwavePanel } from "@/components/VaporwavePanel";
@@ -1063,8 +1062,6 @@ export function CursiveTool({
             }
             recipeSignal={variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" || variant === "whatsapp" || variant === "facebook" || variant === "x" || variant === "freefire" || variant === "pubg" || variant === "roblox" || variant === "gamingnick" || variant === "clan" || variant === "upsidedown" || variant === "zalgo" || variant === "vaporwave" || variant === "mirror" || variant === "decorated" ? recipeSignal : null}
           />
-
-          {isMonospace ? <MonospaceMarkupPanel text={inputText} /> : null}
 
           {isDecorated ? (
             <DecoratedPanel inputText={inputText} selectedStyleId={previewStyleId} />

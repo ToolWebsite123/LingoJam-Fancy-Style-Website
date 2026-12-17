@@ -44,9 +44,9 @@ export function activeSocialLinks(): { network: SocialNetwork; url: string }[] {
 
 /**
  * Total styles in the registry (lib/unicode/registry.ts TEXT_STYLES).
- * Kept as a constant so Header/home do not import the full 1,626-style
+ * Kept as a constant so Header/home do not import the full 1,651-style
  * registry (transforms included) into every page's JS bundle — that was
  * the largest bootup/TBT cost in Lighthouse. A unit test asserts this
  * equals TEXT_STYLES.length; update both together.
  */
-export const TEXT_STYLE_COUNT = 1626;
+export const TEXT_STYLE_COUNT = 1651;

@@ -90,7 +90,7 @@ test.describe("clan name generator sweep", () => {
 
   test("regression built pages", async ({ page }) => {
     const pages: [string, RegExp][] = [
-      ["/fancy-text-generator", /1626|Fancy/], ["/cursive-font-generator", /128/],
+      ["/fancy-text-generator", /1651|Fancy/], ["/cursive-font-generator", /128/],
       ["/instagram-fonts", /132/], ["/discord-fonts", /132/], ["/tiktok-fonts", /132/],
       ["/whatsapp-fonts", /132/], ["/facebook-fonts", /132/], ["/x-fonts", /132/],
       ["/free-fire-stylish-name", /132/], ["/pubg-stylish-name", /PUBG/],

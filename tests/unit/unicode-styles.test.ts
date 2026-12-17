@@ -1169,6 +1169,32 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "monospace-double-paren": "(( 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 ))",
   "monospace-double-square": "[[ 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 ]]",
   "monospace-double-curly": "{{ 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 }}",
+  // Monospace expansion (+25; page 155, registry 1651)
+  "monospace-chevron-prompt": "❯ 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
+  "monospace-arrow-prompt": "-> 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
+  "monospace-fat-arrow": "=> 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
+  "monospace-powershell-prompt": "PS> 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
+  "monospace-sql-comment": "-- 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
+  "monospace-semicolon-end": "𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥;",
+  "monospace-function-call": "𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥()",
+  "monospace-env-var": "${𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥}",
+  "monospace-triple-backtick": "```𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥```",
+  "monospace-single-quote": "'𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥'",
+  "monospace-double-quote": "\"𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥\"",
+  "monospace-double-box-frame": "╔ 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 ╗",
+  "monospace-corner-frame": "⌜ 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 ⌟",
+  "monospace-lenticular-frame": "【𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥】",
+  "monospace-guillemet-frame": "« 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 »",
+  "monospace-asterisk-join": "𝙷*𝚒 𝙱*𝙷*𝚁*𝚉 𝚎*𝚐*𝚑*𝚘 𝟶*𝟷*𝟿! 🔥",
+  "monospace-plus-join": "𝙷+𝚒 𝙱+𝙷+𝚁+𝚉 𝚎+𝚐+𝚑+𝚘 𝟶+𝟷+𝟿! 🔥",
+  "monospace-equals-join": "𝙷=𝚒 𝙱=𝙷=𝚁=𝚉 𝚎=𝚐=𝚑=𝚘 𝟶=𝟷=𝟿! 🔥",
+  "monospace-hash-join": "𝙷#𝚒 𝙱#𝙷#𝚁#𝚉 𝚎#𝚐#𝚑#𝚘 𝟶#𝟷#𝟿! 🔥",
+  "monospace-backslash-join": "𝙷\\𝚒 𝙱\\𝙷\\𝚁\\𝚉 𝚎\\𝚐\\𝚑\\𝚘 𝟶\\𝟷\\𝟿! 🔥",
+  "monospace-caps-dash-join": "𝙷-𝙸 𝙱-𝙷-𝚁-𝚉 𝙴-𝙶-𝙷-𝙾 𝟶-𝟷-𝟿! 🔥",
+  "monospace-lower-underscore-join": "𝚑_𝚒 𝚋_𝚑_𝚛_𝚣 𝚎_𝚐_𝚑_𝚘 𝟶_𝟷_𝟿! 🔥",
+  "monospace-caps-pipe-join": "𝙷|𝙸 𝙱|𝙷|𝚁|𝚉 𝙴|𝙶|𝙷|𝙾 𝟶|𝟷|𝟿! 🔥",
+  "monospace-terminal-caps": "> 𝙷𝙸 𝙱𝙷𝚁𝚉 𝙴𝙶𝙷𝙾 𝟶𝟷𝟿! 🔥",
+  "monospace-comment-lowercase": "// 𝚑𝚒 𝚋𝚑𝚛𝚣 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
 
   // Instagram page (+12 emoji-framed styles -> registry 1626; page 128)
   "ig-camera-script": "📸 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 📸",
@@ -1756,7 +1782,7 @@ describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", ()
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
-    expect(TEXT_STYLES.length).toBe(1626);
+    expect(TEXT_STYLES.length).toBe(1651);
     expect(testedIds).toEqual(registeredIds);
   });
 

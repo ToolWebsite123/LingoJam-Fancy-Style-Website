@@ -101,7 +101,7 @@ test.describe("instagram font generator sweep", () => {
 
   test("regression: built pages still load with counts", async ({ page }) => {
     const pages: [string, RegExp][] = [
-      ["/fancy-text-generator", /1626|Fancy/],
+      ["/fancy-text-generator", /1651|Fancy/],
       ["/cursive-font-generator", /128/],
       ["/bold-font-generator", /132/],
       ["/italic-font-generator", /126/],
@@ -109,7 +109,7 @@ test.describe("instagram font generator sweep", () => {
       ["/bubble-text-generator", /126/],
       ["/small-text-generator", /126/],
       ["/small-caps-generator", /128/],
-      ["/monospace-font-generator", /130/],
+      ["/monospace-font-generator", /155/],
       ["/custom-style-builder", /Custom/],
     ];
     for (const [url, pattern] of pages) {
