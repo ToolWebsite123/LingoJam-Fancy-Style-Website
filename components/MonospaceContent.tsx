@@ -518,7 +518,7 @@ export function MonospaceContent() {
         <Prose>
           <p>
             {
-              "Capitals run from U+1D670 to U+1D689, small letters from U+1D68A to U+1D6A3, and digits from U+1D7F6 to U+1D7FF in the Mathematical Alphanumeric Symbols block. Punctuation, accented letters and spaces have no monospace version and stay as typed. That single fact explains most alignment surprises."
+              "Capitals run from U+1D670 to U+1D689, small letters from U+1D68A to U+1D6A3, and digits from U+1D7F6 to U+1D7FF in the Mathematical Alphanumeric Symbols block. Marks such as commas, letters carrying accents, and the gaps between words keep their ordinary form, because Unicode never assigned them fixed-width partners. That single fact explains most alignment surprises."
             }
           </p>
         </Prose>
