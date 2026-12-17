@@ -134,7 +134,7 @@ test.describe("Gothic Font Generator page content", () => {
     });
     await faqButton.scrollIntoViewIfNeeded();
     await faqButton.click();
-    await expect(content).toContainText("no sign-up and no watermark");
+    await expect(content).toContainText("no sign-up or watermark");
     const schemas = await page
       .locator('script[type="application/ld+json"]')
       .allTextContents();

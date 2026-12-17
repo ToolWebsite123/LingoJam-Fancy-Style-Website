@@ -93,7 +93,7 @@ test.describe("Bubble Text Generator page content", () => {
     });
     await faqButton.scrollIntoViewIfNeeded();
     await faqButton.click();
-    await expect(content).toContainText("no sign-up step before copying");
+    await expect(content).toContainText("no sign-up before copying");
     const schemas = await page
       .locator('script[type="application/ld+json"]')
       .allTextContents();

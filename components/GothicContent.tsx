@@ -32,7 +32,7 @@ export const GOTHIC_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "Is gothic text the same as old English text?",
     answer:
-      "For copying and pasting, yes. Old English text, gothic text and text gothic searches all return the same Fraktur characters, and the label only describes the look, not the language.",
+      "For copying and pasting, yes. Old English text and gothic text searches return the same Fraktur characters; the label describes the look, not the language.",
   },
   {
     question: "Is this an Old English translator?",
@@ -42,23 +42,23 @@ export const GOTHIC_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "Can I use old English font copy paste in Word or Google Docs?",
     answer:
-      "Yes, the characters paste into both, but they stay a fixed shape and some fonts show them unevenly. For a document, select ordinary text and apply Old English Text MT in Word or UnifrakturMaguntia in Google Docs, which also gives you digits.",
+      "Yes, but they stay a fixed shape and can look uneven. For a document, apply Old English Text MT in Word or UnifrakturMaguntia in Google Docs to ordinary text instead.",
   },
   {
     question: "How do I copy and paste old English fonts on a phone?",
     answer:
-      "Type in the box, tap the copy button beside a style and paste with a long press in the other app. The old English copy and paste and old English copy paste steps are the same on iPhone and Android, and a fancy old English font with frames from Decorate pastes the same way.",
+      "Type in the box, tap copy beside a style, then long-press to paste in the other app. The old English copy and paste steps are the same on iPhone and Android.",
   },
   {
     question: "Can I make a medieval font copy and paste for a game?",
     answer:
-      "Yes, a medieval font copy paste works in most display-name fields. Test the name in the game first, because some games only draw a limited set of characters and will show boxes for the rest.",
+      "Yes, a medieval font copy paste works in most display-name fields. Test it first, as some games show boxes for characters they cannot draw.",
   },
   {
     question:
       "What is the best old English writing font for handwriting practice?",
     answer:
-      "Print a large sample in UnifrakturCook or Pirata One from the Image Fonts tab and trace it with a broad-nib pen. Keeping the pen at one fixed angle is what produces the thick and thin strokes of the old English writing style.",
+      "Print a large sample in UnifrakturCook or Pirata One from Image Fonts and trace it with a broad-nib pen held at one fixed angle.",
   },
   {
     question: "Is LingoJam Online the same as lingojam.com?",
@@ -68,7 +68,7 @@ export const GOTHIC_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "Is the gothic font generator free?",
     answer:
-      "Yes. Every copy-and-paste style and every PNG or SVG download is free, with no sign-up and no watermark. To keep your data safe, avoid pasting passwords or other private details into any online text tool.",
+      "Yes. Every style and PNG or SVG download is free, with no sign-up or watermark. Avoid pasting passwords or private details into any online text tool.",
   },
 ];
 
@@ -91,35 +91,35 @@ const FORMATS = [
 ] as const;
 
 const TAKEAWAYS = [
-  "Gothic, blackletter, Fraktur and Old English generators online all hand you the same Unicode characters.",
-  "Five light Fraktur capitals are borrowed from an older block, and no gothic digits exist.",
+  "Gothic, blackletter, Fraktur and Old English generators all give the same Unicode characters.",
+  "Five light Fraktur capitals come from an older block, and no gothic digits exist.",
   "Each gothic letter uses two units of most character limits.",
-  "Tattoos and print need a PNG or a real font, not pasted text.",
+  "Tattoos and print need a PNG or real font, not pasted text.",
 ] as const;
 
 const STEPS = [
-  "Type your words, or tap a TRY sample such as Dark Knight, Medieval, Vampire, Old English, Tattoo or Est. 2026.",
-  "Tap the chip for where the text is going (Instagram, WhatsApp, Discord, Roblox, PUBG / BGMI or Free Fire); the page flags a line that runs over that app's limit.",
-  "Browse the styles, search them by name, or sort them by Popular or A to Z.",
-  "Add crosses, daggers or frames with Decorate, or blend two styles with Customize.",
-  "Copy one style, or use Copy All to test several at once in your app.",
-  "Open Platform Preview to see the line inside eight social layouts before you paste it.",
+  "Type your words, or tap a TRY sample such as Dark Knight or Vampire.",
+  "Tap the chip for your app (Instagram, WhatsApp, Discord, Roblox, PUBG / BGMI or Free Fire) to flag lines over its limit.",
+  "Browse the styles, search by name, or sort by Popular or A to Z.",
+  "Add crosses, daggers or frames with Decorate, or blend styles with Customize.",
+  "Copy one style, or Copy All to test several at once.",
+  "Use Platform Preview to see the line in eight social layouts first.",
 ] as const;
 
 const NAMES = [
   [
     "Textura",
-    "Tall, tightly woven book hand; the type of the Gutenberg Bible",
+    "Tall, tightly woven book hand of the Gutenberg Bible",
     "12th to 15th century",
   ],
   [
     "Rotunda",
-    "Rounder, more open blackletter popular in Italy",
+    "Rounder blackletter popular in Italy",
     "13th to 15th century",
   ],
   [
     "Schwabacher (Bastarda)",
-    "Quicker, cursive-flavoured German blackletter",
+    "Quicker, cursive-style German blackletter",
     "Late 15th century",
   ],
   [
@@ -129,30 +129,30 @@ const NAMES = [
   ],
   [
     "Old English",
-    "Trade name for heavy English blackletter, seen on mastheads and diplomas",
+    "Trade name for heavy English blackletter",
     "Caslon foundry, about 1760",
   ],
   [
     "Unicode gothic",
-    "Mathematical Fraktur characters that look like blackletter",
+    "Mathematical Fraktur characters",
     "Unicode 3.1, 2001",
   ],
 ] as const;
 
 const MEANINGS = [
   "Blackletter: the medieval look this page produces.",
-  "American sans-serif: 19th-century founders sold plain sans faces as Gothic, which is where Franklin Gothic and Century Gothic got their names.",
-  "Japanese sans-serif: in Japan, a gothic font (ゴシック体) means a plain sans face.",
-  "An ancient alphabet: the Gothic script devised by Bishop Ulfilas in the 4th century has its own Unicode block from U+10330 to U+1034F, and it looks nothing like blackletter.",
+  "American sans-serif: plain faces sold as Gothic, as in Franklin Gothic.",
+  "Japanese sans-serif: ゴシック体 means a plain sans face.",
+  "An ancient alphabet: Bishop Ulfilas's 4th-century Gothic script (U+10330 to U+1034F), unrelated to blackletter.",
 ] as const;
 
 const STYLES = [
   ["Gothic (Fraktur)", "𝔇𝔞𝔯𝔨 𝔎𝔫𝔦𝔤𝔥𝔱", "Mastheads, certificates, old-book titles"],
   ["Bold Gothic", "𝕯𝖆𝖗𝖐 𝕶𝖓𝖎𝖌𝖍𝖙", "Clan tags, metal names, dark backgrounds"],
   ["Gothic Caps", "𝔇𝔄ℜ𝔎", "One-word labels"],
-  ["Small Caps Gothic Mix", "𝔇ᴀʀᴋ", "Names where only the first letter is ornate"],
+  ["Small Caps Gothic Mix", "𝔇ᴀʀᴋ", "Only the first letter ornate"],
   ["Spaced Gothic", "𝔙 𝔞 𝔪 𝔭", "Short aesthetic headers"],
-  ["Double-Struck", "𝔻𝕒𝕣𝕜", "A hollow, engraved-sign feel"],
+  ["Double-Struck", "𝔻𝕒𝕣𝕜", "Hollow, engraved-sign feel"],
   ["Nordic Runic", "ᛞᚨᚱᚲ", "Viking or rune-themed names"],
 ] as const;
 
@@ -197,13 +197,13 @@ const PLACES = [
   [
     "Instagram",
     "Username (@handle)",
-    "Rejected; handles take only a to z, digits, . and _",
+    "Rejected; handles take a to z, digits, . and _",
     "30",
   ],
   [
     "Instagram",
     "Name and bio",
-    "Works, but search will not match it",
+    "Works; search will not match it",
     "30 / 150",
   ],
   ["TikTok", "Username", "Not allowed", "2 to 24"],
@@ -211,67 +211,67 @@ const PLACES = [
   [
     "Discord",
     "Username",
-    "Not allowed: lowercase a to z, 0 to 9, _ and . only",
+    "Not allowed: a to z, 0 to 9, _ and . only",
     "2 to 32",
   ],
   ["Discord", "Display name and server nickname", "Works", "32"],
   [
     "X",
     "Display name and posts",
-    "Works; each gothic letter counts as 2",
+    "Works; each letter counts as 2",
     "50 / 280",
   ],
   [
     "Facebook",
     "Profile name",
-    "Rejected: symbols and unusual characters are not allowed",
+    "Rejected: unusual characters not allowed",
     "none stated",
   ],
   [
     "Games (Free Fire, PUBG, Roblox, Steam)",
     "In-game name",
-    "Varies; some show boxes or refuse it",
+    "Varies; some show boxes",
     "varies",
   ],
 ] as const;
 
 const TATTOO_STEPS = [
-  "Type the exact words, dates and names, then check the spelling letter by letter, because blackletter capitals are easy to misread.",
-  "Compare Bold Gothic with a lighter Fraktur style to decide how heavy the line should be.",
-  "Switch to Image Fonts, choose a large size and a transparent background, and download the PNG.",
-  "Do a little readability testing: show the PNG to a few people and ask them to read it aloud.",
-  "Take two or three versions to your artist and let your artist finish it, adjusting spacing and line weight for the placement.",
+  "Type the exact words and check spelling letter by letter; blackletter capitals are easy to misread.",
+  "Compare Bold Gothic with a lighter Fraktur style for weight.",
+  "In Image Fonts, pick a large size and transparent background, then download the PNG.",
+  "Show the PNG to a few people and ask them to read it aloud.",
+  "Take two or three versions to your artist to finish for the placement.",
 ] as const;
 
 const PROBLEMS = [
   [
     "Why do I see boxes instead of letters?",
-    "The text arrived intact, but the device reading it has no font that covers these code points, so it shows an empty box. Older Android phones, some Windows programs, smart TVs and many games are the usual cases. Send a PNG from the Image Fonts tab when a name must look right for everyone.",
+    "That device has no font covering these code points, so it shows a box. Older Android phones, smart TVs and many games are common cases. Send an Image Fonts PNG when it must look right for everyone.",
   ],
   [
     "Why won't my username save?",
-    "Handles on Instagram, TikTok and Discord accept only plain letters, numbers and a little punctuation. Put the gothic version in your display name or nickname and keep the handle plain.",
+    "Handles accept only plain letters, numbers and a little punctuation. Put the gothic version in your display name and keep the handle plain.",
   ],
   [
     "Can people find my gothic name in search?",
-    "Usually not. App search compares the characters you type with the characters stored, and 𝔊 is a different character from G. A few systems run Unicode NFKC normalization, which turns 𝔊𝔬𝔱𝔥𝔦𝔠 into plain Gothic, yet an app may skip that step, so leave an unstyled spelling of your name somewhere in the bio.",
+    "Usually not, because 𝔊 is a different character from G. Some systems normalize it to plain Gothic, but many skip that step, so leave an unstyled spelling in your bio.",
   ],
   [
     "Do screen readers read gothic text?",
-    "Not as words. Depending on the reader and its settings, each letter is announced by its full Unicode name, such as mathematical fraktur capital G, or skipped entirely. Keep gothic letters for decoration and put anything people must hear in ordinary text.",
+    "Not as words. Letters are announced by Unicode name, such as mathematical fraktur capital G, or skipped. Keep gothic for decoration and essential text plain.",
   ],
   [
     "Why are Fraktur capitals hard to read?",
-    "Fraktur capitals were drawn for readers trained on them, and several (𝔄, 𝔘, 𝔍) look unlike their modern forms. Use them for one name, not a sentence, or choose a style with plain capitals.",
+    "Several capitals (𝔄, 𝔘, 𝔍) look unlike modern forms. Use them for one name, not a sentence, or pick plain capitals.",
   ],
 ] as const;
 
 const WHEN_NOT = [
-  "Good fits: a display name, a clan tag, a single bio line, a header on a dark post, a tattoo mock-up, a Halloween or metal event title.",
-  "Poor fits: full sentences, prices, dates people must read quickly, links, contact details, instructions, and anything you want found in search.",
-  "Clashing brands: modern technology brands, cute or playful brands, and professional business documents usually look wrong in blackletter.",
-  "Mixed lines: don't mix gothic with incompatible styles such as bubble or cursive letters in the same name.",
-  "Never in: handles, email addresses, passwords or legal names on official forms.",
+  "Good fits: display names, clan tags, one bio line, tattoo mock-ups, Halloween or metal titles.",
+  "Poor fits: sentences, prices, dates, links, contact details, instructions, anything searchable.",
+  "Clashing brands: tech, cute or professional brands usually look wrong in blackletter.",
+  "Mixed lines: do not mix gothic with bubble or cursive in one name.",
+  "Never in: handles, emails, passwords or legal names.",
 ] as const;
 
 function Section({
@@ -410,11 +410,9 @@ export function GothicContent() {
             <Prose>
               <p>
                 Type a name once and this gothic font generator returns 126
-                blackletter styles you can copy, from light Fraktur to heavy
-                Bold Gothic. Paste the result into a bio, a clan tag or a
-                poster draft, and the medieval look travels with the
-                characters. Need artwork instead of text? Switch to Image
-                Fonts, where 24 real blackletter typefaces render your words
+                blackletter styles to copy, from light Fraktur to heavy Bold
+                Gothic, for bios, clan tags and poster drafts. Need artwork
+                instead? Image Fonts renders 24 real blackletter typefaces
                 as a downloadable picture for a tattoo stencil or band logo.
               </p>
               <p>
@@ -452,21 +450,16 @@ export function GothicContent() {
         </SectionHeading>
         <Prose>
           <p>
-            The lettering most people picture as gothic is blackletter: tall,
-            narrow strokes with sharp breaks, first written by scribes in the
-            12th century. Unicode stores two copy-ready versions of it, called
-            Fraktur (U+1D504 to U+1D537) and Bold Fraktur (U+1D56C to
-            U+1D59F), inside the Mathematical Alphanumeric Symbols block added
-            in Unicode 3.1 in 2001. A gothic font generator swaps every typed
-            A to Z for its partner in one of those sets.
+            Gothic lettering is blackletter: tall, narrow strokes with sharp
+            breaks, first written by 12th-century scribes. Unicode stores two
+            copy-ready sets, Fraktur (U+1D504 to U+1D537) and Bold Fraktur
+            (U+1D56C to U+1D59F), added in Unicode 3.1 in 2001. A gothic font
+            generator swaps each typed letter for its partner in one set.
           </p>
           <p>
-            Gothic font generator output is made of characters rather than
-            formatting, so it keeps its shape after you leave the page. That
-            is also why it differs from changing a font in a word processor,
-            where the letters stay ordinary and only the display changes.
-            There are three ways to get the look, and each fits a different
-            job:
+            The output is characters, not formatting, so it keeps its shape
+            after pasting, unlike a word-processor font change. Three ways
+            to get the look fit different jobs:
           </p>
         </Prose>
         <div className="mt-8">
@@ -505,13 +498,9 @@ export function GothicContent() {
         </ul>
         <Prose>
           <p className="mt-6">
-            The tool turns up under many names. People search for a gothic
-            text maker, a font gothic generator, an old English generator or
-            a medieval font generator; others type old English font generator
-            or old English text generator. The old English font text
-            generator, old English font text generator free and old English
-            font text generator copy and paste searches all lead to this one
-            free page.
+            People also search for a gothic text maker, old English font
+            generator, old English text generator or medieval font generator.
+            All of those searches lead to this one free page.
           </p>
         </Prose>
       </Section>
@@ -522,8 +511,8 @@ export function GothicContent() {
         </SectionHeading>
         <Prose>
           <p>
-            You can create gothic text in under a minute. The page also has a
-            few helpers that make the result fit where it is going:
+            Create gothic text in under a minute, with helpers that fit it
+            to where it is going:
           </p>
         </Prose>
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -549,13 +538,11 @@ export function GothicContent() {
         </ol>
         <Prose>
           <p className="mt-6">
-            The Image Fonts (PNG) tab holds 24 real typefaces under open
-            licences. Blackletter choices include UnifrakturMaguntia,
-            UnifrakturCook, Pirata One, Grenze Gotisch, Jacquard 12 and
-            Jacquard 24, while New Rocker, Metal Mania and Creepster cover
-            metal and horror. Set the ink colour, drag the size and pick a
-            transparent, white, cream or dark backdrop before saving the PNG
-            or SVG.
+            Image Fonts (PNG) holds 24 open-licence typefaces, including
+            UnifrakturMaguntia, Pirata One, Grenze Gotisch and Jacquard 12,
+            plus New Rocker and Metal Mania for metal styles. Set colour and
+            size, pick a transparent, white, cream or dark backdrop, then
+            save the PNG or SVG.
           </p>
         </Prose>
       </Section>
@@ -567,9 +554,8 @@ export function GothicContent() {
         </SectionHeading>
         <Prose>
           <p>
-            Online these four labels are used for the same broken-stroke
-            lettering. Historically, blackletter is the family name and the
-            others are branches of it, or modern trade names for it:
+            Online, these four labels mean the same broken-stroke lettering.
+            Historically, blackletter is the family name:
           </p>
         </Prose>
         <div className="mt-8">
@@ -591,16 +577,15 @@ export function GothicContent() {
         </div>
         <Prose>
           <p className="mt-6">
-            Old English as a lettering label is a misnomer that stuck. The Old
-            English language was spoken centuries before blackletter existed,
-            and its scribes wrote in an insular hand, not in this style.
+            Old English is a misnomer here: that language predates
+            blackletter by centuries, and its scribes wrote an insular hand.
           </p>
         </Prose>
         <SubHeading>Four things the word gothic can mean</SubHeading>
         <Prose>
           <p className="mt-3">
-            Gothic is one of the most overloaded words in type, and the name
-            confusion explained below saves a wasted search:
+            Gothic is an overloaded word in type, so check which meaning a
+            search intends:
           </p>
         </Prose>
         <ul className="mt-4 space-y-3">
@@ -626,9 +611,8 @@ export function GothicContent() {
         </SectionHeading>
         <Prose>
           <p>
-            The gothic font generator groups its blackletter family at the top
-            of the list, so the strongest options are the first you see. These
-            old English font styles cover nearly every use:
+            These old English font styles, grouped at the top of the list,
+            cover nearly every use:
           </p>
         </Prose>
         <div className="mt-8">
@@ -650,23 +634,19 @@ export function GothicContent() {
         <SubHeading>Bold Fraktur font copy and paste</SubHeading>
         <Prose>
           <p className="mt-3">
-            Bold Fraktur is the style most people mean by gothic text. Its
-            thick strokes stay readable at the small size of a member list,
-            and it is the only gothic set in Unicode with all 52 letters in
-            one unbroken run. For bold Fraktur font copy and paste, pick Bold
-            Gothic and paste it as it is; the five mismatched capitals
-            described below do not occur in this set.
+            Bold Fraktur is what most people mean by gothic text. Its thick
+            strokes stay readable at small sizes, and it is the only gothic
+            set with all 52 letters in one run. For bold Fraktur font copy
+            and paste, pick Bold Gothic; the five mismatched capitals below
+            do not occur here.
           </p>
         </Prose>
         <SubHeading>A simple old English font for readable names</SubHeading>
         <Prose>
           <p className="mt-3">
-            Fraktur capitals can look very different from modern ones, and
-            some people dislike the curly capitals on a name. For a simple old
-            English font, use Small Caps Gothic Mix, which keeps only the
-            first letter ornate, or set the whole name in Bold Gothic
-            lowercase. If you want no blackletter at all on the tail of a
-            name, the{" "}
+            For a simple old English font, use Small Caps Gothic Mix, with
+            only the first letter ornate, or Bold Gothic lowercase throughout.
+            For no blackletter on the tail of a name, the{" "}
             <Link href="/small-caps-generator" className={inlineLink}>
               small caps generator
             </Link>{" "}
@@ -681,10 +661,8 @@ export function GothicContent() {
         </SectionHeading>
         <Prose>
           <p>
-            Copy single letters in old English font from this table, or treat
-            it as a chart of old English font letters. It lists the gothic
-            font alphabet in both Unicode sets, capitals and small letters,
-            with the code point of each capital:
+            Copy single old English font letters from this gothic font
+            alphabet chart, in both Unicode sets with capital code points:
           </p>
         </Prose>
         <div className="mt-8">
@@ -718,35 +696,29 @@ export function GothicContent() {
         </div>
         <Prose>
           <p className="mt-6">
-            Searching for the old English D font, or any lone initial? Copy
-            the capital from this row set; 𝔇 and 𝕯 are the two Unicode D
-            shapes.
+            For a lone initial such as the old English D font, copy 𝔇 or 𝕯
+            from the table.
           </p>
         </Prose>
         <SubHeading>Why do C, H, I, R and Z look different?</SubHeading>
         <Prose>
           <p className="mt-3">
-            Five slots in the light Fraktur range (U+1D506, U+1D50B, U+1D50C,
-            U+1D515 and U+1D51D) are reserved and empty. Blackletter versions
-            of those capitals were already encoded in the older Letterlike
-            Symbols block as ℭ, ℌ, ℑ, ℜ and ℨ, so Unicode points to them
-            instead of repeating them. A device may draw those five from
-            another font, which is why a word like RICH can look slightly
-            uneven.
+            Five light Fraktur slots are empty because ℭ, ℌ, ℑ, ℜ and ℨ were
+            already encoded in the older Letterlike Symbols block. Devices
+            may draw them from another font, so a word like RICH can look
+            slightly uneven.
           </p>
         </Prose>
         <SubHeading>Why do numbers and accents stay plain?</SubHeading>
         <Prose>
           <p className="mt-3">
-            Neither Fraktur set has digits, punctuation or accented letters,
-            so 2026, a comma or an é passes through unchanged. Gothic dates
-            look best with heavy numerals, which the{" "}
+            Neither set has digits, punctuation or accents, so 2026 or é
+            passes through unchanged. For heavy numerals, the{" "}
             <Link href="/bold-font-generator" className={inlineLink}>
               bold font generator
             </Link>{" "}
-            supplies; writing the number as words also works. For a tattoo
-            that needs ü or ñ, use an Image Fonts PNG, because the real
-            typefaces include those letters.
+            supplies them, or write the number as words. For ü or ñ, use an
+            Image Fonts PNG.
           </p>
         </Prose>
       </Section>
@@ -757,10 +729,9 @@ export function GothicContent() {
         </SectionHeading>
         <Prose>
           <p>
-            Old English letters, in the strict sense, are the alphabet of the
-            language spoken in England from about 450 to 1150. That alphabet
-            had roughly 24 letters, mostly Latin, plus four that modern
-            English dropped:
+            Strictly, old English letters are the alphabet of the language
+            spoken in England from about 450 to 1150: roughly 24 letters,
+            including four modern English dropped:
           </p>
         </Prose>
         <div className="mt-8">
@@ -782,21 +753,16 @@ export function GothicContent() {
         </div>
         <Prose>
           <p className="mt-6">
-            Thorn and wynn came from the runic futhorc alphabet, eth is a
-            crossed d, and ash is a joined a and e. Yogh grew out of the
-            insular g and only became a separate letter in Middle English.
-            These are ordinary characters on every keyboard map, not Fraktur,
-            so they look plain unless you set them in a blackletter typeface.
+            Thorn and wynn came from the runic futhorc, eth is a crossed d,
+            and ash joins a and e. These are ordinary characters, not
+            Fraktur, so they look plain without a blackletter typeface.
           </p>
           <p>
-            If you came for an old English letter set to write a tattoo or a
-            sign, you most likely want old English lettering, the blackletter
-            style, rather than this alphabet. Writing in old English font
-            means applying that style to modern words; the gothic font
-            generator does not translate words into the Old English language.
-            The old English letters font look and the real alphabet can be
-            combined, though: a Fraktur word followed by a plain þ still
-            pastes cleanly.
+            For a tattoo or sign, you most likely want old English
+            lettering, the blackletter style, not this alphabet. Writing in
+            old English font applies that style to modern words; it does not
+            translate them. A Fraktur word plus a plain þ still pastes
+            cleanly.
           </p>
         </Prose>
       </Section>
@@ -807,52 +773,38 @@ export function GothicContent() {
         </SectionHeading>
         <Prose>
           <p>
-            A gothic keyboard is usually a third-party app that swaps letters
-            the same way a gothic font generator does. You can get the same
-            effect on your phone&apos;s own keyboard with a saved shortcut,
-            so a name you use often is two keystrokes away:
+            A gothic keyboard app swaps letters the same way this page does.
+            A saved shortcut on your own keyboard does the same job:
           </p>
           <p>
-            iPhone or iPad: open Settings, then General, Keyboard and Text
-            Replacement, tap the plus button, paste the gothic name into
-            Phrase and type a short code into Shortcut.
+            iPhone: Settings, General, Keyboard, Text Replacement. Paste the
+            gothic name into Phrase and add a short Shortcut code.
           </p>
           <p>
-            Android with Gboard: open Gboard settings, then Dictionary and
-            Personal dictionary, pick a language, tap the plus button, paste
-            the gothic word and add a shortcut; Gboard then offers it as a
+            Android Gboard: Settings, Dictionary, Personal dictionary. Paste
+            the gothic word, add a shortcut, and Gboard offers it as a
             suggestion.
           </p>
         </Prose>
         <SubHeading>Gothic fonts in Word and Google Docs</SubHeading>
         <Prose>
           <p className="mt-3">
-            Inside a document you do not need Unicode at all. Microsoft lists
-            Old English Text MT, a Monotype design with the file name
-            Oldengl.ttf, in its own font catalogue, and Monotype says it is
-            based on Caslon Black from about 1760. In Google Docs, open the
-            font menu, choose More fonts and search for UnifrakturMaguntia or
-            UnifrakturCook, which come from the Google Fonts library.
+            In documents, skip Unicode. Word includes Old English Text MT,
+            based on Caslon Black from about 1760. In Google Docs, choose
+            More fonts and add UnifrakturMaguntia or UnifrakturCook.
           </p>
         </Prose>
         <SubHeading>Free old English font downloads</SubHeading>
         <Prose>
           <p className="mt-3">
-            Want an old English font free for commercial work? Both
-            Unifraktur fonts ship under the SIL Open Font License: you may put
-            them on logos, merch and printed work, though the font files
-            themselves cannot be sold. The Monotype old English text font is
-            a paid typeface for most uses, so check its licence before using
-            it on products.
+            Both Unifraktur fonts use the SIL Open Font License, so an old
+            English font free for logos, merch and print is easy to get,
+            though the font files cannot be sold. Old English Text MT is
+            paid for most uses, so check its licence first.
           </p>
           <p>
-            Fonts similar to old English include Cloister Black, drawn by
-            Morris Fuller Benton in 1904, and the Old London display face.
-            Anyone looking for an old English font for free, a free old
-            English font or a typeface old English for a certificate can
-            start with the open-licence options above. They are also the
-            easiest writing fonts old English fans can install on every
-            device.
+            Similar faces include Cloister Black (1904) and Old London. For a
+            certificate, start with the open-licence options above.
           </p>
         </Prose>
       </Section>
@@ -863,9 +815,9 @@ export function GothicContent() {
         </SectionHeading>
         <Prose>
           <p>
-            Display names and bios accept gothic characters almost
-            everywhere, while account handles reject them. The table shows
-            the field limits as of December 2026:
+            Display names and bios accept gothic text almost everywhere;
+            handles reject it. Test text from the gothic font generator in
+            the exact field before saving. Limits as of December 2026:
           </p>
         </Prose>
         <div className="mt-8">
@@ -892,13 +844,10 @@ export function GothicContent() {
             <Link href="/instagram-fonts" className={inlineLink}>
               IG fonts
             </Link>
-            , gothic styling is ready to paste into the Instagram name and
-            bio fields, while the handle stays plain. The character count
-            matters because every Fraktur letter sits above U+FFFF and is
-            stored as a surrogate pair. X documents a weighted count in which
-            these letters cost 2, so a 280-character post fits about 140
-            gothic letters. Many other apps measure text the same way, so
-            leave room in a 30-character name.
+            , paste gothic styling into the Instagram name and bio, and keep
+            the handle plain. Each Fraktur letter sits above U+FFFF, so X
+            counts it as 2 and a 280-character post fits about 140 gothic
+            letters. Leave room in a 30-character name.
           </p>
         </Prose>
       </Section>
@@ -911,11 +860,9 @@ export function GothicContent() {
           <div className="order-1 min-w-0">
             <Prose>
               <p>
-                For permanent work, the gothic font generator is a mock-up
-                tool, not a source of finished art. It has no kerning, no
-                ligatures and no swashes, and those details are what give a
-                real blackletter tattoo its shape. Use this process to get a
-                clean reference:
+                For permanent work, this gothic font generator is a mock-up
+                tool, not finished art: it has no kerning, ligatures or
+                swashes. Use this process for a clean reference:
               </p>
             </Prose>
             <ol className="mt-6 space-y-3">
@@ -942,12 +889,9 @@ export function GothicContent() {
         </div>
         <Prose>
           <p className="mt-6">
-            Musicians use the same PNG route for band branding on merch and
-            tour posters, and gamers in Discord communities use it for server
-            banners. For a band logo or a shop sign, start from that PNG and
-            give it to a designer. The open licences on these fonts allow
-            commercial use, but each typeface card shows its licence, so
-            confirm it before printing merchandise.
+            The same PNG route suits band merch, tour posters and Discord
+            banners. For a logo or shop sign, give the PNG to a designer,
+            and confirm each typeface licence before printing merchandise.
           </p>
         </Prose>
       </Section>
@@ -958,28 +902,19 @@ export function GothicContent() {
         </SectionHeading>
         <Prose>
           <p>
-            Blackletter began as a space-saving book hand in 12th-century
-            northern Europe, when scribes compressed rounded letters to fit
-            more text on expensive parchment. Johannes Gutenberg cut his type
-            to imitate the formal Textura hand for the 42-line Bible, first
-            available in about 1455. Renaissance Italian humanists later
-            called the style Gothic, using the name of the Goths as a word
-            for barbaric.
+            Blackletter began as a space-saving 12th-century book hand, and
+            Gutenberg imitated its formal Textura form for the 42-line Bible
+            of about 1455. Italian humanists later called it Gothic, meaning
+            barbaric.
           </p>
           <p>
-            Fraktur arrived in 1513, when the Augsburg printer Johann
-            Schönsperger set Emperor Maximilian I&apos;s prayer book in it,
-            and it stayed the main German print type for four centuries. On 3
-            January 1941 a circular signed by Martin Bormann ordered German
-            authorities to stop using it, falsely calling it Jewish letters.
-            The party letterhead on that circular was itself printed in
-            Fraktur.
+            Fraktur arrived in 1513 and stayed Germany&apos;s main print type
+            for four centuries, until a 1941 circular ordered authorities to
+            stop using it.
           </p>
           <p>
-            Since then the style has lived on in newspaper mastheads,
-            diplomas, beer labels and, from the 1970s, metal album covers and
-            tattoo flash. Goth text in a Discord name is the newest stop on
-            that line.
+            It lives on in mastheads, diplomas, beer labels, metal covers,
+            tattoos and now Discord names.
           </p>
         </Prose>
       </Section>
@@ -1011,9 +946,8 @@ export function GothicContent() {
         </SectionHeading>
         <Prose>
           <p>
-            Gothic lettering is an accent, and readability is the important
-            consideration: dense blackletter slows reading, so it works best
-            when everything around it stays plain. A quick guide:
+            Gothic lettering is an accent. Dense blackletter slows reading,
+            so keep everything around it plain:
           </p>
         </Prose>
         <ul className="mt-8 space-y-3">
@@ -1033,12 +967,11 @@ export function GothicContent() {
         </ul>
         <Prose>
           <p className="mt-6">
-            When you want a softer decorative line instead, the{" "}
+            For a softer decorative line, try the{" "}
             <Link href="/cursive-font-generator" className={inlineLink}>
               cursive
             </Link>{" "}
-            and calligraphy styles on our other pages give a similar mood
-            with easier capitals.
+            styles on our other pages, with easier capitals.
           </p>
         </Prose>
       </Section>

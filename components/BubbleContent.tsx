@@ -19,58 +19,58 @@ import {
 import { HomeFaqAccordion, type HomeFaqItem } from "./HomeFaqAccordion";
 import { withTableDataLabels } from "./contentTableLabels";
 
-/** Bubble Text Generator content written for Max, checks passed; exact copy. H1 as styled H2. */
+/** Bubble Text Generator content written for Max, shortened 17 Dec 2026. H1 as styled H2. */
 export const BUBBLE_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "Is LingoJam Online the same as lingojam.com?",
     answer:
-      "No. LingoJam Online at lingojam.online is an independent site with its own tools and pages. It is not lingojam.com and does not claim to be that site.",
+      "No. LingoJam Online at lingojam.online is an independent site with its own tools. It is not lingojam.com.",
   },
   {
     question: "Is this bubble text generator free?",
     answer:
-      "Yes, the copy and paste styles and the image font downloads on this page are free to use. There is no sign-up step before copying.",
+      "Yes. The copy and paste styles and image font downloads here are free, with no sign-up before copying.",
   },
   {
     question:
       "What is the difference between circle copy paste and circle copy and paste symbol results?",
     answer:
-      "Both point to ringed characters such as Ⓐ or ①. A circle copy and paste symbol is usually one glyph, while circle copy paste often means a whole word, and the circle copy paste symbol rows above cover single glyphs.",
+      "Both mean ringed characters such as Ⓐ or ①. A circle copy and paste symbol is usually one glyph; circle copy paste often means a whole word. The circle copy paste symbol rows above cover single glyphs.",
   },
   {
     question: "How do I get small circle copy and paste letters?",
     answer:
-      "Use the lowercase row ⓐ to ⓩ or the Lowercase style card. Small circle text reads softer than capitals, and parenthesized ⒜ to ⒵ is smaller still.",
+      "Use the lowercase row ⓐ to ⓩ or the Lowercase card. Small circle text reads softer than capitals; parenthesized ⒜ to ⒵ is smaller still.",
   },
   {
     question: "Can a circle font generator make a logo?",
     answer:
-      "A circle font generator makes text, and text alone rarely holds up as a logo at large sizes. For a circle text logo, use the Image Fonts downloads instead, where you control colour, size and transparent background. That gives clean edges for print and thumbnails.",
+      "A circle font generator makes text, which rarely holds up as a logo at large sizes. For a circle text logo, use Image Fonts, where you control colour, size and transparent background.",
   },
   {
     question: "Why does my bubble text font generator result change case?",
     answer:
-      "Filled families have no lowercase characters in Unicode, so small letters become capitals in black and squared styles. White bubbles and parenthesized letters keep both cases. Pick those families when the case carries meaning.",
+      "Filled families have no lowercase Unicode characters, so small letters become capitals in black and squared styles. White bubbles and parenthesized letters keep both cases.",
   },
   {
     question: "What does text in a circle mean for a profile?",
     answer:
-      "Text in a circle usually means a display name or bio line written with ringed letters, such as ⒶⓁⒾ. It is decoration on the visible name, while the username or handle stays plain. That split keeps the profile findable.",
+      "Text in a circle usually means a display name or bio line in ringed letters, such as ⒶⓁⒾ. The username stays plain, which keeps the profile findable.",
   },
   {
     question: "Does a circular font generator differ from this page?",
     answer:
-      "A circular font generator search usually wants ringed letters, sometimes with a circular badge layout. This page converts letters and offers image fonts, but does not bend a sentence around a circular path.",
+      "A circular font generator search usually wants ringed letters, sometimes in a circular badge layout. This page converts letters and offers image fonts, but does not bend text around a circular path.",
   },
   {
     question: "Does this page store the text I type?",
     answer:
-      "Conversion runs in your browser as you type, and Favorites and recent entries stay in your browser storage on your device. Clearing browser storage removes them, and they do not follow you to another phone. Avoid pasting passwords or private codes into any web tool.",
+      "Conversion runs in your browser, and Favorites and recent entries stay in browser storage on your device. Clearing storage removes them. Avoid pasting passwords or private codes into any web tool.",
   },
   {
     question: "Can I use bubble text in a Free Fire or PUBG name?",
     answer:
-      "Sometimes, but test in the rename screen before you commit, because rejection can waste a rename card. Reported nickname limits are 12 characters in Free Fire and 14 in PUBG Mobile, and black or squared letters may count double. Short white bubble tags fit most safely.",
+      "Sometimes. Test in the rename screen first, because rejection can waste a rename card. Reported limits are 12 characters in Free Fire and 14 in PUBG Mobile, and black or squared letters may count double. Short white bubble tags fit most safely.",
   },
 ];
 
@@ -213,7 +213,7 @@ export function BubbleContent() {
             <Prose>
               <p>
                 {
-                  "A bubble text generator turns plain letters into round, ringed characters such as ⒽⒺⓁⓁⓄ that you can paste into a bio, name, caption or message. This page gives you 126 copy and paste styles in four groups, plus 24 image fonts for posters and thumbnails. It also explains limits, boxes and emoji surprises before they spoil a name."
+                  "A bubble text generator turns plain letters into ringed characters such as ⒽⒺⓁⓁⓄ for a bio, name, caption or message. This page has 126 copy and paste styles in four groups, plus 24 image fonts for posters and thumbnails."
                 }
               </p>
             </Prose>
@@ -252,7 +252,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "This page turns plain words into circled, squared and bracketed letters you can copy into a bio, display name, caption or game tag. Below the tool you will find the style families, a copyable alphabet, platform limits and fixes for boxes, emoji surprises and rejected names."
+              "Turn plain words into circled, squared and bracketed letters for a bio, display name, caption or game tag. Below are the style families, a copyable alphabet, platform limits and fixes for boxes and rejected names."
             }
           </p>
         </Prose>
@@ -269,14 +269,14 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Our tool sorts its 126 styles into Classic Bubble (29), Black and Square (28), Decorated (51) and Framed (18). A Safe-only switch narrows the list to 6 styles when you want the plainest, most widely drawn set first. TRY samples load a short example into the box, which helps you judge a style before typing your own name."
+              "The 126 styles sit in Classic Bubble (29), Black and Square (28), Decorated (51) and Framed (18). Safe-only narrows the list to 6 plain, widely drawn styles. TRY samples load an example so you can judge a style first."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Bubble text generator output is still text, not a picture, so a bubble font copy and paste result can sit inside a sentence, nickname or caption. Each app draws the characters with its own font, so size and weight vary by phone."
+              "Bubble text generator output is still text, not a picture, so a bubble font copy and paste result can sit inside a sentence or caption. Each app draws it with its own font, so size and weight vary."
             }
           </p>
         </Prose>
@@ -288,7 +288,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "You do not need a circle keyboard installed, because conversion happens in your browser as you type, on phone or computer."
+              "No circle keyboard is needed, because conversion happens in your browser as you type."
             }
           </p>
         </Prose>
@@ -307,9 +307,7 @@ export function BubbleContent() {
               1
             </span>
             <p className="relative text-[15px] leading-relaxed text-text-secondary">
-              {
-                "Type or paste your word or short line into the box at the top of this page."
-              }
+              {"Type or paste your word or short line into the box at the top."}
             </p>
           </li>
           <li
@@ -327,7 +325,7 @@ export function BubbleContent() {
             </span>
             <p className="relative text-[15px] leading-relaxed text-text-secondary">
               {
-                "Scroll the style cards, use the category filter or Safe-only switch, then tap Copy on the version you like."
+                "Scroll the style cards, filter by category or Safe-only, then tap Copy."
               }
             </p>
           </li>
@@ -346,7 +344,7 @@ export function BubbleContent() {
             </span>
             <p className="relative text-[15px] leading-relaxed text-text-secondary">
               {
-                "Paste it into your bio, display name, caption or chat, and check how it looks before you save."
+                "Paste it into your bio, name, caption or chat, and check it before saving."
               }
             </p>
           </li>
@@ -354,7 +352,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Copy All grabs every visible style at once for comparing circle fonts in a notes app. Favorites, Share, Decorate and Customize handle reuse, links, frames and spacing. Favorites and recent entries stay in your browser storage."
+              "Copy All grabs every visible style for comparing circle fonts in a notes app. Favorites, Share, Decorate and Customize handle reuse, links, frames and spacing."
             }
           </p>
         </Prose>
@@ -369,7 +367,7 @@ export function BubbleContent() {
               {"VIP 7"}
             </code>
             {
-              " keeps its digit ringed in the classic style. Short inputs read best, because a full ringed sentence is slow to scan. This bubble text generator updates every card as you type."
+              " keeps its digit ringed in the classic style. Short inputs read best, as a full ringed sentence is slow to scan. This bubble text generator updates every card as you type."
             }
           </p>
         </Prose>
@@ -381,7 +379,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "The first cards on the page are Bubble, Spaced Bubble, Bubble Caps, Lowercase, Parenthesized, Halo Circled and Negative Circled. Squared, Negative Squared, Regional Indicator and Boxed Tiles follow, so the plain sets come before the decorated ones. A circled text generator and a round text generator are usually describing this same mix of rings and boxes."
+              "The first cards are Bubble, Spaced Bubble, Bubble Caps, Lowercase, Parenthesized, Halo Circled and Negative Circled, then Squared, Negative Squared, Regional Indicator and Boxed Tiles. A circled text generator and a round text generator usually mean this same mix of rings and boxes."
             }
           </p>
         </Prose>
@@ -396,9 +394,7 @@ export function BubbleContent() {
               </th>
               <td className={cellClass}>{"Ⓑⓤⓑⓑⓛⓔ"}</td>
               <td className={cellClass}>{"Bios, captions, names"}</td>
-              <td className={cellClass}>
-                {"Light rings can look faint at small sizes"}
-              </td>
+              <td className={cellClass}>{"Faint at small sizes"}</td>
             </tr>
             <tr className={rowClass}>
               <th scope="row" className={firstCellClass}>
@@ -406,9 +402,7 @@ export function BubbleContent() {
               </th>
               <td className={cellClass}>{"🅑🅤🅑🅑🅛🅔"}</td>
               <td className={cellClass}>{"Short tags and headings"}</td>
-              <td className={cellClass}>
-                {"Capitals only, heavier in name limits"}
-              </td>
+              <td className={cellClass}>{"Capitals only, counts heavier"}</td>
             </tr>
             <tr className={rowClass}>
               <th scope="row" className={firstCellClass}>
@@ -442,9 +436,7 @@ export function BubbleContent() {
               </th>
               <td className={cellClass}>{"A⃝B⃝C⃝"}</td>
               <td className={cellClass}>{"A hand-drawn ring look"}</td>
-              <td className={cellClass}>
-                {"The ring is an extra character per letter"}
-              </td>
+              <td className={cellClass}>{"Extra character per letter"}</td>
             </tr>
             <tr className={rowClass}>
               <th scope="row" className={firstCellClass}>
@@ -452,32 +444,26 @@ export function BubbleContent() {
               </th>
               <td className={cellClass}>{"✿Ⓛⓞⓥⓔ✿"}</td>
               <td className={cellClass}>{"Cute or aesthetic lines"}</td>
-              <td className={cellClass}>
-                {"Extra symbols eat character limits"}
-              </td>
+              <td className={cellClass}>{"Symbols eat character limits"}</td>
             </tr>
           </StyledTable>
         </div>
         <Prose>
           <p>
             {
-              "Hollow styles keep the background inside each ring, while filled styles print a dark disc with a pale letter. White bubbles suit longer lines, and black bubbles suit one or two words that must stand out."
+              "Hollow styles keep the background inside each ring; filled styles print a dark disc with a pale letter. White bubbles suit longer lines, black bubbles one or two words."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Two families need care. Regional Indicator letters build flag emoji from country codes, so a pair can merge into a flag. Halo letters join a letter with a combining ring that some fonts misplace or drop."
+              "Regional Indicator letters build flag emoji from country codes, so a pair can merge into a flag. Halo letters add a combining ring that some fonts misplace or drop."
             }
           </p>
         </Prose>
         <Prose>
-          <p>
-            {
-              "Decorated and framed cards mix rings with hearts, stars and borders for a cute finish. Pick one family per line, because mixing three in one name hurts reading."
-            }
-          </p>
+          <p>{"Pick one family per line, as mixing three hurts reading."}</p>
         </Prose>
       </Section>
       <Section id="bubble-alphabet-and-numbers" tinted>
@@ -487,7 +473,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "This circle alphabet is a copyable article reference, separate from the tool cards. Copy a row for a single circle letter, build words in a circle from the alphabet inside circle rows, or check whether your device draws every circle symbol copy and paste glyph."
+              "This circle alphabet is a copyable reference, separate from the tool cards. Copy a row for a single circle letter, build words in a circle from the alphabet inside circle rows, or test every circle symbol copy and paste glyph on your device."
             }
           </p>
         </Prose>
@@ -551,7 +537,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Numbers follow the same idea, and a numbers in circles font row helps with lists, steps and rankings. White circled numbers run as single characters from ⓪ to ㊿, covering 0 to 50. Black circled numbers run from ⓿ to ⓴, covering 0 to 20, and parenthesized numbers cover ⑴ to ⒇ with no zero."
+              "A numbers in circles font row helps with lists and rankings. White circled numbers run from ⓪ to ㊿ (0 to 50), black from ⓿ to ⓴ (0 to 20), and parenthesized numbers cover ⑴ to ⒇ with no zero."
             }
           </p>
         </Prose>
@@ -595,14 +581,14 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "The tool converts digits one at a time, so typing 10 gives two ringed digits rather than the single character ⑩. Copy ⑩ from the row above when you want one symbol for ten in a list. Nothing in Unicode gives a ready-made circled number above 50."
+              "The tool converts digits one at a time, so 10 becomes two ringed digits, not the single character ⑩. Copy ⑩ from the row above for lists. No ready-made circled number exists above 50."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Ready labels include ⒩⒠⒲, ⓈⒶⓁⒺ and ⓛⓞⓥⓔ. Names in a circle, such as ⒶⓁⒾ, work the same way, and letters inside circles should keep a plain copy nearby for search."
+              "Names in a circle, such as ⒶⓁⒾ, work the same way; keep a plain copy of letters inside circles nearby for search."
             }
           </p>
         </Prose>
@@ -614,7 +600,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Coverage differs by family. White bubbles have both cases, black and squared sets have capitals only, and parenthesized letters split across two Unicode blocks."
+              "White bubbles have both cases, black and squared sets have capitals only, and parenthesized letters split across two Unicode blocks."
             }
           </p>
         </Prose>
@@ -629,7 +615,7 @@ export function BubbleContent() {
               </th>
               <td className={cellClass}>{"Yes, Ⓐ to Ⓩ"}</td>
               <td className={cellClass}>{"Yes, ⓐ to ⓩ"}</td>
-              <td className={cellClass}>{"Yes, ⓪ to ⑨ and beyond"}</td>
+              <td className={cellClass}>{"Yes, ⓪ onwards"}</td>
             </tr>
             <tr className={rowClass}>
               <th scope="row" className={firstCellClass}>
@@ -667,30 +653,30 @@ export function BubbleContent() {
               <th scope="row" className={firstCellClass}>
                 {"Halo"}
               </th>
-              <td className={cellClass}>{"Yes, with a combining ring"}</td>
-              <td className={cellClass}>{"Yes, with a combining ring"}</td>
-              <td className={cellClass}>{"Yes, ring added per digit"}</td>
+              <td className={cellClass}>{"Yes, combining ring"}</td>
+              <td className={cellClass}>{"Yes, combining ring"}</td>
+              <td className={cellClass}>{"Yes, ring per digit"}</td>
             </tr>
           </StyledTable>
         </div>
         <Prose>
           <p>
             {
-              "Small letters turn into capitals in filled styles because Unicode never encoded lowercase black bubbles or lowercase squared letters. It is a character-set gap, not a setting you missed. Switch to white bubbles or parenthesized lowercase when case matters, such as in a small circle text line."
+              "Filled styles force capitals because Unicode never encoded lowercase black bubbles or squared letters. It is a character-set gap, not a missed setting. Use white bubbles or parenthesized lowercase when case matters, such as in a small circle text line."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Digits convert in Bubble, Parenthesized, Halo and Negative Circled styles. Squared styles leave digits plain, so 🄿🅁🄾7 mixes boxes with a normal 7."
+              "Digits convert in Bubble, Parenthesized, Halo and Negative Circled styles. Squared styles leave them plain, so 🄿🅁🄾7 mixes boxes with a normal 7."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Accents, punctuation and emoji mostly pass through unchanged, because enclosed sets cover basic Latin letters and digits. Test the exact name in the destination app, since allowlists differ."
+              "Accents and emoji mostly pass through unchanged; test in the destination app."
             }
           </p>
         </Prose>
@@ -704,7 +690,7 @@ export function BubbleContent() {
             <Prose>
               <p>
                 {
-                  "Bubble letters fit display names, bios, captions, comments and short headings, but rarely usernames or handles. A circle nickname belongs in the display name field, while the handle stays plain and searchable."
+                  "Bubble letters fit display names, bios, captions and short headings, but rarely usernames. A circle nickname belongs in the display name field; the handle stays plain and searchable."
                 }
               </p>
             </Prose>
@@ -720,7 +706,7 @@ export function BubbleContent() {
                   <td className={cellClass}>
                     {"Bio line or name field highlight"}
                   </td>
-                  <td className={cellClass}>{"Bio limit is 150 characters"}</td>
+                  <td className={cellClass}>{"150 character bio limit"}</td>
                 </tr>
                 <tr className={rowClass}>
                   <th scope="row" className={firstCellClass}>
@@ -729,9 +715,7 @@ export function BubbleContent() {
                   <td className={cellClass}>
                     {"Caption hook or profile line"}
                   </td>
-                  <td className={cellClass}>
-                    {"Keep the searchable words plain"}
-                  </td>
+                  <td className={cellClass}>{"Keep searchable words plain"}</td>
                 </tr>
                 <tr className={rowClass}>
                   <th scope="row" className={firstCellClass}>
@@ -747,52 +731,28 @@ export function BubbleContent() {
                     {"WhatsApp"}
                   </th>
                   <td className={cellClass}>{"About line or status text"}</td>
-                  <td className={cellClass}>
-                    {"Limits vary, so test before saving"}
-                  </td>
-                </tr>
-                <tr className={rowClass}>
-                  <th scope="row" className={firstCellClass}>
-                    {"Facebook"}
-                  </th>
-                  <td className={cellClass}>
-                    {"Post heading or page intro line"}
-                  </td>
-                  <td className={cellClass}>
-                    {"Long ringed paragraphs tire readers"}
-                  </td>
-                </tr>
-                <tr className={rowClass}>
-                  <th scope="row" className={firstCellClass}>
-                    {"Snapchat"}
-                  </th>
-                  <td className={cellClass}>
-                    {"Caption or display name accent"}
-                  </td>
-                  <td className={cellClass}>
-                    {"Check rendering on the other phone"}
-                  </td>
+                  <td className={cellClass}>{"Limits vary, test first"}</td>
                 </tr>
               </StyledTable>
             </div>
             <Prose>
               <p>
                 {
-                  "Platform Preview shows your line in 8 platform frames, catching awkward wrapping in narrow bio columns. Pair it with the name-limit checker for game and profile names."
+                  "Platform Preview shows your line in 8 platform frames, catching awkward wrapping. Pair it with the name-limit checker for game and profile names."
                 }
               </p>
             </Prose>
             <Prose>
               <p>
                 {
-                  "Gamers use ringed tags for nicks, clan names and squad labels. Free Fire and PUBG players should test in the rename screen first, because rejection can waste a rename card. Roblox tests in late 2026 found bubble letters refused, as of December 2026."
+                  "Gamers use ringed tags for nicks and squad labels. Test Free Fire and PUBG names in the rename screen first, because rejection can waste a rename card. Roblox refused bubble letters in late 2026 tests, as of December 2026."
                 }
               </p>
             </Prose>
             <Prose>
               <p>
                 {
-                  "Messages and captions work best with one highlighted word, such as ⒩⒠⒲, while the rest stays plain and searchable. Hashtags should stay plain, because ringed letters break tag matching."
+                  "In messages and captions, highlight one word, such as ⒩⒠⒲, and keep the rest plain and searchable. Hashtags should stay plain, because ringed letters break tag matching."
                 }
               </p>
             </Prose>
@@ -811,14 +771,14 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "A ringed letter looks like one character, and in white bubble styles it is one Unicode code point. Black bubbles, squared letters, parenthesized capitals and regional indicators sit above U+FFFF, so systems that count UTF-16 units charge two units for each one. That is why styled letters seem to count double in some name boxes."
+              "A white bubble letter is one Unicode code point. Black bubbles, squared letters, parenthesized capitals and regional indicators sit above U+FFFF, so systems counting UTF-16 units charge two units each. That is why styled letters can count double."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Four counts can apply to the same line: visible characters, code points, UTF-16 units and weighted counts. An X post, for example, weights each circled letter as 2 toward its 280 limit, as of December 2026. Knowing which count a field uses matters more than memorising one rule for every app."
+              "Four counts can apply: visible characters, code points, UTF-16 units and weighted counts. An X post weights each circled letter as 2 toward its 280 limit, as of December 2026. Check which count your field uses."
             }
           </p>
         </Prose>
@@ -832,77 +792,56 @@ export function BubbleContent() {
                 {"Instagram bio"}
               </th>
               <td className={cellClass}>{"150 characters"}</td>
-              <td className={cellClass}>
-                {"Official limit, counting method not stated"}
-              </td>
+              <td className={cellClass}>{"Counting method not stated"}</td>
             </tr>
             <tr className={rowClass}>
               <th scope="row" className={firstCellClass}>
                 {"Discord display name"}
               </th>
               <td className={cellClass}>{"32 characters"}</td>
-              <td className={cellClass}>
-                {"Tests suggest black bubbles may count double"}
-              </td>
-            </tr>
-            <tr className={rowClass}>
-              <th scope="row" className={firstCellClass}>
-                {"Discord username"}
-              </th>
-              <td className={cellClass}>{"2 to 32 characters"}</td>
-              <td className={cellClass}>
-                {"Plain letters, numbers, underscore and dot only"}
-              </td>
+              <td className={cellClass}>{"Black bubbles may count double"}</td>
             </tr>
             <tr className={rowClass}>
               <th scope="row" className={firstCellClass}>
                 {"X display name"}
               </th>
               <td className={cellClass}>{"50 characters"}</td>
-              <td className={cellClass}>
-                {"Counting method not officially verified"}
-              </td>
+              <td className={cellClass}>{"Counting method not verified"}</td>
             </tr>
             <tr className={rowClass}>
               <th scope="row" className={firstCellClass}>
                 {"Free Fire nickname"}
               </th>
               <td className={cellClass}>{"12 characters reported"}</td>
-              <td className={cellClass}>
-                {"Not published by Garena, test in game"}
-              </td>
+              <td className={cellClass}>{"Not published by Garena"}</td>
             </tr>
             <tr className={rowClass}>
               <th scope="row" className={firstCellClass}>
                 {"PUBG Mobile nickname"}
               </th>
               <td className={cellClass}>{"14 characters reported"}</td>
-              <td className={cellClass}>
-                {"Not published by Krafton, test in game"}
-              </td>
+              <td className={cellClass}>{"Not published by Krafton"}</td>
             </tr>
             <tr className={rowClass}>
               <th scope="row" className={firstCellClass}>
                 {"Roblox display name"}
               </th>
               <td className={cellClass}>{"3 to 20 characters"}</td>
-              <td className={cellClass}>
-                {"Bubble letters reported as refused"}
-              </td>
+              <td className={cellClass}>{"Reported as refused"}</td>
             </tr>
           </StyledTable>
         </div>
         <Prose>
           <p>
             {
-              "Limits marked reported come from guides and player tests, not from the game makers, so treat them as planning figures. Our name-limit checker covers Free Fire, PUBG, Roblox, Discord, WhatsApp and Instagram in one place. It warns before you paste, but the destination app still has the final say."
+              "Reported limits come from guides and player tests, not the game makers, so treat them as planning figures. Our name-limit checker covers Free Fire, PUBG, Roblox, Discord, WhatsApp and Instagram, but the destination app has the final say."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Paste the exact line into the real field and watch what survives. Truncation, rejection and boxes are different failures: shorten, choose plainer styles, or change family."
+              "Paste the exact line into the real field. Truncation, rejection and boxes are different failures: shorten, choose plainer styles, or change family."
             }
           </p>
         </Prose>
@@ -914,7 +853,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "A real font changes how plain letters are drawn, so the text underneath stays ordinary and searchable. Bubble text swaps each letter for a different enclosed character, which is why the ring survives pasting but search and counting behave differently. Installed fonts also offer colour, weight and shading controls that enclosed characters never carry."
+              "A real font redraws plain letters, so the text stays ordinary and searchable. Bubble text swaps each letter for an enclosed character, so the ring survives pasting but search and counting differ. Fonts also offer colour and weight controls enclosed characters never carry."
             }
           </p>
         </Prose>
@@ -924,7 +863,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Two Unicode blocks hold most bubble letters, with a third block adding whole numbers up to 50. Enclosed Alphanumerics (U+2460 to U+24FF) contains white circled letters, parenthesized lowercase, circled numbers 1 to 20 and the circled zero. Enclosed Alphanumeric Supplement (U+1F100 to U+1F1FF) holds black bubbles, squared letters, parenthesized capitals and regional indicators."
+              "Two Unicode blocks hold most bubble letters, with a third adding whole numbers to 50. Enclosed Alphanumerics (U+2460 to U+24FF) has white circled letters and numbers 0 to 20. Enclosed Alphanumeric Supplement (U+1F100 to U+1F1FF) holds black bubbles, squared letters and regional indicators."
             }
           </p>
         </Prose>
@@ -938,18 +877,14 @@ export function BubbleContent() {
                 {"Enclosed Alphanumerics"}
               </th>
               <td className={cellClass}>{"U+2460 to U+24FF"}</td>
-              <td className={cellClass}>
-                {"White bubbles, parenthesized lowercase, numbers 0 to 20"}
-              </td>
+              <td className={cellClass}>{"White bubbles, numbers 0 to 20"}</td>
             </tr>
             <tr className={rowClass}>
               <th scope="row" className={firstCellClass}>
                 {"Enclosed Alphanumeric Supplement"}
               </th>
               <td className={cellClass}>{"U+1F100 to U+1F1FF"}</td>
-              <td className={cellClass}>
-                {"Black bubbles, squared letters, parenthesized capitals"}
-              </td>
+              <td className={cellClass}>{"Black bubbles, squared letters"}</td>
             </tr>
             <tr className={rowClass}>
               <th scope="row" className={firstCellClass}>
@@ -958,47 +893,36 @@ export function BubbleContent() {
               <td className={cellClass}>{"U+3200 to U+32FF"}</td>
               <td className={cellClass}>{"Circled whole numbers 21 to 50"}</td>
             </tr>
-            <tr className={rowClass}>
-              <th scope="row" className={firstCellClass}>
-                {"Dingbats"}
-              </th>
-              <td className={cellClass}>{"U+2700 to U+27BF"}</td>
-              <td className={cellClass}>{"Black circled digits ❶ to ❿"}</td>
-            </tr>
           </StyledTable>
         </div>
         <Prose>
+          <p>{"These began as print symbols for lists and signage."}</p>
+        </Prose>
+        <Prose>
           <p>
             {
-              "These characters began as print symbols for lists, footnotes, maps and signage. Circled numbers marked steps and references, and enclosed letters labelled diagrams, long before social bios."
+              "A circle text symbol is not a font change, because the character differs from the plain letter. It travels with the text, so it survives pasting."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "A circle text symbol is not a font change, because the character differs from the plain letter. Enclosed characters travel with the text, so they survive pasting into another app."
+              "Circled letters sit in rings and a circular text line reads bolder; bracketed letters sit in round brackets and feel quieter."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Circled letters sit in rings, while bracketed letters sit in round brackets, and plain-text folding treats them differently. A circular text line reads bolder, and brackets feel quieter."
+              "Drawn bubble letters for posters use rounded outlines with shading, which copyable text cannot carry. A 3d bubble text generator request therefore points to artwork, not Unicode."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Drawn bubble letters are a separate craft for posters and printable lettering, built from rounded outlines with shading. Copyable text cannot carry shading, so a 3d bubble text generator request points to artwork, not Unicode."
-            }
-          </p>
-        </Prose>
-        <Prose>
-          <p>
-            {
-              "Image Fonts cover that side with 24 named fonts, including Baloo 2, Fredoka, Luckiest Guy and Titan One. Download transparent PNG or SVG files with colour and size controls for a circle text logo, thumbnail or poster."
+              "Image Fonts cover that side with 24 fonts, including Baloo 2, Fredoka, Luckiest Guy and Titan One. Download transparent PNG or SVG files with colour and size controls for a circle text logo, thumbnail or poster."
             }
           </p>
         </Prose>
@@ -1008,11 +932,7 @@ export function BubbleContent() {
           {"Common bubble text problems"}
         </SectionHeading>
         <Prose>
-          <p>
-            {
-              "Forum threads about ringed letters keep raising the same questions: names that do not fit, characters that count double, and lines that look fine on one phone and broken on another. The fixes below cover each case."
-            }
-          </p>
+          <p>{"The usual problems have simple fixes."}</p>
         </Prose>
         <SubHeading id="why-do-bubble-letters-show-as-boxes">
           {"Why do bubble letters show as boxes?"}
@@ -1020,35 +940,35 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Boxes, often called tofu, mean the device font has no glyph for that character. Older phones and game fonts miss the supplement block first, while white bubbles survive on more devices."
+              "Boxes, or tofu, mean the device font has no glyph for that character. Older phones and game fonts miss the supplement block first; white bubbles survive on more devices."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Coloured squares come from emoji presentation, not black bubbles turning into emoji. Negative squared 🅰, 🅱, 🅾 and 🅿 are blood-type and parking symbols, and Ⓜ also has an emoji form."
+              "Coloured squares come from emoji presentation. Negative squared 🅰, 🅱, 🅾 and 🅿 are blood-type and parking symbols, and Ⓜ also has an emoji form."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Plain digits inside a squared word are expected, because squared sets never included enclosed digits. A mixed result such as 🄽🄾7 is the character set speaking, not a copy error. Switch to white or black bubbles when the number must sit inside a ring."
+              "Plain digits in a squared word are expected, because squared sets have no enclosed digits. Switch to white or black bubbles when the number must sit in a ring."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "View the line on a second device, swap black or squared styles for white bubbles, and shorten it if a narrower screen truncates it."
+              "Check a second device, swap to white bubbles, and shorten if truncated."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "iPhone and Android support white bubbles broadly, and black or squared letters are common too. App filters can still reject them, so device support and app permission must both pass."
+              "iPhone and Android support white bubbles broadly, but app filters can still reject them."
             }
           </p>
         </Prose>
@@ -1060,7 +980,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Search may not match ringed letters to plain queries. Some systems fold white bubbles to plain letters, while black bubbles stay unchanged and can hide from exact searches."
+              "Search may not match ringed letters to plain queries. Some systems fold white bubbles to plain letters; black bubbles stay unchanged and can hide from exact searches."
             }
           </p>
         </Prose>
@@ -1109,21 +1029,21 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "White and squared styles fold back cleanly, while black styles need retyping and lose case. This page has no reverse converter, so keep your original plain text."
+              "White and squared styles fold back cleanly; black styles need retyping and lose case. This page has no reverse converter, so keep your plain original."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Screen readers may announce ringed letters by character name, skip them, or read the plain letter. Emoji-form letters can sound odd inside a word, so keep essential information plain."
+              "Screen readers may announce ringed letters by name, skip them, or read the plain letter, so keep essential information plain."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Skip bubble text for passwords, codes, addresses and instructions people must retype. A circled font line is display, not data."
+              "Skip bubble text for passwords, codes and addresses. A circled font line is display, not data."
             }
           </p>
         </Prose>
@@ -1135,14 +1055,14 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Short ringed lines read best, and a quick test in the destination app saves a rejected name or a broken bio. The formulas below keep the decoration tidy."
+              "Short ringed lines read best, so test in the destination app first."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "Short formulas keep ringed text tidy: a label plus plain words, a name plus one ringed tag, or a framed single word. Decorate and Customize build these patterns without manual symbol hunting."
+              "Short formulas keep ringed text tidy: a label plus plain words, a name plus one ringed tag, or a framed word. Decorate and Customize build these without manual symbol hunting."
             }
           </p>
         </Prose>
@@ -1156,7 +1076,7 @@ export function BubbleContent() {
             </span>
             <span className="text-[15px] leading-relaxed text-text-secondary sm:text-base">
               {
-                "Label first: ⒩⒠⒲ then your plain announcement, so the hook is ringed and the detail stays readable."
+                "Label first: ⒩⒠⒲ then a plain announcement, so the detail stays readable."
               }
             </span>
           </li>
@@ -1169,7 +1089,7 @@ export function BubbleContent() {
             </span>
             <span className="text-[15px] leading-relaxed text-text-secondary sm:text-base">
               {
-                "Name plus tag: your plain name, then a short ringed tag such as ⓋⒾⓅ or ⓅⓇⓄ."
+                "Name plus tag: your plain name, then a short ringed tag such as ⓋⒾⓅ."
               }
             </span>
           </li>
@@ -1181,9 +1101,7 @@ export function BubbleContent() {
               <Check className="h-3.5 w-3.5" />
             </span>
             <span className="text-[15px] leading-relaxed text-text-secondary sm:text-base">
-              {
-                "Framed word: one decorated word between matching symbols for a caption opener."
-              }
+              {"Framed word: one decorated word between matching symbols."}
             </span>
           </li>
           <li key={3} className="flex items-start gap-3">
@@ -1194,9 +1112,7 @@ export function BubbleContent() {
               <Check className="h-3.5 w-3.5" />
             </span>
             <span className="text-[15px] leading-relaxed text-text-secondary sm:text-base">
-              {
-                "Numbered steps: ① ② ③ before short instructions in a post or worksheet."
-              }
+              {"Numbered steps: ① ② ③ before short instructions."}
             </span>
           </li>
           <li key={4} className="flex items-start gap-3">
@@ -1207,24 +1123,20 @@ export function BubbleContent() {
               <Check className="h-3.5 w-3.5" />
             </span>
             <span className="text-[15px] leading-relaxed text-text-secondary sm:text-base">
-              {
-                "Soft sign-off: a lowercase ringed word such as ⓛⓞⓥⓔ at the end of a caption."
-              }
+              {"Soft sign-off: a lowercase ringed word such as ⓛⓞⓥⓔ."}
             </span>
           </li>
         </ul>
         <Prose>
           <p>
             {
-              "Popular examples include ⒽⒺⓁⓁⓄ, ⒼⒶⓂⒺ and ⓢⓐⓛⓔ. Country labels explain searches for japan bubble letters and japan in bubble letters, since JAPAN becomes ⒿⒶⓅⒶⓃ for travel posts or study notes."
+              "Popular examples include ⒽⒺⓁⓁⓄ and ⓢⓐⓛⓔ. Country labels explain searches for japan bubble letters and japan in bubble letters, since JAPAN becomes ⒿⒶⓅⒶⓃ."
             }
           </p>
         </Prose>
         <Prose>
           <p>
-            {
-              "Ring one idea per line and keep plain words beside it, because long ringed lines slow reading. Our "
-            }
+            {"Ring one idea per line and keep plain words beside it. Our "}
             <Link href="/fancy-symbols" className={inlineLink}>
               {"fancy symbols collection"}
             </Link>
@@ -1234,7 +1146,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "A bubble letter text generator result also marks sections in notes and timetables, with ringed numbers for steps. Keep step text plain so people can copy and search it."
+              "A bubble letter text generator result also marks sections in notes, with ringed numbers for steps. Keep step text plain so people can search it."
             }
           </p>
         </Prose>
@@ -1250,9 +1162,7 @@ export function BubbleContent() {
               <Check className="h-3.5 w-3.5" />
             </span>
             <span className="text-[15px] leading-relaxed text-text-secondary sm:text-base">
-              {
-                "Keep the handle or username plain, and put ringed letters in the display name."
-              }
+              {"Keep the handle plain; put ringed letters in the display name."}
             </span>
           </li>
           <li key={1} className="flex items-start gap-3">
@@ -1264,7 +1174,7 @@ export function BubbleContent() {
             </span>
             <span className="text-[15px] leading-relaxed text-text-secondary sm:text-base">
               {
-                "Choose white bubbles for longer lines and black bubbles for one or two words."
+                "White bubbles for longer lines, black bubbles for one or two words."
               }
             </span>
           </li>
@@ -1287,9 +1197,7 @@ export function BubbleContent() {
               <Check className="h-3.5 w-3.5" />
             </span>
             <span className="text-[15px] leading-relaxed text-text-secondary sm:text-base">
-              {
-                "Keep a plain copy of important lines for search and screen readers."
-              }
+              {"Keep a plain copy for search and screen readers."}
             </span>
           </li>
           <li key={4} className="flex items-start gap-3">
@@ -1300,16 +1208,14 @@ export function BubbleContent() {
               <Check className="h-3.5 w-3.5" />
             </span>
             <span className="text-[15px] leading-relaxed text-text-secondary sm:text-base">
-              {
-                "Shorten the line first when a field truncates it, instead of shrinking every word."
-              }
+              {"Shorten first when a field truncates the line."}
             </span>
           </li>
         </ul>
         <Prose>
           <p>
             {
-              "This is an online bubble text generator with no sign-up and no install, so the copy button is ready as soon as the page loads. App limits marked reported can change without notice. When a limit matters, such as a paid rename, test in the destination first."
+              "This is an online bubble text generator with no sign-up or install. Reported app limits can change, so test in the destination first when a limit matters, such as a paid rename."
             }
           </p>
         </Prose>
@@ -1326,11 +1232,11 @@ export function BubbleContent() {
               <Link href="/instagram-fonts" className={inlineLink}>
                 {"Instagram fonts page"}
               </Link>
-              {" gathers styles for bios and captions."}
+              {" gathers bio and caption styles."}
             </p>
             <p>
               {
-                "A short ringed label from this bubble text generator pairs well with plainer styles elsewhere on the site."
+                "A short ringed label from this bubble text generator pairs well with plainer styles on the site."
               }
             </p>
             <p>
