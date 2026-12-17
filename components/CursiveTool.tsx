@@ -997,7 +997,7 @@ export function CursiveTool({
           </div>
 
           {/* Compact name-limit line (same as Fancy page, under the input) */}
-          <NameLimitChecker text={inputText} compact defaultPlatform={variant === "instagram" ? "instagram-bio" : isRoblox ? "roblox-display" : isPubg ? "pubg-bgmi" : "free-fire"} />
+          <NameLimitChecker text={inputText} compact defaultPlatform={variant === "instagram" ? "instagram-bio" : variant === "discord" ? "discord" : isRoblox ? "roblox-display" : isPubg ? "pubg-bgmi" : "free-fire"} />
         </div>
       </div>
 
