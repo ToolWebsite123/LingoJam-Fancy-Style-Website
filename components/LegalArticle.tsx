@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import { HelpCircle, Sparkles } from "lucide-react";
 import { HomeFaqAccordion, type HomeFaqItem } from "./HomeFaqAccordion";
 
@@ -73,16 +72,6 @@ const FAQ: Record<LegalSlug, HomeFaqItem[]> = {
   ],
 };
 
-const ALT: Record<LegalSlug, [string, string]> = {
-  about: ["Burgundy illustration of creative lettering tools", "Burgundy illustration of decorative text styles"],
-  contact: ["Burgundy illustration of a feedback message", "Burgundy illustration of help and questions"],
-  privacy: ["Burgundy illustration representing private browser tools", "Burgundy illustration representing privacy choices"],
-  cookie: ["Burgundy illustration representing browser storage choices", "Burgundy illustration representing cookie settings"],
-  terms: ["Burgundy illustration representing website terms", "Burgundy illustration representing acceptable use"],
-  disclaimer: ["Burgundy illustration representing an important notice", "Burgundy illustration representing Unicode text display"],
-  accessibility: ["Burgundy illustration representing accessible text tools", "Burgundy illustration representing keyboard access"],
-};
-
 function SectionShell({
   id,
   heading,
@@ -111,24 +100,8 @@ function SectionShell({
   );
 }
 
-function LegalImage({ slug, number }: { slug: LegalSlug; number: 1 | 2 }) {
-  return (
-    <figure className="order-2 mx-auto w-full max-w-[460px] md:mx-0">
-      <Image
-        src={`/images/legal/${slug}-${number}.webp`}
-        alt={ALT[slug][number - 1]!}
-        width={1200}
-        height={800}
-        loading="lazy"
-        className="h-auto w-full rounded-3xl border border-border-subtle object-cover shadow-[var(--shadow-list)]"
-      />
-    </figure>
-  );
-}
-
-/** Structured article renderer matching tool-page content design:
- * full-width alternating sections, image right/text left, stacked
- * mobile tables, FAQ accordion, then Related Tools in the layout. */
+/** Structured article renderer: full-width alternating sections,
+ * stacked mobile tables, FAQ accordion, then Related Tools. */
 export function LegalArticle({
   slug,
   intro,
@@ -143,8 +116,7 @@ export function LegalArticle({
   return (
     <>
       <SectionShell heading="Overview" index={0}>
-        <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
-          <div className="order-1 min-w-0 space-y-5">
+        <div className="min-w-0 space-y-5">
             {intro.map((p, i) => (
               <p key={i} className="text-[15px] leading-relaxed text-text-secondary sm:text-base">{p}</p>
             ))}
@@ -160,8 +132,6 @@ export function LegalArticle({
                 ))}
               </ol>
             </nav>
-          </div>
-          <LegalImage slug={slug} number={1} />
         </div>
       </SectionShell>
 
@@ -222,12 +192,7 @@ export function LegalArticle({
         return (
           <div key={s.id} className="contents">
             <SectionShell id={s.id} heading={`${i + 1}. ${s.heading}`} index={i + 1}>
-              {i === 3 ? (
-                <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
-                  {body}
-                  <LegalImage slug={slug} number={2} />
-                </div>
-              ) : body}
+              {body}
             </SectionShell>
             {i === 0 && afterFirstSection ? (
               <SectionShell heading={slug === "cookie" ? "Your choices" : "Get in touch"} index={sections.length + 1}>
