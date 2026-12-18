@@ -324,8 +324,30 @@ export const CompactStyleCard = memo(function CompactStyleCard({
         {output}
       </p>
 
-      {/* Right: hover ⋯ menu + small copy icon button */}
+      {/* Right: always-visible favorite heart + hover ⋯ menu + copy icon */}
       <div className="cc-actions" onClick={(event) => event.stopPropagation()}>
+        <button
+          type="button"
+          onClick={() => onToggleFavorite(styleItem.id)}
+          aria-pressed={isFavorite}
+          aria-label={
+            isFavorite
+              ? `Remove ${styleItem.name} from favorites`
+              : `Add ${styleItem.name} to favorites`
+          }
+          title={isFavorite ? "Remove from favorites" : "Add to favorites"}
+          data-testid={`favorite-heart-${styleItem.id}`}
+          data-favorited={isFavorite ? "true" : "false"}
+          className={cn(
+            "cc-icon-btn cc-fav-btn",
+            isFavorite && "cc-fav-btn-active",
+          )}
+        >
+          <Heart
+            className={cn("h-[18px] w-[18px]", isFavorite && "fill-current")}
+            aria-hidden="true"
+          />
+        </button>
         <div ref={menuRef} className="relative inline-flex shrink-0">
           <button
             ref={menuButtonRef}

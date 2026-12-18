@@ -1,5 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#6D4AFF"/>
-  <path d="M18 15H26.5V41H44.5V49H18V15Z" fill="#FFFFFF"/>
-  <circle cx="43.5" cy="22" r="5.5" fill="#FFFFFF"/>
+  <defs>
+    <linearGradient id="lj-g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A4134C"/>
+      <stop offset="0.55" stop-color="#800F3A"/>
+      <stop offset="1" stop-color="#52001F"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#lj-g)"/>
+  <!-- Script L: calligraphic stem sweeping into a baseline flourish -->
+  <path d="M27 11c-3.4 8.6-5.2 18.4-5.2 28.2 0 7.4 3.4 11.3 10.4 11.3 5.4 0 10.8-2.3 15.3-6" stroke="#FFFFFF" stroke-width="6.4" stroke-linecap="round" fill="none"/>
+  <path d="M27 11c1.8-1.9 4.6-2.2 6.6-.8" stroke="#FFC7DA" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+  <!-- Sparkle -->
+  <path d="M47.5 9.5l1.7 4.6 4.6 1.7-4.6 1.7-1.7 4.6-1.7-4.6-4.6-1.7 4.6-1.7z" fill="#FFC7DA"/>
+  <circle cx="15.5" cy="47.5" r="2.4" fill="#FFC7DA"/>
 </svg>

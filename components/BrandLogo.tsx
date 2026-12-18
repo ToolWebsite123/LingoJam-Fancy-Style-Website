@@ -9,7 +9,9 @@ interface BrandLogoProps {
 }
 
 /**
- * Refined quill & serif wordmark driven by lib/site-config.
+ * Burgundy tile with a white script "L" + sparkle (same mark as
+ * public/icons/logo-mark.svg / favicon) beside the serif wordmark.
+ * Brand name driven by lib/site-config.
  */
 export function BrandLogo({
   className,
@@ -31,31 +33,57 @@ export function BrandLogo({
     >
       <span
         aria-hidden="true"
-        className={cn(
-          "flex h-6 w-6 shrink-0 items-center justify-center min-[380px]:h-8 min-[380px]:w-8",
-          isDark ? "text-white" : "text-[#800F3A]",
-        )}
+        className="flex h-8 w-8 shrink-0 items-center justify-center drop-shadow-[0_2px_6px_rgba(128,15,58,0.35)] min-[380px]:h-9 min-[380px]:w-9"
       >
-        {/* Clean minimal quill / calligraphy feather mark */}
+        {/* Script-L tile — identical to favicon / logo-mark.svg */}
         <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
+          width="36"
+          height="36"
+          viewBox="0 0 64 64"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="h-full w-full"
           role="presentation"
         >
-          <path
-            d="M20.2 3.8C15.4 4.1 10.6 7 7.6 11.4C6.5 13 5.8 14.8 5.4 16.6L3.6 20.4L7.4 18.6C9.2 18.2 11 17.5 12.6 16.4C17 13.4 19.9 8.6 20.2 3.8Z"
-            fill="currentColor"
+          <defs>
+            <linearGradient
+              id={`lj-logo-g-${variant}`}
+              x1="0"
+              y1="0"
+              x2="64"
+              y2="64"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0" stopColor="#A4134C" />
+              <stop offset="0.55" stopColor="#800F3A" />
+              <stop offset="1" stopColor="#52001F" />
+            </linearGradient>
+          </defs>
+          <rect
+            width="64"
+            height="64"
+            rx="15"
+            fill={`url(#lj-logo-g-${variant})`}
           />
           <path
-            d="M4.2 19.8L14.8 9.2"
-            stroke={isDark ? "#52001F" : "#FFFFFF"}
-            strokeWidth="1.4"
+            d="M27 11c-3.4 8.6-5.2 18.4-5.2 28.2 0 7.4 3.4 11.3 10.4 11.3 5.4 0 10.8-2.3 15.3-6"
+            stroke="#FFFFFF"
+            strokeWidth="6.4"
             strokeLinecap="round"
+            fill="none"
           />
+          <path
+            d="M27 11c1.8-1.9 4.6-2.2 6.6-.8"
+            stroke="#FFC7DA"
+            strokeWidth="4.6"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            d="M47.5 9.5l1.7 4.6 4.6 1.7-4.6 1.7-1.7 4.6-1.7-4.6-4.6-1.7 4.6-1.7z"
+            fill="#FFC7DA"
+          />
+          <circle cx="15.5" cy="47.5" r="2.4" fill="#FFC7DA" />
         </svg>
       </span>
       <span className="flex flex-col leading-none">

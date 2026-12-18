@@ -401,7 +401,7 @@ html[data-theme="dark"] .text-slate-800 {
     align-items: center;
     justify-content: center;
     border-radius: 0.5rem;
-    transition: background-color 150ms, color 150ms, opacity 150ms;
+    transition: background-color 150ms, color 150ms, opacity 150ms, transform 150ms;
   }
   .cc-menu-btn {
     color: var(--text-secondary);
@@ -439,6 +439,32 @@ html[data-theme="dark"] .text-slate-800 {
   }
   html[data-theme="dark"] .cc-copy-btn:hover {
     color: var(--text-main);
+  }
+  /* Favorite heart: always visible on every style card (Max, 18 Dec) */
+  .cc-fav-btn {
+    color: #b08a99;
+    opacity: 1;
+  }
+  .cc-fav-btn:hover {
+    background: #fceaf1;
+    color: var(--brand-primary);
+    transform: scale(1.12);
+  }
+  .cc-fav-btn:active {
+    transform: scale(0.92);
+  }
+  .cc-fav-btn-active {
+    color: var(--brand-primary);
+  }
+  html[data-theme="dark"] .cc-fav-btn {
+    color: #a97e8f;
+  }
+  html[data-theme="dark"] .cc-fav-btn:hover {
+    background: color-mix(in srgb, var(--brand-primary) 22%, transparent);
+    color: #f2a7c3;
+  }
+  html[data-theme="dark"] .cc-fav-btn-active {
+    color: #f2a7c3;
   }
   .cc-icon {
     height: 1rem;
