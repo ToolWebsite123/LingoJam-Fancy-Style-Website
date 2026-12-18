@@ -40,20 +40,19 @@ import { betweenLetters, buildDecorated } from "@/lib/decorated/decorated";
 type StyleConfig = Omit<TextStyle, "example">;
 
 /**
- * Custom Style Generator presets (redesign 17 Dec 2026): the old numbered
+ * Custom Style Builder presets (redesign 17 Dec 2026): the old numbered
  * 8-step builder panel is gone; the page now follows the standard tool-page
- * structure with preset cards. 144 styles = the builder's 36 base alphabets
+ * structure with preset cards. 108 styles = the builder's 36 base alphabets
  * (same set as BUILDER_BASE_ALPHABET_IDS in lib/generators/custom-builder.ts,
  * duplicated here because that module imports the registry — importing it
  * back would be circular; a unit test asserts the two lists match) crossed
- * with 4 treatments:
- *   Alphabets — base alphabet as-is, no added decoration
+ * with 3 treatments:
  *   Framed    — royal wing frame ꧁༺✧ … ✧༻꧂
  *   Symbols   — star symbols ⋆✦ … ✦⋆
  *   Spaced    — letter-spaced inside · … ·
- * Framed/Symbols/Spaced carry distinguishing wraps. Alphabets is the
- * plain base alphabet with no decoration added by default, so those
- * outputs intentionally match the base styles elsewhere in the registry.
+ * The plain base alphabets are NOT repeated here: they already exist as
+ * their own registry styles, and a "Custom Plain" card would be a
+ * duplicate of the typed text (audit Part 2).
  * Further customising (frame/symbols/case/digits) happens through the
  * standard Decorate + Customize toolbar on the page.
  */
@@ -107,7 +106,7 @@ export const CUSTOM_BASE_ALPHABET_IDS: readonly string[] = BASES.map(
   ([id]) => id,
 );
 
-type TreatmentId = "alpha" | "framed" | "symbol" | "spaced";
+type TreatmentId = "framed" | "symbol" | "spaced";
 
 const TREATMENTS: readonly {
   id: TreatmentId;
@@ -115,12 +114,6 @@ const TREATMENTS: readonly {
   apply: (styled: string) => string;
   note: string;
 }[] = [
-  {
-    id: "alpha",
-    label: "Custom",
-    apply: (styled) => styled,
-    note: "Plain base alphabet, nothing added; add a frame or symbols with the Decorate menu.",
-  },
   {
     id: "framed",
     label: "Framed",
@@ -135,7 +128,7 @@ const TREATMENTS: readonly {
   },
   {
     id: "spaced",
-    label: "Spaced",
+    label: "Custom Spaced",
     apply: (styled) => buildDecorated(betweenLetters(styled, " "), "· ", " ·"),
     note: "Letter spacing counts toward name and bio limits — check the length checker before pasting.",
   },
@@ -167,13 +160,12 @@ function customStyle(
   };
 }
 
-/** 144 preset styles: 4 treatments × 36 base alphabets. Registry 1651 → 1795. */
+/** 108 preset styles: 3 treatments × 36 base alphabets. Registry 1651 → 1759. */
 export const CUSTOM_STYLES: readonly StyleConfig[] = TREATMENTS.flatMap(
   (treatment) => BASES.map((base) => customStyle(treatment, base)),
 );
 
 export const CUSTOM_CATEGORY_IDS = {
-  alphabets: BASES.map(([id]) => `custom-alpha-${id}`),
   framed: BASES.map(([id]) => `custom-framed-${id}`),
   symbols: BASES.map(([id]) => `custom-symbol-${id}`),
   spaced: BASES.map(([id]) => `custom-spaced-${id}`),

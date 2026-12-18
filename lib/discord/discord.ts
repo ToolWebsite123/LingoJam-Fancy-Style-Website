@@ -1,7 +1,9 @@
+import { platformLimit } from "@/lib/platform-limits";
+export const DISCORD_BIO_LIMIT = platformLimit("discordBio");
 /**
 * Discord field logic for the Discord Font Generator page, from the
 * 15 Dec 2026 deep live audit: field tabs with UTF-16-aware limits
-* (display/nickname 32, About bio 190), username validation (Discord
+* (display/nickname 32, About bio 300), username validation (Discord
 * usernames reject fancy text), exact channel-name sanitizing,
 * Markdown + ANSI generators, and the timestamp generator nobody else
 * offers. Pure functions so everything is unit-testable.
@@ -21,25 +23,25 @@ export const DISCORD_FIELDS: readonly DiscordField[] = [
 {
 id: "display",
 label: "Display Name",
-limit: 32,
+limit: platformLimit("discordDisplayName"),
 hint: "Shown everywhere. Fancy Unicode works here — 32 characters max, and styled letters count double.",
 },
 {
 id: "nickname",
 label: "Server Nickname",
-limit: 32,
+limit: platformLimit("discordNickname"),
 hint: "Per-server name, same 32 limit. Some servers ask for mentionable plain nicknames.",
 },
 {
 id: "bio",
 label: "About Bio",
-limit: 190,
-hint: "Profile About Me, 190 characters. Markdown works in bios too — see the generator below.",
+limit: platformLimit("discordBio"),
+hint: "Profile About Me, 300 characters. Markdown works in bios too — see the generator below.",
 },
 {
 id: "channel",
 label: "Channel Name",
-limit: 100,
+limit: platformLimit("discordChannel"),
 hint: "Discord lowercases channel names, turns spaces into hyphens and strips most symbols. Preview shows exactly what will be saved.",
 },
 ] as const;

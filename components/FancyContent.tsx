@@ -38,7 +38,7 @@ export const FANCY_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "How many styles does this fancy text generator have?",
     answer:
-      "It shows 1,795 copy-paste styles plus 24 image fonts, and the category menu lets you narrow them down quickly.",
+      "It shows 1,759 copy-paste styles plus 24 image fonts, and the category menu lets you narrow them down quickly.",
   },
   {
     question:
@@ -49,7 +49,7 @@ export const FANCY_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "How do you write fancy alphabet letters on a phone?",
     answer:
-      "Write the word in this page's input, tap copy on the look you want, then drop it into your app. For single letters, take them one by one from the Fancy Alphabet section.",
+      "Type the word in the box at the top of this page, tap copy on the style you want and paste it into your app. For a single letter, type only that letter.",
   },
   {
     question: "Can I put cool fonts copy and paste styles in my Instagram bio?",
@@ -85,11 +85,11 @@ export const FANCY_FAQ_ITEMS: readonly HomeFaqItem[] = [
 
 const STEPS = [
   "Write your name or message in the input box, or tap one of the TRY ideas such as Shadow King or Gaming Name to test a sample.",
-  "Pick a platform chip (Instagram, Discord, WhatsApp, Free Fire, PUBG / BGMI or Roblox) to see which results fit that app's name field.",
+  "Choose an app from the app dropdown. For a game name, each style card then shows its UTF-16 count and whether it fits or is too long for that game.",
   "Narrow the list with the style search, the category menu or the sort order (Popular or A to Z).",
   "Use Decorate or Customize if you want symbols, frames or your own mix around the letters.",
   "Press copy on one style, or Copy All to grab every result at once.",
-  "Check the Platform Preview, which shows the text inside mock Instagram, TikTok, Discord, WhatsApp, Facebook, Free Fire and X layouts before you paste it for real.",
+  "Paste the copied style into Instagram, TikTok, Discord, WhatsApp, Facebook, Free Fire or X and check it in that field before you save it for real.",
 ] as const;
 
 const CATEGORIES = [
@@ -126,7 +126,7 @@ const PLATFORMS = [
   ["Instagram", "Display name, bio, captions, comments", "@username", "Bio limit is 150 characters"],
   ["TikTok", "Display name, bio, captions", "@username", "Bio limit is 80 characters"],
   ["X", "Posts, bio, display name", "@handle", "Styled letters count as 2 toward the 280 limit"],
-  ["Discord", "Display names, server and channel names", "Some older phones", "The mobile app can show boxes for some styles; chat also has its own bold and strikethrough shortcuts"],
+  ["Discord", "Display names, server and channel names", "Username", "The mobile app can show boxes for some styles; chat also has its own bold and strikethrough shortcuts"],
   ["LinkedIn", "Posts, comments, About", "Best avoided in your headline", "Search does not match styled keywords"],
   ["WhatsApp", "Messages, status, profile name", "Nothing major", "It also has built-in bold, italic and strikethrough (asterisks, underscores, tildes)"],
   ["Facebook", "Posts, comments, Page names", "Personal profile name", "Name rules reject symbols and mixed scripts"],
@@ -260,14 +260,14 @@ export function FancyContent() {
       {/* Intro — content H1 rendered as styled H2 (single H1 stays in hero) */}
       <Section id="fancy-text-generator-intro">
         <SectionHeading icon={Type}>
-          Fancy Text Generator: Cool Fonts and Cute Fonts to Copy and Paste
+          Cool and cute styles you can copy and paste
         </SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0">
             <Prose>
               <p>
                 This fancy text generator turns one line of plain typing into
-            1,795 copy-paste styles, from bold and cursive to bubble, gothic
+            1,759 copy-paste styles, from bold and cursive to bubble, gothic
             and glitch. Each result is ordinary text, so it pastes into an
             Instagram bio, a Discord name, a game tag or a chat. There is no
             sign-up, and 24 image fonts are there for looks that text alone
@@ -304,7 +304,7 @@ export function FancyContent() {
 
       <Section id="what-is-a-fancy-text-generator" tinted>
         <SectionHeading icon={Sparkles}>
-          What is a fancy text generator?
+          What fancy text is, and is not
         </SectionHeading>
         <Prose>
           <p>
@@ -439,12 +439,10 @@ export function FancyContent() {
         </SectionHeading>
         <Prose>
           <p>
-            People search for the same tool under many names, and each one
-            leans toward a different set of styles. Cool fonts usually means
-            bold, gothic, glitch and gaming tags, while cute fonts copy and
-            paste best as bubble letters, small caps and script with hearts
-            or flowers around them. Fancy letters, cute letters and fancy
-            words mostly mean script and Fraktur, the looks that resemble
+            Each look leans toward a different set of styles. A cool look
+            usually means bold, gothic, glitch and gaming tags, while a cute
+            look works best as bubble letters, small caps and script with
+            hearts or flowers around them. Script and Fraktur resemble
             wedding invitations or old book titles.
           </p>
           <p>
@@ -463,9 +461,8 @@ export function FancyContent() {
           <p>
             The cursive 𝓯𝓻𝓮𝓪𝓴𝔂 look that spread through meme pages is a bold
             script Unicode style, not a separate font. It grew out of the
-            ironic &quot;freaky&quot; meme wave on Instagram and X that
-            started in late 2023, and people still ask for a freaky font by
-            name. Any bold cursive style on this page produces it.
+            ironic &quot;freaky&quot; meme wave on Instagram and X, and
+            people still ask for a freaky font by name. Any bold cursive style on this page produces it.
           </p>
         </Prose>
       </Section>
@@ -539,17 +536,11 @@ export function FancyContent() {
         <SectionHeading icon={Type}>Fancy letters from A to Z</SectionHeading>
         <Prose>
           <p>
-            The Fancy Alphabet section near the bottom of the tool lists every
-            capital and small letter in the chosen style, ready to copy one
-            at a time. This is the easiest way to build a single decorative
-            initial, a monogram or a name with mixed styles.
-          </p>
-          <p>
-            If you want to know how to write fancy letters on a phone
-            keyboard, the alphabet is the shortcut: copy the letters you
-            need, paste them in order, and check spacing before you save.
-            Handwritten lettering is a different skill, but the same alphabet
-            works as a reference sheet for practising each shape.
+            Type a word in the box at the top of this page to see it in
+            every style, then tap copy on the look you want and paste it
+            into your app. For a single decorative initial or monogram,
+            type only that letter. Numbers change only in styles that
+            have their own digits.
           </p>
         </Prose>
       </Section>
@@ -648,8 +639,7 @@ export function FancyContent() {
             to read in bold or small caps.
           </p>
           <p>
-            Fancy text generator users on forums mostly ask for the same
-            thing: readable styles that do not break. Bold sans, typewriter
+            Readable styles that do not break are a safe place to start. Bold sans, typewriter
             (monospace) and simple cursive are the safest picks; italic suits
             quotes, strikethrough suits jokey corrections, and monospace
             suits clan tags. For formal work such as a CV, a business email
@@ -657,7 +647,7 @@ export function FancyContent() {
           </p>
           <p>
             Finally, match the style to the place. Gaming tags benefit from
-            the platform chips, which show what fits; social bios suit script
+            the app dropdown, which shows what fits; social bios suit script
             and bubble; and anything people need to search for, such as your
             real name or business, should stay plain. Server and channel
             names have their own picks on the{" "}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  BRAND_DISPLAY_NAME,
   BRAND_NAME,
   CONTACT_EMAIL,
   SITE_DOMAIN,
@@ -23,7 +24,8 @@ import {
 } from "@/lib/utils/plural";
 describe("site config (single source of truth)", () => {
   it("exports brand, existing contact email, domain, empty socials", () => {
-    expect(BRAND_NAME).toBe("LingoJam"); // placeholder until Max renames
+    expect(BRAND_NAME).toBe("LingoJam"); // short/sample word
+    expect(BRAND_DISPLAY_NAME).toBe("LingoJam Online"); // Audit Part 5 public brand
     expect(CONTACT_EMAIL).toBe("hello@lingojam.online");
     expect(SITE_DOMAIN).toBe("lingojam.online");
     expect(SITE_URL).toBe("https://lingojam.online");
@@ -39,7 +41,8 @@ describe("site config (single source of truth)", () => {
   });
 
   it("BRAND_CONFIG derives from site-config", () => {
-    expect(BRAND_CONFIG.name).toBe(BRAND_NAME);
+    expect(BRAND_CONFIG.name).toBe(BRAND_DISPLAY_NAME);
+    expect(BRAND_CONFIG.shortName).toBe(BRAND_NAME);
     expect(BRAND_CONFIG.siteUrl).toBe(SITE_URL);
     expect(BRAND_CONFIG.contactEmail).toBe(CONTACT_EMAIL);
   });

@@ -356,7 +356,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
   },
   {
     id: "text-repeater",
-    name: "Text Repeater Generator",
+    name: "Text Repeater",
     url: "/text-repeater",
     category: "Translators",
     primaryKeyword: "text repeater",
@@ -367,7 +367,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
   },
   {
     id: "custom-style-builder",
-    name: "Custom Style Generator",
+    name: "Custom Style Builder",
     url: "/custom-style-builder",
     category: "Font Styles",
     primaryKeyword: "custom fancy text builder",
@@ -375,7 +375,7 @@ export const MASTER_TOOL_REGISTRY: readonly ToolRegistryEntry[] = [
     isLive: true,
     navSection: "font-generator",
     shortDescription:
-      "144 custom style presets from 36 alphabets, plus frames, symbols and word mixing.",
+      "108 custom style presets from 36 alphabets, plus frames, symbols and word mixing.",
   },
   // Part B — Urdu stylish text + multi-platform Bio Builder (Live)
   {

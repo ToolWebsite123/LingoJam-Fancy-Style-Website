@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { countUnicodeCharacters, splitGraphemes } from "@/lib/unicode/limits";
 import {
   BOLD_FRAKTUR_MAP,
@@ -180,10 +181,10 @@ export const PLATFORM_CHAR_LIMITS: readonly {
   label: string;
   limit: number;
 }[] = [
-  { id: "instagram", label: "IG Bio", limit: 150 },
-  { id: "tiktok", label: "TikTok", limit: 80 },
-  { id: "x", label: "X Name", limit: 50 },
-  { id: "gaming", label: "Gaming ID", limit: 24 },
+  { id: "instagram", label: "IG Bio", limit: platformLimit("instagramBio") },
+  { id: "tiktok", label: "TikTok", limit: platformLimit("tiktokBio") },
+  { id: "x", label: "X Name", limit: platformLimit("xDisplayName") },
+  { id: "gaming", label: "Gaming ID", limit: platformLimit("gamingId") },
 ] as const;
 
 export function evaluatePlatformLimits(text: string): PlatformLimitStatus[] {

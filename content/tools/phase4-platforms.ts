@@ -323,7 +323,7 @@ export const PHASE4_PLATFORM_PAGES: Readonly<
       "/discord-fonts",
       "/tiktok-fonts",
       "/facebook-fonts",
-      "/x-fonts",
+      "/urdu-stylish-text",
       "/fancy-text-generator",
     ],
   },

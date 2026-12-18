@@ -1,15 +1,13 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import {
   GeneratorModeTabs,
   type GeneratorMode,
 } from "@/components/GeneratorModeTabs";
-import { PlatformPreview } from "@/components/PlatformPreview";
 import { cn } from "@/lib/utils/cn";
 import { BRAND_NAME } from "@/lib/site-config";
-import type { TextStyle } from "@/types/style";
 
 const FANCY_PRESETS = [
   "Shadow King",
@@ -41,11 +39,9 @@ interface FancyGeneratorWithPreviewProps {
 }
 
 /**
- * Generator + platform preview composition with lifted state: the platform
- * preview input and the main generator input share one state (two-way sync),
- * and clicking any style card selects that style in the preview dropdown.
- * Used by the fancy page (full catalog) and fancy-standard tool pages
- * (curated style list, e.g. cursive).
+ * Generator composition with lifted state. Used by the fancy page
+ * (full catalog) and fancy-standard tool pages (curated style list).
+ * Stylish design cards only — no builder/preview panels (Max, 18 Dec 2026).
  */
 export function FancyGeneratorWithPreview({
   styleIds,
@@ -62,12 +58,8 @@ export function FancyGeneratorWithPreview({
 }: FancyGeneratorWithPreviewProps = {}) {
   const [mode, setMode] = useState<GeneratorMode>("copy");
   const [inputText, setInputText] = useState<string>(defaultInputText);
-  const [previewStyleId, setPreviewStyleId] =
-    useState<string>(initialPreviewStyleId);
-
-  const handleStyleCardClick = useCallback((style: TextStyle) => {
-    setPreviewStyleId(style.id);
-  }, []);
+  // initialPreviewStyleId kept for API compatibility; preview panel removed.
+  void initialPreviewStyleId;
 
   // TRY presets: desktop/tablet above the mode tabs (original order);
   // mobile copy renders below the style-search toolbar via
@@ -128,7 +120,6 @@ export function FancyGeneratorWithPreview({
         initialVisibleCount={initialVisibleCount}
         inputText={inputText}
         onInputTextChange={setInputText}
-        onStyleCardClick={handleStyleCardClick}
         belowToolbarSlot={
           withImageFonts ? (
             <div
@@ -142,19 +133,6 @@ export function FancyGeneratorWithPreview({
         imageMode={withImageFonts && mode === "image"}
       />
 
-      {withImageFonts && mode === "image" ? null : (
-      <section aria-label="Platform preview" className="fancy-band-preview mt-2">
-        <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
-          <PlatformPreview
-            text={inputText}
-            onTextChange={setInputText}
-            selectedStyleId={previewStyleId}
-            onSelectedStyleIdChange={setPreviewStyleId}
-            styleIds={styleIds}
-          />
-        </div>
-      </section>
-      )}
     </>
   );
 }

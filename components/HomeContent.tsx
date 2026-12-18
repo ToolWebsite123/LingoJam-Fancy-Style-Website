@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { HomeFaqAccordion, type HomeFaqItem } from "./HomeFaqAccordion";
 import { withTableDataLabels } from "./contentTableLabels";
+import { platformLimit } from "@/lib/platform-limits";
 
 /**
  * Home page content supplied by Max (Google Doc "LingoJam Home Page
@@ -34,7 +35,7 @@ export const HOME_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "Is LingoJam free to use?",
     answer:
-      "LingoJam Online gives you a font generator free of limits, sign-up or app downloads on every page.",
+      "LingoJam Online gives you a font generator with no sign-up or app downloads on every page.",
   },
   {
     question: "Is this site the same as lingojam.com?",
@@ -86,7 +87,7 @@ const TOOL_GROUPS = [
   {
     group: "Fancy text",
     tools:
-      "Fancy text, cursive, bold, italic, gothic, bubble, small text, small caps, monospace, custom style builder",
+      "Fancy text, cursive, bold, italic, gothic, bubble, small text, small caps, monospace, Custom Style Builder",
     get: "Different fonts for names, bios and posts",
   },
   {
@@ -106,7 +107,7 @@ const TOOL_GROUPS = [
   },
   {
     group: "Converters and popular translators",
-    tools: "Morse code, binary, Pig Latin, text repeater",
+    tools: "Morse code, binary, Pig Latin, Text Repeater",
     get: "Coded, translated or repeated text",
   },
 ] as const;
@@ -135,9 +136,9 @@ const IDEAS = [
 ] as const;
 
 const INSTAGRAM_FIELDS = [
-  ["Username (@handle)", "No: letters, numbers, periods and underscores only", "30 characters", false],
-  ["Name (display name)", "Yes", "30 characters", true],
-  ["Bio", "Yes", "150 characters", true],
+  ["Username (@handle)", "No: letters, numbers, periods and underscores only", `${platformLimit("instagramUsername")} characters (reported)`, false],
+  ["Name (display name)", "Yes", `${platformLimit("instagramName")} characters (reported)`, true],
+  ["Bio", "Yes", `${platformLimit("instagramBio")} characters`, true],
   ["Captions and comments", "Yes", "2,200 characters", true],
 ] as const;
 
@@ -359,7 +360,7 @@ export function HomeContent() {
           {[
             "The site works as a font changer for places that only accept plain text, such as an Instagram bio, a Discord name or a game chat. It swaps each normal letter for a lookalike character, so 𝗕𝗼𝗹𝗱 and 𝒮𝒸𝓇𝒾𝓅𝓉 are really different characters, not a new typeface. That is why the result survives copy and paste: the app shows the characters in its own font, and the shape comes along with them.",
             "The site groups its tools into fancy text, social media, gaming names and text converters, so you can jump straight to the style you need. Each tool page has an input box, a live preview and a copy button. Nothing has to be installed, and the tools work on phones, tablets and desktop browsers.",
-            "LingoJam text styles also work as a quick text maker for short pieces: a name, a caption, a heading or a long text copy paste for a post. The English text converter changes only the letters a to z and A to Z, so numbers, emojis and punctuation usually stay as they are.",
+            "LingoJam text styles also work as a quick text maker for short pieces: a name, a caption, a heading or a long text copy paste for a post. Letters A to Z change in every style. Numbers change only in styles that have their own digits, such as bold, monospace, double-struck and bubble. In script, gothic and italic they stay plain, and emojis and most punctuation do not change.",
           ].map((text) => (
             <p
               key={text.slice(0, 24)}
@@ -437,11 +438,28 @@ export function HomeContent() {
                 <td className={cellClass}>{row.get}</td>
               </tr>
             ))}
+            <tr className={rowClass}>
+              <th scope="row" className={firstCellClass}>
+                Urdu and bios
+              </th>
+              <td className={cellClass}>
+                <Link href="/urdu-stylish-text" className={inlineLink}>
+                  Urdu Stylish Text
+                </Link>
+                {", "}
+                <Link href="/bio-builder" className={inlineLink}>
+                  Bio Builder
+                </Link>
+              </td>
+              <td className={cellClass}>
+                Decorated Urdu names and ready-made profile bios
+              </td>
+            </tr>
           </StyledTable>
         </div>
         <Prose>
           <p className="mt-6">
-            The custom style builder works as a lettering creator online: you
+            The Custom Style Builder works as a lettering creator online: you
             mix symbols and letter styles into a look of your own, then copy it
             like any other style.
           </p>
@@ -625,7 +643,7 @@ export function HomeContent() {
             "Copied fonts are not font files. They are Unicode characters, and Unicode is the shared list of characters that phones, computers and apps use, where every letter, symbol and emoji has its own number. As of Unicode 18.0 (released September 2026), the list holds more than 172,000 characters across hundreds of writing systems and symbol sets.",
             "Inside that list are whole alphabets that only look like styled Latin letters. The Mathematical Alphanumeric Symbols block, built for maths notation, holds bold, italic, script, Fraktur, double-struck and monospace letter fonts. Circled and squared letters come from the enclosed alphanumeric blocks, small caps come from phonetic alphabets, and glitch text stacks combining marks on top of each letter.",
             "A real font file is different: it is a set of drawings that a website or app applies to normal letters. You cannot paste Comic Sans into an Instagram bio, because the app decides which font to use. You can paste the lookalike characters, because they are text, not drawings.",
-            "Accent letters such as é or ñ, and other scripts such as Urdu, Hindi or Arabic, usually stay unchanged. Unicode has styled versions of the basic Latin alphabet only, so a letter converter can only swap the letters that have a styled twin.",
+            "Accented letters such as é or ñ, and scripts such as Urdu, Hindi or Arabic, stay unchanged in these tools. Unicode does include some styled Greek and Arabic letters, but they were made for mathematics, so this generator styles the basic Latin alphabet.",
           ].map((text) => (
             <article
               key={text.slice(0, 24)}

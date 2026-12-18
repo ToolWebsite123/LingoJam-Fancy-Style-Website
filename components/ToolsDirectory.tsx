@@ -12,6 +12,42 @@ export interface ToolsDirectoryGroup {
 }
 
 /**
+ * Search aliases for tools people look for under another name (Audit Part 2):
+ * twitter = X, emoji = Fancy Symbols, glitch = Zalgo,
+ * font maker = Custom Style Builder.
+ */
+export const TOOL_SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  "/x-fonts": ["twitter", "twitter fonts", "tweet", "x twitter"],
+  "/fancy-symbols": ["emoji", "emojis", "emoji symbols", "symbols emoji"],
+  "/zalgo-text-generator": ["glitch", "glitch text", "corrupted text"],
+  "/custom-style-builder": [
+    "font maker",
+    "custom style builder",
+    "font creator",
+    "make your own font",
+  ],
+};
+
+export function toolMatchesQuery(
+  tool: { name: string; href: string; description: string },
+  groupLabel: string,
+  rawQuery: string,
+): boolean {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return true;
+  if (
+    tool.name.toLowerCase().includes(q) ||
+    tool.description.toLowerCase().includes(q) ||
+    groupLabel.toLowerCase().includes(q)
+  ) {
+    return true;
+  }
+  return (TOOL_SEARCH_ALIASES[tool.href] ?? []).some(
+    (alias) => alias.includes(q) || q.includes(alias),
+  );
+}
+
+/**
  * Filterable directory of every live tool, grouped by category.
  * Data is passed in from the server page so the tool registry (and the
  * style registry it imports) stays out of the client bundle.
@@ -29,12 +65,8 @@ export function ToolsDirectory({
       groups
         .map((group) => ({
           ...group,
-          tools: group.tools.filter(
-            (tool) =>
-              !q ||
-              tool.name.toLowerCase().includes(q) ||
-              tool.description.toLowerCase().includes(q) ||
-              group.label.toLowerCase().includes(q),
+          tools: group.tools.filter((tool) =>
+            toolMatchesQuery(tool, group.label, q),
           ),
         }))
         .filter((group) => group.tools.length > 0),
@@ -62,7 +94,7 @@ export function ToolsDirectory({
             data-testid="tools-filter-input"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Filter tools… e.g. cursive, gaming, morse"
+            placeholder="Filter tools… e.g. twitter, emoji, glitch, font maker"
             className="min-h-12 min-w-0 flex-1 bg-transparent px-2.5 text-sm text-text-main placeholder:text-text-secondary/65 focus:outline-none"
           />
           {query.length > 0 ? (

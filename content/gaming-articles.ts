@@ -17,11 +17,11 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
     "sections": [
       {
         "id": "free-fire-stylish-name-generator",
-        "heading": "Free Fire Stylish Name Generator",
+        "heading": "Stylish names at a glance",
         "blocks": [
           {
             "type": "p",
-            "text": "A free fire stylish name turns a short nickname into lobby-ready text with styled letters, frames and marks such as 亗, ★ and ꧁ ꧂. This page builds 144 copy and paste styles, each card shows visible length beside its UTF-16 length, and adds a builder for nickname, guild, guild tag and bio text."
+            "text": "A free fire stylish name turns a short nickname into lobby-ready text with styled letters, frames and marks such as 亗, ★ and ꧁ ꧂. This page builds 144 copy and paste styles for a nickname, guild name, guild tag or bio line, and each card shows visible length beside its UTF-16 length with a fits badge."
           },
           {
             "type": "p",
@@ -31,11 +31,11 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
       },
       {
         "id": "generator",
-        "heading": "Free Fire Stylish Name Generator: 144 Styles to Copy",
+        "heading": "144 styles to copy",
         "blocks": [
           {
             "type": "p",
-            "text": "Enter a core word such as Shadow or Luna and the cards restyle it at once. Twenty-four styles sit in each of the Framed, Aesthetic, Cute, Bold, Gothic and Pro groups, so a free fire name generator search and a free fire nickname generator search land on the same tool."
+            "text": "Enter a core word such as Shadow or Luna and the cards restyle it at once. Twenty-four styles sit in each of the Framed, Aesthetic, Cute, Bold, Gothic and Pro groups, so every group can be compared on one screen."
           },
           {
             "type": "p",
@@ -43,7 +43,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Below the cards, the panel adds four counted modes, prefix and suffix boxes, a 20-symbol picker, invisible-space buttons, presets and a mock lobby preview. That is where a stylish name generator for free fire becomes practical, checking the string before any rename is paid for."
+            "text": "The cards do the practical work: each one shows its counts and whether it fits the budget, and the Decorate and Customize menus add frames and symbols around your word. Check the exact copied string in the rename box before any rename is paid for."
           }
         ]
       },
@@ -85,7 +85,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "The builder panel helps at step three with mode counters and prefix or suffix symbols. Its auto-trim suggestion removes outer frame marks first, then shortens the core."
+            "text": "At step three, read the counts on the card itself. If a design is too long, remove outer frame marks first, then shorten the core word."
           }
         ]
       },
@@ -231,7 +231,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "The picker labels each symbol with its visible cost and a risk label for boxes. Safer marks include ★, 『 』, ♔, ♕, ✦, × and ❖, while ꧁ ꧂ and ༺ ༻ are higher risk on phones lacking those glyphs."
+            "text": "Count each symbol as part of the name, and treat rare marks as a box risk. Safer marks include ★, 『 』, ♔, ♕, ✦, × and ❖, while ꧁ ꧂ and ༺ ༻ are higher risk on phones lacking those glyphs."
           },
           {
             "type": "table",
@@ -277,7 +277,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "The symbol palette and favorites idea is simple here: tap a symbol to place it before your styled core, or use its +S button to place it after. One matching pair plus one small extra mark is usually enough, and our [fancy symbols library](https://lingojam.online/fancy-symbols) holds more marks when a name needs a different accent."
+            "text": "The Decorate and Customize menus place symbols around your styled core. One matching pair plus one small extra mark is usually enough, and our [fancy symbols library](https://lingojam.online/fancy-symbols) holds more marks when a name needs a different accent."
           },
           {
             "type": "p",
@@ -291,7 +291,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "A normal keyboard space is widely reported to be refused or trimmed in the nickname field. Players therefore paste a blank-looking Unicode character between words, and the panel offers two candidates because reports conflict about which one current builds accept."
+            "text": "A normal keyboard space is widely reported to be refused or trimmed in the nickname field. Players therefore paste a blank-looking Unicode character between words, with two common candidates because reports conflict about which one current builds accept."
           },
           {
             "type": "table",
@@ -330,7 +330,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Preset nicks cover boys, girls and guild styles, and generated presets wrap your word in ready frames. Use them as patterns, not a famous player's exact name."
+            "text": "Name ideas for boys, girls and guilds work best as patterns: type your own core word and let the framed style cards wrap it. Use the ideas as patterns, not a famous player's exact name."
           },
           {
             "type": "ul",
@@ -347,7 +347,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a free fire stylish name that is already taken, a nickname for free fire variant helps: change the frame, change the frame before changing the word. Uniqueness applies to the whole decorated string, so ★Viper★, 『Viper』 and 亗Viper亗 are three different names to the game."
+            "text": "If a name is already taken, change the frame before changing the word. Uniqueness applies to the whole decorated string, so ★Viper★, 『Viper』 and 亗Viper亗 are three different names to the game."
           }
         ]
       },
@@ -361,7 +361,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Guides describe a 3 to 12 character guild field, with rename prices reported rather than published by Garena. The panel budgets guild text at 12 and tags at four."
+            "text": "Guides describe a 3 to 12 character guild field, with rename prices reported rather than published by Garena. Budget guild text at 12 characters and a member tag at about four."
           },
           {
             "type": "p",
@@ -369,7 +369,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "The bio helper budgets 50 characters, matching the signature length most guides report, though the repo notes that limit as unverified in-game. Bio colour codes such as [FF0000] for red, [b] for bold and [c] for centre are reported to work only in the signature field, and every bracket counts toward the total. Our [signature drafting page](https://lingojam.online/bio-builder) drafts longer profile text before you paste it."
+            "text": "Budget a bio signature at about 50 characters, matching the length most guides report; that limit is not verified in-game. Bio colour codes such as [FF0000] for red, [b] for bold and [c] for centre are reported to work only in the signature field, and every bracket counts toward the total. Our [Bio Builder](https://lingojam.online/bio-builder) drafts longer profile text before you paste it."
           }
         ]
       },
@@ -407,23 +407,23 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
       },
       {
         "id": "other-searches",
-        "heading": "Other Ways Players Search for This Tool",
+        "heading": "Safety: what this page never asks for",
         "blocks": [
           {
             "type": "p",
-            "text": "Spanish searches such as creadores de nombres para free fire and creador nombres para free fire mean name creators for the game. Cambio de nombre free fire is the rename itself, and nombre free fire means a Free Fire name, so the steps above apply."
+            "text": "This page only makes the text. The rename, any payment and the acceptance decision happen inside Garena's game, following the steps above."
           },
           {
             "type": "p",
-            "text": "Shorter searches point here too: ff names, nickname free fire and free fire id name describe the same job. Your UID, level, items and guild stay unchanged after a rename."
+            "text": "Your UID, level, items and guild stay unchanged after a rename; only the displayed nickname changes."
           },
           {
             "type": "p",
-            "text": "Some searches include a site suffix, such as name com free fire or nickname com free fire. A nickname creator for free fire only makes the text; rename, payment and acceptance happen inside Garena's game."
+            "text": "No website can add diamonds, cards or a rename to your account. Anything promising that in exchange for a login is after the account itself."
           },
           {
             "type": "p",
-            "text": "A name creator for free fire should never ask you to sign in with your game account. This page needs no sign-up, and an ff name creator that requests credentials is a warning sign, not a feature."
+            "text": "A name tool should never ask you to sign in with your game account. This page needs no sign-up, and any tool that requests credentials is a warning sign, not a feature."
           }
         ]
       },
@@ -465,7 +465,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "An image can never be pasted into the nickname field, because that field takes text only, so use the copy and paste free fire stylish name cards for the game itself, then reuse the same core word in an image font so your banner and lobby name match."
+            "text": "An image can never be pasted into the nickname field, because that field takes text only, so use the copy and paste cards for the game itself, then reuse the same core word in an image font so your banner and lobby name match."
           },
           {
             "type": "p",
@@ -486,7 +486,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
       },
       {
         "question": "Can I put a space in my nickname?",
-        "answer": "A normal space is widely reported to fail, so players paste a blank-looking character instead. Reports conflict between U+3164 and U+00A0 across updates, which is why the panel offers both and why each gap still counts as one character."
+        "answer": "A normal space is widely reported to fail, so players paste a blank-looking character instead. Reports conflict between U+3164 and U+00A0 across updates, which is why players try both and why each gap still counts as one character."
       },
       {
         "question": "How much does a rename cost?",
@@ -516,11 +516,11 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
     "sections": [
       {
         "id": "pubg-name-generator",
-        "heading": "PUBG Name Generator",
+        "heading": "Stylish nicknames at a glance",
         "blocks": [
           {
             "type": "p",
-            "text": "A pubg name generator turns one short word into lobby-ready lettering with brackets, crowns and clan marks. This page styles a nickname for PUBG Mobile and BGMI in 144 copy and paste designs, checks each card against a 14-character budget, and adds 24 image fonts for profile art."
+            "text": "One short word becomes lobby-ready lettering with brackets, crowns and clan marks. This page styles a nickname for PUBG Mobile and BGMI in 144 copy and paste designs, checks each card against a 14-character budget, and adds 24 image fonts for profile art."
           },
           {
             "type": "p",
@@ -530,11 +530,11 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
       },
       {
         "id": "generator-styles",
-        "heading": "PUBG name generator styles on this page",
+        "heading": "Styles on this page",
         "blocks": [
           {
             "type": "p",
-            "text": "In this pubg name generator, type a callsign once and every card redraws around it, from heavy pro frames to soft cute lettering. Six groups hold 22 designs each: Pro, Framed, Gothic, Cute, Bold plus Aesthetic."
+            "text": "Type a callsign once and every card redraws around it, from heavy pro frames to soft cute lettering. Six groups hold 22 designs each: Pro, Framed, Gothic, Cute, Bold plus Aesthetic."
           },
           {
             "type": "p",
@@ -542,7 +542,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "This pubg name generator box also works as a pubg nickname generator for a fresh account and as a pubg names generator when a squad wants matching variants. It also serves as a pubg name creator for clan trials, because one base word can be compared across every group before anyone spends a card."
+            "text": "The same box works for a fresh account, for matching squad variants and for clan trials, because one base word can be compared across every group before anyone spends a card."
           }
         ]
       },
@@ -560,17 +560,17 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Searches for a pubg font usually mean this character swap, and a mistyped pubg front search points to the same need. No downloadable typeface can be loaded into the nickname field, and the logo lettering of the game cannot become your handle."
+            "text": "This is a character swap, not a font file. No downloadable typeface can be loaded into the nickname field, and the logo lettering of the game cannot become your handle."
           }
         ]
       },
       {
         "id": "how-to-use",
-        "heading": "How to use the pubg name generator",
+        "heading": "How to use this page",
         "blocks": [
           {
             "type": "p",
-            "text": "In a pubg name generator, settle the wording first; characters added afterwards stay in plain form. Keep the base word short, ideally four to eight letters, so a frame still leaves room."
+            "text": "Settle the wording first; characters added afterwards stay in plain form. Keep the base word short, ideally four to eight letters, so a frame still leaves room."
           },
           {
             "type": "ol",
@@ -584,7 +584,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Decorate adds frames around the word, while Customize mixes alphabets, digit styles and case choices. A name-limit checker on the page includes a PUBG and BGMI setting, and the builder below the cards adds prefix and suffix symbols."
+            "text": "Decorate adds frames around the word, while Customize mixes alphabets, digit styles and case choices. A name-limit checker on the page includes a PUBG and BGMI setting, and each card shows whether the styled result fits."
           }
         ]
       },
@@ -639,7 +639,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "A pubg nickname style should survive being read at a glance by teammates calling rotations. Heavy frames suit a four-letter word; our [gaming nickname generator](https://lingojam.online/gaming-name-generator) helps choose that word."
+            "text": "A pubg nickname style should survive being read at a glance by teammates calling rotations. Heavy frames suit a four-letter word; our [gaming name generator](https://lingojam.online/gaming-name-generator) helps choose that word."
           }
         ]
       },
@@ -649,7 +649,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "PUBG name generator pages disagree on length, so this page budgets to the stricter figure and says so openly. Guides commonly report 14 characters for PUBG Mobile and BGMI, some report 16, and the official help pages checked for this article publish no nickname length at all."
+            "text": "Guides disagree on length, so this page budgets to the stricter figure and says so openly. Guides commonly report 14 characters for PUBG Mobile and BGMI, some report 16, and the official help pages checked for this article publish no nickname length at all."
           },
           {
             "type": "p",
@@ -707,11 +707,11 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "The symbol picker on this page lists 20 marks with their visible cost and a box-risk note. Lower-risk marks such as ★, ✦ and 『 』 draw on most devices, while Javanese wings ꧁ ꧂ and Tibetan ornaments ༺ ༻ are more likely to show as boxes in the game font. One pubg name symbol can separate a tag from a word, as in OP×Shadow, saving the slots a full frame would spend."
+            "text": "Common marks carry a visible cost and a box risk. Lower-risk marks such as ★, ✦ and 『 』 draw on most devices, while Javanese wings ꧁ ꧂ and Tibetan ornaments ༺ ༻ are more likely to show as boxes in the game font. One pubg name symbol can separate a tag from a word, as in OP×Shadow, saving the slots a full frame would spend."
           },
           {
             "type": "p",
-            "text": "For a tag name pubg squads can recognise, agree two to four letters, one bracket pair and one separator before anyone renames. Symbols for pubg username designs should match across the roster; see the [fancy symbol picker](https://lingojam.online/fancy-symbols) for rarer marks."
+            "text": "For a tag name pubg squads can recognise, agree two to four letters, one bracket pair and one separator before anyone renames. Symbols for pubg username designs should match across the squad; see the [fancy symbols library](https://lingojam.online/fancy-symbols) for rarer marks."
           }
         ]
       },
@@ -739,20 +739,16 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "In a pubg name generator, good pubg names start from how you play, then gain one decoration. Snipers suit Scope, Recon and Deadeye; rushers suit Viper, Blaze and Clutch; support players suit Revive, Medic and Cover."
+            "text": "Good names start from how you play, then gain one decoration. Snipers suit Scope, Recon and Deadeye; rushers suit Viper, Blaze and Clutch; support players suit Revive, Medic and Cover."
           },
           {
             "type": "p",
-            "text": "Among pubg names for boys, short military words with a crown or bracket pair stay readable: 亗LEGEND, 『VIPER』OP and ★SNIPER★. The best pubg names for boys are easy to shout in voice chat; a pubg boy handle should pass that spoken test."
+            "text": "Short military words with a crown or bracket pair stay readable: 亗LEGEND, 『VIPER』OP and ★SNIPER★. The best names are easy to shout in voice chat, so pass that spoken test before saving."
           },
           {
             "type": "p",
-            "text": "For a pubg girl name stylish enough for the lobby, soft marks around a firm word balance both sides: ♡QUEEN♡, 『Mochi』 and ★Angel★. Names for pubg duos work best as a matched pair, sharing one frame and differing by one word or symbol."
+            "text": "Soft marks around a firm word balance both sides: ♡QUEEN♡, 『Mochi』 and ★Angel★. Duo names work best as a matched pair, sharing one frame and differing by one word or symbol."
           },
-          {
-            "type": "p",
-            "text": "Spanish searches follow the same pattern, so nombres para pubg mobile and nombres pubg mobile lead to the same short-word method. Players looking for nombres para pubg mobile para copiar y pegar can copy any card here and paste it into the rename box."
-          }
         ]
       },
       {
@@ -761,11 +757,11 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "A bgmi name generator result and a PUBG Mobile result look alike, yet the accounts are separate. BGMI is Krafton's India edition with its own help centre and conduct rules, so a name saved in one game does not carry into the other. The same short design can be tried in both rename boxes, but each game decides acceptance and each rename spends that game's card."
+            "text": "A BGMI result and a PUBG Mobile result look alike, yet the accounts are separate. BGMI is Krafton's India edition with its own help centre and conduct rules, so a name saved in one game does not carry into the other. The same short design can be tried in both rename boxes, but each game decides acceptance and each rename spends that game's card."
           },
           {
             "type": "p",
-            "text": "A bgmi name symbol choice follows the same caution as a mobile one: common brackets and stars first, rare wings only after a preview check. When you need a name for bgmi that a squad can copy, plain letters with one shared mark beat a fragile alphabet; the [clan name generator](https://lingojam.online/clan-name-generator) builds that tag."
+            "text": "Symbol choices follow the same caution in both games: common brackets and stars first, rare wings only after a preview check. When a squad must copy the name, plain letters with one shared mark beat a fragile alphabet; the [clan name generator](https://lingojam.online/clan-name-generator) styles that tag."
           },
           {
             "type": "p",
@@ -803,7 +799,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "The builder on this page separates four fields: nickname, clan name, clan tag and bio. Helper budgets are set at 14 for the nickname, 20 for a clan name, 6 for a bracketed tag and 50 for a bio line."
+            "text": "Type each field into the same box in turn: nickname, clan name, clan tag and bio. Working budgets are 14 for the nickname, 20 for a clan name, 6 for a bracketed tag and 50 for a bio line, and the card badges judge the styled result against the limit you pick."
           },
           {
             "type": "p",
@@ -854,11 +850,11 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Clean wording matters more than clever symbols. BGMI conduct rules ban offensive, discriminatory and impersonating nicknames, including banned words disguised with extra characters, with penalties up to a 90-day ban and a forced rename. A name for pubg that stays clean in plain letters stays clean when styled, so check the base word before decorating it."
+            "text": "Clean wording matters more than clever symbols. BGMI conduct rules ban offensive, discriminatory and impersonating nicknames, including banned words disguised with extra characters, with penalties up to a 90-day ban and a forced rename. A name that stays clean in plain letters stays clean when styled, so check the base word before decorating it."
           },
           {
             "type": "p",
-            "text": "Players who arrive through a nickfinder com pubg search want what this pubg name generator gives: a short word, a readable style and a safe paste. A pubg name symbol should support that word, not bury it. A nickname creator for pubg or a name creator for pubg cannot check live availability, because no public lookup exists. The game alone confirms whether a design is free, valid and drawable on your account."
+            "text": "A symbol should support the word, not bury it. No name tool can check live availability, because no public lookup exists. The game alone confirms whether a design is free, valid and drawable on your account."
           }
         ]
       },
@@ -923,11 +919,11 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
     "sections": [
       {
         "id": "roblox-username-generator",
-        "heading": "Roblox Username Generator",
+        "heading": "Usernames and display names at a glance",
         "blocks": [
           {
             "type": "p",
-            "text": "This roblox username generator builds 30 plain username ideas from your keyword, vibe and length, then checks each idea against the format rules. Alongside it sit 144 styled text versions, a username checker, field counters and a profile preview. Availability is unchecked here, so Roblox sign-up or Settings gives the final answer."
+            "text": "Type a name and this page shows 144 styled text versions as copy and paste cards, each with its counts and a fits badge. Plain username ideas and the format rules are explained below so you can shape a spelling by hand. Availability is unchecked here, so Roblox sign-up or Settings gives the final answer."
           },
           {
             "type": "p",
@@ -937,28 +933,28 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
       },
       {
         "id": "how-to-use",
-        "heading": "How to use this Roblox username generator",
+        "heading": "How to use this page",
         "blocks": [
           {
             "type": "p",
-            "text": "Roblox username generator ideas start with one keyword you like, such as Shadow, Mochi or Pixel. Pick a vibe from Cool, Cute, Dark, Aesthetic, Gaming or Minimal, then choose Short (3 to 8), Medium (9 to 14) or Long (15 to 20). Numbers and one underscore can be switched on or off before you generate."
+            "text": "Roblox username ideas start with one keyword you like, such as Shadow, Mochi or Pixel. Choose a mood — cool, cute, dark, aesthetic, gaming or minimal — and a length, short (3 to 8), medium (9 to 14) or long (15 to 20), then join words by hand, adding numbers or one underscore only if the name needs them."
           },
           {
             "type": "ol",
             "items": [
-              "Type a keyword and pick a vibe and length.",
-              "Press Generate 30 more for a fresh batch of ideas.",
-              "Tap Check on an idea to load it into the username checker.",
-              "Copy one idea, or copy all 30, then test the exact spelling on Roblox."
+              "Type your display name, bio line or group text into the box.",
+              "Scan the 144 style cards, or narrow them with a category or Safe only.",
+              "Read the counts and fits badge on the card you like.",
+              "Copy one style, then test the exact pasted spelling on Roblox before saving."
             ]
           },
           {
             "type": "p",
-            "text": "Roblox username generator output follows the username format, because the tool rejects its own ideas when a rule fails. That still leaves two checks only Roblox can do: whether another account owns the name, and whether its word filter accepts it. Keep three favourites ready instead of falling for one spelling."
+            "text": "A plain username spelling still has to follow the username format rules below. That leaves two checks only Roblox can do: whether another account owns the name, and whether its word filter accepts it. Keep three favourites ready instead of falling for one spelling."
           },
           {
             "type": "p",
-            "text": "The checker explains a failure in plain words, such as too long, a space, a fancy character or more than one underscore. It also builds a plain version by stripping symbols and extra underscores, which you can copy or load back into the checker. A green format result means rule-valid, never available."
+            "text": "Check a plain spelling against the rules yourself: not too long, no spaces, no fancy characters and no more than one underscore, never first or last. Stripping symbols and extra underscores gives a plain version to test. Passing the format rules means rule-valid, never available."
           }
         ]
       },
@@ -1062,7 +1058,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Strong roblox username generator picks join two clear words, stay easy to say in voice chat and leave room for one small twist. The examples below are original shapes, not availability claims. Run any favourite through the checker, then test it on Roblox."
+            "text": "Strong roblox username generator picks join two clear words, stay easy to say in voice chat and leave room for one small twist. The examples below are original shapes, not availability claims. Check any favourite against the format rules, then test it on Roblox."
           },
           {
             "type": "h3",
@@ -1090,7 +1086,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a wider shortlist beyond one game, a [discord fonts tool](https://lingojam.online/discord-fonts) can test the same root word for a server profile. Bring the best plain spelling back here and check the Roblox rules again. A name that works elsewhere can still break the one underscore rule."
+            "text": "For a wider shortlist beyond one game, the [Discord fonts page](https://lingojam.online/discord-fonts) can test the same root word for a server profile. Bring the best plain spelling back here and check the Roblox rules again. A name that works elsewhere can still break the one underscore rule."
           }
         ]
       },
@@ -1100,11 +1096,11 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "A rare username generator roblox search usually means a short, clean name with no padding digits. Invented blends are the realistic route now, because dictionary words and obvious pairs were registered years ago. Shapes such as Vyrel, Kaelix, Nyxora, Qwilla, Zephyn, Onyxa, Kryven and Azurix show the pattern without promising that any one is free."
+            "text": "A short, clean name with no padding digits is the goal. Invented blends are the realistic route now, because dictionary words and obvious pairs were registered years ago. Shapes such as Vyrel, Kaelix, Nyxora, Qwilla, Zephyn, Onyxa, Kryven and Azurix show the pattern without promising that any one is free."
           },
           {
             "type": "p",
-            "text": "Rare-looking does not mean valuable or safe to buy. Roblox accounts and usernames are not a safe purchase from a stranger, and a seller asking for login details is a scam risk. Use this roblox username generator to make your own blend, check it on Roblox, and keep the account under your control."
+            "text": "Rare-looking does not mean valuable or safe to buy. Roblox accounts and usernames are not a safe purchase from a stranger, and a seller asking for login details is a scam risk. Make your own blend here, check it on Roblox, and keep the account under your control."
           },
           {
             "type": "table",
@@ -1154,27 +1150,27 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
       },
       {
         "id": "font-styles",
-        "heading": "Roblox font generator styles and display names",
+        "heading": "Styled display names",
         "blocks": [
           {
             "type": "p",
-            "text": "The roblox font generator side of this page styles your text in 144 copy and paste versions across six groups: Aesthetic, Bold, Cute, Framed, Gothic and Pro, each with 24 styles. A Safe only filter narrows the grid to 12 plainer styles. Clicking a card loads that style into the display preview, with prefix and suffix symbols you can add."
+            "text": "This page styles your text in 144 copy and paste versions across six groups: Aesthetic, Bold, Cute, Framed, Gothic and Pro, each with 24 styles. A Safe only filter narrows the grid to 12 plainer styles. Each card shows the finished styled line with its counts, and the Decorate and Customize menus add symbols around your words."
           },
           {
             "type": "p",
-            "text": "People searching roblox display names copy and paste usually want a decorated label, such as a bracketed or starred name. This page gives six presets from your own text, including corner brackets, stars, hearts, wings, a suffix mark and block frames. Each preset shows its visible length against the 20 character display budget."
+            "text": "For a decorated label, such as a bracketed or starred name, the Framed group wraps your own text in corner brackets, stars, hearts, wings and block frames. Each card shows its visible length against the 20 character display budget."
           },
           {
             "type": "p",
-            "text": "The symbol picker lists 20 symbols with a box risk note, from lower risk stars and brackets to higher risk wing and ornate glyphs. A symbol can look fine here and still show as a box, be filtered, or be refused by Roblox. Test one symbol in the bio before spending a display name change on it."
+            "text": "Symbols carry a box risk, from lower risk stars and brackets to higher risk wing and ornate glyphs. A symbol can look fine here and still show as a box, be filtered, or be refused by Roblox. Test one symbol in the bio before spending a display name change on it."
           },
           {
             "type": "p",
-            "text": "A roblox font changer does not change the Roblox app font or your username characters. It swaps plain letters for Unicode lookalikes, so the result is different text that may render differently on each device. The roblox text generator output therefore belongs in fields that accept varied text, with plain names kept for account fields."
+            "text": "Styled text does not change the Roblox app font or your username characters. It swaps plain letters for Unicode lookalikes, so the result is different text that may render differently on each device. It therefore belongs in fields that accept varied text, with plain names kept for account fields."
           },
           {
             "type": "p",
-            "text": "For symbols beyond the picker, the [fancy symbols picker](https://lingojam.online/fancy-symbols) gives more copy and paste marks to test in a bio. Start with one mark, save, then view your profile as another player would. If it hashes out or boxes, remove it rather than stacking more decoration."
+            "text": "For more symbols, the [fancy symbols library](https://lingojam.online/fancy-symbols) gives more copy and paste marks to test in a bio. Start with one mark, save, then view your profile as another player would. If it hashes out or boxes, remove it rather than stacking more decoration."
           }
         ]
       },
@@ -1184,29 +1180,29 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "The field modes count Username, Display Name, Bio and Group text with visible and UTF-16 counts side by side. That dual count matters because Roblox counting for styled characters is not verified here. A line that fits by visible count may still fail if Roblox counts the underlying units."
+            "text": "Username, display name, bio and group text each have their own limit, and the cards show visible and UTF-16 counts side by side. That dual count matters because Roblox counting for styled characters is not verified here. A line that fits by visible count may still fail if Roblox counts the underlying units."
           },
           {
             "type": "p",
-            "text": "Bio text is the roomiest place for roblox text, with a reported 1,000 character About limit and the same word filter as other profile text. Put the styled line, favourite experiences and a short greeting there, but leave out real name, age, school, town and contact details. A public bio can be read by strangers, not only friends."
+            "text": "Bio text is the roomiest place for styled text, with a reported 1,000 character About limit and the same word filter as other profile text. Put the styled line, favourite experiences and a short greeting there, but leave out real name, age, school, town and contact details. A public bio can be read by strangers, not only friends."
           },
           {
             "type": "p",
-            "text": "Group text uses a 50 character helper budget on this page, matching the reported Community name cap. Roblox guidance reported in December 2026 says a Community name can be updated only once every 90 days, so a group name needs more care than a display name. A [bio builder tool](https://lingojam.online/bio-builder) can help shape the profile lines that sit under a team name."
+            "text": "Budget group text at about 50 characters, matching the reported Community name cap. Roblox guidance reported in December 2026 says a Community name can be updated only once every 90 days, so a group name needs more care than a display name. A [bio builder tool](https://lingojam.online/bio-builder) can help shape the profile lines that sit under a team name."
           },
           {
             "type": "p",
-            "text": "The live preview shows display name, @username, bio, group line and a mock chat message together. It is a layout preview only, not a Roblox filter test and not proof that a symbol renders in an experience. Use it to judge length and readability, then confirm inside Roblox."
+            "text": "Judge display name, @username, bio and group line together on your real profile after pasting. No style card is a Roblox filter test or proof that a symbol renders in an experience, so confirm inside Roblox before you rely on a design."
           }
         ]
       },
       {
         "id": "change-names",
-        "heading": "How to change roblox font and names",
+        "heading": "How to change your display name",
         "blocks": [
           {
             "type": "p",
-            "text": "Searches for how to change roblox font usually mean changing the visible name style, because players cannot install a font into Roblox. Copy a styled line for the bio, or set a plain display name with capitals, one space or one underscore. The account username itself stays plain letters, numbers and one underscore."
+            "text": "Players cannot install a font into Roblox, so changing the visible name style means pasting different characters. Copy a styled line for the bio, or set a plain display name with capitals, one space or one underscore. The account username itself stays plain letters, numbers and one underscore."
           },
           {
             "type": "ol",
@@ -1254,7 +1250,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
     "faq": [
       {
         "question": "Is the generator free to use?",
-        "answer": "Yes. You can generate batches of 30 ideas, use the checker, copy styles and use the preview without sign-up on this page. Changing your actual @username on Roblox still requires Robux."
+        "answer": "Yes. You can type a name, copy from the 144 style cards and use the image fonts without sign-up on this page. Changing your actual @username on Roblox still requires Robux."
       },
       {
         "question": "Does it check if a username is available?",
@@ -1278,7 +1274,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
       },
       {
         "question": "What makes a username look rare?",
-        "answer": "Short length, few or no digits and an invented blend rather than a dictionary word. Most short real words are already taken. Generate several blends and test each spelling on Roblox."
+        "answer": "Short length, few or no digits and an invented blend rather than a dictionary word. Most short real words are already taken. Try several blends by hand and test each spelling on Roblox."
       },
       {
         "question": "Should I use my real name or birth year?",
@@ -1290,7 +1286,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
       },
       {
         "question": "What if my favourite name is taken?",
-        "answer": "Swap one word, add one middle underscore, add a short second word, or keep the exact words as your display name. Do not buy a name or account from a stranger. Generate a fresh variant and test it on Roblox."
+        "answer": "Swap one word, add one middle underscore, add a short second word, or keep the exact words as your display name. Do not buy a name or account from a stranger. Make a fresh variant by hand and test it on Roblox."
       }
     ],
     "images": [
@@ -1308,7 +1304,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
     "sections": [
       {
         "id": "gaming-name-generator",
-        "heading": "Gaming Name Generator",
+        "heading": "Gaming names at a glance",
         "blocks": [
           {
             "type": "p",
@@ -1322,7 +1318,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
       },
       {
         "id": "styles-and-budgets",
-        "heading": "Gaming name generator styles and game budgets",
+        "heading": "Styles and game budgets",
         "blocks": [
           {
             "type": "p",
@@ -1389,7 +1385,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Start with the plain wording, because styling cannot rescue a tag that is hard to say or spell. A username generator with name input works best when that name is short, personal and already close to the identity you want."
+            "text": "Start with the plain wording, because styling cannot rescue a tag that is hard to say or spell. It works best when that name is short, personal and already close to the identity you want."
           },
           {
             "type": "ol",
@@ -1398,7 +1394,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
               "Pick your game above the cards so badges use the right budget.",
               "Choose a group, search for a look, or switch on Safe only.",
               "Press Copy on one card, then paste it into the game or profile field.",
-              "Save the name only after checking the preview, lobby and a friend view."
+              "Save the name only after checking it in the game preview, the lobby and a friend view."
             ]
           },
           {
@@ -1407,7 +1403,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "This gaming name generator is a styling name maker and nickname maker, not an availability checker. It cannot see whether another player owns a tag, and no result here reserves a name on any platform."
+            "text": "This page styles names; it is not an availability checker. It cannot see whether another player owns a tag, and no result here reserves a name on any platform."
           }
         ]
       },
@@ -1657,7 +1653,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "An awesome name maker trick is blending: Ash plus Wraith becomes Ashraith, and Frost plus Falcon can shorten to Frostfal. Blends keep the sound personal while moving into a less crowded exact string."
+            "text": "A useful trick is blending: Ash plus Wraith becomes Ashraith, and Frost plus Falcon can shorten to Frostfal. Blends keep the sound personal while moving into a less crowded exact string."
           },
           {
             "type": "p",
@@ -1665,11 +1661,11 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "A gaming name generator or game nickname creator cannot promise uniqueness across services, and neither can this page. Check the exact spelling in each platform editor, starting with the account you care about most."
+            "text": "No name tool can promise uniqueness across services, and neither can this page. Check the exact spelling in each platform editor, starting with the account you care about most."
           },
           {
             "type": "p",
-            "text": "People also search for a jimpix username generator or other branded name generators when a first choice fails. This independent page is not that service; it styles your own wording and leaves availability checks to each platform."
+            "text": "This independent page styles your own wording and leaves availability checks to each platform."
           }
         ]
       },
@@ -1679,7 +1675,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "In the image tab, your wording is drawn across 24 gaming typefaces and downloads it as PNG or SVG. White on dark is the default, which suits clan banners, stream overlays, thumbnails and logos."
+            "text": "In the image tab, your wording is drawn in 24 gaming typefaces and can be downloaded as PNG or SVG. White on dark is the default, which suits clan banners, stream overlays, thumbnails and logos."
           },
           {
             "type": "p",
@@ -1794,11 +1790,11 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
     "sections": [
       {
         "id": "clan-name-generator",
-        "heading": "Clan Name Generator",
+        "heading": "Clan names at a glance",
         "blocks": [
           {
             "type": "p",
-            "text": "This gaming clan name generator builds a full clan identity, not just a pretty name, with 144 copy and paste styles, 30 name ideas at once, a matching tag, mottos and member roster formats. Pick a vibe, add your keyword, then copy the version that fits your game budget. The page also covers formulas, historical styles, character limits and what to do when a name is already taken."
+            "text": "This page styles a clan name, not just a pretty word, with 144 copy and paste style cards and fits badges for your game budget. Type your clan name, then copy the version that fits. The page also covers formulas, historical styles, character limits and what to do when a name is already taken."
           },
           {
             "type": "p",
@@ -1826,24 +1822,24 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
       },
       {
         "id": "how-to-use",
-        "heading": "How to use this clan generator",
+        "heading": "How to use this page",
         "blocks": [
           {
             "type": "p",
-            "text": "The tool above styles the name you type and invents fresh options from your keyword. No account is needed, and results update while you work."
+            "text": "The tool above styles the name you type as design cards. No account is needed, and every card updates while you work."
           },
           {
             "type": "ol",
             "items": [
               "Type your clan name or keyword, then scan the 144 style cards in the Elite, Gothic, Bold, Cute, Aesthetic and Framed groups.",
               "Turn on Safe only if your game rejects fancy letters, then copy the style that stays readable at small sizes.",
-              "In the idea generator, enter a keyword, choose one of six vibes and press Generate 30 more for a fresh batch.",
-              "Pick a tag suggestion, add a motto, check the roster formats and download the shortlist as a CSV file."
+              "Pick your game so the card badges judge against its clan budget, then compare the groups side by side.",
+              "Copy the style you like, agree a short tag with your members, and test the exact name in your game before anyone renames."
             ]
           },
           {
             "type": "p",
-            "text": "Clan name generator results from the idea section always contain your keyword, so a mascot, founder name or home town stays in every option. Shuffle again for another 30, and copy single ideas or the whole list for a member vote. Every idea shows a badge against the game budget you selected."
+            "text": "Every card keeps your exact wording, so a mascot, founder name or home town stays in every design. Copy a few favourites for a member vote, and read each card badge against the game budget you selected."
           }
         ]
       },
@@ -1853,7 +1849,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Most strong names follow a small set of formulas, and every idea contains your keyword when you use the builder. How clan names get built is simple once the shapes are visible, and the generator controls explained below are keyword, vibe, tag and budget. Features such as CSV export and the profile preview sit after those choices. A clan names generator shuffles word banks through these shapes, and understanding the shapes helps you fix a nearly right result by hand."
+            "text": "Most strong names follow a small set of formulas, and keeping your keyword inside the formula keeps the clan identity clear. Understanding the shapes helps you fix a nearly right name by hand, then type it into the box and copy the styled card that fits."
           },
           {
             "type": "table",
@@ -1903,7 +1899,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "A random clan name generator breaks a blank page, but output still needs your filter. The best clan names generator result is rarely first, and the cool clan names generator, good clan names generator and name generator for clans searches all describe this same job. Using the generator well means respecting rules to respect: pronounceable, readable, clean tag."
+            "text": "Random ideas break a blank page, but output still needs your filter, and the best result is rarely first. Keep three rules: pronounceable, readable, clean tag."
           }
         ]
       },
@@ -1913,7 +1909,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Historical styles borrow real naming logic, so a little accuracy makes them feel settled instead of random. The table below summarises the main traditions behind the keyword styles people search for."
+            "text": "Historical styles borrow real naming logic, so a little accuracy makes them feel settled instead of random. The table below summarises the main traditions."
           },
           {
             "type": "table",
@@ -1953,15 +1949,15 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "A fantasy clan name generator joins a describing word to a noun, such as Ashen Vanguard. Keep the main word short, because it still has to fit a tag and banner. Clan, Kin, Order and House set the tone first."
+            "text": "Fantasy names join a describing word to a noun, such as Ashen Vanguard. Keep the main word short, because it still has to fit a tag and banner. Clan, Kin, Order and House set the tone first."
           },
           {
             "type": "p",
-            "text": "A viking clan name generator draws on Norse kindred patterns, and viking clan names generator searches expect hard sounds and family endings. Real Norse families used patronymics and bynames, so saga style clan names are a gaming convenience. English epithets such as The Ravenfeeders read faster in lobbies."
+            "text": "Viking-style names draw on Norse kindred patterns, with hard sounds and family endings. Real Norse families used patronymics and bynames, so saga-style clan names are a gaming convenience. English epithets such as The Ravenfeeders read faster in lobbies."
           },
           {
             "type": "p",
-            "text": "A japanese clan name generator points at samurai house surnames, and a samurai clan names generator mixes real houses with invented surname style names. Those surnames come from places and landscape words. Family name comes first in Japanese order. A mongol clan name generator touches real lineage names such as Borjigin, so invent a steppe flavoured name instead of claiming one, just as Mac means son of in Scottish names."
+            "text": "Japanese-style names point at samurai house surnames, mixing real houses with invented surname-style names. Those surnames come from places and landscape words, and family name comes first in Japanese order. Mongol-style names touch real lineage names such as Borjigin, so invent a steppe-flavoured name instead of claiming one, just as Mac means son of in Scottish names."
           }
         ]
       },
@@ -1971,7 +1967,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "The tag is what other players actually see, so short names deserve their own pass. How the tags are made matters: initials based tag suggestions on this page turn Shadow Wolves into SW, SWLV, SHDW and similar options, and you can edit the tag by hand afterwards."
+            "text": "The tag is what other players actually see, so short names deserve their own pass. How the tags are made matters: initials turn Shadow Wolves into SW, SWLV, SHDW and similar options, and you can edit the tag by hand afterwards."
           },
           {
             "type": "table",
@@ -2011,15 +2007,15 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "A 3 letter clan names generator and a 3 letter clan name generator serve the same need, because three letters balance beside a nickname without crowding it. A 3-letter clan names generator result should still be pronounceable, since members will say the tag aloud. A 3 letter clan names generator with meaning goes one step further and gives each letter a word, such as AIM for Accuracy In Motion."
+            "text": "Three letters balance beside a nickname without crowding it, and the tag should still be pronounceable, since members will say it aloud. Giving each letter a word, such as AIM for Accuracy In Motion, adds meaning."
           },
           {
             "type": "p",
-            "text": "A 4 letter clan names generator and a 4 letter clan name generator suit squads that want a readable word rather than initials. Dropping vowels from a longer name is the classic route, so Tempest becomes TMPS and Shadow becomes SHDW. Read the result aloud to catch accidental rude readings before you register it."
+            "text": "Four letters suit squads that want a readable word rather than initials. Dropping vowels from a longer name is the classic route, so Tempest becomes TMPS and Shadow becomes SHDW. Read the result aloud to catch accidental rude readings before you register it."
           },
           {
             "type": "p",
-            "text": "A 5 letter clan names generator keeps a short word whole, which helps when the clan name itself is one word. A 6 letter clan names generator adds room for a number or a compound, but every extra letter costs space in tight nickname fields. Keep a backup tag one letter shorter in case your first choice does not fit."
+            "text": "Five letters keep a short word whole, which helps when the clan name itself is one word. Six add room for a number or a compound, but every extra letter costs space in tight nickname fields. Keep a backup tag one letter shorter in case your first choice does not fit."
           }
         ]
       },
@@ -2029,11 +2025,11 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "A video game clan name generator has to work in two places at once. The full name sits on the clan profile, Discord server and recruitment post, while the tag sits beside every member name in matches. Choose both together instead of shortening the name as an afterthought."
+            "text": "A clan name has to work in two places at once. The full name sits on the clan profile, Discord server and recruitment post, while the tag sits beside every member name in matches. Choose both together instead of shortening the name as an afterthought."
           },
           {
             "type": "p",
-            "text": "Sports crews differ again: a 2k clan names generator search expects basketball words carry the 2K flavour, such as Court Kings or Lockdown Crew. Members can style handles with a [gaming nickname tool](https://lingojam.online/gaming-name-generator), keeping the tag plain."
+            "text": "Sports crews differ again: basketball words carry the flavour, such as Court Kings or Lockdown Crew. Members can style handles with the [gaming name generator](https://lingojam.online/gaming-name-generator), keeping the tag plain."
           },
           {
             "type": "ul",
@@ -2048,14 +2044,14 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         ]
       },
       {
-        "id": "tags-mottos-roster",
-        "heading": "Clan tags, mottos and member roster formats",
+        "id": "tags-and-member-formats",
+        "heading": "Clan tags and member name formats",
         "blocks": [
           {
             "type": "table",
-            "caption": "Clan tags, mottos and member roster formats",
+            "caption": "Clan tags and member name formats",
             "head": [
-              "Roster format",
+              "Member format",
               "Example",
               "Best for"
             ],
@@ -2078,7 +2074,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
               [
                 "Dot",
                 "SW·Shadow",
-                "Minimal rosters"
+                "Minimal lists"
               ],
               [
                 "Cross",
@@ -2087,8 +2083,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
               ],
               [
                 "Pipe",
-                "SW \\",
-                "Shadow",
+                "SW | Shadow",
                 "Discord nicknames"
               ],
               [
@@ -2105,7 +2100,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Eight roster formats cover most games, and you can copy one line or the whole set. Mottos follow the same vibe, with six options per shuffle. For a Discord home, the [Discord fonts page](https://lingojam.online/discord-fonts) styles server names to match, while the plain spelling stays searchable."
+            "text": "Eight member name formats cover most games: agree one shape, type each member line into the box, and copy the styled card that matches. A short clan line under the name works best when it matches the same tone. For a Discord home, the [Discord fonts page](https://lingojam.online/discord-fonts) styles server names to match, while the plain spelling stays searchable."
           }
         ]
       },
@@ -2115,7 +2110,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Limits decide more names than taste does. The table separates published rules from helper budgets, because mixing the two is how players waste rename items."
+            "text": "Limits decide more names than taste does. The table separates published rules from working budgets, because mixing the two is how players waste rename items."
           },
           {
             "type": "table",
@@ -2149,12 +2144,12 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
               [
                 "Free Fire guild",
                 "12 on this page",
-                "Helper budget, unverified in-game"
+                "Working budget, unverified in-game"
               ],
               [
                 "PUBG and BGMI clan",
                 "20 on this page",
-                "Helper budget, unverified in-game"
+                "Working budget, unverified in-game"
               ],
               [
                 "Generic clan",
@@ -2169,7 +2164,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Styled letters complicate counting. Many mathematical letters are stored as two UTF-16 units, so a ten letter styled name can cost twenty against a limit. The dual counter on this page shows visible characters and UTF-16 units side by side, with a fits strip for every budget."
+            "text": "Styled letters complicate counting. Many mathematical letters are stored as two UTF-16 units, so a ten letter styled name can cost twenty against a limit. Each card on this page shows visible characters and UTF-16 units side by side, with a fits badge for the budget you pick."
           }
         ]
       },
@@ -2228,7 +2223,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
               [
                 "Tag use",
                 "Beside member names in matches",
-                "On banners, tabards and rosters"
+                "On banners, tabards and member lists"
               ],
               [
                 "Naming logic",
@@ -2304,15 +2299,15 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
     "faq": [
       {
         "question": "FAQ: is this an ai clan name generator?",
-        "answer": "No. Ideas come from keyword and vibe word banks combined by fixed patterns in your browser, not from a language model. That keeps every result tied to your keyword and your chosen tone."
+        "answer": "No. This page styles the clan name you type into copy and paste design cards in your browser; it does not invent names with a language model. The formulas and examples below help you shape the wording by hand."
       },
       {
-        "question": "How many clan names can I generate?",
-        "answer": "Each shuffle gives 30 ideas, and Generate 30 more deals a fresh batch from the same keyword and vibe. The style cards separately show 144 styled versions of the name you type. Copy one idea, copy all 30, or download the list as CSV with tag and motto."
+        "question": "How many clan name styles can I copy?",
+        "answer": "The style cards show 144 styled versions of the clan name you type, each with counts and a fits badge for your game budget. Copy one card, or copy a few favourites for a member vote."
       },
       {
         "question": "Can I build names around my own word?",
-        "answer": "Yes. Enter a mascot, place, founder name or inside joke as the keyword and every idea contains it. Short keywords leave more room for group words, so one strong word works best."
+        "answer": "Yes. Type a mascot, place, founder name or inside joke as part of the clan name and every style card keeps it. Short keywords leave more room for group words, so one strong word works best."
       },
       {
         "question": "How long should a clan tag be?",
@@ -2327,8 +2322,8 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
         "answer": "Sometimes, and sometimes never. Supercell clan names are permanent once created, while other games sell rename items or allow edits by the founder. Treat the first choice as permanent until your game proves otherwise."
       },
       {
-        "question": "Are the generated names free to use?",
-        "answer": "Yes, for your clan, guild, Discord server, story or stream, with no account and no watermark. Generated combinations may still match an existing group somewhere. Search the name in your game before printing banners or ordering merchandise."
+        "question": "Are the styled names free to use?",
+        "answer": "Yes, for your clan, guild, Discord server, story or stream, with no account and no watermark. A styled name may still match an existing group somewhere. Search the name in your game before printing banners or ordering merchandise."
       },
       {
         "question": "Is this site connected to lingojam.com?",
@@ -2336,7 +2331,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
       },
       {
         "question": "Does this page store the names I type?",
-        "answer": "Styles and ideas are generated locally in your browser while you type. Availability in any game is not checked, and no name is reserved for you. Never enter passwords or private details into online name tools."
+        "answer": "Styles are made locally in your browser while you type. Availability in any game is not checked, and no name is reserved for you. Never enter passwords or private details into online name tools."
       }
     ],
     "images": [
@@ -2346,7 +2341,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
       },
       {
         "src": "/images/gaming/clan-roster-tag-cards.webp",
-        "alt": "Clan roster tag cards in burgundy and pink"
+        "alt": "Clan tag cards in burgundy and pink"
       }
     ]
   }

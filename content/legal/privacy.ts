@@ -1,11 +1,21 @@
 import type { LegalSection } from "@/components/LegalArticle";
+import { CONTACT_EMAIL } from "@/lib/site-config";
 
 export const privacyIntro: string[] = [
   "This Privacy Policy explains what happens to information when you use our free Unicode text tools. The short version is simple: the words you type, paste, style, and copy are processed in your own browser, and you do not need an account to use the tools.",
   "Running any website still involves some information: preferences stored on your device, standard hosting request metadata, and anything you deliberately send through feedback or a broken-style report. This page separates those cases clearly.",
+  "Draft placeholders in square brackets, such as [OPERATOR NAME], still have to be completed and legally reviewed before this policy is published as final. They are shown rather than filled with invented details, and this draft makes no claim of compliance with any particular privacy law.",
 ];
 
 export const privacySections: LegalSection[] = [
+  {
+    id: "who-runs-this-website",
+    heading: "Who runs this website",
+    paragraphs: [
+      `This website is operated by [OPERATOR NAME], based in [COUNTRY]. The contact email address for privacy questions is ${CONTACT_EMAIL}, and the contact page also has a feedback form. The operator name and country are placeholders to be completed before publication; no other operator identity is claimed here.`,
+      "This is an independent website. It is not lingojam.com, and it is not run by any social network, chat app, or game named in the tool pages.",
+    ],
+  },
   {
     id: "privacy-at-a-glance",
     heading: "Privacy at a glance",
@@ -18,6 +28,8 @@ export const privacySections: LegalSection[] = [
       rows: [
         ["Text you type or generate", "In your browser only", "Edit, clear, or close the page"],
         ["Theme, favourites, and settings", "In browser local storage", "Change settings or clear site data"],
+        ["Recent texts and last text", "In browser local storage on this device", "Clear in Cookie Preferences or clear site data"],
+        ["Recently copied styles", "Style IDs only, in browser local storage", "Clear in Cookie Preferences or clear site data"],
         ["Feedback and style reports", "Sent to the website server", "Only when you submit or report"],
         ["Hosting request metadata", "Processed by Cloudflare", "Limited by browser and network settings"],
         ["Planned analytics and advertising", "Planned, not described as active", "Consent before activation where required"],
@@ -67,11 +79,14 @@ export const privacySections: LegalSection[] = [
       caption: "Preferences stored on your device",
       headers: ["Stored item", "Purpose"],
       rows: [
-        ["Theme", "Remembers your light or dark appearance choice"],
-        ["Consent choice", "Remembers your cookie and privacy preferences"],
-        ["Favourites", "Keeps styles and symbols you marked for quick access"],
-        ["Font size and view", "Remembers preview size and grid or list layout"],
-        ["Recent inputs", "Shows recent entries and restores your last text locally"],
+        ["lingojam_theme_v1", "Remembers your light or dark appearance choice"],
+        ["lingojam_consent_v1", "Remembers your cookie and privacy preferences"],
+        ["lingojam-favorites", "Keeps favourite style IDs for quick access"],
+        ["lingojam-font-size and lingojam-view-mode", "Remember preview size and grid or list layout"],
+        ["lingojam-recent-history", "Up to 6 recent texts you typed, each up to 120 characters"],
+        ["lingojam-last-text", "Your last non-empty input, up to 1,000 characters, so previews can restore it"],
+        ["lingojam-recently-copied", "Up to 20 recently copied style IDs. It stores which styles you copied, not the copied text itself"],
+        ["Other local keys", "Symbol and gaming favourites and recent symbols; the Cookie Policy lists every storage name, type, purpose, and lifetime"],
       ],
     },
     subsections: [
@@ -87,15 +102,18 @@ export const privacySections: LegalSection[] = [
     id: "feedback-and-reports",
     heading: "Feedback and broken-style reports",
     paragraphs: [
-      "Feedback is different because you deliberately submit it. Contact-form details you provide are sent to the website server so the message can be reviewed and, where an email address is supplied, answered. A broken-style report sends the information needed to identify the affected style and page.",
+      "Feedback is different because you deliberately submit it. In the contact form your email address is required, so a reply is possible; your name is optional. A category and a message are also required. A broken-style report sends the style identifier and page address needed to identify the affected style.",
+      "When you submit, the details are sent to the website server and recorded in a structured server log. If email or webhook forwarding is configured, the submission is also forwarded there; if it is not configured, or forwarding fails, the server log is the only record. A success message therefore means the server accepted the submission, not that an email was necessarily delivered or read.",
+      "How long messages are kept, where exactly they are stored, and how quickly deletion requests are completed are not yet settled: [MESSAGE STORAGE/RETENTION]. That placeholder must be replaced with the real storage location, retention period, and deletion process before this policy is published as final.",
       "Only include what helps explain the issue: what you expected, what happened, and which style or page was involved.",
     ],
     list: {
       title: "A submission may include",
       items: [
-        "Your optional name, email address, feedback type, and message",
+        "Your required email address, optional name, feedback type, and message",
         "The page address and referring page, where available",
-        "Coarse device, operating system, and browser information",
+        "Coarse device, operating system, and browser information, plus the browser user-agent string seen by the server",
+        "Your IP address as seen by the hosting platform, used for rate limiting and abuse prevention",
         "For a style report, the style identifier and page address",
       ],
     },
@@ -140,9 +158,35 @@ export const privacySections: LegalSection[] = [
       items: [
         "Asking what submitted information we hold about you",
         "Requesting correction of inaccurate submitted details",
-        "Requesting deletion of a feedback submission where applicable",
+        "Requesting deletion of a feedback submission where applicable, under the process still to be completed at [MESSAGE STORAGE/RETENTION]",
         "Objecting to, or restricting, certain processing where applicable",
         "Withdrawing consent for optional services at any time",
+      ],
+    },
+  },
+  {
+    id: "children",
+    heading: "Children (draft)",
+    paragraphs: [
+      "Draft wording for legal review: the tools need no account and collect no profile, but the feedback form does ask for an email address. Children should not send personal information through the form, and a parent or guardian who believes a child has submitted information can contact us to ask for its deletion.",
+      "The age threshold, parental-consent approach, and wording required in each country the site serves are open questions for a lawyer; no age limit is claimed in this draft.",
+    ],
+  },
+  {
+    id: "legal-basis-and-international-questions",
+    heading: "Legal basis and international use: questions for legal review",
+    paragraphs: [
+      "This draft does not state a legal basis for each kind of processing and does not claim compliance with the GDPR, UK GDPR, CCPA/CPRA, or any other specific law. Those points depend on the completed operator details and must be settled by a qualified lawyer before publication.",
+    ],
+    list: {
+      title: "Open questions for that review include",
+      items: [
+        "Who is the data controller: [OPERATOR NAME], in [COUNTRY], and is a representative needed in the EEA or UK?",
+        "What is the legal basis for feedback handling, hosting logs, rate limiting, and each kind of local browser storage?",
+        "Where are feedback messages and server logs stored, for how long, and how are deletion requests completed: [MESSAGE STORAGE/RETENTION]?",
+        "Are messages or logs transferred internationally, including through Cloudflare or any email or webhook provider, and under what safeguards?",
+        "What age threshold and parental-consent wording applies to children in the countries served?",
+        "If analytics or advertising is enabled later, which consent platform, cookie lifetimes, and vendor disclosures are required?",
       ],
     },
   },

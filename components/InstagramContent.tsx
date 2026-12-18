@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { HomeFaqAccordion, type HomeFaqItem } from "./HomeFaqAccordion";
 import { withTableDataLabels } from "./contentTableLabels";
+import { platformLimit } from "@/lib/platform-limits";
 
 /** Instagram Fonts content, implemented 17 Dec 2026 from approved article md. Copy reproduced exactly; H1 rendered as styled H2. */
 export const INSTAGRAM_FAQ_ITEMS: readonly HomeFaqItem[] = [
@@ -87,7 +88,7 @@ export function InstagramContent() {
   return (
     <div data-testid="instagram-content">
       <Section id="top">
-        <SectionHeading icon={Camera}>{"Instagram Fonts"}</SectionHeading>
+        <SectionHeading icon={Camera}>{"Styled text for Instagram"}</SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0 space-y-4">
             <Prose><p>{"Instagram fonts turn a plain profile line into script, bold, bubble or small caps lettering that you paste into a bio, name or caption. This page holds 144 copy and paste styles, plus 24 image fonts for graphics, and explains limits, the username rule and boxes."}</p></Prose>
@@ -97,20 +98,20 @@ export function InstagramContent() {
         </div>
       </Section>
       <Section id="instagram-fonts-generator-copy-and-paste" tinted>
-        <SectionHeading icon={Sparkles}>{"Instagram Fonts: Instagram Font Generator Copy and Paste"}</SectionHeading>
+        <SectionHeading icon={Sparkles}>{"Styles you can copy and paste"}</SectionHeading>
         <Prose><p>{"Enter your line once; all cards refresh together. Groups are Aesthetic (28), Script (25), Bold (28), Cute (28) and Decorated (35). Safe-only, inside the Category menu, narrows the grid to 15 widely supported styles."}</p></Prose>
         <Prose><p>{"TRY chips load samples such as Digital Creator and dm for collabs. RECIPES such as Bio Heading, Cute Name and Caption Hook apply a ready-made style, frame and category. You can also search styles by name, sort them A to Z or by popularity, save favourites, compare cards and copy the whole filtered set at once for testing."}</p></Prose>
       </Section>
       <Section id="what-are-styled-letters">
         <SectionHeading icon={Type}>{"What are styled letters on Instagram?"}</SectionHeading>
         <Prose><p>{"Instagram fonts are not font files at all, because Instagram gives you no way to install a typeface into a bio or caption. Each ordinary letter is swapped for a lookalike Unicode character, such as 𝐀 for A or 𝒜 for a script A. The shape travels inside the text itself, which is why it survives pasting into another app."}</p></Prose>
-        <Prose><p>{"That swap is the trick behind every instagram font on a profile. Shortened searches mean the same thing: ig fonts and insta fonts are the letter swap, and one ig font or insta font is a single chosen style."}</p></Prose>
+        <Prose><p>{"That swap is the trick behind every styled profile line: one chosen style is a single alphabet swap, applied letter by letter."}</p></Prose>
         <Prose><p>{"Most come from the Mathematical Alphanumeric Symbols block, added for maths notation: bold, italic, script, Fraktur, double-struck and monospace. Others borrow circled letters, small capitals, superscript and fullwidth forms. Styled instagram text stays selectable, but each phone draws it with its own fallback font, so weight and spacing vary."}</p></Prose>
         <Prose><p>{"The best instagrammable fonts stay readable at small sizes on most phones. Bold, italic, small caps, monospace and fullwidth meet that test. Decorated combining-mark styles look richer but risk boxes or broken joining."}</p></Prose>
       </Section>
       <Section id="how-to-use" tinted>
         <SectionHeading icon={Layers}>{"How to use the Instagram font generator"}</SectionHeading>
-        <Prose><p>{"This instagram font generator needs no special keyboard. The swap happens as you type, on Android, iPhone or desktop."}</p></Prose>
+        <Prose><p>{"This page needs no special keyboard. The swap happens as you type, on Android, iPhone or desktop."}</p></Prose>
         <ol className="mt-8 grid gap-4 sm:grid-cols-2">
           <li key={0} className="relative overflow-hidden rounded-3xl border border-border-subtle bg-bg-card p-6 pt-7 shadow-[var(--shadow-list)]">
             <span aria-hidden="true" className="absolute -top-3 right-3 font-display text-6xl font-bold text-brand-primary/10">1</span>
@@ -133,8 +134,8 @@ export function InstagramContent() {
             <p className="relative text-[15px] leading-relaxed text-text-secondary">{"Check the result on your profile, and on a second phone if the line matters."}</p>
           </li>
         </ol>
-        <Prose><p>{"An instagram font changer is how people get fonts for instagram without changing phone settings. The instagram fonts generator output is plain characters, so your account and app font stay untouched."}</p></Prose>
-        <Prose><p>{"Finish your wording first, then style it, because later edits come out as plain letters beside styled ones. Keep a plain copy of your bio in your notes for quick restyling. This instagram copy and paste habit saves rebuilding a line from scratch."}</p></Prose>
+        <Prose><p>{"Styled text needs no phone-settings change. The output is plain characters, so your account and app font stay untouched."}</p></Prose>
+        <Prose><p>{"Finish your wording first, then style it, because later edits come out as plain letters beside styled ones. Keep a plain copy of your bio in your notes for quick restyling. This habit saves rebuilding a line from scratch."}</p></Prose>
         <Prose><p>{"Decorate adds one of 31 frames, from hearts to corner brackets. Customize offers symbols, mixed styles for selected words, digit styles and case controls."}</p></Prose>
       </Section>
       <Section id="styles-you-can-make">
@@ -152,7 +153,7 @@ export function InstagramContent() {
           <tr className={rowClass}><td className={firstCellClass}>{"Tiny"}</td><td className={cellClass}>{"ˢᵘᵖᵉʳˢᶜʳⁱᵖᵗ"}</td><td className={cellClass}>{"Small second lines"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Decorated"}</td><td className={cellClass}>{"★彡[ꜰʀᴀᴍᴇᴅ]彡★"}</td><td className={cellClass}>{"Caption hooks, announcements"}</td></tr>
         </StyledTable>
-        <Prose><p>{"People hunting for cool fonts for instagram usually land on script or gothic first. Readability should still win for anything important, because an unreadable name cannot be searched or remembered."}</p></Prose>
+        <Prose><p>{"Script and gothic are usually the first looks people try.  Readability should still win for anything important, because an unreadable name cannot be searched or remembered."}</p></Prose>
         <Prose><p>{"Risky styles carry a warning badge. Squared, negative circled, regional indicator, zalgo and combining underline or strikethrough styles can collapse into boxes on older phones."}</p></Prose>
       </Section>
       <Section id="instagram-letters-alphabet" tinted>
@@ -163,9 +164,9 @@ export function InstagramContent() {
           <tr className={rowClass}><td className={firstCellClass}>{"Bold small letters"}</td><td className={cellClass}>{"𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Bold digits"}</td><td className={cellClass}>{"𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗𝟎"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Script capitals"}</td><td className={cellClass}>{"𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵"}</td></tr>
-          <tr className={rowClass}><td className={firstCellClass}>{"Small caps"}</td><td className={cellClass}>{"ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘꞯʀꜱᴛᴜᴠᴡxʏᴢ"}</td></tr>
+          <tr className={rowClass}><td className={firstCellClass}>{"Small caps"}</td><td className={cellClass}>{"ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ"}</td></tr>
         </StyledTable>
-        <Prose><p>{"Script capitals such as ℬ, ℰ and ℋ are older letterlike symbols. Italic small h is ℎ, borrowed from physics notation. Small caps has no true x, so x stays plain, and q uses ꞯ."}</p></Prose>
+        <Prose><p>{"Script capitals such as ℬ, ℰ and ℋ are older letterlike symbols. Italic small h is ℎ, borrowed from physics notation. Small caps has no true x, so x stays plain, and this tool writes q as ǫ, a look-alike substitute, because the true small capital ꞯ is missing from many phone fonts."}</p></Prose>
         <Prose><p>{"Digits exist mainly in bold, double-struck, monospace and fullwidth sets. Script, italic and small caps keep ordinary digits, though Customize can force bold or double-struck digits. Accented letters and non-Latin scripts such as Urdu or Hindi have no styled partners and stay plain."}</p></Prose>
       </Section>
       <Section id="where-it-works">
@@ -177,7 +178,7 @@ export function InstagramContent() {
           <InstagramImage testId="instagram-image-caption" src="/images/instagram/instagram-caption-styled-post.webp" alt="Cute caption ideas lettering beside a phone post with a styled soft heart, big dreams caption, in burgundy and pink" />
         </div>
         <StyledTable caption="Where styled text works on Instagram table" head={["Field", "Allowed?", "Note"]}>
-          <tr className={rowClass}><td className={firstCellClass}>{"Bio"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"150 character limit, styled letters may count double"}</td></tr>
+          <tr className={rowClass}><td className={firstCellClass}>{"Bio"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{`${platformLimit("instagramBio")} character limit, styled letters may count double`}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Name field"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Keep a plain, searchable version of your name"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Username"}</td><td className={cellClass}>{"No"}</td><td className={cellClass}>{"Letters, numbers, periods and underscores only"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Captions"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Keep hashtags and @mentions plain"}</td></tr>
@@ -192,11 +193,11 @@ export function InstagramContent() {
       </Section>
       <Section id="character-limits" tinted>
         <SectionHeading icon={Ruler}>{"Character limits and how styled letters count"}</SectionHeading>
-        <Prose><p>{"Instagram fonts feel free until a short field runs out. The 150 character bio limit is official in Instagram's Help Centre. Other limits are reported by testing, not published, so check in the app."}</p></Prose>
+        <Prose><p>{"Styled text feels free until a short field runs out. The 150 character bio limit is official in "} <a href="https://help.instagram.com/728994388226960/computer-help?cms_platform=www" target="_blank" rel="noopener noreferrer" className={inlineLink}>{"Instagram's Help Centre"}</a> {". Other limits are reported by testing, not published, so check in the app."}</p></Prose>
         <StyledTable caption="Character limits and how styled letters count table" head={["Field", "Limit", "Status as of December 2026"]}>
-          <tr className={rowClass}><td className={firstCellClass}>{"Bio"}</td><td className={cellClass}>{"150 characters"}</td><td className={cellClass}>{"Official, Instagram Help Centre"}</td></tr>
-          <tr className={rowClass}><td className={firstCellClass}>{"Name"}</td><td className={cellClass}>{"30 characters"}</td><td className={cellClass}>{"Reported by testing, not published; older guides say 64"}</td></tr>
-          <tr className={rowClass}><td className={firstCellClass}>{"Username"}</td><td className={cellClass}>{"30 characters"}</td><td className={cellClass}>{"Reported and form-tested, not published"}</td></tr>
+          <tr className={rowClass}><td className={firstCellClass}>{"Bio"}</td><td className={cellClass}>{`${platformLimit("instagramBio")} characters`}</td><td className={cellClass}>{"Official, Instagram Help Centre"}</td></tr>
+          <tr className={rowClass}><td className={firstCellClass}>{"Name"}</td><td className={cellClass}>{`${platformLimit("instagramName")} characters`}</td><td className={cellClass}>{"Reported by testing, not published; older guides say 64"}</td></tr>
+          <tr className={rowClass}><td className={firstCellClass}>{"Username"}</td><td className={cellClass}>{`${platformLimit("instagramUsername")} characters`}</td><td className={cellClass}>{"Reported and form-tested, not published"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Caption"}</td><td className={cellClass}>{"2,200 characters"}</td><td className={cellClass}>{"Meta developer documentation"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Caption preview"}</td><td className={cellClass}>{"About 125 characters"}</td><td className={cellClass}>{"Observed before the \"more\" cut, not official"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Hashtags"}</td><td className={cellClass}>{"5 per post advised"}</td><td className={cellClass}>{"Reported since December 2025; Meta API docs still say 30"}</td></tr>
@@ -207,7 +208,7 @@ export function InstagramContent() {
       <Section id="name-vs-username">
         <SectionHeading icon={AtSign}>{"Name field versus username"}</SectionHeading>
         <Prose><p>{"Only one of your two name fields can be styled. The Name field accepts styled characters freely. The username @handle accepts only plain letters, numbers, periods and underscores, never a period at the start, end or doubled."}</p></Prose>
-        <Prose><p>{"So an instagram bio font belongs in the bio and Name field, never the handle. All instagram bio fonts and bio fonts for instagram follow that rule: a font for instagram bio lines is styling, while the username stays a plain, typeable address."}</p></Prose>
+        <Prose><p>{"So styled text belongs in the bio and Name field, never the handle. The username stays a plain, typeable address."}</p></Prose>
         <Prose><p>{"Search matches usernames, profile names, bios, captions and hashtags in ordinary spelling. A fully styled Name field can hide you, so keep part of it plain. A styled first line for mood above plain keywords for discovery works well, and the "} <Link href="https://lingojam.online/bio-builder" className={inlineLink}>{"Instagram bio builder"}</Link> {" helps assemble that shape."}</p></Prose>
         <Prose><p>{"VoiceOver and TalkBack can read styled letters as Unicode names, spell them, or pass over them. Keep contact details, prices and instructions plain."}</p></Prose>
         <Prose><p>{"A shop profile shows the pattern clearly. Put the shop name in script, then write the city, opening hours and ordering details in ordinary letters underneath. A photographer can style a tagline while leaving the booking email and location searchable. The decoration sets the mood, and the plain lines do the work of being found, read aloud and acted on."}</p></Prose>
@@ -215,14 +216,14 @@ export function InstagramContent() {
       <Section id="stories-reels-captions" tinted>
         <SectionHeading icon={Clapperboard}>{"Stories, Reels and captions"}</SectionHeading>
         <Prose><p>{"Stories and Reels include built-in text styles, which usually beat pasted letters inside video. Built-in text stays crisp and never turns into boxes. Paste styled text only for a look the app lacks."}</p></Prose>
-        <Prose><p>{"Captions have no formatting controls, so an instagram caption font makes the first line stand out. Put the hook first, within roughly 125 characters before the \"more\" cut. Caption line breaks sometimes collapse; an invisible U+2800 separator on the blank line can hold the gap, but preview the published post."}</p></Prose>
+        <Prose><p>{"Captions have no formatting controls, so styled text makes the first line stand out. Put the hook first, within roughly 125 characters before the \"more\" cut. Caption line breaks sometimes collapse; an invisible U+2800 separator on the blank line can hold the gap, but preview the published post."}</p></Prose>
         <Prose><p>{"For graphics, the 24 Image Fonts turn words into PNG or SVG artwork set in a real typeface, such as Great Vibes or Pacifico. Pictures cannot be searched, so bios and captions belong in copy and paste styles."}</p></Prose>
         <Prose><p>{"Typing "} <code className={codeClass}>{"*text*"}</code> {" or "} <code className={codeClass}>{"_text_"}</code> {" does not bold or italicise a caption; the marks simply appear. Styled Unicode letters are the workaround."}</p></Prose>
         <Prose><p>{"A caption structure that holds up is a styled hook, plain detail, then plain hashtags. The hook earns the tap on \"more\", the middle carries prices, dates or instructions in readable text, and the hashtags stay clickable. Styling every line flattens the contrast, slows reading and wastes characters that could carry useful information."}</p></Prose>
       </Section>
       <Section id="styled-vs-real-font">
         <SectionHeading icon={Palette}>{"Styled letters versus a real font"}</SectionHeading>
-        <Prose><p>{"People ask what is the instagram font, what fonts do instagram use, what is the font on instagram and what font does instagram use. The answer has three layers, starting with Instagram Sans, the proprietary 2022 brand typeface you cannot download."}</p></Prose>
+        <Prose><p>{"The interface typeface is a separate question, with three layers, starting with Instagram Sans, the proprietary brand typeface reported in 2022 that you cannot download."}</p></Prose>
         <Prose><p>{"Interface text mostly uses your phone's system font, SF Pro on iOS and Roboto on Android. Stories and Reels add built-in text styles that change over time. No generator can change any of those layers."}</p></Prose>
         <StyledTable caption="Styled letters versus a real font table" head={["Point", "Pasted styles", "Installed typeface", "Image Fonts here"]}>
           <tr className={rowClass}><td className={firstCellClass}>{"Form"}</td><td className={cellClass}>{"Characters"}</td><td className={cellClass}>{"A device font file"}</td><td className={cellClass}>{"PNG or SVG artwork"}</td></tr>
@@ -240,7 +241,7 @@ export function InstagramContent() {
         <SubHeading>{"Why does search miss my profile?"}</SubHeading>
         <Prose><p>{"Search expects plain spelling, while styled glyphs are separate code points. Keep your real name or main keyword plain somewhere on the profile."}</p></Prose>
         <SubHeading>{"Why was my username rejected?"}</SubHeading>
-        <Prose><p>{"Handles allow plain letters, numbers, periods and underscores, to a reported 30 characters. Style the Name field instead and keep the handle typeable."}</p></Prose>
+        <Prose><p>{`Handles allow plain letters, numbers, periods and underscores, to a reported ${platformLimit("instagramUsername")} characters. Style the Name field instead and keep the handle typeable.`}</p></Prose>
         <SubHeading>{"Why did my caption line breaks disappear?"}</SubHeading>
         <Prose><p>{"Instagram sometimes strips empty caption lines. An invisible separator can hold the gap, without guarantee; a symbol divider survives more reliably."}</p></Prose>
         <SubHeading>{"Can I make my bio text blue or coloured?"}</SubHeading>

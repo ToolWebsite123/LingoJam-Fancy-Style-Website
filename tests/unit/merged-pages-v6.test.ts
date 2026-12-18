@@ -8,6 +8,11 @@ import {
 
 /** v6 dedupe: merged duplicate pages, 301 redirects, navbar naming. */
 
+const LEGACY_ALIAS_REDIRECTS: Record<string, string> = {
+  "/font-generator": "/fancy-text-generator",
+  "/stylish-text-generator": "/fancy-text-generator",
+};
+
 const MERGED_REDIRECTS: Record<string, string> = {
   "/old-english-text-generator": "/gothic-font-generator",
   "/glitch-text-generator": "/zalgo-text-generator",
@@ -21,13 +26,23 @@ const MERGED_REDIRECTS: Record<string, string> = {
 describe("Merged duplicate pages (v6)", () => {
   it("permanently 301-redirects every removed URL to its merge target", async () => {
     const redirects = (await nextConfig.redirects?.()) ?? [];
-    for (const [source, destination] of Object.entries(MERGED_REDIRECTS)) {
+    // 2 legacy aliases + 7 merged pages; no workers.dev -> domain redirect.
+    expect(redirects).toHaveLength(9);
+    for (const [source, destination] of Object.entries({
+      ...LEGACY_ALIAS_REDIRECTS,
+      ...MERGED_REDIRECTS,
+    })) {
       const rule = redirects.find((r) => r.source === source);
       expect(rule, `missing redirect for ${source}`).toBeDefined();
       expect(rule?.destination).toBe(destination);
       expect(rule && "statusCode" in rule ? rule.statusCode : undefined).toBe(
         301,
       );
+    }
+    for (const rule of redirects) {
+      expect(rule.source).not.toContain("workers.dev");
+      expect(rule.destination).not.toContain("workers.dev");
+      expect(rule.destination).not.toContain("lingojam.online");
     }
   });
 
@@ -41,12 +56,13 @@ describe("Merged duplicate pages (v6)", () => {
     }
   });
 
-  it("names every navbar tool with Generator (converters/builder may keep Translator/Converter/Builder)", () => {
+  it("names every navbar tool with Generator (converters/builder may keep Translator/Converter/Builder; Audit Part 3 exact name Text Repeater)", () => {
     const navbarTools = getLiveTools().filter((t) => t.url !== "/");
     expect(navbarTools).toHaveLength(33);
     for (const tool of navbarTools) {
       expect(
-        /(Generator|Translator|Converter|Builder)$/.test(tool.name),
+        /(Generator|Translator|Converter|Builder)$/.test(tool.name) ||
+          tool.name === "Text Repeater",
         `${tool.name} should end with Generator/Translator/Converter/Builder`,
       ).toBe(true);
     }
@@ -58,7 +74,7 @@ describe("Merged duplicate pages (v6)", () => {
     expect(getLiveToolsBySection("gaming-names")).toHaveLength(5);
     expect(getLiveToolsBySection("text-translators")).toHaveLength(4);
     expect(getLiveToolsBySection("text-styles")).toHaveLength(7);
-    // Custom Style Generator lives in Fancy Text Tools after Design Studio removal
+    // Custom Style Builder lives in Fancy Text Tools after Design Studio removal
     expect(
       getLiveToolsBySection("font-generator").map((t) => t.url),
     ).toContain("/custom-style-builder");

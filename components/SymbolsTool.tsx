@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { CursiveImageFonts, SYMBOLS_IMAGE_FONTS } from "@/components/CursiveImageFonts";
 import {
   RISK_NOTES,
@@ -19,7 +19,7 @@ const btn =
 const primary =
   "min-h-10 cursor-pointer rounded-xl bg-brand-primary px-4 text-sm font-bold text-white disabled:opacity-50";
 const card = "rounded-2xl border border-[#0F0F14]/[0.08] bg-white p-4 sm:p-5";
-/** Part 4 item 23: first 40 symbols, then +40 IntersectionObserver batches. */
+/** First 40 symbols, then +40 per Show more click — scrolling never loads more. */
 const PAGE_SIZE = 40;
 const FAV_KEY = "lingojam-symbols-favorites";
 const RECENT_KEY = "lingojam-symbols-recent";
@@ -67,7 +67,6 @@ export function SymbolsTool() {
   const [safeOnly, setSafeOnly] = useState(false);
   const [view, setView] = useState<"all" | "favorites" | "recent">("all");
   const [visible, setVisible] = useState(PAGE_SIZE);
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
   const [composer, setComposer] = useState("✧˖° Nova °˖✧");
   const [selected, setSelected] = useState<SymbolItem>(
     () => symbolByGlyph("♛") ?? SYMBOLS[0]!,
@@ -111,24 +110,7 @@ export function SymbolsTool() {
         );
   }, [query, category, safeOnly, view, favorites, recent]);
 
-  // Auto-batch while scrolling; Show more button remains as fallback.
-  // Filter/search/category/safe/view changes reset `visible` to PAGE_SIZE
-  // in their handlers below.
-  useEffect(() => {
-    const node = sentinelRef.current;
-    if (!node || visible >= filtered.length) return;
-    if (typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible((v) => v + PAGE_SIZE);
-        }
-      },
-      { rootMargin: "600px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [filtered.length, visible]);
+  // Show more is click-only: no IntersectionObserver / scroll loading.
 
   const copy = useCallback(async (text: string, label: string) => {
     const res = await copyTextToClipboard(text);
@@ -370,7 +352,7 @@ export function SymbolsTool() {
                 }}
                 placeholder="Search symbols — try crown, heart, star, 2605…"
                 aria-label="Search symbols by name or keyword"
-                className="min-h-10 min-w-52 flex-1 rounded-xl border border-border-subtle bg-white px-3 text-sm text-text-main"
+                className="min-h-10 w-full basis-full rounded-xl border border-border-subtle bg-white px-3 text-sm text-text-main"
               />
               <select
                 data-testid="symbols-category"
@@ -492,7 +474,7 @@ export function SymbolsTool() {
               </ul>
             )}
             {visible < filtered.length ? (
-              <div ref={sentinelRef} data-testid="symbols-sentinel" className="mt-5 text-center">
+              <div data-testid="symbols-sentinel" className="mt-5 text-center">
                 <button
                   type="button"
                   data-testid="symbols-show-more"

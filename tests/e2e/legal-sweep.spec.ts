@@ -5,7 +5,7 @@ for(const slug of slugs){
   const errors:string[]=[]; page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
   await page.goto("/"+slug);
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.getByText("On this page")).toBeVisible();
+  await expect(page.getByText("On this page", { exact: true })).toBeVisible();
   expect(await page.locator("article table").count()).toBeGreaterThanOrEqual(2);
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);

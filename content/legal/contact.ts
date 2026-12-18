@@ -10,14 +10,14 @@ export const contactSections: LegalSection[] = [
     id: "ways-to-reach-us",
     heading: "Ways to reach us",
     paragraphs: [
-      "The feedback form on this page is the simplest route for most messages. It sorts your note into a category as you send it. If you prefer your own mail app, use the contact address displayed on this page instead; both routes are read.",
+      "The feedback form on this page is the simplest route for most messages. It sorts your note into a category as you send it. If you prefer your own mail app, use the contact address displayed on this page instead.",
       "Whichever route you choose, write in plain text where you can. Styled characters can be hard to search or read with assistive technology.",
     ],
     table: {
       caption: "Choosing how to contact us",
       headers: ["Route", "Good for", "Keep in mind"],
       rows: [
-        ["Feedback form", "Bugs, suggestions, and general questions", "Choose a category so the message is sorted"],
+        ["Feedback form", "Bugs, suggestions, and general questions", "Email required, name optional; choose a category"],
         ["Contact address on this page", "Longer messages and attachments you control", "Use a clear subject line"],
       ],
     },
@@ -26,7 +26,7 @@ export const contactSections: LegalSection[] = [
     id: "using-the-feedback-form",
     heading: "Using the feedback form",
     paragraphs: [
-      "The form has four parts: your name, which is optional; a reply address, which is required so we can respond; a category; and your message. Keep the message focused on one topic where possible.",
+      "The form has four parts: your name, which is optional; an email address, which is required so we can respond; a category; and your message. Keep the message focused on one topic where possible. The page address, referring page, and coarse device, operating system, and browser information are attached automatically to help reproduce problems.",
     ],
     subsections: [
       {
@@ -38,7 +38,7 @@ export const contactSections: LegalSection[] = [
       {
         heading: "After you send",
         paragraphs: [
-          "The form confirms on screen once your message has been received. Any reply goes to the address you entered, so check it carefully before sending.",
+          "The form confirms on screen once the server has accepted your message. Submissions are recorded in server logs and, if email or webhook forwarding is configured, also forwarded there; a confirmation is not a guarantee that a message has been read or will be answered. Any reply goes to the address you entered, so check it carefully before sending.",
         ],
       },
     ],
@@ -115,7 +115,7 @@ export const contactSections: LegalSection[] = [
     id: "replies-and-expectations",
     heading: "Replies and expectations",
     paragraphs: [
-      "We read messages sent through the form and to the address shown on this page, and we reply where a reply is needed and a working address was provided. Not every idea can be built, and a lack of change does not mean the message was ignored.",
+      "Messages are reviewed where possible, and replies are sent where a reply is needed and a working address was provided, but a reply to every message is not guaranteed. Not every idea can be built, and a lack of change does not mean the message was ignored.",
       "To keep the conversation in one place, reply within the same thread rather than sending a fresh message about the same issue. Add new details to the same thread so the full picture stays together.",
     ],
     subsections: [

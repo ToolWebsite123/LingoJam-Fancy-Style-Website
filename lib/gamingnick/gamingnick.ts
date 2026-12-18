@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { countUnicodeCharacters} from "@/lib/unicode/limits";
 import { GAMINGNICK_FILTER_GROUPS} from "@/lib/gamingnick/groups";
 
@@ -24,12 +25,12 @@ note: string;
 * unverified in-game here, so the UI labels them as budgets, not facts.
 */
 export const GN_GAMES: readonly GnGame[] = [
-{ id: "free-fire", label: "Free Fire", short: "FF", limit: 12, note: "Strictest budget — short names win"},
-{ id: "pubg-bgmi", label: "PUBG / BGMI", short: "PUBG", limit: 14, note: "Some sources say 16 — budgeted to 14"},
-{ id: "roblox", label: "Roblox Display", short: "Roblox", limit: 20, note: "Display name; @username is plain-only"},
-{ id: "discord", label: "Discord", short: "Discord", limit: 32, note: "Server nickname budget"},
-{ id: "xbox", label: "Xbox Gamertag", short: "Xbox", limit: 12, note: "Plain gamertag budget"},
-{ id: "steam", label: "Steam", short: "Steam", limit: 32, note: "Profile name budget"},
+{ id: "free-fire", label: "Free Fire", short: "FF", limit: platformLimit("freeFireName"), note: "Strictest budget — short names win"},
+{ id: "pubg-bgmi", label: "PUBG / BGMI", short: "PUBG", limit: platformLimit("pubgName"), note: "Some sources say 16 — budgeted to 14"},
+{ id: "roblox", label: "Roblox Display", short: "Roblox", limit: platformLimit("robloxDisplayName"), note: "Display name; @username is plain-only"},
+{ id: "discord", label: "Discord", short: "Discord", limit: platformLimit("discordNickname"), note: "Server nickname budget"},
+{ id: "xbox", label: "Xbox Gamertag", short: "Xbox", limit: platformLimit("xboxGamertag"), note: "Plain gamertag budget"},
+{ id: "steam", label: "Steam", short: "Steam", limit: platformLimit("steamProfileName"), note: "Profile name budget"},
 ] as const;
 
 export function getGnGame(id: GnGameId): GnGame {

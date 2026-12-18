@@ -1,4 +1,5 @@
 import type { GamingArticle } from "./gaming-articles";
+import { platformLimit } from "@/lib/platform-limits";
 export type RemainingSlug = "morse-code-translator" | "pig-latin-translator" | "binary-text-converter" | "text-repeater" | "upside-down-text" | "fancy-symbols" | "zalgo-text-generator" | "vaporwave-text-generator" | "mirror-text-generator" | "decorated-text-generator" | "urdu-stylish-text" | "bio-builder";
 export interface RemainingArticle extends GamingArticle { metaTitle: string; metaDescription: string }
 export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
@@ -8,7 +9,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "sections": [
       {
         "id": "top",
-        "heading": "Morse Code Translator",
+        "heading": "Morse code at a glance",
         "blocks": [
           {
             "type": "p",
@@ -283,7 +284,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Morse code punctuation here covers . , ? ' ! / ( ) and similar marks, each with a fixed pattern such as .-.-.- for a full stop. Characters outside the set are named as unsupported, never guessed."
+            "text": "Morse code punctuation here covers the full stop, comma, question mark, apostrophe, exclamation mark, slash, brackets and similar marks, each with a fixed pattern such as .-.-.- for a full stop. Characters outside the set are named as unsupported, never guessed."
           }
         ]
       },
@@ -351,7 +352,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "A morse code generator also teaches rhythm and pattern, from flashing names across a garden to comparing on and off signals. Our [bits and bytes tool](https://lingojam.online/binary-text-converter) shows that cousin code as zeros and ones."
+            "text": "A morse code generator also teaches rhythm and pattern, from flashing names across a garden to comparing on and off signals. Our [binary text converter](https://lingojam.online/binary-text-converter) shows that cousin code as zeros and ones."
           },
           {
             "type": "p",
@@ -359,7 +360,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Limits are speed and coverage: long prose is slow to send, and other scripts need national tables. For a joke between friends, a [secret language translator](https://lingojam.online/pig-latin-translator) reads faster."
+            "text": "Limits are speed and coverage: long prose is slow to send, and other scripts need national tables. For a joke between friends, a [Pig Latin translator](https://lingojam.online/pig-latin-translator) reads faster."
           }
         ]
       },
@@ -514,7 +515,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "sections": [
       {
         "id": "top",
-        "heading": "Pig Latin Translator",
+        "heading": "Pig Latin at a glance",
         "blocks": [
           {
             "type": "p",
@@ -940,7 +941,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Against real ciphers it loses on secrecy and wins on speed and fun. Use proper encryption for anything private. For machine style code, a [bits and bytes tool](https://lingojam.online/binary-text-converter) turns words into zeros and ones."
+            "text": "Against real ciphers it loses on secrecy and wins on speed and fun. Use proper encryption for anything private. For machine style code, a [binary text converter](https://lingojam.online/binary-text-converter) turns words into zeros and ones."
           },
           {
             "type": "p",
@@ -1081,7 +1082,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "sections": [
       {
         "id": "top",
-        "heading": "Binary Text Converter",
+        "heading": "Binary text at a glance",
         "blocks": [
           {
             "type": "p",
@@ -1178,7 +1179,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "The All Formats panel in this binary text converter shows one message in six views at once. Binary gives eight digits per byte, hexadecimal gives two hex digits per byte, and octal gives three digits per byte. Decimal lists the byte values themselves, from 0 to 255."
+            "text": "The All Formats section in this binary text converter shows one message in six views at once. Binary gives eight digits per byte, hexadecimal gives two hex digits per byte, and octal gives three digits per byte. Decimal lists the byte values themselves, from 0 to 255."
           },
           {
             "type": "p",
@@ -1451,7 +1452,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "It struggles as everyday communication: eight digits per byte make a wall of symbols, and one lost digit shifts later bytes. For a playful note, a [secret language translator](https://lingojam.online/pig-latin-translator) is kinder."
+            "text": "It struggles as everyday communication: eight digits per byte make a wall of symbols, and one lost digit shifts later bytes. For a playful note, a [Pig Latin translator](https://lingojam.online/pig-latin-translator) is kinder."
           },
           {
             "type": "p",
@@ -1614,7 +1615,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "sections": [
       {
         "id": "top",
-        "heading": "Text Repeater",
+        "heading": "Repeating text at a glance",
         "blocks": [
           {
             "type": "p",
@@ -1673,7 +1674,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
               "Set the repeat count, or tap a quick count such as 100 or 1,000.",
               "Choose what goes between copies: new line, space, comma, blank line, nothing, or a custom separator.",
               "Add numbering, a prefix or a suffix if each copy needs a label.",
-              "Check the character, word, line and byte counts, then check the platform fit panel.",
+              "Check the character, word, line and byte counts, then check the platform fit checker.",
               "Press Copy All, Download TXT, or copy a share link that keeps your settings."
             ]
           },
@@ -1946,7 +1947,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "The destination limit is the usual cause. The block was longer than the app allows in one message, so the app trimmed the end or refused the paste. Check the fit panel, lower the count, or switch on fit-to-limit and type the app limit."
+            "text": "The destination limit is the usual cause. The block was longer than the app allows in one message, so the app trimmed the end or refused the paste. Check the fit checker, lower the count, or switch on fit-to-limit and type the app limit."
           },
           {
             "type": "p",
@@ -2027,7 +2028,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
       },
       {
         "question": "How do I repeat message online for WhatsApp?",
-        "answer": "Type the message, choose a new line separator, set the count, and check the WhatsApp row in the fit panel. Then copy and paste into the chat, or use the WhatsApp share button when the block is short enough for that route."
+        "answer": "Type the message, choose a new line separator, set the count, and check the WhatsApp row in the fit checker. Then copy and paste into the chat, or use the WhatsApp share button when the block is short enough for that route."
       },
       {
         "question": "Does my text get uploaded anywhere?",
@@ -2075,11 +2076,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "sections": [
       {
         "id": "top",
-        "heading": "Upside Down Text",
+        "heading": "Flipped text at a glance",
         "blocks": [
           {
             "type": "p",
-            "text": "Upside down text turns a word or message over, so hello becomes ollǝɥ and reads correctly when the phone is rotated 180 degrees. This page has 132 copy and paste styles across true flip, mirror, backwards, decorated, framed and fancy flip families. A decoder also turns flipped, mirrored or reversed writing back into normal letters."
+            "text": "Upside down text turns a word or message over, so hello becomes ollǝɥ and reads correctly when the phone is rotated 180 degrees. This page has 132 copy and paste styles across true flip, mirror, backwards, decorated, framed and fancy flip families. The alphabet chart below also helps you read flipped, mirrored or reversed writing back into normal letters."
           },
           {
             "type": "p",
@@ -2139,11 +2140,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "To turn text upside down for a single name, keep the input to one or two words. An upside down name generator search usually wants a display name, and short names stay readable while long flipped sentences become work. Decorated and framed families add symbols around the flipped name when a plain flip looks too bare."
+            "text": "To turn text upside down for a single name, keep the input to one or two words. Short names stay readable in a display name, while long flipped sentences become work. Decorated and framed families add symbols around the flipped name when a plain flip looks too bare."
           },
           {
             "type": "p",
-            "text": "Check a flip text generator result with the decoder before posting. The round trip catches missing letters and wrong word order."
+            "text": "Check a flip text generator result by turning your phone over before posting. That round trip catches missing letters and wrong word order."
           }
         ]
       },
@@ -2174,7 +2175,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
               [
                 "Mirror",
                 "Letters reflect left to right, order reverses",
-                "ɘm qilʇ style results",
+                "ɘm qilʇ",
                 "Mirror writing, puzzles"
               ],
               [
@@ -2186,13 +2187,13 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
               [
                 "Decorated",
                 "Flip plus symbols or spacing",
-                "✦ ǝɯ dᴉlɟ ✦ style results",
+                "✦ ǝɯ dᴉlɟ ✦",
                 "Captions and headings"
               ],
               [
                 "Framed",
                 "Flip inside brackets or frames",
-                "꧁ǝɯ dᴉlɟ꧂ style results",
+                "꧁ǝɯ dᴉlɟ꧂",
                 "Game names, display names"
               ],
               [
@@ -2205,7 +2206,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Two character sets run through the flip families. Closest uses the glyph that looks most like a rotated letter, even when that glyph is rare, such as ꞁ for l or ↊ and ↋ for 2 and 3. Safe swaps those for widely supported lookalikes, keeps l as l, and uses ᄅ and Ɛ for 2 and 3."
+            "text": "Two character sets run through the flip families. Closest uses the glyph that looks most like a rotated letter, even when that glyph is rare, such as ꞁ for l; for 2 and 3 it uses the true turned digits ↊ and ↋. Safe swaps those for widely supported lookalikes, keeps l as l, and uses ᄅ and Ɛ for 2 and 3."
           },
           {
             "type": "p",
@@ -2409,7 +2410,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Unicode has no rotated digits, so upside down numbers are lookalikes borrowed from other scripts. Only 0, 6, 8 and 9 are exact, with 6 and 9 swapping. The rest are approximations that read well at small sizes and less well in a price or a date."
+            "text": "Only two digits have true turned forms in Unicode: ↊ (U+218A, turned digit two) and ↋ (U+218B, turned digit three), which the Closest set uses. Character names and code points are listed in the [Unicode code charts](https://www.unicode.org/charts/). The other upside down numbers are lookalikes borrowed from other scripts; 0 and 8 look the same turned, and 6 and 9 swap. The rest are approximations that read well at small sizes and less well in a price or a date."
           },
           {
             "type": "table",
@@ -2603,7 +2604,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Also check for a word copied twice or a line pasted in two parts. Paste the line into the decoder here, choose Flip back, and see whether your original words return. If the decoder output is scrambled, the pasted line was probably mirrored or backwards instead."
+            "text": "Also check for a word copied twice or a line pasted in two parts. Turn the phone over and see whether your original words return. If the result still reads scrambled, the pasted line was probably mirrored or backwards instead of flipped."
           }
         ]
       },
@@ -2613,7 +2614,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Turn the phone over with rotation locked, or paste the line into the decoder on this page and choose Flip back. The decoder reverses the order and swaps each glyph back to its plain letter. Mirror back and Reverse back handle the other two effects."
+            "text": "Turn the phone over with rotation locked and read the line in its new order, matching each turned glyph to its plain letter with the alphabet chart below. Mirrored writing needs a real mirror, and backwards writing reads right to left."
           },
           {
             "type": "p",
@@ -2682,7 +2683,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
       },
       {
         "question": "How do I turn flipped writing back to normal?",
-        "answer": "Paste it into the decoder on this page and choose Flip back. The decoder reverses the line and swaps glyphs back to plain letters, with a few capitals possibly returning lowercase."
+        "answer": "Turn your phone over with rotation locked and read the line back, matching glyphs to plain letters with the alphabet chart on this page. A few capitals may read as lowercase, because some flipped forms share one shape."
       },
       {
         "question": "Why do some letters stay the same?",
@@ -2718,7 +2719,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "sections": [
       {
         "id": "top",
-        "heading": "Fancy Symbols",
+        "heading": "Symbols at a glance",
         "blocks": [
           {
             "type": "p",
@@ -2750,11 +2751,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "They are real text characters, not images and not a font. Each mark has a Unicode code point, such as U+2605 for ★ and U+2665 for ♥, and your device draws it with whatever font it has. That is why a symbol pastes anywhere text goes, and also why it can look slightly different on two phones."
+            "text": "They are real text characters, not images and not a font. Each mark has a Unicode code point, such as U+2605 for ★, U+2665 for ♥ (black heart suit, the solid heart) and U+2661 for ♡ (white heart suit, the outline heart), and your device draws it with whatever font it has. The [Unicode code charts](https://www.unicode.org/charts/) list each character name and code point. That is why a symbol pastes anywhere text goes, and also why it can look slightly different on two phones."
           },
           {
             "type": "p",
-            "text": "Cool symbols copy and paste pages exist because keyboards hide most of these marks. A phone keyboard offers a few hearts and stars, while Unicode contains thousands of dingbats, arrows, shapes, chess pieces, zodiac signs and ornaments. A symbol generator in this sense is really a searchable library plus a composer, since the characters already exist."
+            "text": "Keyboards hide most of these marks. A phone keyboard offers a few hearts and stars, while Unicode contains many more dingbats, arrows, shapes, chess pieces, zodiac signs and ornaments than a keyboard shows. This page is a searchable library plus a composer, since the characters already exist."
           },
           {
             "type": "p",
@@ -2775,7 +2776,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
             "items": [
               "Search for a name or keyword, or open a category such as Hearts, Stars or Arrows.",
               "Tap a symbol to copy it, or tap it into the composer to build a line around your name.",
-              "Check the selected symbol panel for its name, code point and risk label.",
+              "Check the selected symbol detail for its name, code point and risk label.",
               "Paste into your bio, display name, caption or message with a long press on a phone, or Ctrl+V on Windows and Cmd+V on a Mac.",
               "Look at the pasted result in the destination app before saving, especially in a game name."
             ]
@@ -2786,7 +2787,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Favorites and recent symbols stay saved in your browser, so the marks you reuse are one tap away next visit. The library loads in batches as you scroll, which keeps a 1,722-symbol page fast on a phone. An Image Fonts tab also renders your composer text in 24 display fonts for PNG or SVG download, for stickers and profile art."
+            "text": "Favorites and recent symbols stay saved in your browser, so the marks you reuse are one tap away next visit. The library loads in batches only when you click Show more — scrolling never loads more — which keeps a 1,722-symbol page fast on a phone. An Image Fonts tab also renders your composer text in 24 display fonts for PNG or SVG download, for stickers and profile art."
           }
         ]
       },
@@ -3140,7 +3141,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "A symbol generator cannot make a username accept symbols, and no copy trick changes an app rule. Fancy text symbols also do not replace styled letters: symbols frame and accent, while letter styles change the words themselves. The [custom style builder](https://lingojam.online/custom-style-builder) mixes alphabets, frames and symbols when you want both layers designed together."
+            "text": "A symbol generator cannot make a username accept symbols, and no copy trick changes an app rule. Fancy text symbols also do not replace styled letters: symbols frame and accent, while letter styles change the words themselves. The [Custom Style Builder](https://lingojam.online/custom-style-builder) mixes alphabets, frames and symbols when you want both layers designed together."
           }
         ]
       },
@@ -3279,15 +3280,15 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
   },
   "zalgo-text-generator": {
     "metaTitle": "Zalgo Text Generator: Glitch, Cursed Text Copy and Paste",
-    "metaDescription": "Zalgo text generator for glitch, cursed and creepy text to copy and paste, with remove zalgo for Discord.",
+    "metaDescription": "Zalgo text generator for glitch, cursed and creepy text to copy and paste for Discord, bios and captions.",
     "sections": [
       {
         "id": "top",
-        "heading": "Zalgo Text Generator",
+        "heading": "Zalgo text at a glance",
         "blocks": [
           {
             "type": "p",
-            "text": "A zalgo text generator turns plain words into glitch text that looks corrupted, with small marks piled above, through and below every letter. This page gives you 132 copy and paste styles, a custom builder with three direction sliders, and an unzalgo cleaner for reading cursed text back. Start light for a name or bio, then push toward chaos for a horror caption."
+            "text": "A zalgo text generator turns plain words into glitch text that looks corrupted, with small marks piled above, through and below every letter. This page gives you 132 copy and paste style cards, from light marks above and below to heavy cursed stacks. Start light for a name or bio, then push toward chaos for a horror caption."
           },
           {
             "type": "p",
@@ -3305,7 +3306,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "No zalgo style is truly safe everywhere, and this page says so plainly instead of promising otherwise. Every mark is a real character that apps count, clip or strip in different ways. The custom builder below the cards shows the exact character cost before you copy, which saves the trial and error most people do by pasting and hoping."
+            "text": "No zalgo style is truly safe everywhere, and this page says so plainly instead of promising otherwise. Every mark is a real character that apps count, clip or strip in different ways. Each style card shows the exact character cost before you copy, which saves the trial and error most people do by pasting and hoping."
           }
         ]
       },
@@ -3340,8 +3341,8 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
             "items": [
               "Type or paste a name, word or short line into the box at the top of the page.",
               "Browse the 132 style cards, filter by category, or switch on Safe only for the lightest 12.",
-              "Open the custom builder if you want exact control over marks above, through the middle and below.",
-              "Check the platform limit list under the builder, then tap Copy and copy paste the version you like.",
+              "Compare Light, Heavy and Cursed cards to choose marks above, through the middle and below.",
+              "Check the counts and fits badge on the card, then tap Copy and copy paste the version you like.",
               "Paste into your bio, display name, caption or message, and look at it once before you save."
             ]
           },
@@ -3411,18 +3412,18 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         ]
       },
       {
-        "id": "custom-builder",
-        "heading": "Custom builder: presets, sliders and seed",
+        "id": "glitch-strengths",
+        "heading": "Glitch strengths: light, normal and chaos",
         "blocks": [
           {
             "type": "p",
-            "text": "The custom builder gives you three sliders, one for marks above, one through the middle and one below. Above and below each run from 0 to 20 marks per letter, while the middle slider runs from 0 to 5 because overlay strokes hide the letter fastest. A safety cap keeps the total at 30 marks per letter, scaled so your direction balance survives."
+            "text": "The style cards are built around three directions: marks above the letter, through the middle and below it. Above and below stacks grow tallest, while middle marks stay fewest because overlay strokes hide the letter fastest. Choosing a strength is choosing how much of the plain word survives."
           },
           {
             "type": "table",
-            "caption": "Custom builder: presets, sliders and seed",
+            "caption": "Glitch strengths: light, normal and chaos",
             "head": [
-              "Preset",
+              "Strength",
               "Above",
               "Through",
               "Below",
@@ -3468,17 +3469,17 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "A seed box controls which exact marks are picked, and the same text, sliders and seed always produce the exact same output. Regenerate rolls a new seed when you want a different arrangement at the same strength. Copy share link saves your settings in the link, so a friend opens the page with your setup ready instead of guessing slider values from a screenshot."
+            "text": "Cards at the same strength still differ in which exact marks they pick, so compare a few neighbours before copying. Keep a plain copy of your wording with the copied result, because that pair is the fastest way to recreate the same look later or show a friend exactly what you used."
           }
         ]
       },
       {
-        "id": "animated-glitch",
-        "heading": "Animated glitch GIF, PNG and SVG",
+        "id": "glitch-image-fonts",
+        "heading": "Glitch image fonts: PNG and SVG",
         "blocks": [
           {
             "type": "p",
-            "text": "Below the builder, a live animated preview flickers your custom settings with fresh marks, like a broken signal. Download GIF saves a looping 720 by 360 animation, and PNG or SVG buttons save a still version for a thumbnail, avatar background or poster. Play and Pause let you freeze the preview before exporting."
+            "text": "The Image Fonts tab draws your wording in 24 horror and display typefaces. PNG or SVG downloads save a still version for a thumbnail, avatar background or poster, where the full lettering stays inside the picture."
           },
           {
             "type": "p",
@@ -3532,7 +3533,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "The builder counts visible characters, total characters, marks and the X weighted count under your result. X counts most combining marks as one unit each inside its 280 limit, so a glitched sentence costs roughly its full string length. The platform list checks an X post, a Discord message, an Instagram caption and bio, and a TikTok bio before you copy."
+            "text": "Each card counts the styled result before you copy, and the name-limit checker estimates fit for common fields. X counts most combining marks as one unit each inside its 280 limit, so a glitched sentence costs roughly its full string length in a post, caption or bio."
           }
         ]
       },
@@ -3619,11 +3620,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "The unzalgo panel cleans pasted glitch text back to plain letters and reports how many marks it removed. Paste a cursed caption, copy the cleaned result, or send it back to the main box as fresh input with Use as input. Use my custom zalgo loads your builder output into the cleaner, which is a quick way to check your own settings."
+            "text": "Cleaning glitch text means removing the combining marks and keeping the base letters. The plain wording underneath is still there, so a short line can be read and retyped by hand, and keeping your own plain copy is the reliable way back."
           },
           {
             "type": "p",
-            "text": "Keep accents mode preserves café style letters while still removing light one mark zalgo. That distinction matters, because a naive cleaner either leaves fake accents behind or strips real ones from names and loanwords. With the toggle on, a word with one normal accent keeps it, while stacked or spread out marks are treated as glitch and removed."
+            "text": "Real accents need care when cleaning by hand: café style letters carry one normal mark that belongs to the word. Stacked or spread out marks are the glitch layer, while a single accent on a name or loanword should stay."
           }
         ]
       },
@@ -3643,7 +3644,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Choose direction before strength, because below heavy text drips, above heavy text rises, and through marks slash across the letter. Drip and Rise styles show the difference clearly. For a name, start at Subtle or Normal, check the fit list, and only then add a frame or symbol."
+            "text": "Choose direction before strength, because below heavy text drips, above heavy text rises, and through marks slash across the letter. Drip and Rise styles show the difference clearly. For a name, start with a light card, check its counts and fits badge, and only then add a frame or symbol."
           },
           {
             "type": "p",
@@ -3656,7 +3657,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "faq": [
       {
         "question": "What is a zalgo text maker?",
-        "answer": "A zalgo text maker, such as this zalgo text generator, is a page that stacks combining marks on your letters for you, so you never hunt for accent characters one by one. You type plain words, pick a strength, and copy the result. This page adds presets, sliders, a seed and a cleaner to that basic job."
+        "answer": "A zalgo text maker, such as this zalgo text generator, is a page that stacks combining marks on your letters for you, so you never hunt for accent characters one by one. You type plain words, pick a style card at the strength you want, and copy the result."
       },
       {
         "question": "Is glitch text the same as cursed text?",
@@ -3672,11 +3673,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
       },
       {
         "question": "How do I remove zalgo from text?",
-        "answer": "Paste the glitched line into the unzalgo panel in this zalgo text generator and copy the cleaned result. The panel counts the marks it removed, so you can see how heavy the original was. Turn on Keep accents if the text contains real accented names you want to preserve."
+        "answer": "Read the base letters under the marks and retype the plain wording, keeping real accents on names you want to preserve. For text you made yourself, the plain copy you kept beside the styled version is the exact original."
       },
       {
         "question": "Does zalgo text work on Instagram and TikTok?",
-        "answer": "It works in bios and captions within their character limits, which the builder checks for you before copying. Handles reject the marks, and single line fields may clip tall stacks. Light and Normal strengths give the best balance of mood and legibility on a phone profile."
+        "answer": "It works in bios and captions within their character limits, which each card counts before copying. Handles reject the marks, and single line fields may clip tall stacks. Light and Normal strengths give the best balance of mood and legibility on a phone profile."
       },
       {
         "question": "Is zalgo text safe to use?",
@@ -3684,11 +3685,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
       },
       {
         "question": "Why do the marks get cut off in my bio?",
-        "answer": "Bio fields are single lines with tight line height, so marks above and below the letters fall outside the visible row. The characters are still there, but the app draws only part of the tower. Reduce the above and below sliders, or export the GIF or PNG version where the full stack is drawn inside an image."
+        "answer": "Bio fields are single lines with tight line height, so marks above and below the letters fall outside the visible row. The characters are still there, but the app draws only part of the tower. Choose a lighter card with fewer marks above and below, or download an Image Fonts PNG where the full lettering is drawn inside an image."
       },
       {
         "question": "Can I make the same zalgo text again later?",
-        "answer": "Yes, if you keep the text, slider values and seed together, because that combination always produces the identical string. The share link stores the settings for you. Without the seed, a regenerate roll gives a similar look but not the exact same marks."
+        "answer": "Yes, if you keep the plain text and the copied styled result together. Typing the same words again gives the same style cards to choose from, and your saved copy keeps the exact marks you used."
       },
       {
         "question": "What does he comes mean in zalgo posts?",
@@ -3712,11 +3713,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "sections": [
       {
         "id": "top",
-        "heading": "Vaporwave Text Generator",
+        "heading": "Vaporwave text at a glance",
         "blocks": [
           {
             "type": "p",
-            "text": "A vaporwave text generator turns plain words into wide aesthetic letters such as ａｅｓｔｈｅｔｉｃ, spaced out like a title on an old Japanese computer screen. This page gives you 132 copy and paste styles, a builder with letter spacing, case, katakana words and frames, and a live fit check for names and bios. Type a playlist title, a display name or one slow word, then copy the version that fits."
+            "text": "A vaporwave text generator turns plain words into wide aesthetic letters such as ａｅｓｔｈｅｔｉｃ, spaced out like a title on an old Japanese computer screen. This page gives you 132 copy and paste style cards with letter spacing, case, katakana words and frames, each showing its counts for names and bios. Type a playlist title, a display name or one slow word, then copy the version that fits."
           },
           {
             "type": "p",
@@ -3734,7 +3735,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Wide text is a headline style, not a paragraph style, because every letter takes a full square of space. Two or three words carry the mood best. The builder below the cards checks your exact result against nine name and bio limits, so you know whether the line fits before you paste it into a profile."
+            "text": "Wide text is a headline style, not a paragraph style, because every letter takes a full square of space. Two or three words carry the mood best. Each card shows its counts, and the name-limit checker estimates fit, so you know whether the line fits before you paste it into a profile."
           }
         ]
       },
@@ -3769,14 +3770,14 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
             "items": [
               "Type or paste a name, title or short line into the box at the top of the page.",
               "Browse the 132 style cards, filter by category, or switch on Safe only for the plainest wide styles.",
-              "Open the builder to set letter spacing from 0 to 4, pick a case, and add a katakana word or frame.",
-              "Read the Username and Bio Fit list, then tap Copy and copy paste the version that fits your field.",
+              "Compare compact, spaced, Japanese and framed cards to choose letter spacing, case, a katakana word or a frame.",
+              "Read the counts and fits badge on the card, then tap Copy and copy paste the version that fits your field.",
               "Paste into your bio, display name, caption or playlist title, and view it once as a visitor would."
             ]
           },
           {
             "type": "p",
-            "text": "Start with spacing 1, the classic spread, and only go wider for very short words. Spacing 3 or 4 turns a name into a banner, but it also doubles the character cost and wraps early on phones. Compact fullwidth at spacing 0 keeps the retro grid while fitting the most words per line."
+            "text": "Start with a lightly spaced card, the classic spread, and only go wider for very short words. Ultra wide spacing turns a name into a banner, but it also doubles the character cost and wraps early on phones. Compact fullwidth keeps the retro grid while fitting the most words per line."
           }
         ]
       },
@@ -3840,25 +3841,25 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         ]
       },
       {
-        "id": "builder",
-        "heading": "Builder: spacing, case, katakana and frames",
+        "id": "spacing-case-katakana",
+        "heading": "Spacing, case, katakana and frames",
         "blocks": [
           {
             "type": "p",
-            "text": "The builder sets letter spacing from 0 to 4, where 0 is compact fullwidth and 4 is the ultra wide banner look. Six case modes cover original, UPPER, lower, Title Case, Sentence case and aLtErNaTiNg. Case changes the mood more than most people expect, so try your title in lower and UPPER before adding any decoration."
+            "text": "The cards run from compact fullwidth to the ultra wide banner look, with case styles covering original, UPPER, lower, Title Case, Sentence case and aLtErNaTiNg. Case changes the mood more than most people expect, so compare your title in lower and UPPER cards before adding any decoration."
           },
           {
             "type": "table",
-            "caption": "Builder: spacing, case, katakana and frames",
+            "caption": "Spacing, case, katakana and frames",
             "head": [
-              "Control",
+              "Ingredient",
               "Options",
               "Effect"
             ],
             "rows": [
               [
                 "Letter spacing",
-                "0 to 4",
+                "Compact to ultra wide",
                 "Compact grid to ultra wide banner"
               ],
               [
@@ -3868,7 +3869,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
               ],
               [
                 "Katakana word",
-                "18 words with romaji and meaning",
+                "Real words in Japanese styles",
                 "Japanese accent with a known meaning"
               ],
               [
@@ -3880,7 +3881,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "The katakana picker lists 18 real words, including ネオン for neon, ドリーム for dream, ミッドナイト for midnight and ヴェイパーウェイヴ for vaporwave itself. Each chip shows the romaji reading and the English meaning, so you choose a word that fits your line instead of pasting random Japanese. A katakana text accent works best as an echo of your title, such as a midnight drive line ending in ミッドナイト."
+            "text": "Japanese styles use real katakana words, including ネオン for neon, ドリーム for dream, ミッドナイト for midnight and ヴェイパーウェイヴ for vaporwave itself. Knowing the reading and meaning helps you choose a word that fits your line instead of pasting random Japanese. A katakana text accent works best as an echo of your title, such as a midnight drive line ending in ミッドナイト."
           },
           {
             "type": "p",
@@ -3956,47 +3957,47 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
             "rows": [
               [
                 "Instagram name",
-                "64",
-                "Roomy for a spaced title"
+                String(platformLimit("instagramName")),
+                "Reported limit (older guides say 64); short spaced titles only"
               ],
               [
                 "Instagram bio",
-                "150",
+                String(platformLimit("instagramBio")),
                 "Whole bio, so keep one wide line"
               ],
               [
                 "TikTok name",
-                "30",
+                String(platformLimit("tiktokNickname")),
                 "Short words only at spacing 1"
               ],
               [
                 "TikTok bio",
-                "80",
+                String(platformLimit("tiktokBio")),
                 "One title plus a plain line"
               ],
               [
                 "X display name",
-                "50 weighted",
+                `${platformLimit("xDisplayName")} weighted`,
                 "Fullwidth counts double"
               ],
               [
                 "X bio",
-                "160 weighted",
+                `${platformLimit("xBio")} weighted`,
                 "Budget half for wide letters"
               ],
               [
                 "Discord display name",
-                "32",
+                String(platformLimit("discordDisplayName")),
                 "Compact fullwidth fits best"
               ],
               [
                 "Discord bio",
-                "190",
+                String(platformLimit("discordBio")),
                 "Spaced titles fit easily"
               ],
               [
                 "Spotify playlist title",
-                "100",
+                String(platformLimit("spotifyPlaylistTitle")),
                 "The classic vaporwave home"
               ]
             ]
@@ -4007,7 +4008,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "X counts fullwidth letters, katakana and emoji as weight 2 inside its 280 post limit, while plain Latin counts as 1. A ten letter wide word costs 20 units before spacing, and each added space costs more. The fit list in the builder applies the right counting basis per field, including the X weighted count."
+            "text": "X counts fullwidth letters, katakana and emoji as weight 2 inside its 280 post limit, while plain Latin counts as 1. A ten letter wide word costs 20 units before spacing, and each added space costs more. The counts on each card and the name-limit checker help you judge that cost per field, including the X weighted count."
           }
         ]
       },
@@ -4017,7 +4018,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "For a playlist, compact fullwidth capitals with a katakana echo give the classic recipe in one line. A spaced lowercase version of the same title feels slower and softer, better for a late night drive mix. The same words at spacing 3 become a banner that suits a cover image more than a title field."
+            "text": "For a playlist, compact fullwidth capitals with a katakana echo give the classic recipe in one line. A spaced lowercase version of the same title feels slower and softer, better for a late night drive mix. The same words ultra wide become a banner that suits a cover image more than a title field."
           },
           {
             "type": "p",
@@ -4045,7 +4046,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Wide lines wrap early on phones, because each letter is twice as wide and spaced letters take roughly three times the room. A title that fits on desktop may break mid word in a mobile bio. Preview at phone width, shorten the line, or reduce spacing before you save."
+            "text": "Wide lines wrap early on phones, because each letter is twice as wide and spaced letters take roughly three times the room. A title that fits on desktop may break mid word in a mobile bio. Check the pasted line at phone width, shorten the words, or choose a more compact card before you save."
           },
           {
             "type": "p",
@@ -4067,7 +4068,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Match the katakana meaning to the line, such as ネオン beside a night city title or ドリーム beside a sleep playlist. Mismatched Japanese reads as random to anyone who knows the language. The picker meanings exist so the accent says something true about your words."
+            "text": "Match the katakana meaning to the line, such as ネオン beside a night city title or ドリーム beside a sleep playlist. Mismatched Japanese reads as random to anyone who knows the language. Knowing the meaning keeps the accent saying something true about your words."
           }
         ]
       }
@@ -4076,7 +4077,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "faq": [
       {
         "question": "What is a vaporwave text generator used for?",
-        "answer": "It turns names, playlist titles, bios and captions into wide aesthetic letters that paste anywhere text is accepted. People use the look for music profiles, retro headings and slow, dreamy one liners. The builder and fit check on this page help the line survive real character limits."
+        "answer": "It turns names, playlist titles, bios and captions into wide aesthetic letters that paste anywhere text is accepted. People use the look for music profiles, retro headings and slow, dreamy one liners. The counts and fits badges on the cards help the line survive real character limits."
       },
       {
         "question": "Is vaporwave text the same as fullwidth text?",
@@ -4084,15 +4085,15 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
       },
       {
         "question": "Why does wide text use my character limit so fast?",
-        "answer": "Each fullwidth letter is a separate character, spacing adds more characters, and X counts wide letters as weight 2. A short title can cost three times its plain length. Reduce spacing, shorten the words, or use compact fullwidth to fit a small field."
+        "answer": "Each fullwidth letter is a separate character, spacing adds more characters, and X counts wide letters as weight 2. A short title can cost three times its plain length. Choose a more compact card, shorten the words, or use plain fullwidth to fit a small field."
       },
       {
         "question": "Can I use vaporwave text in a username?",
-        "answer": "Not in the handle, because usernames accept only plain letters, numbers, underscores and periods on the major apps. Use the wide version as your display name and keep the handle plain and searchable. The fit list shows which display name fields have room."
+        "answer": "Not in the handle, because usernames accept only plain letters, numbers, underscores and periods on the major apps. Use the wide version as your display name and keep the handle plain and searchable. The card counts and name-limit checker show which display name fields have room."
       },
       {
         "question": "What do the katakana words mean?",
-        "answer": "Each picker chip shows a real Japanese word with its romaji reading and English meaning, such as ネオン neon and ミッドナイト midnight. Katakana is the script Japanese uses for foreign loanwords, which is why these words sound like English. Choose by meaning so the accent matches your title."
+        "answer": "Japanese styles use real katakana words, such as ネオン neon and ミッドナイト midnight. Katakana is the script Japanese uses for foreign loanwords, which is why these words sound like English. Choose by meaning so the accent matches your title."
       },
       {
         "question": "How do I turn vaporwave text back into normal text?",
@@ -4112,7 +4113,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
       },
       {
         "question": "Can I make vaporwave text on my phone?",
-        "answer": "Yes, this page runs in a phone browser with nothing to install, and every style copies with one tap. The fit check matters more on mobile, since narrow bios wrap wide lines sooner. Test the pasted result in the app before saving your profile."
+        "answer": "Yes, this page runs in a phone browser with nothing to install, and every style copies with one tap. Card counts matter more on mobile, since narrow bios wrap wide lines sooner. Test the pasted result in the app before saving your profile."
       }
     ],
     "images": [
@@ -4128,15 +4129,15 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
   },
   "mirror-text-generator": {
     "metaTitle": "Mirror Text Generator: Reverse, Backwards Text Copy and Paste",
-    "metaDescription": "Mirror text generator for reverse backwards text to copy and paste, with decoder and palindrome checker.",
+    "metaDescription": "Mirror text generator for reverse backwards text to copy and paste, with 132 stylish mirror and backwards styles.",
     "sections": [
       {
         "id": "top",
-        "heading": "Mirror Text Generator",
+        "heading": "Mirror text at a glance",
         "blocks": [
           {
             "type": "p",
-            "text": "A mirror text generator flips your words so they read the way a mirror shows them, turning Mirror into ɿoɿɿiM that you can copy and paste anywhere. This page gives you 132 styles, eight reverse modes for characters, words, lines and sentences, a decoder for reading flipped text back, and a palindrome checker. Type a name, a riddle or a whole paragraph, then copy the version that fits your purpose."
+            "text": "A mirror text generator flips your words so they read the way a mirror shows them, turning Mirror into ɿoɿɿiM that you can copy and paste anywhere. This page gives you 132 style cards covering mirror glyphs and reversed characters, words, lines and sentences. Type a name, a riddle or a whole paragraph, then copy the version that fits your purpose."
           },
           {
             "type": "p",
@@ -4154,7 +4155,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Mirror writing does two jobs at once, and choosing the right mode matters more than choosing a decoration. Reversing changes order, mirroring also flips letter shapes, and word or sentence modes keep readable chunks intact. The panels below the cards let you decode flipped text, test a palindrome and preview an exact mirror image before you commit."
+            "text": "Mirror writing does two jobs at once, and choosing the right family matters more than choosing a decoration. Reversing changes order, mirroring also flips letter shapes, and word or sentence styles keep readable chunks intact. Compare the cards side by side before you copy."
           }
         ]
       },
@@ -4168,11 +4169,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Mirror text generator output is plain Unicode text, not an image and not a font. Unicode has no true mirror alphabet and no mirror switch, so the tool swaps each letter for a lookalike glyph that already faces the other way, such as ɘ for e and Я for R, then reverses the order. Letters that look the same flipped, such as A, H, M, O, T and X, stay as they are."
+            "text": "The output is plain Unicode text, not an image and not a font. Unicode has no true mirror alphabet and no mirror switch, so the tool swaps each letter for a lookalike glyph that already faces the other way, such as ɘ for e and Я for R, then reverses the order. Letters that look the same flipped, such as A, H, M, O, T and X, stay as they are."
           },
           {
             "type": "p",
-            "text": "A reverse text generator or backwards text generator does only half the job, changing order while letters keep facing forward, so Mirror becomes rorriM. A flip text generator may mean mirror, upside down or both, so check which flip you actually need. Upside down text rotates letters 180 degrees, a different trick with its own lookalike alphabet."
+            "text": "Backwards text does only half the job, changing order while letters keep facing forward, so Mirror becomes rorriM. Check which flip you actually need before copying. Upside down text rotates letters 180 degrees, a different trick with its own lookalike alphabet."
           }
         ]
       },
@@ -4189,30 +4190,30 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
             "items": [
               "Type or paste your word, sentence or several lines into the box at the top of the page.",
               "Browse the 132 style cards, filter by category, or switch on Safe only for plain reversed text.",
-              "Open the reverse modes panel to compare characters, words, lines and sentences side by side.",
-              "Tap Copy and copy paste the version you want, or decode flipped text in the Read it back panel.",
+              "Compare character, word, line and sentence style cards side by side.",
+              "Tap Copy and copy paste the version you want.",
               "Paste into your message, bio, caption or document, and check it once before sending."
             ]
           },
           {
             "type": "p",
-            "text": "Short text suits mirror glyphs, because every flipped letter asks the reader to work. Long text suits word order or sentence order modes, where each chunk stays readable and only the sequence changes. For a riddle, mirror one clue word and leave the rest plain, so solvers know where to look."
+            "text": "Short text suits mirror glyphs, because every flipped letter asks the reader to work. Long text suits word order or sentence order styles, where each chunk stays readable and only the sequence changes. For a riddle, mirror one clue word and leave the rest plain, so solvers know where to look."
           }
         ]
       },
       {
         "id": "reverse-modes",
-        "heading": "Eight reverse modes compared",
+        "heading": "Eight reverse styles compared",
         "blocks": [
           {
             "type": "p",
-            "text": "The mode panel applies eight transformations to the same input, each with its own Copy button. Characters mode reverses the whole text, word order keeps words readable, and each word mode flips letters inside every word while keeping word sequence. Line and sentence modes extend the same ideas to multi line text and full sentences, which most simple text reverser pages skip."
+            "text": "Eight transformations cover the same input in different ways, and the style cards show each result ready to copy. Characters reverses the whole text, word order keeps words readable, and each word flips letters inside every word while keeping word sequence. Line and sentence styles extend the same ideas to multi-line text and full sentences."
           },
           {
             "type": "table",
-            "caption": "Eight reverse modes compared",
+            "caption": "Eight reverse styles compared",
             "head": [
-              "Mode",
+              "Style",
               "Hello world becomes",
               "Best for"
             ],
@@ -4261,7 +4262,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Sentence order is the mode people ask for after trying the others, because it reverses a paragraph without scrambling any sentence. Reverse sentence mode keeps each terminator with its sentence, so the result still reads as prose, just backwards in sequence. Sentence words mode goes one step further and reverses word order inside each sentence while punctuation stays at the end."
+            "text": "Sentence order is the style people ask for after trying the others, because it reverses a paragraph without scrambling any sentence. It keeps each terminator with its sentence, so the result still reads as prose, just backwards in sequence. Sentence words goes one step further and reverses word order inside each sentence while punctuation stays at the end."
           }
         ]
       },
@@ -4271,7 +4272,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "The 132 styles build on the eight modes with case changes, separators, sorting and decoration. Word styles number, bullet, comma join or arrow join your reversed words. Sentence styles quote, bracket or number each reversed sentence, and decorated styles wrap mirror or backwards text in crowns, moons, flowers and frames."
+            "text": "The 132 styles build on the eight reverse families with case changes, separators, sorting and decoration. Word styles number, bullet, comma join or arrow join your reversed words. Sentence styles quote, bracket or number each reversed sentence, and decorated styles wrap mirror or backwards text in crowns, moons, flowers and frames."
           },
           {
             "type": "table",
@@ -4339,44 +4340,44 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         ]
       },
       {
-        "id": "virtual-mirror",
-        "heading": "Exact mirror image with the virtual mirror",
+        "id": "exact-mirror-image",
+        "heading": "Exact mirror image as a picture",
         "blocks": [
           {
             "type": "p",
-            "text": "Copyable mirror text is an approximation, because lookalike glyphs are close rather than exact. The virtual mirror panel flips the real letters horizontally, like holding your phone up to a mirror, so every letter, digit and script reflects exactly. Toggle it off to compare the normal reading beside the flipped one."
+            "text": "Copyable mirror text is an approximation, because lookalike glyphs are close rather than exact. A picture can flip the real letters horizontally, like holding your phone up to a mirror, so every letter, digit and script reflects exactly."
           },
           {
             "type": "p",
-            "text": "Use the exact flip to check how a design will look on glass, a shirt transfer or a teleprompter. The Image Fonts tab carries a Flip toggle for the same exact reflection in a picture you can download. Choose copyable text for chats and bios, and choose the exact image when shape accuracy matters more than selectable letters."
+            "text": "Use an exact flip to check how a design will look on glass, a shirt transfer or a teleprompter. The Image Fonts tab carries a Flip toggle for that exact reflection in a picture you can download. Choose copyable text for chats and bios, and choose the exact image when shape accuracy matters more than selectable letters."
           }
         ]
       },
       {
-        "id": "decoder",
-        "heading": "Decoder: read flipped text back",
+        "id": "read-flipped-text-back",
+        "heading": "Read flipped text back by hand",
         "blocks": [
           {
             "type": "p",
-            "text": "The Read it back decoder pastes mirrored or reversed text and returns the plain words, with five modes for mirror, reverse, word order, line order and sentence order. It round trips this page mirror output exactly, and it also understands variant glyphs other tools emit, such as ∀ for A or Ƹ for Z. One documented ambiguity remains: ꟻ decodes as F, because f and F share that glyph."
+            "text": "Reading flipped text back means undoing the same moves in reverse: restore the order first, then match each glyph to its plain letter. Variant glyphs from other tools, such as ∀ for A or Ƹ for Z, follow the same idea. One documented ambiguity remains: ꟻ reads as F, because f and F share that glyph."
           },
           {
             "type": "p",
-            "text": "Use my mirror text loads your current flipped result into the decoder, which is the fastest round trip check before posting. Use as input sends the decoded words back to the main box, ready to restyle. If a friend sends a backwards clue, paste it here instead of reading letter by letter in your head."
+            "text": "Before posting, read your copied result back from the last character to the first as a round trip check. If a friend sends a backwards clue, work through it word by word; short clues usually reveal their pattern within the first line."
           },
           {
             "type": "p",
-            "text": "Decoding also exposes fake secrecy. Mirror and backwards text are puzzles, not encryption, because anyone with a decoder or a real mirror reads them in seconds. Never hide a password, address or private detail behind a flip and call it safe."
+            "text": "Reading back also exposes fake secrecy. Mirror and backwards text are puzzles, not encryption, because anyone with a real mirror or a few seconds of patience reads them. Never hide a password, address or private detail behind a flip and call it safe."
           }
         ]
       },
       {
-        "id": "palindrome-checker",
-        "heading": "Palindrome checker",
+        "id": "palindromes",
+        "heading": "Palindromes: same forwards and backwards",
         "blocks": [
           {
             "type": "p",
-            "text": "The palindrome checker tests whether a phrase reads the same backwards, ignoring case, spaces, punctuation and accents. A man, a plan, a canal: Panama passes once it is normalized to amanaplanacanalpanama, and the panel shows both the normalized and reversed forms so you can see why. Racecar, level and noon pass as single words."
+            "text": "A palindrome reads the same backwards once case, spaces, punctuation and accents are ignored. A man, a plan, a canal: Panama passes once it is normalized to amanaplanacanalpanama, because the reversed form matches letter for letter. Racecar, level and noon pass as single words."
           }
         ]
       },
@@ -4390,11 +4391,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "The panel note gives the concrete case: a Pakistan flag never becomes a North Korea flag through reversal, because the pair travels as one unit. Skin tone emoji and keycap sequences stay intact for the same reason. Plain character reversal in a spreadsheet or code snippet often breaks these sequences, which is why pasted results from simple tools look corrupted."
+            "text": "The concrete case is a flag: a Pakistan flag never becomes a North Korea flag through reversal on this page, because the pair travels as one unit. Skin tone emoji and keycap sequences stay intact for the same reason. Plain character reversal in a spreadsheet or code snippet often breaks these sequences, which is why pasted results from simple tools look corrupted."
           },
           {
             "type": "p",
-            "text": "Accented words reverse cleanly here, with each accent staying on its own letter. That matters for names, where a detached accent landing on the wrong letter changes the spelling. If you reverse text elsewhere and accents drift, bring the line back to this page and use Characters mode."
+            "text": "Accented words reverse cleanly here, with each accent staying on its own letter. That matters for names, where a detached accent landing on the wrong letter changes the spelling. If you reverse text elsewhere and accents drift, type the line here and copy a Characters style card instead."
           }
         ]
       },
@@ -4477,7 +4478,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Check digits and brackets after flipping, because digits mostly stay plain and brackets move to the other end. Read the result in a real mirror or with the virtual mirror toggle before printing anything. For a glitched companion style, [zalgo text](https://lingojam.online/zalgo-text-generator) stacks marks on letters instead of reversing them."
+            "text": "Check digits and brackets after flipping, because digits mostly stay plain and brackets move to the other end. Read the result in a real mirror, or check the Image Fonts flip, before printing anything. For a glitched companion style, [zalgo text](https://lingojam.online/zalgo-text-generator) stacks marks on letters instead of reversing them."
           }
         ]
       }
@@ -4486,7 +4487,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "faq": [
       {
         "question": "What is a mirror text generator used for?",
-        "answer": "It flips words into mirror writing, backwards text and reversed word, line or sentence order, ready to copy and paste. People use it for riddles, bios, game names, spoiler notes and designs read in reflection. This page adds a decoder, palindrome checker and exact virtual mirror to the basic flip."
+        "answer": "It flips words into mirror writing, backwards text and reversed word, line or sentence order, ready to copy and paste. People use it for riddles, bios, game names, spoiler notes and designs read in reflection. The Image Fonts tab adds an exact picture flip to the basic copy and paste styles."
       },
       {
         "question": "Is mirror text the same as backwards text?",
@@ -4498,11 +4499,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
       },
       {
         "question": "Why do digits stay plain in mirror text?",
-        "answer": "Unicode holds approximate mirror glyphs for 1, 2, 3 and 5 only, so the other digits have no honest flipped form. This page keeps them plain and reverses their order instead of faking shapes. For exact digit flips, use the virtual mirror or the Image Fonts Flip toggle."
+        "answer": "Unicode holds approximate mirror glyphs for 1, 2, 3 and 5 only, so the other digits have no honest flipped form. This page keeps them plain and reverses their order instead of faking shapes. For exact digit flips, use the Image Fonts Flip toggle."
       },
       {
         "question": "Can I reverse mirrored text back to normal?",
-        "answer": "Yes, paste it into the decoder on this page and choose Mirror back mode. The decoder round trips this page output and understands variant glyphs from other tools. The one ambiguity is ꟻ, which decodes as F because f and F share the glyph."
+        "answer": "Yes, by hand: restore the order, then match each glyph to its plain letter with the mirror alphabet above. Variant glyphs from other tools follow the same pattern. The one ambiguity is ꟻ, which reads as F because f and F share the glyph."
       },
       {
         "question": "Does reversing text break emoji or flags?",
@@ -4514,15 +4515,15 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
       },
       {
         "question": "Is mirror text a safe way to hide a message?",
-        "answer": "No, it is a puzzle, not encryption. Anyone with a mirror, this decoder or a few seconds of patience reads it. Use it for fun, spoilers and design, never for passwords or private details."
+        "answer": "No, it is a puzzle, not encryption. Anyone with a mirror or a few seconds of patience reads it. Use it for fun, spoilers and design, never for passwords or private details."
       },
       {
         "question": "What is a palindrome, and how do I check one?",
-        "answer": "A palindrome reads the same forwards and backwards, such as racecar or the Panama canal phrase. Paste your phrase into the palindrome checker here and it compares the normalized and reversed forms for you. Case, spaces, punctuation and accents are ignored in the check."
+        "answer": "A palindrome reads the same forwards and backwards, such as racecar or the Panama canal phrase. Write the phrase without spaces or punctuation, then compare it with its reverse letter by letter. Case, spaces, punctuation and accents are ignored in the check."
       },
       {
         "question": "Can I mirror text for an iron on transfer or window?",
-        "answer": "Use the exact flip rather than copyable glyphs, because transfers and glass need true letter shapes, digits included. Preview with the virtual mirror, then export from the Image Fonts tab with the Flip toggle. Print a test on paper and hold it to a mirror before applying anything permanent."
+        "answer": "Use the exact flip rather than copyable glyphs, because transfers and glass need true letter shapes, digits included. Export from the Image Fonts tab with the Flip toggle and check the picture. Print a test on paper and hold it to a mirror before applying anything permanent."
       }
     ],
     "images": [
@@ -4542,11 +4543,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "sections": [
       {
         "id": "top",
-        "heading": "Decorated Text Generator",
+        "heading": "Decorated text at a glance",
         "blocks": [
           {
             "type": "p",
-            "text": "A decorated text generator wraps your words in symbols such as ꧁༺ Lily Rose ༻꧂, ★彡 Lily Rose 彡★ or ♡₊˚ Lily Rose ˚₊♡, ready to copy and paste into a name, bio or caption. This page holds 132 styles in six groups of 22, plus a custom prefix and suffix builder with a character-cost and fit checker."
+            "text": "A decorated text generator wraps your words in symbols such as ꧁༺ Lily Rose ༻꧂, ★彡 Lily Rose 彡★ or ♡₊˚ Lily Rose ˚₊♡, ready to copy and paste into a name, bio or caption. This page holds 132 style cards in six groups of 22, each showing its character cost, with Decorate and Customize menus for extra symbols."
           },
           {
             "type": "p",
@@ -4611,7 +4612,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
             "items": [
               "Type or paste a name, tag or short line into the box at the top. Every style updates as you type.",
               "Pick a group such as Royal, Cute or Gaming, or turn on Safe only when the destination is a game name or an older phone.",
-              "Tap Copy on the card you like. For a one-off design, use the custom builder below the grid instead.",
+              "Tap Copy on the card you like, or add extra symbols with the Decorate and Customize menus first.",
               "Paste into the destination field and preview it there before saving. Check boxes, spacing and length on that device."
             ]
           },
@@ -4702,19 +4703,19 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
       },
       {
         "id": "build-your-own-frame",
-        "heading": "Build your own frame with prefix, suffix and separators",
+        "heading": "Frames, symbols and separators",
         "blocks": [
           {
             "type": "p",
-            "text": "The custom builder below the grid is where this page goes beyond ready-made cards. Type any prefix and suffix, tap a frame from the library of 37, or insert symbols from the palette into whichever side is selected."
+            "text": "Ready-made cards already wrap your words in a frame, with symbols before and after the name. The Decorate menu changes the frame around every card, and the Customize menu adds extra symbols, so a near match can become a one-off design."
           },
           {
             "type": "p",
-            "text": "Eight inner letter styles are available in the builder: plain for any script, script, bold script, bold sans, gothic, small caps, fullwidth and bubble. Plain is the right choice for Urdu, Arabic and other scripts whose letters must not be swapped."
+            "text": "Inner letter styles across the cards include plain for any script, script, bold script, bold sans, gothic, small caps, fullwidth and bubble. Plain is the right choice for Urdu, Arabic and other scripts whose letters must not be swapped."
           },
           {
             "type": "p",
-            "text": "Nine between-letter separators can be added, from a dot or pipe to a star, flower, heart, bolt, wave, dash or sparkle. L✿i✿l✿y looks playful, but search boxes and screen readers may no longer read it as one word."
+            "text": "Between-letter separators in the spaced styles run from a dot or pipe to a star, flower, heart, bolt, wave, dash or sparkle. L✿i✿l✿y looks playful, but search boxes and screen readers may no longer read it as one word."
           },
           {
             "type": "p",
@@ -4722,7 +4723,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "The builder also refuses to wrap the same frame twice. If your text already starts with the chosen prefix or ends with the chosen suffix, that side is not added again, which prevents the doubled wings seen on some other tools."
+            "text": "Avoid wrapping the same frame twice. If your text already starts or ends with the chosen symbols, pick a plainer card, which prevents the doubled wings seen on some other tools."
           },
           {
             "type": "p",
@@ -4740,47 +4741,47 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "The builder shows three numbers for your result: visible characters, UTF-16 units, and frame cost, meaning the extra visible characters the decoration adds over your plain input. Styled mathematical letters can count as two UTF-16 units each, so the second number is the one some apps effectively charge."
+            "text": "Each card shows the counts for your result, including visible characters and UTF-16 units; the frame cost is the extra visible characters the decoration adds over your plain input. Styled mathematical letters can count as two UTF-16 units each, so the second number is the one some apps effectively charge."
           },
           {
             "type": "table",
             "caption": "Character cost, frame cost and name or bio fit",
             "head": [
               "Field",
-              "Visible-character budget in the fit checker"
+              "Visible-character budget to plan against"
             ],
             "rows": [
               [
                 "Free Fire name",
-                "12"
+                String(platformLimit("freeFireName"))
               ],
               [
                 "PUBG or BGMI name",
-                "14"
+                String(platformLimit("pubgName"))
               ],
               [
                 "Roblox display name",
-                "20"
+                String(platformLimit("robloxDisplayName"))
               ],
               [
                 "Discord name",
-                "32"
+                String(platformLimit("discordNickname"))
               ],
               [
                 "X display name",
-                "50"
+                String(platformLimit("xDisplayName"))
               ],
               [
                 "TikTok bio",
-                "80"
+                String(platformLimit("tiktokBio"))
               ],
               [
                 "Instagram bio",
-                "150"
+                String(platformLimit("instagramBio"))
               ],
               [
                 "Discord bio",
-                "190"
+                String(platformLimit("discordBio"))
               ]
             ]
           },
@@ -4918,7 +4919,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "faq": [
       {
         "question": "Is this decorated text generator free?",
-        "answer": "Yes. All 132 styles, the custom builder and the fit checker are free to use with no sign-up. You type, copy and paste, and nothing needs to be installed."
+        "answer": "Yes. All 132 style cards, the Decorate and Customize menus and the name-limit checker are free to use with no sign-up. You type, copy and paste, and nothing needs to be installed."
       },
       {
         "question": "How does a decorated text generator work?",
@@ -4934,7 +4935,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
       },
       {
         "question": "Does decoration count toward a bio limit?",
-        "answer": "Yes. Every symbol, space and styled letter counts, and some styled letters count double in UTF-16 terms. The builder shows visible characters, UTF-16 units and frame cost so you can check before copying."
+        "answer": "Yes. Every symbol, space and styled letter counts, and some styled letters count double in UTF-16 terms. Each card shows visible characters and UTF-16 units so you can check the frame cost before copying."
       },
       {
         "question": "Will people still find my name in search?",
@@ -4970,7 +4971,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "sections": [
       {
         "id": "top",
-        "heading": "Urdu Stylish Text Generator",
+        "heading": "Urdu styled text at a glance",
         "blocks": [
           {
             "type": "p",
@@ -5443,7 +5444,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
     "sections": [
       {
         "id": "top",
-        "heading": "Bio Builder",
+        "heading": "Building a bio at a glance",
         "blocks": [
           {
             "type": "p",
@@ -5457,11 +5458,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
       },
       {
         "id": "bio-builder-for-platforms",
-        "heading": "Bio Builder for Instagram, TikTok, Discord and Free Fire",
+        "heading": "Pick a platform first",
         "blocks": [
           {
             "type": "p",
-            "text": "Pick a platform first, because the limit shapes everything else. The choices are Instagram, TikTok, Free Fire, Discord, X, Facebook and WhatsApp, and the preview and counter change with your pick."
+            "text": "Pick a platform first, because the limit shapes everything else. The choices are Instagram, TikTok, Free Fire, Discord, X, Facebook and WhatsApp, and the counter changes with your pick."
           },
           {
             "type": "p",
@@ -5483,7 +5484,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "A bio builder generator that writes finished bios for you is a different tool from this one. Here your words stay yours; the builder handles layout, per-line styling, symbols and counting."
+            "text": "A tool that writes finished bios for you is a different tool from this one. Here your words stay yours; the builder handles layout, per-line styling, symbols and counting."
           },
           {
             "type": "p",
@@ -5499,7 +5500,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "An aesthetic bio builder result usually mixes one styled heading with calmer lines below. Styling every line in a different font looks busy and can make the important facts harder to read."
+            "text": "An aesthetic result usually mixes one styled heading with calmer lines below. Styling every line in a different font looks busy and can make the important facts harder to read."
           }
         ]
       },
@@ -5513,16 +5514,16 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
               "Choose your platform so the counter uses the right limit: Instagram, TikTok, Free Fire, Discord, X, Facebook or WhatsApp.",
               "Tap a preset for a ready layout, or type your own lines: name or role first, then niche, detail and call to action.",
               "Give each line a style, insert a divider where sections change, and tap emoji or symbols to add them to the selected line.",
-              "Watch the counter and preview, move lines up or down until the order reads well, then tap Copy Full Bio and paste it into your profile."
+              "Watch the counter, move lines up or down until the order reads well, then tap Copy Full Bio and paste it into your profile."
             ]
           },
           {
             "type": "p",
-            "text": "Bio builder copy and paste works as one block, line breaks included. Paste into the bio field rather than retyping, so the breaks and dividers land exactly as previewed."
+            "text": "Copy and paste works as one block, line breaks included. Paste into the bio field rather than retyping, so the breaks and dividers land exactly as arranged."
           },
           {
             "type": "p",
-            "text": "Preview the saved profile as a visitor sees it. Some apps trim trailing lines, shrink long bios behind a more button, or draw a symbol differently from the preview here."
+            "text": "Preview the saved profile as a visitor sees it. Some apps trim trailing lines, shrink long bios behind a more button, or draw a symbol differently from the lines here."
           },
           {
             "type": "p",
@@ -5536,7 +5537,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "A bio builder character limit is only useful if the counting matches the platform. This counter shows the number checked against the limit, and it treats Instagram differently from the rest for a stated reason."
+            "text": "A character limit is only useful if the counting matches the platform. This counter shows the number checked against the limit, and it treats Instagram differently from the rest for a stated reason."
           },
           {
             "type": "table",
@@ -5549,44 +5550,44 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
             "rows": [
               [
                 "Instagram",
-                "150",
-                "UTF-16 length, so many fancy letters count double"
+                String(platformLimit("instagramBio")),
+                "UTF-16 length used here, because Instagram may count many fancy letters double"
               ],
               [
                 "TikTok",
-                "80",
+                String(platformLimit("tiktokBio")),
                 "Visible characters, the tightest budget here"
               ],
               [
                 "Free Fire",
-                "50",
+                String(platformLimit("freeFireBio")),
                 "Budget only; exact in-game counting is not verified"
               ],
               [
                 "Discord",
-                "190",
+                String(platformLimit("discordBio")),
                 "Visible characters for About Me as counted here"
               ],
               [
                 "X",
-                "160",
+                String(platformLimit("xBio")),
                 "Visible characters"
               ],
               [
                 "Facebook",
-                "101",
+                String(platformLimit("facebookBio")),
                 "Visible characters for the profile intro"
               ],
               [
                 "WhatsApp",
-                "139",
-                "Visible characters for About text"
+                String(platformLimit("whatsappAbout")),
+                "Emoji plus up to 50 characters of About text (official); older builds may show 139"
               ]
             ]
           },
           {
             "type": "p",
-            "text": "An Instagram counter that counts visible characters only can mislead you. A script line that looks like 40 characters can charge far more toward the 150 limit, so this page checks the styled length itself."
+            "text": "Instagram does not publish how it counts styled letters, and it may charge the UTF-16 length, so a script line that looks like 40 characters could cost far more toward the 150 limit. This page checks the styled length itself to stay safe; trust the counter in the app if the two disagree."
           },
           {
             "type": "p",
@@ -5598,7 +5599,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "A Free Fire result should stay well under the budget shown. The exact in-game counting is not verified, and symbols that display in a preview can still be refused by the game."
+            "text": "A Free Fire result should stay well under the budget shown. The exact in-game counting is not verified, and symbols that display here can still be refused by the game."
           },
           {
             "type": "p",
@@ -5628,7 +5629,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "A cute layout pairs a soft heading with one divider and short lowercase lines. a gaming layout pairs a bold heading with a guild, rank or schedule line and very little decoration."
+            "text": "A cute layout pairs a soft heading with one divider and short lowercase lines. A gaming layout pairs a bold heading with a guild, rank or schedule line and very little decoration."
           }
         ]
       },
@@ -5646,7 +5647,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "The emoji picker holds 24 emoji and the symbol picker holds 16 text symbols, added to the selected line with a tap. A bio builder with emoji looks friendly when each line carries at most one."
+            "text": "The emoji picker holds 24 emoji and the symbol picker holds 16 text symbols, added to the selected line with a tap. A bio with emoji looks friendly when each line carries at most one."
           },
           {
             "type": "p",
@@ -5668,7 +5669,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "A fancy bio builder heading in script or bold script suits beauty, wedding, photography and personal-brand profiles. It should be short, because script letters are slower to read at small sizes."
+            "text": "A fancy heading in script or bold script suits beauty, wedding, photography and personal-brand profiles. It should be short, because script letters are slower to read at small sizes."
           },
           {
             "type": "p",
@@ -5702,7 +5703,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
         "blocks": [
           {
             "type": "p",
-            "text": "An Instagram example with room to spare: a script name line, one divider, a plain niche line and a small-text city line. The counter checks the styled length against 150, so the script heading is charged honestly."
+            "text": "An Instagram example with room to spare: a script name line, one divider, a plain niche line and a small-text city line. The counter checks the styled length against 150, in case Instagram charges for it."
           },
           {
             "type": "p",
@@ -5738,7 +5739,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
               "Boxes instead of symbols: the viewing device lacks that glyph. Replace emoji or rare symbols with ✦, ♡ or ⋆.",
               "Nobody finds your niche: every line is styled. Put niche, city or service in one plain line.",
               "Preset replaced your words: apply the preset again and choose the keep-my-text option when asked.",
-              "Bio looks different on another phone: each app draws Unicode with its own fonts. Judge the result on the destination profile, not only in preview."
+              "Bio looks different on another phone: each app draws Unicode with its own fonts. Judge the result on the destination profile, not only in the lines here."
             ]
           },
           {
@@ -5815,11 +5816,11 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
       },
       {
         "question": "Which platforms does it support?",
-        "answer": "Instagram at 150, TikTok at 80, Free Fire at a 50 budget, Discord at 190, X at 160, Facebook at 101 and WhatsApp at 139. The counter and preview change with the platform you pick."
+        "answer": `Instagram at ${platformLimit("instagramBio")}, TikTok at ${platformLimit("tiktokBio")}, Free Fire at a ${platformLimit("freeFireBio")} budget, Discord at ${platformLimit("discordBio")}, X at ${platformLimit("xBio")}, Facebook at ${platformLimit("facebookBio")} and WhatsApp About at ${platformLimit("whatsappAbout")} characters plus an emoji. The counter changes with the platform you pick.`
       },
       {
         "question": "Why does my Instagram bio count higher than it looks?",
-        "answer": "Many fancy letters are stored as two UTF-16 units, and Instagram charges for the styled length. This counter uses that length for Instagram so the total matches the limit check."
+        "answer": "Many fancy letters are stored as two UTF-16 units, and Instagram may charge for that styled length; it does not publish its counting rule. This counter uses the styled length for Instagram to stay safe, and the in-app counter wins if they disagree."
       },
       {
         "question": "Can each line use a different font?",

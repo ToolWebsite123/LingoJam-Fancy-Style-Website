@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { countUnicodeCharacters} from "@/lib/unicode/limits";
 import { ROBLOX_FILTER_GROUPS} from "@/lib/roblox/groups";
 
@@ -10,10 +11,10 @@ export const ROBLOX_STYLE_IDS: readonly string[] = ROBLOX_FILTER_GROUPS.filter(
 
 export const RB_USERNAME_MIN = 3;
 export const RB_USERNAME_MAX = 20;
-export const RB_DISPLAY_LIMIT = 20;
-export const RB_BIO_LIMIT = 1000;
+export const RB_DISPLAY_LIMIT = platformLimit("robloxDisplayName");
+export const RB_BIO_LIMIT = platformLimit("robloxBio");
 /** Group name budget — helper only, not verified in Roblox. */
-export const RB_GROUP_LIMIT = 50;
+export const RB_GROUP_LIMIT = platformLimit("robloxGroup");
 
 export type RbMode = "username" | "display" | "bio" | "group";
 

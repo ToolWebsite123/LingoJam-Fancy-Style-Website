@@ -62,11 +62,14 @@ export const fancyTabClass = (active: boolean) =>
  * scrolling results; it scrolls away with the results section and never
  * covers content below it. Desktop layout is unchanged.
  */
+/** Controls row only (sort/category/decorate/favorites/customize). The
+ * style search bar sits alone on its own full-width row above this row
+ * (Max, 18 Dec 2026: search bar mein sirf search, baqi controls alag). */
 export const stickyFilterBarClass =
-  "flex flex-wrap items-center gap-2 tabs-scroll-hidden max-sm:sticky max-sm:top-16 max-sm:z-30 max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:bg-bg-main/95 max-sm:px-4 max-sm:py-2 max-sm:backdrop-blur-md";
+  "flex flex-wrap items-center gap-2 max-sm:gap-1.5 max-sm:sticky max-sm:top-16 max-sm:z-30 max-sm:-mx-4 max-sm:bg-bg-main/95 max-sm:px-4 max-sm:py-2 max-sm:backdrop-blur-md";
 
 export const fancyToolbarButtonClass =
-  "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#eee] bg-white px-3 text-sm font-medium whitespace-nowrap text-text-main transition-colors hover:bg-[#f5f5f5] dark:border-white/10 dark:bg-transparent dark:hover:bg-white/5";
+  "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#eee] bg-white px-3 max-sm:px-2.5 text-sm font-medium whitespace-nowrap text-text-main transition-colors hover:bg-[#f5f5f5] dark:border-white/10 dark:bg-transparent dark:hover:bg-white/5";
 
 interface FancyControlRowsProps {
   allCount: number;
@@ -97,16 +100,14 @@ interface FancyControlRowsProps {
   onClearRecentCopied: () => void;
 }
 
-export function StyleSearchSort(props: {
+/** Style search bar: alone on its own full-width row, nothing else in it. */
+export function StyleSearch(props: {
   styleQuery: string;
   onStyleQueryChange: (next: string) => void;
-  sortMode: StyleSortOption;
-  onSortModeChange: (next: StyleSortOption) => void;
 }) {
-  const { styleQuery, onStyleQueryChange, sortMode, onSortModeChange } = props;
+  const { styleQuery, onStyleQueryChange } = props;
   return (
-    <>
-      <div className="flex h-9 min-w-[180px] flex-1 items-center rounded-full max-sm:w-[170px] max-sm:flex-none border border-[#eee] bg-white transition-colors focus-within:border-brand-primary/50 sm:max-w-[260px] dark:border-white/10 dark:bg-transparent">
+      <div data-testid="style-search-row" className="flex h-10 w-full items-center rounded-full border border-[#eee] bg-white transition-colors focus-within:border-brand-primary/50 dark:border-white/10 dark:bg-transparent">
         <Search
           className="ml-3 h-4 w-4 shrink-0 text-text-secondary"
           aria-hidden="true"
@@ -135,7 +136,15 @@ export function StyleSearchSort(props: {
           </button>
         ) : null}
       </div>
+  );
+}
 
+export function StyleSort(props: {
+  sortMode: StyleSortOption;
+  onSortModeChange: (next: StyleSortOption) => void;
+}) {
+  const { sortMode, onSortModeChange } = props;
+  return (
       <div className="flex h-9 shrink-0 items-center rounded-full border border-[#eee] bg-white dark:border-white/10 dark:bg-transparent">
         <ArrowUpDown
           className="pointer-events-none ml-2.5 h-3.5 w-3.5 shrink-0 text-text-secondary"
@@ -157,7 +166,7 @@ export function StyleSearchSort(props: {
           <option value="popular">Popular</option>
           <option value="az">Alphabetical (A–Z)</option>
         </select>
-      </div>    </>
+      </div>
   );
 }
 
@@ -214,13 +223,13 @@ export function FancyControlRows(props: FancyControlRowsProps) {
       : cn(fancyToolbarButtonClass, "relative w-9 justify-center px-0");
 
   return (
-    <div data-testid="results-toolbar" data-sticky-filter-bar="true" className={stickyFilterBarClass}>
-      <StyleSearchSort
+    <div className="flex flex-col gap-2">
+      <StyleSearch
         styleQuery={styleQuery}
         onStyleQueryChange={onStyleQueryChange}
-        sortMode={sortMode}
-        onSortModeChange={onSortModeChange}
       />
+    <div data-testid="results-toolbar" data-sticky-filter-bar="true" className={stickyFilterBarClass}>
+      <StyleSort sortMode={sortMode} onSortModeChange={onSortModeChange} />
 
       <ControlMenu
         testId="category-menu"
@@ -370,6 +379,7 @@ export function FancyControlRows(props: FancyControlRowsProps) {
           onClearRecentCopied={onClearRecentCopied}
         />
       </div>
+    </div>
     </div>
   );
 }

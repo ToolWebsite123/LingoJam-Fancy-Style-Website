@@ -33,22 +33,22 @@ export const BUBBLE_FAQ_ITEMS: readonly HomeFaqItem[] = [
   },
   {
     question:
-      "What is the difference between circle copy paste and circle copy and paste symbol results?",
+      "What is the difference between a circled word and a single circled symbol?",
     answer:
-      "Both mean ringed characters such as Ⓐ or ①. A circle copy and paste symbol is usually one glyph; circle copy paste often means a whole word. The circle copy paste symbol rows above cover single glyphs.",
+      "Both are ringed characters such as Ⓐ or ①. A single symbol is one glyph; a circled word rings every letter. The symbol rows above cover single glyphs.",
   },
   {
-    question: "How do I get small circle copy and paste letters?",
+    question: "How do I get small circled letters?",
     answer:
       "Use the lowercase row ⓐ to ⓩ or the Lowercase card. Small circle text reads softer than capitals; parenthesized ⒜ to ⒵ is smaller still.",
   },
   {
-    question: "Can a circle font generator make a logo?",
+    question: "Can circled text make a logo?",
     answer:
-      "A circle font generator makes text, which rarely holds up as a logo at large sizes. For a circle text logo, use Image Fonts, where you control colour, size and transparent background.",
+      "Circled text rarely holds up as a logo at large sizes. For a logo, use Image Fonts, where you control colour, size and transparent background.",
   },
   {
-    question: "Why does my bubble text font generator result change case?",
+    question: "Why does my result change case?",
     answer:
       "Filled families have no lowercase Unicode characters, so small letters become capitals in black and squared styles. White bubbles and parenthesized letters keep both cases.",
   },
@@ -58,9 +58,9 @@ export const BUBBLE_FAQ_ITEMS: readonly HomeFaqItem[] = [
       "Text in a circle usually means a display name or bio line in ringed letters, such as ⒶⓁⒾ. The username stays plain, which keeps the profile findable.",
   },
   {
-    question: "Does a circular font generator differ from this page?",
+    question: "Is circular text the same as bubble text?",
     answer:
-      "A circular font generator search usually wants ringed letters, sometimes in a circular badge layout. This page converts letters and offers image fonts, but does not bend text around a circular path.",
+      "Ringed letters are not the same as text bent around a circular badge layout. This page converts letters and offers image fonts, but does not bend text around a circular path.",
   },
   {
     question: "Does this page store the text I type?",
@@ -206,7 +206,7 @@ export function BubbleContent() {
     <div data-testid="bubble-content">
       <Section id="bubble-text-generator-intro">
         <SectionHeading icon={CircleDot}>
-          {"Bubble Text Generator"}
+          {"Bubble styles at a glance"}
         </SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0 space-y-4">
@@ -247,7 +247,7 @@ export function BubbleContent() {
       </Section>
       <Section id="bubble-text-generator-copy-and-paste" tinted>
         <SectionHeading icon={Sparkles}>
-          {"Bubble Text Generator: Circle Text and Circle Fonts Copy and Paste"}
+          {"Circled and squared styles you can copy"}
         </SectionHeading>
         <Prose>
           <p>
@@ -262,7 +262,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Bubble text is ordinary text written with enclosed Unicode characters, each letter carrying its own ring, square or bracket. People also call it a circle font, circled text or round letters. A circle text generator does the swapping letter by letter."
+              "Bubble text is ordinary text written with enclosed Unicode characters, each letter carrying its own ring, square or bracket. The swapping happens letter by letter."
             }
           </p>
         </Prose>
@@ -352,7 +352,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Copy All grabs every visible style for comparing circle fonts in a notes app. Favorites, Share, Decorate and Customize handle reuse, links, frames and spacing."
+              "Copy All grabs every visible style for comparing styles in a notes app. Favorites, Share, Decorate and Customize handle reuse, links, frames and spacing."
             }
           </p>
         </Prose>
@@ -367,7 +367,7 @@ export function BubbleContent() {
               {"VIP 7"}
             </code>
             {
-              " keeps its digit ringed in the classic style. Short inputs read best, as a full ringed sentence is slow to scan. This bubble text generator updates every card as you type."
+              " keeps its digit ringed in the classic style. Short inputs read best, as a full ringed sentence is slow to scan. Every card updates as you type."
             }
           </p>
         </Prose>
@@ -379,7 +379,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "The first cards are Bubble, Spaced Bubble, Bubble Caps, Lowercase, Parenthesized, Halo Circled and Negative Circled, then Squared, Negative Squared, Regional Indicator and Boxed Tiles. A circled text generator and a round text generator usually mean this same mix of rings and boxes."
+              "The first cards are Bubble, Spaced Bubble, Bubble Caps, Lowercase, Parenthesized, Halo Circled and Negative Circled, then Squared, Negative Squared, Regional Indicator and Boxed Tiles. That mix of rings and boxes is the whole set."
             }
           </p>
         </Prose>
@@ -738,14 +738,14 @@ export function BubbleContent() {
             <Prose>
               <p>
                 {
-                  "Platform Preview shows your line in 8 platform frames, catching awkward wrapping. Pair it with the name-limit checker for game and profile names."
+                  "Each style card shows your line as it will copy, so awkward wrapping is easy to spot. Pair that with the name-limit checker for game and profile names, then check the pasted line in the app itself."
                 }
               </p>
             </Prose>
             <Prose>
               <p>
                 {
-                  "Gamers use ringed tags for nicks and squad labels. Test Free Fire and PUBG names in the rename screen first, because rejection can waste a rename card. Roblox refused bubble letters in late 2026 tests, as of December 2026."
+                  "Gamers use ringed tags for nicks and squad labels. Test Free Fire and PUBG names in the rename screen first, because rejection can waste a rename card. Roblox was reported to refuse bubble letters in late 2026 tests."
                 }
               </p>
             </Prose>
@@ -778,7 +778,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Four counts can apply: visible characters, code points, UTF-16 units and weighted counts. An X post weights each circled letter as 2 toward its 280 limit, as of December 2026. Check which count your field uses."
+              "Four counts can apply: visible characters, code points, UTF-16 units and weighted counts. An X post reportedly weights each circled letter as 2 toward its 280 limit, as of December 2026. Check which count your field uses."
             }
           </p>
         </Prose>
@@ -915,7 +915,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Drawn bubble letters for posters use rounded outlines with shading, which copyable text cannot carry. A 3d bubble text generator request therefore points to artwork, not Unicode."
+              "Drawn bubble letters for posters use rounded outlines with shading, which copyable text cannot carry. A 3D bubble look therefore points to artwork, not Unicode."
             }
           </p>
         </Prose>
@@ -1130,7 +1130,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "Popular examples include ⒽⒺⓁⓁⓄ and ⓢⓐⓛⓔ. Country labels explain searches for japan bubble letters and japan in bubble letters, since JAPAN becomes ⒿⒶⓅⒶⓃ."
+              "Popular examples include ⒽⒺⓁⓁⓄ and ⓢⓐⓛⓔ. Country labels work the same way, since JAPAN becomes ⒿⒶⓅⒶⓃ."
             }
           </p>
         </Prose>
@@ -1146,7 +1146,7 @@ export function BubbleContent() {
         <Prose>
           <p>
             {
-              "A bubble letter text generator result also marks sections in notes, with ringed numbers for steps. Keep step text plain so people can search it."
+              "Ringed numbers also mark sections in notes, one per step. Keep the step text plain so people can search it."
             }
           </p>
         </Prose>

@@ -154,7 +154,7 @@ export function Header() {
     {
       id: "text-converters",
       label: "Text Converters",
-      subtitle: "Morse, Binary, Pig Latin & text repeater utilities",
+      subtitle: "Morse, Binary, Pig Latin & Text Repeater utilities",
       icon: RefreshCw,
       tools: translatorTools,
     },

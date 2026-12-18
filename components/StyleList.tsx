@@ -14,6 +14,7 @@ import { StyleCard } from "@/components/StyleCard";
 import { StyleRow } from "@/components/StyleRow";
 import type { GeneratorViewMode } from "@/lib/utils/preferences";
 import { applyQuickDecorator } from "@/lib/utils/share";
+import { normalizeFancyUnicodeToPlain } from "@/lib/unicode/utilities";
 import type { TextStyle } from "@/types/style";
 
 export interface RenderedStyleItem {
@@ -36,7 +37,9 @@ interface StyleListProps {
   xWeightedCount?: boolean;
   /** Free Fire budget badge on compact cards */
   ffBudget?: number;
- ffBudgetLabel?: string;
+  ffBudgetLabel?: string;
+  /** Selected app/game limit: per-card Fits / Too long on the styled result */
+  appLimit?: number;
   viewMode: GeneratorViewMode;
   fontSize: number;
   favoriteSet: ReadonlySet<string>;
@@ -57,9 +60,9 @@ interface StyleListProps {
 
 /**
  * Progressive lazy rendering (Part 4, item 23; Part A item 10): every tool
- * page server-renders only the first 40 styles, then IntersectionObserver
- * batches of +40 as the sentinel approaches the viewport while scrolling,
- * with a Load More button as fallback. The remaining styles live in the
+ * page server-renders only the first 40 styles, then batches of +40 ONLY
+ * when the visitor clicks Load More — scrolling never loads more styles.
+ * The remaining styles live in the
  * cached JS chunk (registry transforms), never in the HTML, and only the
  * rendered slice is transformed. Every card uses content-visibility so
  * off-screen cards skip layout/paint. "Show all" on a large set (>240,
@@ -154,6 +157,7 @@ export function StyleList({
   xWeightedCount = false,
   ffBudget,
  ffBudgetLabel,
+  appLimit,
   viewMode,
   fontSize,
   favoriteSet,
@@ -176,29 +180,13 @@ export function StyleList({
     paddingTop: number;
     paddingBottom: number;
   } | null>(null);
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
   const resultsRef = useRef<HTMLDivElement | null>(null);
   const windowed = showAll && styles.length > WINDOWED_SHOW_ALL_THRESHOLD;
   const loadMore = useCallback(() => {
     setVisibleCount((prev) => Math.min(prev + LOAD_MORE_INCREMENT, styles.length));
   }, [styles.length]);
 
-  // Auto-batch while scrolling: when the sentinel nears the viewport, render
-  // the next 40. Re-arms after each batch (visibleCount dep) so continuous
-  // scrolling keeps loading; the Load More button remains as fallback.
-  useEffect(() => {
-    const node = sentinelRef.current;
-    if (!node || visibleCount >= styles.length) return;
-    if (typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) loadMore();
-      },
-      { rootMargin: "600px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [loadMore, styles.length, visibleCount]);
+  // Load More is click-only: no IntersectionObserver / scroll loading.
 
   // Windowed Show-all: track scroll/resize (rAF-throttled) and render only
   // the rows near the viewport. Spacer padding keeps total height stable.
@@ -348,6 +336,11 @@ export function StyleList({
     renderEnd,
   ]);
 
+  const plainText = useMemo(
+    () => normalizeFancyUnicodeToPlain(liveText),
+    [liveText],
+  );
+
   if (styles.length === 0) {
     const emptyTitle =
       emptyStateKind === "favorites"
@@ -454,6 +447,7 @@ export function StyleList({
               styleItem={style}
               output={output}
               rawInput={liveText}
+              plainText={plainText}
               toolPath={toolPath}
               decoratorId={decoratorId}
               fontSize={fontSize}
@@ -464,7 +458,8 @@ export function StyleList({
               showCharCount={showCharCount}
               xWeightedCount={xWeightedCount}
               ffBudget={ffBudget}
- ffBudgetLabel={ffBudgetLabel}
+              ffBudgetLabel={ffBudgetLabel}
+              appLimit={appLimit}
               onToggleFavorite={onToggleFavorite}
               onToggleCompare={onToggleCompare}
               onStyleCopied={onStyleCopied}
@@ -500,6 +495,11 @@ export function StyleList({
               styleItem={style}
               output={output}
               rawInput={liveText}
+              plainText={plainText}
+              appLimit={appLimit}
+              ffBudget={ffBudget}
+              ffBudgetLabel={ffBudgetLabel}
+              xWeightedCount={xWeightedCount}
               toolPath={toolPath}
               decoratorId={decoratorId}
               fontSize={fontSize}
@@ -535,6 +535,11 @@ export function StyleList({
               styleItem={style}
               output={output}
               rawInput={liveText}
+              plainText={plainText}
+              appLimit={appLimit}
+              ffBudget={ffBudget}
+              ffBudgetLabel={ffBudgetLabel}
+              xWeightedCount={xWeightedCount}
               toolPath={toolPath}
               decoratorId={decoratorId}
               fontSize={fontSize}
@@ -553,7 +558,6 @@ export function StyleList({
 
       {hasMore ? (
         <div
-          ref={sentinelRef}
           data-testid="lazy-load-sentinel"
           data-visible-count={effectiveVisibleCount}
           data-total-count={styles.length}
@@ -580,7 +584,7 @@ export function StyleList({
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-2.5">
-            {remainingCount > LOAD_MORE_INCREMENT ? (
+            {remainingCount > 0 ? (
               <button
                 type="button"
                 data-testid="load-more-styles-button"

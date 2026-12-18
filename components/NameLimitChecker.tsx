@@ -1,32 +1,41 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AlertTriangle, Check, CheckCircle2, Info, Ruler, X } from "lucide-react";
+import { Info, Ruler } from "lucide-react";
+import { PLATFORM_LIMITS, platformLimit } from "@/lib/platform-limits";
 import { countUnicodeCharacters } from "@/lib/unicode/limits";
-import { cn } from "@/lib/utils/cn";
 
 /**
- * Name-limit checker for the limits users actually hit in games/apps.
- * Games commonly count UTF-16 code units, so most fancy Unicode letters
- * (surrogate pairs) count as 2 — a 12-letter styled name can use 24 units
- * and get rejected. We show BOTH the visible character count and the
- * UTF-16 unit count of the current input, and judge fit by UTF-16 units.
+ * App/game limit picker. The default on general pages is "No limit" —
+ * never a game the visitor did not choose. Picking an app does not judge
+ * the plain input text: every style card shows its own styled result's
+ * visible + UTF-16 counts and its Fits / Too long verdict for that limit.
+ * Limits come from the shared lib/platform-limits.ts data file.
  */
 export const NAME_LIMIT_PLATFORMS = [
-  { id: "free-fire", label: "Free Fire name", limit: 12 },
-  { id: "pubg-bgmi", label: "PUBG / BGMI name", limit: 14 },
-  { id: "roblox-display", label: "Roblox display name", limit: 20 },
-  { id: "discord", label: "Discord nickname", limit: 32 },
-  { id: "whatsapp", label: "WhatsApp name", limit: 25 },
-  { id: "instagram-bio", label: "Instagram bio", limit: 150 },
-  { id: "tiktok-nickname", label: "TikTok nickname", limit: 30 },
-  { id: "tiktok-bio", label: "TikTok bio", limit: 80 },
-  { id: "facebook-bio", label: "Facebook bio", limit: 101 },
-  { id: "x-bio", label: "X bio", limit: 160 },
-  { id: "x-name", label: "X display name", limit: 50 },
+  { id: "free-fire", label: "Free Fire name", limit: platformLimit("freeFireName"), kind: "game" },
+  { id: "pubg-bgmi", label: "PUBG / BGMI name", limit: platformLimit("pubgName"), kind: "game" },
+  { id: "roblox-display", label: "Roblox display name", limit: platformLimit("robloxDisplayName"), kind: "game" },
+  { id: "discord", label: "Discord nickname", limit: platformLimit("discordNickname"), kind: "app" },
+  { id: "discord-bio", label: "Discord bio", limit: platformLimit("discordBio"), kind: "app" },
+  { id: "whatsapp", label: "WhatsApp name", limit: platformLimit("whatsappName"), kind: "app" },
+  { id: "whatsapp-about", label: "WhatsApp About", limit: platformLimit("whatsappAbout"), kind: "app" },
+  { id: "instagram-name", label: "Instagram name (reported)", limit: platformLimit("instagramName"), kind: "app" },
+  { id: "instagram-bio", label: "Instagram bio", limit: platformLimit("instagramBio"), kind: "app" },
+  { id: "tiktok-nickname", label: "TikTok nickname", limit: platformLimit("tiktokNickname"), kind: "app" },
+  { id: "tiktok-bio", label: "TikTok bio", limit: platformLimit("tiktokBio"), kind: "app" },
+  { id: "facebook-bio", label: "Facebook bio", limit: platformLimit("facebookBio"), kind: "app" },
+  { id: "x-bio", label: "X bio", limit: platformLimit("xBio"), kind: "app" },
+  { id: "x-name", label: "X display name", limit: platformLimit("xDisplayName"), kind: "app" },
 ] as const;
 
-export type NameLimitPlatformId = (typeof NAME_LIMIT_PLATFORMS)[number]["id"];
+export type NameLimitPlatformId =
+  | (typeof NAME_LIMIT_PLATFORMS)[number]["id"]
+  | "no-limit";
+
+export function getNameLimitPlatform(id: NameLimitPlatformId) {
+  return NAME_LIMIT_PLATFORMS.find((entry) => entry.id === id);
+}
 
 export function evaluateNameLimit(text: string, limit: number) {
   const visibleCount = countUnicodeCharacters(text);
@@ -34,31 +43,57 @@ export function evaluateNameLimit(text: string, limit: number) {
   return { visibleCount, utf16Count, limit, fits: utf16Count <= limit };
 }
 
-export function NameLimitChecker({ text, compact = false, defaultPlatform = "free-fire" }: { text: string; compact?: boolean; defaultPlatform?: NameLimitPlatformId }) {
-  const [platformId, setPlatformId] = useState<NameLimitPlatformId>(defaultPlatform);
-  const platform =
-    NAME_LIMIT_PLATFORMS.find((entry) => entry.id === platformId) ??
-    NAME_LIMIT_PLATFORMS[0];
-  const result = useMemo(
-    () => evaluateNameLimit(text, platform.limit),
-    [text, platform.limit],
+export function NameLimitChecker({
+  text,
+  compact = false,
+  defaultPlatform = "no-limit",
+  value,
+  onValueChange,
+  gameAppsOnly = false,
+}: {
+  text: string;
+  compact?: boolean;
+  defaultPlatform?: NameLimitPlatformId;
+  value?: NameLimitPlatformId;
+  onValueChange?: (next: NameLimitPlatformId) => void;
+  gameAppsOnly?: boolean;
+}) {
+  const [internalPlatformId, setInternalPlatformId] =
+    useState<NameLimitPlatformId>(defaultPlatform);
+  const platformId = value ?? internalPlatformId;
+  const setPlatformId = (next: NameLimitPlatformId) => {
+    setInternalPlatformId(next);
+    onValueChange?.(next);
+  };
+  const platform = getNameLimitPlatform(platformId);
+  const counts = useMemo(
+    () => ({
+      visibleCount: countUnicodeCharacters(text),
+      utf16Count: text.length,
+    }),
+    [text],
   );
-
+  const options = gameAppsOnly
+    ? NAME_LIMIT_PLATFORMS.filter((entry) => entry.kind === "game")
+    : NAME_LIMIT_PLATFORMS;
+  const statusText =
+    platformId === "no-limit" || !platform
+      ? gameAppsOnly
+        ? "Choose a game to check each card"
+        : "No limit — choose an app to check each card"
+      : `Each card shows Fits / Too long for ${platform.label} (${platform.limit})`;
+  const explanation =
+    platformId === "no-limit" || !platform
+      ? "No app limit is applied. Choose an app and each style card will show that styled result's visible and UTF-16 counts with a Fits or Too long verdict."
+      : `Each style card judges its own styled result against the ${platform.label} limit of ${platform.limit}, using the UTF-16 count (most fancy letters count double). The plain input is ${counts.visibleCount} visible / ${counts.utf16Count} UTF-16 and is not judged. Instagram name ${PLATFORM_LIMITS.instagramName.limit} is reported, not published by Instagram.`;
 
   if (compact) {
-    const shortLabel = platform.id.startsWith("tiktok")
-      ? platform.label
-      : platform.label.replace(/ (name|nickname|bio)$/, "");
-    const explanation = `Most fancy letters count double in games (UTF-16). Visible characters: ${result.visibleCount}. Counts as ${result.utf16Count} of ${result.limit} for ${platform.label}. Paste your styled name above to check its exact count before saving it in-game.`;
+    const shortLabel = platform ? platform.label : "No limit";
     return (
       <div
         data-testid="name-limit-checker"
         className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] text-text-secondary"
       >
-        <span data-testid="name-limit-counts" className="tabular-nums">
-          {result.utf16Count}/{result.limit}
-        </span>
-        <span aria-hidden="true">·</span>
         <label className="sr-only" htmlFor="name-limit-platform">
           Platform
         </label>
@@ -70,31 +105,18 @@ export function NameLimitChecker({ text, compact = false, defaultPlatform = "fre
             setPlatformId(event.target.value as NameLimitPlatformId)
           }
           aria-label={`Name limit platform: ${shortLabel}`}
-          className="h-7 max-w-[132px] cursor-pointer rounded-md border border-transparent bg-transparent px-1 text-[13px] font-medium text-text-secondary transition-colors [field-sizing:content] hover:bg-[#f5f5f5] focus:border-[#eee] focus:outline-none dark:hover:bg-white/5"
+          className="h-7 max-w-[180px] cursor-pointer rounded-md border border-transparent bg-transparent px-1 text-[13px] font-medium text-text-secondary transition-colors [field-sizing:content] hover:bg-[#f5f5f5] focus:border-[#eee] focus:outline-none dark:hover:bg-white/5"
         >
-          {NAME_LIMIT_PLATFORMS.map((entry) => (
+          <option value="no-limit">No limit</option>
+          {options.map((entry) => (
             <option key={entry.id} value={entry.id}>
-              {entry.id.startsWith("tiktok")
-                ? entry.label
-                : entry.label.replace(/ (name|nickname|bio)$/, "")}
+              {entry.label}
             </option>
           ))}
         </select>
         <span aria-hidden="true">·</span>
-        <span
-          data-testid="name-limit-status"
-          data-fits={result.fits ? "true" : "false"}
-          className={cn(
-            "inline-flex items-center gap-1 font-medium",
-            result.fits ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400",
-          )}
-        >
-          {result.fits ? (
-            <Check className="h-3.5 w-3.5" aria-hidden="true" />
-          ) : (
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
-          )}
-          {result.fits ? "Fits" : "Too long"}
+        <span data-testid="name-limit-status" className="font-medium">
+          {statusText}
         </span>
         <span
           tabIndex={0}
@@ -120,7 +142,6 @@ export function NameLimitChecker({ text, compact = false, defaultPlatform = "fre
           <Ruler className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
           Name limit checker
         </span>
-
         <label className="sr-only" htmlFor="name-limit-platform">
           Platform
         </label>
@@ -133,47 +154,29 @@ export function NameLimitChecker({ text, compact = false, defaultPlatform = "fre
           }
           className="min-h-9 cursor-pointer rounded-full border border-border-subtle bg-[#FFF8FB] px-3 text-xs font-semibold text-text-main focus:border-brand-primary focus:outline-none"
         >
-          {NAME_LIMIT_PLATFORMS.map((entry) => (
+          <option value="no-limit">No limit</option>
+          {options.map((entry) => (
             <option key={entry.id} value={entry.id}>
               {entry.label} ({entry.limit})
             </option>
           ))}
         </select>
-
         <span
           data-testid="name-limit-counts"
           className="text-xs font-medium text-text-secondary tabular-nums"
         >
-          Visible: <strong className="text-text-main">{result.visibleCount}</strong>
-          {" · "}Counts as (UTF-16):{" "}
-          <strong className="text-text-main">{result.utf16Count}</strong>
-          {" / "}
-          {result.limit}
+          Plain input: {counts.visibleCount} visible · {counts.utf16Count}{" "}
+          UTF-16
+          {platform ? ` · limit ${platform.limit}` : ""}
         </span>
-
         <span
           data-testid="name-limit-status"
-          data-fits={result.fits ? "true" : "false"}
-          className={cn(
-            "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold",
-            result.fits
-              ? "bg-emerald-50 text-emerald-800"
-              : "bg-rose-50 text-rose-800",
-          )}
+          className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800"
         >
-          {result.fits ? (
-            <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-          ) : (
-            <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-          )}
-          {result.fits
-            ? `Fits ${platform.label}`
-            : `Too long for ${platform.label} — shorten it`}
+          {statusText}
         </span>
-
         <span className="w-full text-[11px] leading-relaxed text-text-secondary sm:w-auto sm:flex-1">
-          Most fancy letters count double in games. Paste your styled name
-          above to check its exact count before saving it in-game.
+          {explanation}
         </span>
       </div>
     </div>

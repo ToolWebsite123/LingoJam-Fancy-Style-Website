@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-/** Clan sweep: 132 styles, game badges, no panel section (removed per Max), image, regression. */
+/** Clan sweep: 144 styles, game badges, no panel section (removed per Max), image, regression. */
 test.describe("clan name generator sweep", () => {
   test("page, styles, badges, no panel, image tab", async ({ page, context }, testInfo) => {
     const errors: string[] = [];
@@ -9,8 +9,8 @@ test.describe("clan name generator sweep", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
     await page.goto("/clan-name-generator");
-    await expect(page).toHaveTitle(/132 Styled Clan Names/);
-    await expect(page.getByTestId("hero-band")).toContainText("132");
+    await expect(page).toHaveTitle(/Clan\ Name\ Generator:\ Cool\ Gaming\ and\ Fantasy\ Clan\ Names/);
+    await expect(page.getByTestId("hero-band")).toContainText("144");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 
@@ -91,7 +91,7 @@ test.describe("clan name generator sweep", () => {
   test("regression built pages", async ({ page }) => {
     const pages: [string, RegExp][] = [
       ["/fancy-text-generator", /1795|Fancy/], ["/cursive-font-generator", /128/],
-      ["/instagram-fonts", /132/], ["/discord-fonts", /132/], ["/tiktok-fonts", /132/],
+      ["/instagram-fonts", /144/], ["/discord-fonts", /144/], ["/tiktok-fonts", /144/],
       ["/whatsapp-fonts", /132/], ["/facebook-fonts", /132/], ["/x-fonts", /132/],
       ["/free-fire-stylish-name", /132/], ["/pubg-stylish-name", /PUBG/],
       ["/roblox-username-generator", /132/], ["/gaming-name-generator", /132/],

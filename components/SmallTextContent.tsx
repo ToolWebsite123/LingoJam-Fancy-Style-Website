@@ -23,9 +23,9 @@ import { withTableDataLabels } from "./contentTableLabels";
 /** Small Text Generator content, arranged order, 17 Dec 2026. H1 as styled H2. */
 export const SMALL_TEXT_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
-    question: "FAQ: is this a tiny text generator?",
+    question: "Is this the same as tiny text?",
     answer:
-      "Yes. Tiny text, small text and mini text are names for the same Unicode characters, and the superscript family gives the smallest complete alphabet.",
+      "Yes. The superscript family gives the smallest complete alphabet of raised Unicode characters.",
   },
   {
     question: "How do you make a superscript on a phone?",
@@ -203,7 +203,7 @@ export function SmallTextContent() {
     <div data-testid="small-text-content">
       <Section id="small-text-generator-intro">
         <SectionHeading icon={CaseSensitive}>
-          {"Small Text Generator"}
+          {"Small styles at a glance"}
         </SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0 space-y-4">
@@ -244,7 +244,7 @@ export function SmallTextContent() {
       </Section>
       <Section id="small-text-generator-copy-and-paste" tinted>
         <SectionHeading icon={Sparkles}>
-          {"Small Text Generator: Tiny Text Generator and Small Font"}
+          {"Tiny styles you can copy and paste"}
         </SectionHeading>
         <Prose>
           <p>
@@ -259,7 +259,7 @@ export function SmallTextContent() {
         <Prose>
           <p>
             {
-              "Small text is plain text written with characters that were drawn small on purpose, so the size travels with the letters when you paste them. People also call it tiny text, mini text or a small font, although no font file is involved. A tiny text generator and a tiny font generator do the same letter swapping job."
+              "Small text is plain text written with characters that were drawn small on purpose, so the size travels with the letters when you paste them. No font file is involved; it is letter swapping."
             }
           </p>
         </Prose>
@@ -273,7 +273,7 @@ export function SmallTextContent() {
         <Prose>
           <p>
             {
-              "Small text generator output stays selectable text, so you can edit it, copy it again or delete one letter at a time. Each app draws the characters with its own font, which means the same line can look slightly different on two phones."
+              "The output stays selectable text, so you can edit it, copy it again or delete one letter at a time. Each app draws the characters with its own font, which means the same line can look slightly different on two phones."
             }
           </p>
         </Prose>
@@ -343,7 +343,7 @@ export function SmallTextContent() {
             </span>
             <p className="relative text-[15px] leading-relaxed text-text-secondary">
               {
-                "Check the platform chip for your destination, such as Instagram, Discord or a game name, to see whether the line fits."
+                "Choose your destination in the app dropdown, such as Instagram, Discord or a game name, to see whether the line fits."
               }
             </p>
           </li>
@@ -446,7 +446,7 @@ export function SmallTextContent() {
         <Prose>
           <p>
             {
-              "A mini text maker search usually lands on the superscript family, because those raised letters are the smallest complete set. A tiny text maker result and a small font generator result are the same characters under different names. If you want capital shapes instead of raised ones, the "
+              "The superscript family is the smallest complete set of raised letters. If you want capital shapes instead of raised ones, the "
             }
             <Link href="/small-caps-generator" className={inlineLink}>
               {"small caps generator"}
@@ -469,7 +469,7 @@ export function SmallTextContent() {
         <Prose>
           <p>
             {
-              "A superscript generator raises letters, digits and signs together, which suits a superscript example sentence like ᵗʰⁱˢ ⁱˢ ᵃ ʷʰⁱˢᵖᵉʳ. Subscripts do the opposite job below the line, counting atoms in H₂O or labelling terms like x₁ and a₂. The plural subscripts simply means more than one lowered character."
+              "Superscript raises letters, digits and signs together, as in ᵗʰⁱˢ ⁱˢ ᵃ ʷʰⁱˢᵖᵉʳ. Subscript does the opposite job below the line, counting atoms in H₂O or labelling terms like x₁ and a₂."
             }
           </p>
         </Prose>
@@ -892,7 +892,7 @@ export function SmallTextContent() {
         <Prose>
           <p>
             {
-              "Game names are tighter still, so use the platform chip on this page before copying. It flags a line that runs over the field limit instead of letting the game reject it. Short names in superscript or small capitals fit most fields without trimming."
+              "Game names are tighter still, so use the app dropdown on this page before copying. It flags a line that runs over the field limit instead of letting the game reject it. Short names in superscript or small capitals fit most fields without trimming."
             }
           </p>
         </Prose>
@@ -952,7 +952,7 @@ export function SmallTextContent() {
         <Prose>
           <p>
             {
-              "Searches like how to superscript, how do i do superscript and how to do superscript usually mean one of these shortcuts. The same goes for how to subscript and how to do subscript in a document. In chat apps and bios with no format button, copied Unicode letters are the only route."
+              "In a document, the shortcuts above raise or lower real letters. In chat apps and bios with no format button, copied Unicode letters are the only route."
             }
           </p>
         </Prose>
@@ -966,7 +966,7 @@ export function SmallTextContent() {
         <Prose>
           <p>
             {
-              "If you need how to put a superscript on a number, convert just the ending, so 2nd becomes 2ⁿᵈ. For how to write subscript in a formula, lower only the count, so H2O becomes H₂O. A subscript generator handles the digit and sign rows for you."
+              "To raise the ending of a number, convert just that part, so 2nd becomes 2ⁿᵈ. In a formula, lower only the count, so H2O becomes H₂O. The digit and sign rows above handle both."
             }
           </p>
         </Prose>

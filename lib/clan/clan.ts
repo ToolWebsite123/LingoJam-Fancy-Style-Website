@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { countUnicodeCharacters} from "@/lib/unicode/limits";
 import { CLAN_FILTER_GROUPS} from "@/lib/clan/groups";
 import { buildClanTags, GN_SYMBOLS} from "@/lib/gamingnick/gamingnick";
@@ -12,10 +13,10 @@ export type ClanGameId = "free-fire-guild" | "pubg-clan" | "discord-server" | "g
 export interface ClanGame { id: ClanGameId; label: string; short: string; limit: number; note: string}
 /** Budgets are commonly reported helpers, unverified in-game here. */
 export const CLAN_GAMES: readonly ClanGame[] = [
-{ id: "free-fire-guild", label: "Free Fire Guild", short: "FF Guild", limit: 12, note: "Strictest guild budget"},
-{ id: "pubg-clan", label: "PUBG / BGMI Clan", short: "PUBG Clan", limit: 20, note: "Clan-name helper budget"},
-{ id: "discord-server", label: "Discord Server", short: "Discord", limit: 100, note: "Server-name budget"},
-{ id: "generic", label: "Generic Clan", short: "Clan", limit: 32, note: "Conservative all-game budget"},
+{ id: "free-fire-guild", label: "Free Fire Guild", short: "FF Guild", limit: platformLimit("freeFireGuild"), note: "Strictest guild budget"},
+{ id: "pubg-clan", label: "PUBG / BGMI Clan", short: "PUBG Clan", limit: platformLimit("pubgClan"), note: "Clan-name helper budget"},
+{ id: "discord-server", label: "Discord Server", short: "Discord", limit: platformLimit("discordServer"), note: "Server-name budget"},
+{ id: "generic", label: "Generic Clan", short: "Clan", limit: platformLimit("genericClan"), note: "Conservative all-game budget"},
 ] as const;
 export function getClanGame(id: ClanGameId): ClanGame { return CLAN_GAMES.find(g=>g.id===id)?? CLAN_GAMES[0]!;}
 export function countClan(text:string,limit:number){const visible=countUnicodeCharacters(text);const utf16=text.length;return{visible,utf16,fitsVisible:visible<=limit,fitsUtf16:utf16<=limit};}

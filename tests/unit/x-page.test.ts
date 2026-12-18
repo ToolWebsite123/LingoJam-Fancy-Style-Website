@@ -17,12 +17,12 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("x font generator page", () => {
-  it("lists 132 curated styles, registry 1795, unique outputs", () => {
+  it("lists 132 curated styles, registry 1759, unique outputs", () => {
     const config = getStyleToolConfig("x-fonts");
     expect(config.styleIds).toHaveLength(132);
     expect(new Set(config.styleIds).size).toBe(132);
     for (const id of config.styleIds) expect(getStyleById(id), id).toBeDefined();
-    expect(TEXT_STYLES.length).toBe(1795);
+    expect(TEXT_STYLES.length).toBe(1759);
     expect(config.seoTitle).toContain("132 Copy & Paste");
     expect(config.relatedToolUrls).toContain("/facebook-fonts");
     expect(config.relatedToolUrls).toContain("/whatsapp-fonts");
@@ -74,10 +74,12 @@ describe("x font generator page", () => {
     expect(xBreakWarnings("plain text only")).toEqual([]);
   });
 
-  it("username validator 4-15 letters/numbers/underscore", () => {
+  it("username validator 5-15 reported minimum, letters/numbers/underscore", () => {
     expect(checkXUsername("lingojam").valid).toBe(true);
     expect(checkXUsername("@max_builds2").valid).toBe(true);
     expect(checkXUsername("abc").valid).toBe(false);
+    expect(checkXUsername("abcd").valid).toBe(false);
+    expect(checkXUsername("abcde").valid).toBe(true);
     expect(checkXUsername("a".repeat(16)).valid).toBe(false);
     expect(checkXUsername("my name").valid).toBe(false);
     expect(checkXUsername("𝗺𝗮𝘅").valid).toBe(false);

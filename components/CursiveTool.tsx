@@ -52,17 +52,13 @@ import {
   type GeneratorMode,
 } from "@/components/GeneratorModeTabs";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
-import { UpsideDownPanel } from "@/components/UpsideDownPanel";
-import { ZalgoPanel } from "@/components/ZalgoPanel";
-import { VaporwavePanel } from "@/components/VaporwavePanel";
-import { MirrorPanel } from "@/components/MirrorPanel";
-import { DecoratedPanel } from "@/components/DecoratedPanel";
-import { FacebookPanel } from "@/components/FacebookPanel";
-import { XPanel } from "@/components/XPanel";
 import { getClanGame, CLAN_GAMES, type ClanGameId } from "@/lib/clan/clan";
 import { getGnGame, GN_GAMES, type GnGameId } from "@/lib/gamingnick/gamingnick";
-import { NameLimitChecker } from "@/components/NameLimitChecker";
-import { PlatformPreview } from "@/components/PlatformPreview";
+import {
+  NameLimitChecker,
+  getNameLimitPlatform,
+  type NameLimitPlatformId,
+} from "@/components/NameLimitChecker";
 import { CURSIVE_EXAMPLE_PRESETS } from "@/lib/cursive/cursiveOptions";
 import { normalizeFancyUnicodeToPlain } from "@/lib/unicode/utilities";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
@@ -563,6 +559,33 @@ export function CursiveTool({
   const clanGame = getClanGame(clanGameId);
   const [gnGameId, setGnGameId] = useState<GnGameId>("free-fire");
   const gnGame = getGnGame(gnGameId);
+  // App limit: platform/game pages default to their own field; general
+  // pages default to "No limit" (never Free Fire unchosen).
+  const defaultAppLimitId: NameLimitPlatformId = isInstagram
+    ? "instagram-bio"
+    : isDiscord
+      ? "discord"
+      : isTikTok
+        ? "tiktok-nickname"
+        : isWhatsApp
+          ? "whatsapp"
+          : isFacebook
+            ? "facebook-bio"
+            : isX
+              ? "x-bio"
+              : isRoblox
+                ? "roblox-display"
+                : isPubg
+                  ? "pubg-bgmi"
+                  : isFreeFire
+                    ? "free-fire"
+                    : "no-limit";
+  const [appLimitId, setAppLimitId] =
+    useState<NameLimitPlatformId>(defaultAppLimitId);
+  const appLimit =
+    appLimitId === defaultAppLimitId && (isFreeFire || isPubg || isRoblox)
+      ? undefined
+      : getNameLimitPlatform(appLimitId)?.limit;
   const prefix = variant;
   const presets = isCustom
     ? CUSTOM_PRESETS
@@ -999,7 +1022,7 @@ export function CursiveTool({
           </div>
 
           {/* Compact name-limit line (same as Fancy page, under the input) */}
-          <NameLimitChecker text={inputText} compact defaultPlatform={variant === "instagram" ? "instagram-bio" : variant === "discord" ? "discord" : variant === "tiktok" ? "tiktok-nickname" : variant === "whatsapp" ? "whatsapp" : variant === "facebook" ? "facebook-bio" : variant === "x" ? "x-bio" : isRoblox ? "roblox-display" : isPubg ? "pubg-bgmi" : "free-fire"} />
+          <NameLimitChecker text={inputText} compact value={appLimitId} onValueChange={setAppLimitId} />
         </div>
       </div>
 
@@ -1077,6 +1100,7 @@ export function CursiveTool({
             xWeightedCounts={isX}
             ffBudget={isClan ? clanGame.limit : isGamingNick ? gnGame.limit : isRoblox ? 20 : isPubg ? 14 : isFreeFire ? 12 : undefined}
             ffBudgetLabel={isClan ? clanGame.short : isGamingNick ? gnGame.short : isPubg || isRoblox ? "" : undefined}
+            appLimit={appLimit}
             hideStickyInput
             onCopyAllRegister={handleCopyAllRegister}
             belowToolbarSlot={
@@ -1090,46 +1114,6 @@ export function CursiveTool({
             recipeSignal={variant === "cursive" || variant === "small-caps" || variant === "monospace" || variant === "instagram" || variant === "discord" || variant === "tiktok" || variant === "whatsapp" || variant === "facebook" || variant === "x" || variant === "freefire" || variant === "pubg" || variant === "roblox" || variant === "gamingnick" || variant === "clan" || variant === "upsidedown" || variant === "zalgo" || variant === "vaporwave" || variant === "mirror" || variant === "decorated" || variant === "custom" ? recipeSignal : null}
           />
 
-          {isDecorated ? (
-            <DecoratedPanel inputText={inputText} selectedStyleId={previewStyleId} />
-          ) : isMirror ? (
-            <MirrorPanel
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-              onUseText={setInputText}
-            />
-          ) : isVaporwave ? (
-            <VaporwavePanel inputText={inputText} selectedStyleId={previewStyleId} />
-          ) : isZalgo ? (
-            <ZalgoPanel
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-              onUseText={setInputText}
-            />
-          ) : isUpside ? (
-            <UpsideDownPanel
-              inputText={inputText}
-              selectedStyleId={previewStyleId}
-              onUseText={setInputText}
-            />
-          ) : isFacebook ? (
-            <FacebookPanel inputText={inputText} selectedStyleId={previewStyleId} />
-          ) : isX ? (
-            <XPanel inputText={inputText} selectedStyleId={previewStyleId} />
-          ) : isFreeFire || isPubg || isRoblox || isGamingNick || isClan ? null : (
-          <section aria-label="Platform preview" className="fancy-band-preview mt-2">
-            <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
-              <PlatformPreview
-                defaultPlatform={isInstagram ? "instagram-bio" : isDiscord ? "discord-profile" : isTikTok ? "tiktok-bio" : isWhatsApp ? "whatsapp" : "instagram-bio"}
-                text={inputText}
-                onTextChange={setInputText}
-                selectedStyleId={previewStyleId}
-                onSelectedStyleIdChange={setPreviewStyleId}
-                styleIds={styleIds}
-              />
-            </div>
-          </section>
-          )}
         </>
       ) : isCustom ? (
           <CursiveImageFonts

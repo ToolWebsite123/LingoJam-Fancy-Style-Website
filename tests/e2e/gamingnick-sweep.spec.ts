@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Gaming Nickname sweep: 132 styles, game selector badges + fits
+ * Gaming Nickname sweep: 144 styles, game selector badges + fits
  * filter, no panel section (removed per Max), image fonts, alphabet,
  * regression pages.
  */
@@ -13,8 +13,8 @@ test.describe("gaming nickname generator sweep", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
     await page.goto("/gaming-name-generator");
-    await expect(page).toHaveTitle(/132 Styles With Per-Game Fit Badges/);
-    await expect(page.getByTestId("hero-band")).toContainText("132");
+    await expect(page).toHaveTitle(/Gaming\ Name\ Generator:\ Cool\ Gamertag\ and\ Fancy\ Names/);
+    await expect(page.getByTestId("hero-band")).toContainText("144");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth))
@@ -45,7 +45,7 @@ test.describe("gaming nickname generator sweep", () => {
     await expect(page.getByTestId("ff-fits-bold-sans")).toContainText("Too long");
     await page.getByTestId("ff-fits-only-toggle").click();
     const fitsCount = await page.locator('[data-testid^="style-card-"]').count();
-    expect(fitsCount).toBeLessThan(132);
+    expect(fitsCount).toBeLessThan(144);
     await page.getByTestId("ff-fits-only-toggle").click();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await page.getByTestId("gn-game-discord").click();
@@ -119,7 +119,7 @@ test.describe("gaming nickname generator sweep", () => {
       ["/fancy-text-generator", /1795|Fancy/],
       ["/cursive-font-generator", /128/],
       ["/bold-font-generator", /132/],
-      ["/instagram-fonts", /132/],
+      ["/instagram-fonts", /144/],
       ["/discord-fonts", /132/],
       ["/tiktok-fonts", /132/],
       ["/whatsapp-fonts", /132/],

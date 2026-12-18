@@ -119,7 +119,7 @@ test.describe("morse code translator sweep", () => {
   test("regression built pages", async ({ page }) => {
     const pages: [string, RegExp][] = [
       ["/fancy-text-generator", /1795|Fancy/], ["/cursive-font-generator", /128/],
-      ["/instagram-fonts", /132/], ["/discord-fonts", /132/], ["/tiktok-fonts", /132/],
+      ["/instagram-fonts", /144/], ["/discord-fonts", /144/], ["/tiktok-fonts", /144/],
       ["/whatsapp-fonts", /132/], ["/facebook-fonts", /132/], ["/x-fonts", /132/],
       ["/free-fire-stylish-name", /132/], ["/pubg-stylish-name", /PUBG/],
       ["/roblox-username-generator", /132/], ["/gaming-name-generator", /132/],

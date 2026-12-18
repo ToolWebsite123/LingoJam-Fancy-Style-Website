@@ -1,4 +1,4 @@
-import { BRAND_NAME } from "@/lib/site-config";
+import { BRAND_DISPLAY_NAME } from "@/lib/site-config";
 import { cn } from "@/lib/utils/cn";
 
 interface BrandLogoProps {
@@ -17,9 +17,8 @@ export function BrandLogo({
   variant = "light",
 }: BrandLogoProps) {
   const isDark = variant === "dark";
-  const brandName = BRAND_NAME;
-  // Two-tone split at the last internal capital ("Lingo"+"Jam"); a
-  // single-word brand name renders in one color.
+  const brandName = BRAND_DISPLAY_NAME;
+  // Two-tone split: "LingoJam " + coloured "Online" (last capital word).
   const splitMatch = /^(.+?)([A-Z][a-z]*)$/.exec(brandName);
   const hasSplit = Boolean(splitMatch);
 

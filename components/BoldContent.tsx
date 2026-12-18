@@ -56,7 +56,7 @@ export const BOLD_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "Which bold style works best for game names?",
     answer:
-      "Sans bold reads clearly in small game fonts, and bold Gothic suits clan tags. Check the platform chip first, because games like Free Fire limit name length. For heavier blackletter looks, try the gothic font generator.",
+      "Sans bold reads clearly in small game fonts, and bold Gothic suits clan tags. Check the app dropdown first, because games like Free Fire limit name length. For heavier blackletter looks, try the gothic font generator.",
   },
   {
     question: "Does bold text work for Hindi, Arabic or Greek?",
@@ -100,11 +100,11 @@ const KINDS = [
 
 const STEPS = [
   "Start with your own headline, or use a ready-made TRY line like Breaking News, Sale 50% Off or New Video.",
-  "Pick a platform chip (Free Fire, PUBG / BGMI, Roblox, Discord, WhatsApp or Instagram) to check whether the name fits that field.",
+  "Choose an app from the app dropdown (Free Fire, PUBG / BGMI, Roblox, Discord, WhatsApp or Instagram) to check whether the name fits that field.",
   "Find a look with the style search, the category list or the Popular and A to Z order.",
   "Use Decorate for symbols around the words, or Customize to build a mix of your own.",
   "Copy one style, or press Copy All to grab every result for testing.",
-  "Open Platform Preview to see the bold line inside an Instagram bio, a Discord profile, a TikTok bio or an X profile, then paste it anywhere you like.",
+  "Copy the bold card you like, then paste it into an Instagram bio, a Discord profile, a TikTok bio or an X profile and check it there before saving.",
 ] as const;
 
 const STYLES = [
@@ -207,7 +207,7 @@ const PLACES = [
   [
     "Free Fire, PUBG, Roblox",
     "Depends on the game field",
-    "Check fit with the platform chip first",
+    "Check fit with the app dropdown first",
   ],
   [
     "Email and sign-up forms",
@@ -370,7 +370,7 @@ export function BoldContent() {
       {/* Intro — content H1 rendered as styled H2 (single H1 stays in hero) */}
       <Section id="bold-font-generator-intro">
         <SectionHeading icon={Bold}>
-          Bold Font Generator: Bold Text and Letters to Copy and Paste
+          Bold styles you can copy and paste
         </SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0">
@@ -415,7 +415,7 @@ export function BoldContent() {
 
       <Section id="what-is-a-bold-font-generator" tinted>
         <SectionHeading icon={Sparkles}>
-          What is a bold font generator?
+          What bold text is, and is not
         </SectionHeading>
         <Prose>
           <p>
@@ -454,13 +454,10 @@ export function BoldContent() {
             things, and people later found it worked for bold posts too.
           </p>
           <p>
-            Searchers use a long list of labels for this one tool: bold
-            generator, bold letter generator, bold letters generator, text
-            bold generator, font bold generator, bold text maker or bold word
-            generator. They all do this one job. There is no bold text font
-            to install, which is also why the result is called boldface
-            letters rather than a bold typeface. Real bold fonts and heavy
-            bold lettering for print are what the Image Fonts tab is for.
+            There is no bold font to install here, which is why the result
+            is boldface letters rather than a bold typeface. Real bold
+            typefaces and heavy lettering for print are what the Image Fonts
+            tab is for.
           </p>
         </Prose>
       </Section>
@@ -537,7 +534,7 @@ export function BoldContent() {
           <p className="mt-6">
             Searching for a bold letter font or a bold letters font usually
             leads to these same Unicode sets, which need no download. This
-            page also works as a bold italic font generator: the bold italic
+            page also covers bold italic: the bold italic
             font sits in its own Unicode set, so bold italicized words are
             not a mix of two styles. If you need bold and italic text side by
             side, copy each part separately. The{" "}
@@ -570,9 +567,9 @@ export function BoldContent() {
         </SectionHeading>
         <Prose>
           <p>
-            The bottom of the tool lists every bold letter with its U+ code,
-            in Bold Serif, Bold Sans and Numbers tabs. Here are the main bold
-            alphabet letters:
+            To copy a bold letter or number, type it in the tool above and
+            tap copy on the style you want. Here are the main bold alphabet
+            letters and numbers:
           </p>
         </Prose>
         <div className="mt-8">

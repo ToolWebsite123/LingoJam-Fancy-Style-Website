@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { splitGraphemes} from "@/lib/unicode/limits";
 
 /**
@@ -187,15 +188,15 @@ note: string;
 
 /** Username/bio budgets vaporwave text is pasted into. */
 export const VAPOR_PLATFORMS: readonly PlatformFit[] = [
-{ id: "ig-name", label: "Instagram name", limit: 64, basis: "utf16", note: "profile name field"},
-{ id: "ig-bio", label: "Instagram bio", limit: 150, basis: "utf16", note: "whole bio"},
-{ id: "tiktok-name", label: "TikTok name", limit: 30, basis: "utf16", note: "display name"},
-{ id: "tiktok-bio", label: "TikTok bio", limit: 80, basis: "utf16", note: "whole bio"},
-{ id: "x-name", label: "X display name", limit: 50, basis: "xWeighted", note: "fullwidth counts double"},
-{ id: "x-bio", label: "X bio", limit: 160, basis: "xWeighted", note: "fullwidth counts double"},
-{ id: "discord-name", label: "Discord display name", limit: 32, basis: "utf16", note: "display name"},
-{ id: "discord-bio", label: "Discord bio", limit: 190, basis: "utf16", note: "about me"},
-{ id: "spotify-playlist", label: "Spotify playlist title", limit: 100, basis: "utf16", note: "playlist name"},
+{ id: "ig-name", label: "Instagram name", limit: platformLimit("instagramName"), basis: "utf16", note: "profile name field (reported; older guides say 64)"},
+{ id: "ig-bio", label: "Instagram bio", limit: platformLimit("instagramBio"), basis: "utf16", note: "whole bio"},
+{ id: "tiktok-name", label: "TikTok name", limit: platformLimit("tiktokNickname"), basis: "utf16", note: "display name"},
+{ id: "tiktok-bio", label: "TikTok bio", limit: platformLimit("tiktokBio"), basis: "utf16", note: "whole bio"},
+{ id: "x-name", label: "X display name", limit: platformLimit("xDisplayName"), basis: "xWeighted", note: "fullwidth counts double"},
+{ id: "x-bio", label: "X bio", limit: platformLimit("xBio"), basis: "xWeighted", note: "fullwidth counts double"},
+{ id: "discord-name", label: "Discord display name", limit: platformLimit("discordDisplayName"), basis: "utf16", note: "display name"},
+{ id: "discord-bio", label: "Discord bio", limit: platformLimit("discordBio"), basis: "utf16", note: "about me"},
+{ id: "spotify-playlist", label: "Spotify playlist title", limit: platformLimit("spotifyPlaylistTitle"), basis: "utf16", note: "playlist name"},
 ];
 
 export function platformVerdict(

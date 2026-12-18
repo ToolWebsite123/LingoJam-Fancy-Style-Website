@@ -7,9 +7,17 @@
  * these values).
  */
 
-// TODO: placeholder — Max has not given the new brand name yet. Replace this
-// one value when he does; do not hardcode the name anywhere else.
+// Short brand/sample word used as default tool input and in compact labels.
+// TODO: placeholder — Max has not given the new brand name yet.
 export const BRAND_NAME = "LingoJam";
+
+/**
+ * Full public brand name (Audit Part 5): logo, footer, copyright,
+ * application name, og:site_name, manifest and schema use this so the site
+ * is never presented as plain "LingoJam" (lingojam.com). Not-affiliated
+ * notes in content/legal stay as written.
+ */
+export const BRAND_DISPLAY_NAME = "LingoJam Online";
 
 /** Existing public contact email (was already in lib/config/brand.ts). */
 export const CONTACT_EMAIL = "hello@lingojam.online";
@@ -44,9 +52,9 @@ export function activeSocialLinks(): { network: SocialNetwork; url: string }[] {
 
 /**
  * Total styles in the registry (lib/unicode/registry.ts TEXT_STYLES).
- * Kept as a constant so Header/home do not import the full 1,795-style
+ * Kept as a constant so Header/home do not import the full 1,759-style
  * registry (transforms included) into every page's JS bundle — that was
  * the largest bootup/TBT cost in Lighthouse. A unit test asserts this
  * equals TEXT_STYLES.length; update both together.
  */
-export const TEXT_STYLE_COUNT = 1795;
+export const TEXT_STYLE_COUNT = 1759;

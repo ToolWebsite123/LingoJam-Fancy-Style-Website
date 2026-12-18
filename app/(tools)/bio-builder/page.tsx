@@ -10,10 +10,7 @@ import { RelatedTools } from "@/components/RelatedTools";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { BIO_PLATFORMS, BIO_PRESETS } from "@/lib/bio/builder";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import {
-  buildBreadcrumbSchema,
-  buildWebApplicationSchema,
-} from "@/lib/seo/schema";
+import { buildWebApplicationSchema } from "@/lib/seo/schema";
 
 const PAGE_TITLE = "Bio Builder Generator Copy and Paste Instagram TikTok Fancy";
 const PAGE_DESCRIPTION = "Bio builder generator copy and paste fancy lines with emoji dividers for Instagram, TikTok and Discord free.";
@@ -27,12 +24,6 @@ export const metadata: Metadata = { ...buildPageMetadata({
 export default function BioBuilderPage() {
   return (
     <div className="fancy-v3 w-full bg-bg-main">
-      <JsonLd
-        data={buildBreadcrumbSchema([
-          { label: "Home", href: "/" },
-          { label: "Bio Builder", href: "/bio-builder" },
-        ])}
-      />
       <JsonLd
         data={buildWebApplicationSchema({
           name: `${BRAND_CONFIG.name} Bio Builder`,
@@ -84,7 +75,7 @@ export default function BioBuilderPage() {
             
             <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5 text-xs font-semibold sm:gap-2">
               {[
-                { icon: Zap, label: "Live preview" },
+                { icon: Zap, label: "Line by line" },
                 { icon: Copy, label: "Copy whole bio" },
                 { icon: ShieldCheck, label: "100% free" },
               ].map(({ icon: Icon, label }) => (

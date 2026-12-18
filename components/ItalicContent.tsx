@@ -42,7 +42,7 @@ export const ITALIC_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "Is this an italicized text generator?",
     answer:
-      "Yes. Whether you call it an italicized text generator or an italicized font generator, it does one job: get your text italicized at once, or italicize words and italicize letters one by one to mix italicized letters with plain ones.",
+      "Yes. It italicizes a whole line at once, or single words and letters to mix italic letters with plain ones.",
   },
   {
     question: "How do you write in italics on a phone?",
@@ -96,11 +96,11 @@ const KINDS = [
 
 const STEPS = [
   "Type or paste the text to italics, or tap a TRY line such as Quote of the day, Poetry or Book Title.",
-  "Choose a platform chip, from Free Fire and PUBG / BGMI to Roblox, Discord, WhatsApp and Instagram, and the page warns you if the line is too long.",
+  "Choose an app from the app dropdown, from Free Fire and PUBG / BGMI to Roblox, Discord, WhatsApp and Instagram, and the page warns you if the line is too long.",
   "Search the styles by name, pick a category, or switch between Popular and A to Z.",
   "Add sparkles or frames with Decorate, or mix styles with Customize.",
   "Copy a single style, or press Copy All to compare several in your app.",
-  "Check Platform Preview to see the slanted line inside eight social layouts, then paste it.",
+  "Copy the slanted card you like, paste it into the destination field, and check it there before saving.",
 ] as const;
 
 const STYLES = [
@@ -368,7 +368,7 @@ export function ItalicContent() {
       {/* Intro — content H1 rendered as styled H2 (single H1 stays in hero) */}
       <Section id="italic-font-generator-intro">
         <SectionHeading icon={Italic}>
-          Italic Font Generator: Slanted Text for Quotes, Titles and Bios
+          Slanted styles for quotes, titles and bios
         </SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0">
@@ -413,7 +413,7 @@ export function ItalicContent() {
 
       <Section id="what-is-an-italic-font-generator" tinted>
         <SectionHeading icon={Sparkles}>
-          What is an italic font generator?
+          What italic text is, and is not
         </SectionHeading>
         <Prose>
           <p>
@@ -450,13 +450,9 @@ export function ItalicContent() {
             the characters and survives where formatting buttons do not exist.
           </p>
           <p>
-            The same tool goes by many names. You may know it as an italics
-            generator, an italic generator, an italicizer or a text
-            italicizer, and some people call it an italic converter or a
-            slanted text generator. Searchers also ask for an italic text
-            maker, an italic letters generator or an italics text generator;
-            the italics font generator and italic fonts generator labels mean
-            the same thing, because no italics font file is involved.
+            No italic font file is involved: the slant lives in the
+            characters themselves, so it survives in fields with no
+            formatting button.
           </p>
         </Prose>
       </Section>
@@ -657,16 +653,13 @@ export function ItalicContent() {
         </SectionHeading>
         <Prose>
           <p>
-            Quick searches such as &quot;how to italics&quot; or &quot;how to
-            text in italics&quot; usually come from chat apps, while how to
-            write in italics is more often about documents. Typing in italics
-            on a keyboard works in apps that read formatting.
+            Chat apps and documents handle italics differently. Typing in
+            italics on a keyboard works in apps that read formatting.
           </p>
           <p>
-            How do you italicize text when an app has its own formatting? Use
-            it first, because native italics stay searchable and read
-            correctly aloud. This table shows how to do italics, and how to
-            undo them, in common apps:
+            When an app has its own formatting, use it first, because native
+            italics stay searchable and read correctly aloud. This table
+            shows how to turn italics on and off in common apps:
           </p>
         </Prose>
         <div className="mt-8">
@@ -688,10 +681,9 @@ export function ItalicContent() {
         </div>
         <Prose>
           <p className="mt-6">
-            So the answer to how do I italicize depends on the app. The
-            italics shortcut covers documents, symbols cover chat apps, and
-            copy and paste italics covers everything else, including an italic
-            font on iPhone apps with no format menu.
+            So the route depends on the app: shortcuts cover documents,
+            symbols cover chat apps, and copy and paste covers everything
+            else, including iPhone apps with no format menu.
           </p>
         </Prose>
         <h3 className="mt-10 font-display text-lg font-bold text-text-main sm:text-xl">

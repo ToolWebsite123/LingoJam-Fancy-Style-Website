@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Final full-site sweep (15 Dec 2026): home + all 31 navbar tools.
+ * Final full-site sweep (15 Dec 2026): home + all 33 navbar tools (Audit Part 1).
  * Runs on desktop 1440 / tablet 768 / mobile 390 projects.
  * Per page: 200, title, H1, tool present, navbar sticky, tools menu opens,
  * zero console errors, no horizontal overflow.
@@ -39,9 +39,11 @@ const PAGES = [
   "/vaporwave-text-generator",
   "/mirror-text-generator",
   "/decorated-text-generator",
+  "/urdu-stylish-text",
+  "/bio-builder",
 ];
 
-test.describe("final full-site sweep: home + 31 navbar tools", () => {
+test.describe("final full-site sweep: home + 33 navbar tools", () => {
   for (const url of PAGES) {
     test(`page ok: ${url}`, async ({ page }) => {
       const errors: string[] = [];
@@ -52,7 +54,8 @@ test.describe("final full-site sweep: home + 31 navbar tools", () => {
 
       const res = await page.goto(url);
       expect(res?.status(), `${url} status`).toBe(200);
-      await expect(page).toHaveTitle(/LingoJam/);
+      expect((await page.title()).trim().length, `${url} title`).toBeGreaterThan(10); // exact audit titles carry no brand suffix
+      await expect(page.locator("header").first()).toContainText("LingoJam");
       await expect(page.locator("h1").first()).toBeVisible();
 
       // Tool present: an input/textarea or style/symbol cards.

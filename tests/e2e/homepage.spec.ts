@@ -31,15 +31,21 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     );
     expect(bodyBg).toBe("rgb(255, 255, 255)");
 
-    // LingoJam branding in header & single H1 "Make Your Text More Creative"
+    // LingoJam branding in header & single H1 (Audit Part 3)
     await expect(page.locator("header")).toContainText("LingoJam");
     await expect(page.getByTestId("hero-badge")).toContainText(
       "Free Text Tools",
     );
     const h1s = page.locator("h1");
     await expect(h1s).toHaveCount(1);
-    await expect(h1s.first()).toContainText("Make Your Text");
-    await expect(h1s.first()).toContainText("More Creative");
+    await expect(h1s.first()).toContainText("Free Font Generator:");
+    await expect(h1s.first()).toContainText("Copy and Paste Fancy Text");
+    await expect(page.locator(".hero-ambient-wave")).toHaveCount(0);
+    expect(
+      await page
+        .getByTestId("hero-badge")
+        .evaluate((el) => getComputedStyle(el).backgroundColor),
+    ).toBe("rgba(0, 0, 0, 0)");
     await expect(page.getByTestId("hero-create-translator")).toHaveCount(0);
     await expect(page.getByTestId("hero-browse-tools")).toHaveCount(0);
     await expect(page.getByTestId("hero-fancy-text")).toHaveAttribute(
@@ -81,7 +87,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       );
       await expect(page.getByTestId("nav-tools-tab-design-studio")).toHaveCount(0);
       await expect(page.getByTestId("nav-menu-all-tools")).toContainText(
-        "Custom Style Generator",
+        "Custom Style Builder",
       );
       await page.getByTestId("nav-tools-tab-social-media").click();
       await expect(page.getByTestId("nav-menu-all-tools")).toContainText(
@@ -108,10 +114,10 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
       "Instant Results",
     );
     await expect(page.getByTestId("why-choose-section")).toContainText(
-      "100% Free Forever",
+      "Free to Use",
     );
     await expect(page.getByTestId("why-choose-section")).toContainText(
-      "Works Everywhere",
+      "Works in Most Apps",
     );
     await expect(page.getByTestId("why-choose-section")).toContainText(
       "Copy with One Click",
@@ -196,7 +202,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
 
     // Essential SEO metadata & valid Schema.org JSON-LD
     expect(await page.title()).toBe(
-      "LingoJam Font Generator Free: Copy and Paste Different Fonts",
+      "LingoJam Online: Free Font Generator to Copy and Paste",
     );
     const metaDesc = await page
       .locator('meta[name="description"]')
@@ -335,7 +341,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     // Verify real-data Sorting dropdown (Popular vs Alphabetical A–Z)
     await page.getByTestId("style-sort-select").selectOption("az");
     const firstAzTitle = await page
-      .locator('[data-testid^="style-card-"] h3')
+      .locator('[data-testid^="style-card-"] p[title]')
       .first()
       .textContent();
     expect(firstAzTitle?.trim().startsWith("A")).toBe(true);
@@ -361,12 +367,12 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await page.getByTestId("clear-style-search").click();
 
     // Load More / IO batches add 40 at a time (40 -> 80+), then Show all
-    // windows the 1795 catalog (Part A 10): bounded DOM, full scroll height
+    // windows the 1759 catalog (Audit Part 2 dedup) (Part A 10): bounded DOM, full scroll height
     await page.getByTestId("load-more-styles-button").evaluate((el) => (el as HTMLElement).click()); // IO auto-batch moves button on scroll
     await expect.poll(async () => page.locator('[data-testid^="style-card-"]').count()).toBeGreaterThanOrEqual(80);
     await page.getByTestId("show-all-styles-button").evaluate((el) => (el as HTMLElement).click());
     await expect(page.getByTestId("style-grid")).toHaveAttribute("data-windowed", "true");
-    await expect(page.getByTestId("style-grid")).toHaveAttribute("data-total-count", "1795");
+    await expect(page.getByTestId("style-grid")).toHaveAttribute("data-total-count", "1759");
     const windowedCount = await page.locator('[data-testid^="style-card-"]').count();
     expect(windowedCount).toBeGreaterThan(0);
     expect(windowedCount).toBeLessThan(200);

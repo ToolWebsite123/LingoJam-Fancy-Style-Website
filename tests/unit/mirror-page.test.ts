@@ -17,11 +17,11 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("mirror & reverse text generator page", () => {
-  it("132 styles 6x22, registry 1795, unique outputs", () => {
+  it("132 styles 6x22, registry 1759, unique outputs", () => {
     expect(MIRROR_STYLE_IDS).toHaveLength(132);
     expect(new Set(MIRROR_STYLE_IDS).size).toBe(132);
     for (const id of MIRROR_STYLE_IDS) expect(getStyleById(id), id).toBeDefined();
-    expect(TEXT_STYLES.length).toBe(1795);
+    expect(TEXT_STYLES.length).toBe(1759);
     const groups = MIRROR_FILTER_GROUPS.filter((g) => g.id !== "all" && g.id !== "safe");
     expect(groups.map((g) => g.id)).toEqual(["mirror", "backwards", "word", "line", "sentence", "decorated"]);
     for (const g of groups) expect(g.styleIds, g.id).toHaveLength(22);
@@ -31,10 +31,10 @@ describe("mirror & reverse text generator page", () => {
       const out = MIRROR_STYLE_IDS.map((id) => getStyleById(id)!.transform(sample));
       expect(new Set(out).size, sample).toBe(132);
     }
-    // Whole-registry uniqueness on the standard samples (custom-alpha
+    // Whole-registry uniqueness on the standard samples (Audit Part 2: no duplicate custom-alpha styles remain
     // plain presets intentionally match their base alphabets)
     for (const sample of ["Hello World 2026"]) {
-      const pool = TEXT_STYLES.filter((s) => !s.id.startsWith("custom-alpha-"));
+      const pool = TEXT_STYLES;
       const out = pool.map((s) => s.transform(sample));
       expect(new Set(out).size).toBe(pool.length);
     }

@@ -3,9 +3,14 @@
  * source of truth for brand name, domain, contact email, and social links.
  * Edit identity values there, never here.
  */
-import { BRAND_NAME, CONTACT_EMAIL, SITE_URL } from "@/lib/site-config";
+import {
+  BRAND_DISPLAY_NAME,
+  BRAND_NAME,
+  CONTACT_EMAIL,
+  SITE_URL,
+} from "@/lib/site-config";
 
-const resolvedName = BRAND_NAME;
+const resolvedName = BRAND_DISPLAY_NAME;
 const resolvedSiteUrl = SITE_URL;
 const resolvedContactEmail = CONTACT_EMAIL;
 
@@ -15,7 +20,7 @@ export const BRAND_CONFIG = {
   /** Placeholder until Max gives the new brand name (see site-config) */
   isPlaceholderBrand: true,
   /** Short product descriptor */
-  shortName: resolvedName,
+  shortName: BRAND_NAME,
   tagline: "Modern Fancy Text Generator & Unicode Typography Studio",
   description:
     "Transform ordinary text into beautiful Unicode fonts and stylish copy-paste text for Instagram, TikTok, Discord, gaming, and more.",

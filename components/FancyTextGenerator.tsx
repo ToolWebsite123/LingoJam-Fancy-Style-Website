@@ -30,7 +30,9 @@ import {
   FANCY_IMAGE_FONTS,
 } from "@/components/CursiveImageFonts";
 import { FancyControlRows } from "@/components/FancyControlRows";
-import { NameLimitChecker } from "@/components/NameLimitChecker";
+import { NameLimitChecker, getNameLimitPlatform, type NameLimitPlatformId } from "@/components/NameLimitChecker";
+import { containsArabicScript } from "@/lib/urdu/urdu";
+import Link from "next/link";
 import {
   ResultsToolbar,
   type StyleSortOption,
@@ -173,7 +175,9 @@ interface FancyTextGeneratorProps {
   xWeightedCounts?: boolean;
   /** Free Fire visible-char budget: per-card badge + fits-only filter */
   ffBudget?: number;
- ffBudgetLabel?: string;
+  ffBudgetLabel?: string;
+  /** App/game limit chosen in a parent shell (curated pages); supersedes ffBudget badge */
+  appLimit?: number;
   /** Hide the sticky input when a parent renders one unified shared input */
   hideStickyInput?: boolean;
   /** Register Copy All payload getter + disabled state with a parent shell */
@@ -220,7 +224,8 @@ export function FancyTextGenerator({
   cursiveOptions = false,
   xWeightedCounts = false,
   ffBudget,
- ffBudgetLabel,
+  ffBudgetLabel,
+  appLimit: externalAppLimit,
   hideStickyInput = false,
   onCopyAllRegister,
   imageMode = false,
@@ -250,6 +255,8 @@ export function FancyTextGenerator({
   const [wasTruncated, setWasTruncated] = useState<boolean>(false);
   const [activeCategory, setActiveCategory] = useState<CategoryFilterId>("all");
   const [safeOnly, setSafeOnly] = useState<boolean>(false);
+  const [appLimitId, setAppLimitId] = useState<NameLimitPlatformId>("no-limit");
+  const appLimit = externalAppLimit ?? getNameLimitPlatform(appLimitId)?.limit;
   const [fitsOnly, setFitsOnly] = useState<boolean>(false);
   const [activeCuratedGroup, setActiveCuratedGroup] = useState<string>("all");
   const [styleQuery, setStyleQuery] = useState<string>("");
@@ -890,9 +897,13 @@ export function FancyTextGenerator({
         onPlainText={() => handleTransformInput("clean-fancy")}
         simplified={!curatedStyles}
         footer={
-          !curatedStyles ? (
-            <NameLimitChecker text={inputText} compact />
-          ) : undefined
+          <NameLimitChecker
+            text={inputText}
+            compact
+            gameAppsOnly={!curatedStyles}
+            value={appLimitId}
+            onValueChange={setAppLimitId}
+          />
         }
       />
       )}
@@ -1462,6 +1473,17 @@ export function FancyTextGenerator({
               </div>
             ) : null}
 
+            {hasInput && containsArabicScript(inputText) ? (
+              <p data-testid="urdu-styles-notice" role="note" className="rounded-2xl border border-border-subtle bg-bg-card px-4 py-3 text-sm text-text-secondary">
+                These styles support English letters, so Urdu/Arabic letters
+                stay unchanged. For Urdu/Arabic text, use the{" "}
+                <Link href="/urdu-stylish-text" className="font-semibold text-brand-primary underline underline-offset-4">
+                  Urdu Stylish Text tool
+                </Link>
+                .
+              </p>
+            ) : null}
+
             <StyleList
               key={`${toolPath}-${activeCategory}-${activeCuratedGroup}-${styleQuery}-${sortMode}-${safeOnly}-${fitsOnly}`}
               styles={filteredStyles}
@@ -1470,10 +1492,11 @@ export function FancyTextGenerator({
               decoratorId={decoratorId}
               applyDecorator={applyDecoration}
               postProcessOutput={postProcessOutput}
-              showCharCount={cursiveOptions || isFullCatalog}
+              showCharCount
               xWeightedCount={xWeightedCounts}
               ffBudget={ffBudget}
- ffBudgetLabel={ffBudgetLabel}
+              ffBudgetLabel={ffBudgetLabel}
+              appLimit={appLimit}
               viewMode={viewMode}
               fontSize={fontSize}
               favoriteSet={favoriteSet}

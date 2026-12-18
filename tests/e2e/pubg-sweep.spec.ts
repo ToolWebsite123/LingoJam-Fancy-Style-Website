@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * pubg sweep: 132 styles, budget badge + fits filter, no panel
+ * pubg sweep: 144 styles, budget badge + fits filter, no panel
  * section (removed per Max), image fonts, alphabet, regression.
  */
 test.describe("pubg bgmi stylish name sweep", () => {
@@ -12,8 +12,8 @@ test.describe("pubg bgmi stylish name sweep", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
     await page.goto("/pubg-stylish-name");
-    await expect(page).toHaveTitle(/132 Styles That Fit 14/);
-    await expect(page.getByTestId("hero-band")).toContainText("132");
+    await expect(page).toHaveTitle(/PUBG\ Name\ Generator:\ Nickname\ Style,\ Symbols,\ BGMI\ Name/);
+    await expect(page.getByTestId("hero-band")).toContainText("144");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect(page.getByTestId("pubg-honest-note")).toHaveCount(0);
     await expect(page.getByTestId("name-limit-platform")).toHaveValue("pubg-bgmi");
@@ -29,7 +29,7 @@ test.describe("pubg bgmi stylish name sweep", () => {
     await expect(page.getByTestId("ff-fits-bold-sans")).toContainText("Too long");
     await page.getByTestId("ff-fits-only-toggle").click();
     const fitsCount = await page.locator('[data-testid^="style-card-"]').count();
-    expect(fitsCount).toBeLessThan(132);
+    expect(fitsCount).toBeLessThan(144);
     await expect(page.getByTestId("ff-fits-count")).toContainText("styles shown");
     await page.getByTestId("ff-fits-only-toggle").click();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
@@ -96,7 +96,7 @@ test.describe("pubg bgmi stylish name sweep", () => {
       ["/fancy-text-generator", /1795|Fancy/],
       ["/cursive-font-generator", /128/],
       ["/bold-font-generator", /132/],
-      ["/instagram-fonts", /132/],
+      ["/instagram-fonts", /144/],
       ["/discord-fonts", /132/],
       ["/tiktok-fonts", /132/],
       ["/whatsapp-fonts", /132/],

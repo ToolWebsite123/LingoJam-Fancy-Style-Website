@@ -1,3 +1,4 @@
+import { PLATFORM_LIMITS, platformLimit } from "@/lib/platform-limits";
 import { getStyleById } from "@/lib/unicode/registry";
 
 /**
@@ -13,9 +14,11 @@ import { getStyleById } from "@/lib/unicode/registry";
  * Unicode) letters no longer match the URL pattern, so a styled URL
  * counts letter by letter at weight 2 and stops being a link.
  */
-export const X_POST_LIMIT = 280;
-export const X_NAME_LIMIT = 50;
-export const X_BIO_LIMIT = 160;
+export const X_POST_LIMIT = platformLimit("xPost");
+export const X_NAME_LIMIT = platformLimit("xDisplayName");
+export const X_BIO_LIMIT = platformLimit("xBio");
+export const X_USERNAME_MIN = PLATFORM_LIMITS.xUsername.min;
+export const X_USERNAME_MAX = platformLimit("xUsername");
 export const X_URL_WEIGHT = 23;
 
 const WEIGHT_ONE_RANGES: readonly (readonly [number, number])[] = [
@@ -131,12 +134,12 @@ export interface UsernameCheck {
   messages: string[];
 }
 
-/** X usernames: 4–15 chars, letters/numbers/underscore only. */
+/** X usernames: reported 5–15 chars (X wording: "more than 4"), letters/numbers/underscore only. */
 export function checkXUsername(raw: string): UsernameCheck {
   const value = raw.trim().replace(/^@+/, "");
   const messages: string[] = [];
-  if (value.length < 4) messages.push("Usernames need at least 4 characters.");
-  if (value.length > 15) messages.push("Usernames can be at most 15 characters.");
+  if (value.length < X_USERNAME_MIN) messages.push(`Usernames need at least ${X_USERNAME_MIN} characters (reported minimum).`);
+  if (value.length > X_USERNAME_MAX) messages.push(`Usernames can be at most ${X_USERNAME_MAX} characters.`);
   if (/[^A-Za-z0-9_]/.test(value)) {
     messages.push("Only letters, numbers and underscores — fancy Unicode, spaces, dots and dashes are rejected.");
   }
@@ -147,7 +150,7 @@ export function checkXUsername(raw: string): UsernameCheck {
     .replace(/[\s.-]+/g, "_")
     .replace(/_+/g, "_")
     .replace(/^_+|_+$/g, "")
-    .slice(0, 15);
+    .slice(0, X_USERNAME_MAX);
   return { valid: messages.length === 0 && value.length > 0, sanitized, messages };
 }
 

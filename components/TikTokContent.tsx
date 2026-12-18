@@ -9,10 +9,10 @@ import { withTableDataLabels } from "./contentTableLabels";
 export const TIKTOK_FAQ_ITEMS: readonly HomeFaqItem[] = [
   { question: "How to change font on tiktok?", answer: "There is no font setting to change, so copy a styled nickname or bio line from this page and paste it into Edit profile. For words inside a video, use the editor Text tool and pick a built-in look." },
   { question: "Can i change my name on tiktok?", answer: "Yes, the nickname can change once every seven days and holds up to 30 characters. The username handle changes once every 30 days and only allows plain letters, numbers, underscores and periods." },
-  { question: "What font is tiktok text?", answer: "Interface text uses TikTok Sans since 2023, replacing Proxima Nova. Pasted styles from a generator are Unicode characters, not that typeface, which is why they look different from app menus." },
+  { question: "What typeface does TikTok use?", answer: "Interface text uses TikTok Sans since 2023, replacing Proxima Nova. Pasted styles from a generator are Unicode characters, not that typeface, which is why they look different from app menus." },
   { question: "How to use fonts on tiktok username?", answer: "Styled characters cannot go in the @handle at all. Use them in the nickname shown above the handle, where symbols and decorated alphabets are accepted." },
   { question: "What are tiktok text fonts and tiktok font names here?", answer: "They are the 132 labelled styles on this page, from aesthetic spacing to gaming frames. Saving a style name lets you reuse the exact look across nickname, bio and comments." },
-  { question: "Is a tiktok fonts generator free here?", answer: "Yes, copying styles and downloading image fonts costs nothing and needs no sign-up. Nothing connects to a TikTok account, so the paste step stays in your hands." },
+  { question: "Is this free?", answer: "Yes, copying styles and downloading image fonts costs nothing and needs no sign-up. Nothing connects to a TikTok account, so the paste step stays in your hands." },
   { question: "Which style is safest for a nickname?", answer: "Bold, italic, monospace and small caps render on the widest range of phones. Circled and glitch styles look striking but show boxes more often on older devices." },
   { question: "Can styled text go in hashtags?", answer: "It can be typed, but styled tags may not link or gather posts like plain tags. Keep hashtags and mentions plain and style only the words before them." },
   { question: "Why do some letters stay plain inside a style?", answer: "Some alphabets have no character for a letter, and accented letters usually pass through unchanged. Choosing a complete alphabet such as bold or monospace avoids mixed words." },
@@ -43,7 +43,7 @@ export function TikTokContent() {
   return (
     <div data-testid="tiktok-content">
 <Section id="top">
-<SectionHeading icon={Clapperboard}>{"TikTok Fonts"}</SectionHeading>
+<SectionHeading icon={Clapperboard}>{"Styled text for TikTok"}</SectionHeading>
 <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10"><div className="order-1 min-w-0 space-y-4">
 <Prose><p>{"TikTok fonts give a profile name, short bio, caption or comment a look that plain letters cannot. This page turns typed words into 132 copy and paste styles and 24 image fonts, then explains where each kind survives inside the app."}</p></Prose>
 <Prose><p><Link href="#tool" className={inlineLink}>{"Jump back to the tool"}</Link></p></Prose>
@@ -53,16 +53,15 @@ export function TikTokContent() {
 </div>
 </Section>
 <Section id="tiktok-fonts-generator" tinted>
-<SectionHeading icon={Sparkles}>{"TikTok Fonts: TikTok Font Generator Copy and Paste"}</SectionHeading>
+<SectionHeading icon={Sparkles}>{"Styles you can copy and paste"}</SectionHeading>
 <Prose><p>{"Type a nickname, one bio line or a caption hook and every card redraws at once. The set leans aesthetic, cute, bold, script, gaming and decorated, with TRY samples such as "} <code className={codeClass}>{"new video live"}</code> {" and "} <code className={codeClass}>{"pov: it worked"}</code> {" plus recipes for a bio heading, cute name, gaming name and caption hook."}</p></Prose>
-<Prose><p>{"A tiktok font generator swaps ordinary letters for lookalike Unicode characters, so nothing installs and no account connects. The same box works as a tiktok name generator for display names and as a font generator for tiktok comments, because the result is plain text that pastes wherever the app accepts characters."}</p></Prose>
-<Prose><p>{"Spanish searches such as letras tiktok, letra para tik tok and letras para tiktok ask for the same letter swap. A search for tiktok account for fmgenerator.com points at another website, not this one, and no account is needed here."}</p></Prose>
+<Prose><p>{"The generator swaps ordinary letters for lookalike Unicode characters, so nothing installs and no account connects. The result is plain text that pastes into a display name, bio, caption or comment wherever the app accepts characters."}</p></Prose>
 </Section>
 <Section id="what-are-tiktok-fonts">
 <SectionHeading icon={Type}>{"What are TikTok fonts?"}</SectionHeading>
 <Prose><p>{"Three different things share one label, and mixing them up causes most disappointment. First, pasted Unicode styles change the characters themselves, like \ud835\udc00 in place of A, so they travel with the text."}</p></Prose>
 <Prose><p>{"Second, the video editor has its own text tool with built-in looks for overlays burned into a clip. Third, TikTok Sans is the app interface typeface, chosen by TikTok rather than by creators."}</p></Prose>
-<Prose><p>{"A single tiktok font from this page belongs to the first group. People also write tik tok font or tik tok fonts with a space, and fonts for tiktok means the same collection, while font for tiktok usually means one picked style."}</p></Prose>
+<Prose><p>{"A single style from this page belongs to the first group: pasted characters, not the editor looks and not the interface typeface."}</p></Prose>
 <Prose><p>{"Mathematical Alphanumeric Symbols supply most alphabets here, from heavy and slanted forms to script, blackletter and double-struck shapes. Circled forms, petite capitals, fullwidth shapes and modifier letters fill the rest of the set. Every handset paints them with its own fallback typeface."}</p></Prose>
 </Section>
 <Section id="how-to-use" tinted>
@@ -88,12 +87,12 @@ export function TikTokContent() {
 <tr className={rowClass}><td className={firstCellClass}>{"Decorated"}</td><td className={cellClass}>{"\u2661\u208a\u02da new video \u02da\u208a\u2661"}</td><td className={cellClass}>{"Bio dividers, pinned comments"}</td></tr>
 </StyledTable>
 <Prose><p>{"Most alphabets transform the basic English letters and nothing else. Digits convert in some styles and stay plain in others, accented letters pass through unchanged, and some alphabets simply have no glyph for a letter, so one plain character sits inside the decorated word."}</p></Prose>
-<Prose><p>{"A tiktok caption font should stay near the start of the caption, where viewers scan first. Keep hashtags and mentions in plain letters after it, because styled tags may not link or search the way plain tags do."}</p></Prose>
+<Prose><p>{"A styled caption line should stay near the start of the caption, where viewers scan first. Keep hashtags and mentions in plain letters after it, because styled tags may not link or search the way plain tags do."}</p></Prose>
 </Section>
 <Section id="where-it-works" tinted>
 <SectionHeading icon={LayoutGrid}>{"Where styled text works on TikTok"}</SectionHeading>
 <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10"><div className="order-1 min-w-0 space-y-4">
-<Prose><p>{"The nickname field is the main home for a tiktok name font, since it accepts symbols and emoji up to 30 characters. The bio accepts styled text too, inside an 80 character limit as of December 2026."}</p></Prose>
+<Prose><p>{"The nickname field is the main home for styled names, since it accepts symbols and emoji up to 30 characters. The bio accepts styled text too, inside an 80 character limit as of December 2026."}</p></Prose>
 </div>
 <TikTokImage testId="tiktok-image-caption" src="/images/tiktok/tiktok-caption-fonts-phone.webp" alt="Smartphone caption card reading Caption Fonts, new video live, hashtag dailyedits, beside a clapperboard, in burgundy and pink" />
 </div>
@@ -107,37 +106,36 @@ export function TikTokContent() {
 <tr className={rowClass}><td className={firstCellClass}>{"Hashtags and mentions"}</td><td className={cellClass}>{"Keep plain"}</td><td className={cellClass}>{"Styled tags may not link"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Video overlay text"}</td><td className={cellClass}>{"Editor fonts only"}</td><td className={cellClass}>{"Pasted styles may render unevenly"}</td></tr>
 </StyledTable>
-<Prose><p>{"A tiktok text line in a comment competes with hundreds of replies, so one bold word beats a fully decorated sentence. Tik tok text searches usually mean the same comment and caption use, not a separate feature."}</p></Prose>
+<Prose><p>{"A styled line in a comment competes with hundreds of replies, so one bold word beats a fully decorated sentence."}</p></Prose>
 <Prose><p>{"Caption limits deserve honesty: TikTok publishes no official in-app caption cap, while its posting API allows 2,200 UTF-16 units for a video caption. The widely repeated 4,000 figure matches the API photo description limit and may be misapplied to videos."}</p></Prose>
 </Section>
 <Section id="name-rules">
 <SectionHeading icon={AtSign}>{"Username, nickname and bio rules"}</SectionHeading>
-<Prose><p>{"The username is the @handle in the profile link, and it only allows letters, numbers, underscores and periods, never ending with a period. That is why tiktok username fonts and a tiktok username font cannot go in the handle, however the generator renders them."}</p></Prose>
+<Prose><p>{"The username is the @handle in the profile link, and it only allows letters, numbers, underscores and periods, never ending with a period. That is why styled letters cannot go in the handle, however the generator renders them."}</p></Prose>
 <Prose><p>{"Usernames run 2 to 24 characters and change once every 30 days as of December 2026. Changing one also changes the profile link, and the old handle stays unavailable for a short period, so printed links and old mentions can break."}</p></Prose>
 <Prose><p>{"Verified accounts face an extra risk: TikTok support says the badge may be removed when a username changes directly without an update request. Anyone with a badge should contact TikTok before touching the handle."}</p></Prose>
-<Prose><p>{"The nickname, labelled Name in Edit profile, is separate and friendlier. It holds up to 30 characters, shows in the feed, comments and messages, and accepts the tiktok nickname style looks from this page, with a seven day wait between changes."}</p></Prose>
-<Prose><p>{"A tiktok name and a tik tok name generator search both point at that nickname field in practice. A tiktok font name is simply the label of a chosen style, useful when saving favourites or matching a bio to a nickname."}</p></Prose>
+<Prose><p>{"The nickname, labelled Name in Edit profile, is separate and friendlier. It holds up to 30 characters, shows in the feed, comments and messages, and accepts the styled looks from this page, with a seven day wait between changes."}</p></Prose>
 <Prose><p>{"Counting can surprise people in the bio. Mathematical bold letters count as two UTF-16 units each in many systems, so a styled 40 letter line can fill an 80 character bio, and TikTok does not document which count it applies."}</p></Prose>
 </Section>
 <Section id="symbols-and-ideas" tinted>
 <SectionHeading icon={Star}>{"Symbols, names and ready-made ideas"}</SectionHeading>
-<Prose><p>{"Tiktok symbols such as \u2661, \ua4b0 \ua4b1, \u2605 and \u263e frame a name without changing its letters. One pair of symbols reads as design, while three pairs read as clutter at feed size."}</p></Prose>
+<Prose><p>{"Symbols such as \u2661, \ua4b0 \ua4b1, \u2605 and \u263e frame a name without changing its letters. One pair of symbols reads as design, while three pairs read as clutter at feed size."}</p></Prose>
 <Prose><p>{"A three line bio formula fits the 80 character budget: styled heading, plain keyword line, plain call to action. For example "} <code className={codeClass}>{"\u2661 daily edits \u2661"}</code> {" on line one, then plain words about the niche, then where to find new posts."}</p></Prose>
 <Prose><p>{"Creator accounts suit script or aesthetic spacing, gaming accounts suit bold frames, and beauty accounts suit hearts with small caps. A matching profile can reuse the look through "} <Link href="https://lingojam.online/instagram-fonts" className={inlineLink}>{"instagram fonts"}</Link> {" without retyping it. A skinwalker tiktok look uses glitch or zalgo marks for a creepy effect, but heavy combining marks are the first to break on other phones."}</p></Prose>
-<Prose><p>{"Searchers asking for tiktok copy and paste usually want ready symbols rather than alphabets. The Decorate menu covers that need, and Customize mixes alphabets per word when one style alone feels flat."}</p></Prose>
+<Prose><p>{"For ready symbols rather than alphabets, the Decorate menu adds frames and marks, and Customize mixes alphabets per word when one style alone feels flat."}</p></Prose>
 </Section>
 <Section id="what-font-tiktok-uses">
 <SectionHeading icon={WholeWord}>{"What font does TikTok use?"}</SectionHeading>
-<Prose><p>{"People asking what fonts do tiktok use, what is the tiktok font, what font is tiktok text or what front for tiktok video usually mean the interface lettering. Since May 2023 that typeface is TikTok Sans, designed with Grilli Type and replacing Proxima Nova in the app."}</p></Prose>
+<Prose><p>{"The interface lettering is a separate question from pasted styles. Since May 2023 that typeface is TikTok Sans, designed with Grilli Type and replacing Proxima Nova in the app (reported; TikTok does not publish a font specification page we could cite)."}</p></Prose>
 <Prose><p>{"TikTok Sans has larger openings and taller line height for small screens. It is released under the SIL Open Font License, so designers can download it for thumbnails and graphics, but it covers Latin, Greek and Cyrillic scripts only, not Arabic, Hindi or Urdu."}</p></Prose>
 <Prose><p>{"Sofia Pro was used in older external marketing, not as the in-app text font. The logo wordmark is custom lettering rather than a font file, so neither Sofia Pro nor TikTok Sans reproduces the logo exactly."}</p></Prose>
-<Prose><p>{"A tiktok default font cannot be changed in settings, because the app offers no interface font picker. The tiktok classic font label refers to the editor text style often called Classic, one of the overlay looks beside Typewriter, Handwriting, Serif and Neon in third party guides."}</p></Prose>
+<Prose><p>{"The default interface font cannot be changed in settings, because the app offers no interface font picker. Editor overlay looks such as Classic, Typewriter, Handwriting, Serif and Neon are named in third-party guides; TikTok help does not list style names."}</p></Prose>
 <Prose><p>{"Editor overlay fonts are chosen inside the video editor Text tool, and TikTok help pages give the steps without listing style names. Pasted Unicode in an overlay can render, but spacing and line breaks vary, so the built-in looks are safer for on-screen words."}</p></Prose>
 </Section>
 <Section id="image-fonts" tinted>
 <SectionHeading icon={ImageIcon}>{"Image fonts for covers and graphics"}</SectionHeading>
 <Prose><p>{"The Image Fonts tab renders 24 real typefaces as pictures, including Anton, Bebas Neue, Bangers, Pacifico, Dancing Script, Playfair Display, Cinzel and Bungee. Each downloads as PNG or SVG with colour, size and background controls."}</p></Prose>
-<Prose><p>{"Pictures suit video covers, profile banners and pinned post graphics where pasted characters would look thin. An image-output tiktok generator is really a small poster maker, and the words inside a picture cannot be searched or read aloud."}</p></Prose>
+<Prose><p>{"Pictures suit video covers, profile banners and pinned post graphics where pasted characters would look thin. An image download is really a small poster, and the words inside a picture cannot be searched or read aloud."}</p></Prose>
 <Prose><p>{"Keep cover words to three or four, large enough to read as a thumbnail. The same phrase in the caption, in plain letters, keeps the post findable, and the "} <Link href="https://lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {" holds more alphabets for matching graphics."}</p></Prose>
 </Section>
 <Section id="common-problems">
@@ -168,7 +166,7 @@ export function TikTokContent() {
 <Prose><p>{"One alphabet plus one symbol pair is enough for most profiles. Mixing script, circled letters and a frame in a single nickname makes each part harder to read."}</p></Prose>
 <Prose><p>{"Read the result at arm's length and at thumbnail size. If the niche keyword cannot be read in two seconds, the style is working against the account."}</p></Prose>
 <Prose><p>{"Assistive software can ignore decorated letters or spell out symbol names, turning a pretty bio into confusing audio. Keep contact details, prices and calls to action in plain text, and let decoration carry no meaning."}</p></Prose>
-<Prose><p>{"Save favourite tiktok font names here so a bio, nickname and pinned comment can match. Consistency across those three fields looks deliberate, while a new alphabet every week looks random."}</p></Prose>
+<Prose><p>{"Save favourite style names here so a bio, nickname and pinned comment can match. Consistency across those three fields looks deliberate, while a new alphabet every week looks random."}</p></Prose>
 <Prose><p>{"Our "} <Link href="https://lingojam.online/small-text-generator" className={inlineLink}>{"small text generator"}</Link> {" suits tiny bio dividers between profile lines."}</p></Prose>
 </Section>
 <Section id="faq" tinted>

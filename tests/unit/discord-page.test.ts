@@ -16,14 +16,14 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("discord font generator page", () => {
-  it("lists 132 curated styles, registry 1795, unique outputs", () => {
+  it("lists 132 curated styles, registry 1759, unique outputs", () => {
     const config = getStyleToolConfig("discord-fonts");
     expect(config.styleIds).toHaveLength(132);
     expect(new Set(config.styleIds).size).toBe(132);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(1795);
+    expect(TEXT_STYLES.length).toBe(1759);
     expect(config.seoTitle).toContain("132 Copy & Paste");
     expect(config.relatedToolUrls).toContain("/tiktok-fonts");
     for (const sample of ["Hello World 2026", "Hi BHRZ egho 019! 🔥"]) {
@@ -68,11 +68,11 @@ describe("discord font generator page", () => {
     }
   });
 
-  it("field limits are UTF-16 aware: display/nickname 32, bio 190", () => {
+  it("field limits are UTF-16 aware: display/nickname 32, bio 300", () => {
     const byId = Object.fromEntries(DISCORD_FIELDS.map((f) => [f.id, f]));
     expect(byId.display!.limit).toBe(32);
     expect(byId.nickname!.limit).toBe(32);
-    expect(byId.bio!.limit).toBe(190);
+    expect(byId.bio!.limit).toBe(300);
     const styled = getStyleById("bold-sans")!.transform("Shadow Fox 07");
     expect(discordUtf16Length(styled)).toBeGreaterThan("Shadow Fox 07".length);
     expect(discordUtf16Length(styled)).toBe(styled.length);

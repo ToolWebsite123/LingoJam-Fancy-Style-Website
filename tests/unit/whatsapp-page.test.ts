@@ -15,12 +15,12 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("whatsapp font generator page", () => {
-  it("lists 132 curated styles, registry 1795, unique outputs", () => {
+  it("lists 132 curated styles, registry 1759, unique outputs", () => {
     const config = getStyleToolConfig("whatsapp-fonts");
     expect(config.styleIds).toHaveLength(132);
     expect(new Set(config.styleIds).size).toBe(132);
     for (const id of config.styleIds) expect(getStyleById(id), id).toBeDefined();
-    expect(TEXT_STYLES.length).toBe(1795);
+    expect(TEXT_STYLES.length).toBe(1759);
     expect(config.seoTitle).toContain("132 Copy & Paste");
     expect(config.relatedToolUrls).toContain("/instagram-fonts");
     expect(config.relatedToolUrls).toContain("/tiktok-fonts");
@@ -52,9 +52,9 @@ describe("whatsapp font generator page", () => {
     expect(whatsAppMarkup("")[0]!.output).toBe("*Hello WhatsApp*");
   });
 
-  it("dual counting for name 25 / about 139 limits", () => {
+  it("dual counting for name 25 / about 50 limits (official; older builds 139)", () => {
     expect(WHATSAPP_NAME_LIMIT).toBe(25);
-    expect(WHATSAPP_ABOUT_LIMIT).toBe(139);
+    expect(WHATSAPP_ABOUT_LIMIT).toBe(50);
     expect(dualCount("𝗚𝗼𝗼𝗱")).toEqual({ visible: 4, utf16: 8 });
     expect(limitStatus("𝗚𝗼𝗼𝗱", 8)).toBe("fits");
     expect(limitStatus("𝗚𝗼𝗼𝗱", 6)).toBe("uncertain");

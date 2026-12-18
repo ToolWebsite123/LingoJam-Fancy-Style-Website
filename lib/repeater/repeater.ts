@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 export type RepeatMode = "whole" | "line" | "word" | "char";
 export type Numbering = "none" | "dot" | "paren" | "hash" | "suffix";
 export type SeparatorId = "newline" | "space" | "comma" | "blank" | "none" | "custom";
@@ -42,12 +43,12 @@ export const MODE_OPTIONS: { id: RepeatMode; label: string }[] = [
 ];
 
 export const PLATFORMS: { id: string; label: string; limit: number }[] = [
-  { id: "whatsapp", label: "WhatsApp message", limit: 65_536 },
-  { id: "x", label: "X post", limit: 280 },
-  { id: "instagram", label: "Instagram caption", limit: 2_200 },
-  { id: "discord", label: "Discord message", limit: 2_000 },
+  { id: "whatsapp", label: "WhatsApp message", limit: platformLimit("whatsappMessage") },
+  { id: "x", label: "X post", limit: platformLimit("xPost") },
+  { id: "instagram", label: "Instagram caption", limit: platformLimit("instagramCaption") },
+  { id: "discord", label: "Discord message", limit: platformLimit("discordMessage") },
   { id: "tiktok", label: "TikTok caption", limit: 2_200 },
-  { id: "sms", label: "SMS (single)", limit: 160 },
+  { id: "sms", label: "SMS (single)", limit: platformLimit("smsSingle") },
 ];
 
 export const PRESETS: { label: string; text: string; count: number }[] = [

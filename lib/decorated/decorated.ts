@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { splitGraphemes} from "@/lib/unicode/limits";
 
 /**
@@ -140,14 +141,14 @@ limit: number;
 
 /** Name/bio fields decorated text is pasted into (visible-char budgets). */
 export const DECOR_FIT_FIELDS: readonly FitField[] = [
-{ id: "ff-name", label: "Free Fire name", limit: 12},
-{ id: "pubg-name", label: "PUBG/BGMI name", limit: 14},
-{ id: "roblox-display", label: "Roblox display", limit: 20},
-{ id: "discord-name", label: "Discord name", limit: 32},
-{ id: "x-name", label: "X name", limit: 50},
-{ id: "tiktok-bio", label: "TikTok bio", limit: 80},
-{ id: "ig-bio", label: "Instagram bio", limit: 150},
-{ id: "discord-bio", label: "Discord bio", limit: 190},
+{ id: "ff-name", label: "Free Fire name", limit: platformLimit("freeFireName")},
+{ id: "pubg-name", label: "PUBG/BGMI name", limit: platformLimit("pubgName")},
+{ id: "roblox-display", label: "Roblox display", limit: platformLimit("robloxDisplayName")},
+{ id: "discord-name", label: "Discord name", limit: platformLimit("discordNickname")},
+{ id: "x-name", label: "X name", limit: platformLimit("xDisplayName")},
+{ id: "tiktok-bio", label: "TikTok bio", limit: platformLimit("tiktokBio")},
+{ id: "ig-bio", label: "Instagram bio", limit: platformLimit("instagramBio")},
+{ id: "discord-bio", label: "Discord bio", limit: platformLimit("discordBio")},
 ] as const;
 
 export function fitVerdicts(output: string) {

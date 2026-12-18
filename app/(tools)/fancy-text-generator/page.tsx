@@ -16,9 +16,9 @@ import {
 const STYLE_COUNT = TEXT_STYLES.length;
 
 const PAGE_TITLE =
-  "Fancy Text Generator: Cool Fonts, Cute Fonts Copy and Paste";
+  "Fancy Text Generator: Cool & Cute Fonts to Copy and Paste";
 const PAGE_DESCRIPTION =
-  "Fancy text generator with cool fonts, cute fonts and fancy letters: pick a style, copy it and paste it anywhere.";
+  "Turn plain text into cool and cute Unicode fonts. Preview every style as you type, then copy one for Instagram, Discord, TikTok or your game name.";
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
@@ -110,7 +110,7 @@ export default function FancyTextGeneratorPage() {
         </div>
       </section>
 
-      {/* Live generator + synced platform preview (shared lifted state) */}
+      {/* Live generator: stylish design cards only (shared lifted state) */}
       <FancyGeneratorWithPreview withImageFonts />
 
       <FancyContent />
@@ -123,6 +123,7 @@ export default function FancyTextGeneratorPage() {
           "/italic-font-generator",
           "/instagram-fonts",
           "/discord-fonts",
+          "/custom-style-builder",
         ]}
         excludeUrl="/fancy-text-generator"
       />

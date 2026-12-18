@@ -4,6 +4,7 @@ import { memo, useEffect, useId, useRef, useState } from "react";
 import { Check, Columns2, Copy, Heart, ImageDown, Info } from "lucide-react";
 import { CompatibilityBadge } from "@/components/CompatibilityBadge";
 import { ShareStyleMenu } from "@/components/ShareStyleMenu";
+import { StyleCardCounts } from "@/components/StyleCardCounts";
 import {
   clampedOutputFontSize,
   useExpandableOutput,
@@ -18,6 +19,11 @@ interface StyleRowProps {
   styleItem: TextStyle;
   output: string;
   rawInput: string;
+  plainText?: string;
+  appLimit?: number;
+  ffBudget?: number;
+  ffBudgetLabel?: string;
+  xWeightedCount?: boolean;
   toolPath: string;
   decoratorId?: string;
   fontSize: number;
@@ -41,6 +47,11 @@ export const StyleRow = memo(function StyleRow({
   styleItem,
   output,
   rawInput,
+  plainText,
+  appLimit,
+  ffBudget,
+  ffBudgetLabel,
+  xWeightedCount = false,
   toolPath,
   decoratorId = "none",
   fontSize,
@@ -88,6 +99,20 @@ export const StyleRow = memo(function StyleRow({
       setCopyState("copied");
       onStyleCopied?.(styleItem);
       resetTimerRef.current = setTimeout(() => setCopyState("idle"), 1600);
+    } else {
+      setCopyState("error");
+      resetTimerRef.current = setTimeout(() => setCopyState("idle"), 3200);
+    }
+  }
+
+  async function triggerCopyPlain() {
+    const plain = plainText ?? rawInput;
+    if (!plain) return;
+    const result = await copyTextToClipboard(plain);
+    if (result.ok) {
+      setCopyState("copied");
+      resetTimerRef.current = setTimeout(() => setCopyState("idle"), 1600);
+      onShareFeedback?.("Plain text copied ✓");
     } else {
       setCopyState("error");
       resetTimerRef.current = setTimeout(() => setCopyState("idle"), 3200);
@@ -195,6 +220,14 @@ export const StyleRow = memo(function StyleRow({
         >
           {output}
         </p>
+        <StyleCardCounts
+          styleId={styleItem.id}
+          output={output}
+          appLimit={appLimit}
+          ffBudget={ffBudget}
+          ffBudgetLabel={ffBudgetLabel}
+          xWeightedCount={xWeightedCount}
+        />
       </div>
 
       {/* Right: Consistent Compare + Share + Favorite ♡ + Copy button */}
@@ -290,6 +323,17 @@ export const StyleRow = memo(function StyleRow({
               <span>Copy</span>
             </>
           )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void triggerCopyPlain()}
+          aria-label={`Copy plain text for ${styleItem.name}`}
+          title="Copy plain text"
+          data-testid={`copy-plain-${styleItem.id}`}
+          className="inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-xl border border-border-subtle bg-bg-card px-2.5 text-xs font-semibold text-text-secondary transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+        >
+          Plain
         </button>
 
         <button

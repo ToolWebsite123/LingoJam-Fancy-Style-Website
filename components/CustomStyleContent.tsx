@@ -37,17 +37,17 @@ export const CUSTOM_STYLE_FAQ_ITEMS: readonly HomeFaqItem[] = [
   },
   {
     question:
-      "What is the difference between a custom font generator and this builder?",
+      "What is the difference between a font-file generator and this builder?",
     answer:
-      "A custom font generator may export a font file, generate styled text, or both, depending on the site. This builder only makes styled text and images. Check the export button before assuming a file will download.",
+      "A font-file generator exports a font file, styled text, or both, depending on the site. This builder only makes styled text and images. Check the export button before assuming a file will download.",
   },
   {
-    question: "How do I make a stylish font creator look for a game name?",
+    question: "How do I make a stylish look for a game name?",
     answer:
-      "Start with the Gaming recipe, keep the frame short, and watch the length checker. A stylish font creator result still has to pass the game's own rules, so test before spending on a rename.",
+      "Start with the Gaming recipe, keep the frame short, and watch the length checker. A styled result still has to pass the game's own rules, so test before spending on a rename.",
   },
   {
-    question: "Can I copy and paste custom fonts into Instagram?",
+    question: "Can I copy and paste styled text into Instagram?",
     answer:
       "Yes, into the name and bio fields, within the 150-character bio limit as of December 2026. The username handle itself stays plain. Preview the line on your phone after pasting.",
   },
@@ -62,12 +62,12 @@ export const CUSTOM_STYLE_FAQ_ITEMS: readonly HomeFaqItem[] = [
       "Your words stay on your device while you build. Favourite styles live in local browser storage, and clearing browser data deletes them.",
   },
   {
-    question: "What does custom font copy paste mean here?",
+    question: "What does copy and paste mean here?",
     answer:
-      "It means the custom font copy paste result is plain characters on your clipboard, ready for any text field. Nothing installs, and each receiving app renders those characters using fonts it already has. Appearance therefore shifts a little between phones.",
+      "It means the result is plain characters on your clipboard, ready for any text field. Nothing installs, and each receiving app renders those characters using fonts it already has. Appearance therefore shifts a little between phones.",
   },
   {
-    question: "Can I build a custom text font for a website?",
+    question: "Can I build styled text for a website?",
     answer:
       "Not as website typography. A website needs a real font file loaded with CSS, usually WOFF2, under a licence that allows web embedding. Styled text can decorate a heading, but body text should stay plain and readable.",
   },
@@ -195,7 +195,7 @@ export function CustomStyleContent() {
   return (
     <div data-testid="custom-style-content">
       <Section id="custom-style-builder-intro">
-        <SectionHeading icon={Palette}>{"Custom Style Builder"}</SectionHeading>
+        <SectionHeading icon={Palette}>{"Build a style layer by layer"}</SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0 space-y-4">
             <Prose>
@@ -235,12 +235,12 @@ export function CustomStyleContent() {
       </Section>
       <Section id="font-maker-online-custom-fonts-copy-and-paste" tinted>
         <SectionHeading icon={Sparkles}>
-          {"Font maker online: custom fonts copy and paste"}
+          {"Preset styles you can copy and paste"}
         </SectionHeading>
         <Prose>
           <p>
             {
-              "Type your words once and 144 preset styles appear as cards: 36 base alphabets, each in four treatments — Alphabets plain with nothing added, Framed in royal wings, Symbols between stars, and Spaced with letter spacing. Use the category menu to narrow the grid, or search by style name. TRY samples load Player One, Dream Big, Est. 2026, Shadow Fox, Hello Beautiful and Nova."
+              "Type your words once and 108 preset styles appear as cards: 36 base alphabets, each in three treatments — Framed in royal wings, Symbols between stars, and Spaced with letter spacing. Use the category menu to narrow the grid, or search by style name. TRY samples load Player One, Dream Big, Est. 2026, Shadow Fox, Hello Beautiful and Nova."
             }
           </p>
         </Prose>
@@ -260,7 +260,7 @@ export function CustomStyleContent() {
         </Prose>
       </Section>
       <Section id="what-is-a-font-maker">
-        <SectionHeading icon={Copy}>{"What is a font maker?"}</SectionHeading>
+        <SectionHeading icon={Copy}>{"Styled text or a real font file?"}</SectionHeading>
         <Prose>
           <p>
             {
@@ -278,14 +278,14 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "Searchers also type custom fonts for ready-made lettering. For a bio, display name or game tag, styled characters are faster; for Word, Photoshop or a stylesheet, you need a real font file."
+              "For a bio, display name or game tag, styled characters are faster than ready-made lettering; for Word, Photoshop or a stylesheet, you need a real font file."
             }
           </p>
         </Prose>
       </Section>
       <Section id="how-to-use-the-custom-style-builder" tinted>
         <SectionHeading icon={Layers}>
-          {"How to use the custom style builder"}
+          {"How to use the Custom Style Builder"}
         </SectionHeading>
         <ol className="mt-8 grid gap-4 sm:grid-cols-2">
           <li
@@ -322,7 +322,7 @@ export function CustomStyleContent() {
             </span>
             <p className="relative text-[15px] leading-relaxed text-text-secondary">
               {
-                "Browse the 144 preset cards, or narrow them with the Alphabets, Framed, Symbols and Spaced categories. The Safe only filter keeps the plainest, most compatible styles."
+                "Browse the 108 preset cards, or narrow them with the Framed, Symbols and Spaced categories. The Safe only filter keeps the plainest, most compatible styles."
               }
             </p>
           </li>
@@ -368,14 +368,14 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "Font maker free tools differ in what they export, so check the output before you invest time. Here the output is copyable text plus a separate image-fonts tab with 24 fonts for pictures. Nothing here installs on your computer or phone."
+              "Tools differ in what they export, so check the output before you invest time. Here the output is copyable text plus a separate image-fonts tab with 24 fonts for pictures. Nothing here installs on your computer or phone."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "A custom text generator like this one rewards small tests, and a cool font creator online search often lands on the same kind of builder. A font maker copy and paste result is ready the moment you tap Copy. Try a short name first, then a longer bio line, because frames and wide alphabets eat character limits quickly. The platform length checker on the page estimates fit before you paste."
+              "A builder like this one rewards small tests, and a result is ready the moment you tap Copy. Try a short name first, then a longer bio line, because frames and wide alphabets eat character limits quickly. The platform length checker on the page estimates fit before you paste."
             }
           </p>
         </Prose>
@@ -397,7 +397,7 @@ export function CustomStyleContent() {
         >
           <tr className={rowClass}>
             <td className={firstCellClass}>{"Base alphabet"}</td>
-            <td className={cellClass}>{"36 alphabets, 144 presets"}</td>
+            <td className={cellClass}>{"36 alphabets, 108 presets"}</td>
             <td className={cellClass}>
               {"Letter shapes, such as bold, script, circled or small"}
             </td>
@@ -444,7 +444,7 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "A cool font maker result usually comes from restraint: one strong alphabet, one frame, and few extra symbols. Piling on decorations makes letters hard to read and can break in apps with weak font support. The Alphabets category shows your text across all 36 base alphabets so you can spot the cleanest base before decorating."
+              "A good result usually comes from restraint: one strong alphabet, one frame, and few extra symbols. Piling on decorations makes letters hard to read and can break in apps with weak font support. Compare the Framed, Symbols and Spaced cards across all 36 base alphabets to spot the cleanest base before decorating."
             }
           </p>
         </Prose>
@@ -458,7 +458,7 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "A custom font style also needs a sensible alphabet choice for the destination. Script and mathematical alphabets look rich on new phones but fail first in older games, while bold, circled and small alphabets survive in more places. Frames add width, symbols add counted characters and risk, so the safest build is usually the plainest one that still looks distinct. Favourite a safe version beside the decorated version, then paste the safe one wherever the decorated line breaks."
+              "A custom style also needs a sensible alphabet choice for the destination. Script and mathematical alphabets look rich on new phones but fail first in older games, while bold, circled and small alphabets survive in more places. Frames add width, symbols add counted characters and risk, so the safest build is usually the plainest one that still looks distinct. Favourite a safe version beside the decorated version, then paste the safe one wherever the decorated line breaks."
             }
           </p>
         </Prose>
@@ -502,14 +502,14 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "A beautiful font maker result for a bio is often a script alphabet with one small symbol at each end. A stylish font maker look for a clan tag may need heavy letters, a tight frame and circled digits."
+              "A beautiful result for a bio is often a script alphabet with one small symbol at each end. A clan tag look may need heavy letters, a tight frame and circled digits."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "People searching for a small font maker usually want tiny letters for a bio or superscript-style name. Pick a small base alphabet here, then set digits to superscript or subscript so numbers match the height. Test the result at phone size, because tiny styles vanish on small screens."
+              "For tiny letters in a bio or superscript-style name, pick a small base alphabet here, then set digits to superscript or subscript so numbers match the height. Test the result at phone size, because tiny styles vanish on small screens."
             }
           </p>
         </Prose>
@@ -523,7 +523,7 @@ export function CustomStyleContent() {
             <Prose>
               <p>
                 {
-                  "Styled characters work where plain text is accepted and the reader's device has glyphs for them. Profiles, captions, channel titles and messages suit it best. A text font maker output cannot change a username handle, because handles follow strict character rules."
+                  "Styled characters work where plain text is accepted and the reader's device has glyphs for them. Profiles, captions, channel titles and messages suit it best. Styled output cannot change a username handle, because handles follow strict character rules."
                 }
               </p>
             </Prose>
@@ -584,7 +584,7 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "The Platform Preview shows eight layouts, including Instagram, Discord, WhatsApp, TikTok, Facebook, Free Fire and X. It approximates spacing and cannot promise acceptance, so paste a short test first when a rename costs money."
+              "The style cards show exactly what will copy, and the name-limit checker estimates fit for common fields. Neither can promise acceptance, so paste a short test into Instagram, Discord, WhatsApp, TikTok, Facebook, Free Fire or X first when a rename costs money."
             }
           </p>
         </Prose>
@@ -595,7 +595,7 @@ export function CustomStyleContent() {
               {"Instagram fonts page"}
             </Link>{" "}
             {
-              " gathers bio and caption styles. Keep the custom builder for a look that feels personal."
+              "gathers bio and caption styles. Keep the custom builder for a look that feels personal."
             }
           </p>
         </Prose>
@@ -640,7 +640,7 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "A custom font creator working with real files draws glyphs, sets spacing and kerning, then exports TTF or OTF for installation and WOFF or WOFF2 for websites. That file changes how plain text is drawn, so the underlying words stay searchable and editable. It also needs installing or embedding before anyone sees the design."
+              "A type designer working with real files draws glyphs, sets spacing and kerning, then exports TTF or OTF for installation and WOFF or WOFF2 for websites. That file changes how plain text is drawn, so the underlying words stay searchable and editable. It also needs installing or embedding before anyone sees the design."
             }
           </p>
         </Prose>
@@ -689,7 +689,7 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "Choose a different font creator route when you need a logo, a printed poster, a document font or website typography. Drawing tools and handwriting template services export real files, and an online font creator with glyph editing can refine spacing pair by pair. For a bio or display name, that machinery is slower than copying styled text."
+              "Choose a different route when you need a logo, a printed poster, a document font or website typography. Drawing tools and handwriting template services export real files, and glyph-editing software can refine spacing pair by pair. For a bio or display name, that machinery is slower than copying styled text."
             }
           </p>
         </Prose>
@@ -725,7 +725,7 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "Brand searches need care, because a namecheap font maker or a comic sans font maker search points at separate brands and tools. This site is not affiliated with Namecheap, Microsoft or Comic Sans, and it does not supply their products. Use those names only when you truly want that brand's own service."
+              "This site is independent and is not affiliated with any font foundry, logo service or software brand, and it does not supply their products. If you need a named commercial typeface or a brand logo tool, use that brand's own service."
             }
           </p>
         </Prose>
@@ -751,14 +751,14 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "Styled Unicode text from this page is characters, not a font licence. You can paste your custom font copy and paste result into a bio or poster line, but that grants no rights in any underlying font design. If a client needs a brand font, commission or licence a real file instead."
+              "Styled Unicode text from this page is characters, not a font licence. You can paste your result into a bio or poster line, but that grants no rights in any underlying font design. If a client needs a brand font, commission or licence a real file instead."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "A font creator free download with no licence page is a warning sign. Keep the licence file beside any font you install for work."
+              "A free font download with no licence page is a warning sign. Keep the licence file beside any font you install for work."
             }
           </p>
         </Prose>
@@ -876,20 +876,20 @@ export function CustomStyleContent() {
         <Prose>
           <p>
             {
-              "A fancy font maker look earns its place when it stays readable at a glance, and a "
+              "A fancy look earns its place when it stays readable at a glance, and a "
             }{" "}
             <Link href="/fancy-text-generator" className={inlineLink}>
               {"fancy text generator"}
             </Link>{" "}
             {
-              " is faster when ready styles beat building one. If a friend cannot read the name aloud from your screenshot, remove a layer. Readability is the difference between a signature and noise."
+              "is faster when ready styles beat building one. If a friend cannot read the name aloud from your screenshot, remove a layer. Readability is the difference between a signature and noise."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "When you type in font maker tools generally, keep the source words somewhere plain. Short source text copies cleanly and is easier to rebuild after truncation."
+              "Keep the source words somewhere plain. Short source text copies cleanly and is easier to rebuild after truncation."
             }
           </p>
         </Prose>

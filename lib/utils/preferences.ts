@@ -4,6 +4,15 @@ import {
   notifyFavoritesChanged,
 } from "@/lib/utils/favorites";
 import { safeGetStorageItem, safeSetStorageItem } from "@/lib/utils/storage";
+import {
+  RECENT_HISTORY_STORAGE_KEY,
+  RECENTLY_COPIED_STORAGE_KEY,
+} from "@/lib/utils/recentStorage";
+
+export {
+  RECENT_HISTORY_STORAGE_KEY,
+  RECENTLY_COPIED_STORAGE_KEY,
+} from "@/lib/utils/recentStorage";
 
 export { FAVORITES_STORAGE_KEY } from "@/lib/utils/favorites";
 
@@ -17,8 +26,6 @@ export interface UserPreferencesSnapshot {
   viewMode: GeneratorViewMode;
 }
 
-export const RECENTLY_COPIED_STORAGE_KEY = "lingojam-recently-copied";
-export const RECENT_HISTORY_STORAGE_KEY = "lingojam-recent-history";
 export const FONT_SIZE_STORAGE_KEY = "lingojam-font-size";
 export const VIEW_MODE_STORAGE_KEY = "lingojam-view-mode";
 

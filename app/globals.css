@@ -33,8 +33,11 @@
   --bg-card: #21121a;
   --bg-card-hover: #301925;
   --bg-subtle: #2b1621;
-  --brand-primary: #d94678;
-  --brand-primary-strong: #e8628f;
+  /* Dark brand pair measured 18 Dec 2026: white text on #cc2e6b is
+     5.04:1 and on #b81c5c is 6.25:1 (WCAG AA normal text needs 4.5:1).
+     The previous #d94678/#e8628f measured 4.12:1 / 3.19:1 with white. */
+  --brand-primary: #cc2e6b;
+  --brand-primary-strong: #b81c5c;
   --brand-primary-soft: #f294b4;
   --text-main: #fdf5f8;
   --text-secondary: #cbb5c0;
@@ -371,7 +374,7 @@ html[data-theme="dark"] .text-slate-800 {
     color: var(--text-secondary);
   }
   .cc-count {
-    font-size: 11px;
+    font-size: 11.5px;
     line-height: 1;
     color: #6b7280;
     font-variant-numeric: tabular-nums;
@@ -563,9 +566,8 @@ html[data-theme="dark"] .text-slate-800 {
 }
 
 
-/* Home hero layout: search owns a full-width row on mobile/tablet
-   (nothing beside it); illustration top-aligned with the text on
-   tablet/desktop instead of vertically centered low in the column. */
+/* Home hero layout: centered heading/intro first, then the mini tool and
+   illustration side by side on tablet/desktop. No decorative hero bg. */
 .home-hero-grid {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
@@ -577,20 +579,11 @@ html[data-theme="dark"] .text-slate-800 {
 .hero-area-actions { grid-area: actions; }
 .hero-area-illustration { grid-area: illustration; }
 
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) {
   .home-hero-grid {
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     grid-template-areas:
-      "intro illustration"
-      "actions actions";
-  }
-}
-
-@media (min-width: 1024px) {
-  .home-hero-grid {
-    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-    grid-template-areas:
-      "intro illustration"
+      "intro intro"
       "actions illustration";
   }
 }
@@ -619,10 +612,6 @@ html[data-theme="dark"] .hero-illustration-img {
   -webkit-mask-image: none;
   mask-image: none;
   border-radius: 1.35rem;
-}
-
-html[data-theme="dark"] .hero-ambient-wave {
-  opacity: 0.08;
 }
 
 html[data-theme="dark"] [data-testid="home-hero"] .text-\[\#52001F\] {
@@ -778,8 +767,8 @@ html[data-theme="dark"] .fancy-band-faq {
   --btn-font-weight: 600;
 }
 html[data-theme="dark"] {
-  --btn-primary: #d94678;
-  --btn-primary-hover: #e8628f;
+  --btn-primary: #cc2e6b;
+  --btn-primary-hover: #b81c5c;
   --btn-secondary-bg: #21121a;
   --btn-secondary-border: rgba(241, 220, 229, 0.28);
   --btn-secondary-text: #f294b4;
@@ -893,7 +882,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
   .menu-divider { height: 1px; margin: 4px 6px; background: var(--border-subtle); }
   .menu-heading {
     padding: 6px 12px 4px;
-    font-size: 11px; font-weight: 700;
+    font-size: 11.5px; font-weight: 700;
     letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--text-secondary);
   }
@@ -1026,6 +1015,14 @@ video,
 svg {
   max-width: 100%;
 }
+/* Flex/grid children holding 1200px content images must shrink on phones,
+   otherwise the intrinsic image width pushes tables/page sideways. */
+figure { min-width: 0; max-width: 100%; }
+@media (max-width: 767px) {
+  figure { max-width: calc(100vw - 32px); }
+  figure img { width: 100%; }
+}
+.content-table-wrap { min-width: 0; max-width: 100%; }
 a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,
@@ -1111,7 +1108,15 @@ summary:focus-visible {
   .content-table tbody { display: block; }
   .content-table tbody tr {
     display: block;
-    padding: 12px 16px 14px;
+    padding: 14px 16px 16px;
+  }
+  .content-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 45%, transparent); }
+  .content-table tbody td + td,
+  .content-table tbody th + td,
+  .content-table tbody td + th {
+    margin-top: 6px;
+    border-top: 1px dashed var(--border-subtle, #f1dce5);
+    padding-top: 10px !important;
   }
   .content-table tbody tr:first-child { border-top: 0; }
   .content-table tbody th,
@@ -1131,7 +1136,7 @@ summary:focus-visible {
     display: block;
     margin-bottom: 1px;
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;

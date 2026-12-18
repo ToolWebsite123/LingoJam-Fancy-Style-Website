@@ -4,6 +4,7 @@ import { FeedbackForm } from "@/components/FeedbackForm";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { LegalArticle } from "@/components/LegalArticle";
 import { contactIntro, contactSections } from "@/content/legal/contact";
+import Link from "next/link";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
@@ -20,6 +21,7 @@ export default function ContactPage() {
       breadcrumbLabel="Contact"
       path="/contact"
       subtitle="Have a question, found a broken Unicode character, or want to suggest a new style? Send feedback below or use the contact address."
+      lastUpdated="December 18, 2026"
     >
       <LegalArticle slug="contact"
         intro={contactIntro}
@@ -41,6 +43,19 @@ export default function ContactPage() {
             <section className="space-y-4">
               <h2>Send Feedback</h2>
               <FeedbackForm contactEmail={BRAND_CONFIG.contactEmail} />
+              <p className="text-sm leading-relaxed text-text-secondary">
+                Privacy: your email address is required and your name is
+                optional. When you send this form, your message, email
+                address, page address, and coarse device and browser
+                information are sent to our server and recorded in server
+                logs; if email or webhook forwarding is configured, the
+                submission is also forwarded there. See the{" "}
+                <Link href="/privacy-policy" className="font-semibold text-brand-primary underline-offset-4 hover:underline">
+                  Privacy Policy
+                </Link>{" "}
+                for what is stored and the retention details still to be
+                completed.
+              </p>
             </section>
           </>
         }

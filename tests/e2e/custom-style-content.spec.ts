@@ -134,7 +134,7 @@ test.describe("Custom Style Builder page content", () => {
       .first()
       .click();
     await expect(input).toHaveValue("King Arthur");
-    await expect(page.getByTestId("platform-preview")).toBeVisible();
+    await expect(page.getByTestId("platform-preview")).toHaveCount(0);
     await page.getByTestId("custom-tab-image").click();
     await expect(page.locator('[data-testid^="image-font-card-"]')).toHaveCount(24);
     await page.getByTestId("custom-tab-copy").click();

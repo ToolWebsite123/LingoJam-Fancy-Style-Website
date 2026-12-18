@@ -35,9 +35,9 @@ test("home: Popular Tools and Explore Categories sections removed", async ({ pag
 
 test("/tools: grouped directory with working filter", async ({ page }) => {
   await page.goto("/tools");
-  await expect(page).toHaveTitle(/All Text Tools \| LingoJam/);
+  await expect(page).toHaveTitle(/All Free Text Tools: Fonts, Names and Converters/);
   await expect(page.getByTestId("tools-filter-count")).toContainText("All tools — free, no sign-up");
-  await expect(page.locator('[data-testid^="tools-link-"]')).toHaveCount(31);
+  await expect(page.locator('[data-testid^="tools-link-"]')).toHaveCount(33) // Audit Part 1 missing tools;
 
   await page.getByTestId("tools-filter-input").fill("morse");
   await expect(page.locator('[data-testid^="tools-link-"]')).toHaveCount(1);

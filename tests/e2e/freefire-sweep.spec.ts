@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * freefire sweep: 132 styles, budget badge + fits filter, no panel
+ * freefire sweep: 144 styles, budget badge + fits filter, no panel
  * section (removed per Max), image fonts, alphabet, regression.
  */
 test.describe("free fire stylish name sweep", () => {
@@ -12,8 +12,8 @@ test.describe("free fire stylish name sweep", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
     await page.goto("/free-fire-stylish-name");
-    await expect(page).toHaveTitle(/132 Styles That Fit 12/);
-    await expect(page.getByTestId("hero-band")).toContainText("132");
+    await expect(page).toHaveTitle(/Free\ Fire\ Stylish\ Name\ Generator\ for\ Free\ Fire\ Nickname\ Style/);
+    await expect(page.getByTestId("hero-band")).toContainText("144");
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 
@@ -27,7 +27,7 @@ test.describe("free fire stylish name sweep", () => {
     await expect(page.getByTestId("ff-fits-bold-sans")).toContainText("Too long");
     await page.getByTestId("ff-fits-only-toggle").click();
     const fitsCount = await page.locator('[data-testid^="style-card-"]').count();
-    expect(fitsCount).toBeLessThan(132);
+    expect(fitsCount).toBeLessThan(144);
     await expect(page.getByTestId("ff-fits-count")).toContainText("styles shown");
     await page.getByTestId("ff-fits-only-toggle").click();
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(40); // Part4: first 40 of 132, IO batches
@@ -94,7 +94,7 @@ test.describe("free fire stylish name sweep", () => {
       ["/fancy-text-generator", /1795|Fancy/],
       ["/cursive-font-generator", /128/],
       ["/bold-font-generator", /132/],
-      ["/instagram-fonts", /132/],
+      ["/instagram-fonts", /144/],
       ["/discord-fonts", /132/],
       ["/tiktok-fonts", /132/],
       ["/whatsapp-fonts", /132/],

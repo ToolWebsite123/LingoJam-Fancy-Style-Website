@@ -14,14 +14,14 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("instagram font generator page", () => {
-  it("lists 144 curated styles, registry 1795, unique outputs", () => {
+  it("lists 144 curated styles, registry 1759, unique outputs", () => {
     const config = getStyleToolConfig("instagram-fonts");
     expect(config.styleIds).toHaveLength(144);
     expect(new Set(config.styleIds).size).toBe(144);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(1795);
+    expect(TEXT_STYLES.length).toBe(1759);
     expect(config.seoTitle).toContain("144 Copy & Paste");
     expect(config.relatedToolUrls).toContain("/tiktok-fonts");
     for (const sample of ["Hello World 2026", "Hi BHRZ egho 019! 🔥"]) {

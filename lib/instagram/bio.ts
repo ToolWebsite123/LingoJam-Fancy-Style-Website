@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { getStyleById } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
@@ -10,9 +11,10 @@ import { getStyleCompatibility } from "@/lib/unicode/compatibility";
  * count plain text under-report the real length.
  */
 
-export const BIO_LIMIT = 150;
-export const NAME_LIMIT = 30;
-export const USERNAME_LIMIT = 30;
+export const BIO_LIMIT = platformLimit("instagramBio");
+/** Reported (not published by Instagram; older guides say 64). */
+export const NAME_LIMIT = platformLimit("instagramName");
+export const USERNAME_LIMIT = platformLimit("instagramUsername");
 
 /** Invisible separator that keeps caption/bio line breaks from collapsing. */
 export const LINE_BREAK_SEPARATOR = "ㅤ"; // Hangul Filler U+3164

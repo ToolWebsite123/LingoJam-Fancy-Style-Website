@@ -50,7 +50,7 @@ export const PHASE4_GAMING_PAGES: Readonly<
       "/clan-name-generator",
       "/gaming-name-generator",
       "/discord-fonts",
-      "/fancy-text-generator",
+      "/roblox-username-generator",
     ],
   },
 
@@ -70,11 +70,11 @@ export const PHASE4_GAMING_PAGES: Readonly<
     ogImage: "/og/pubg-stylish-name.png",
     sampleNames: ["Shadow OP", "Viper", "Clutch"],
     relatedToolUrls: [
-      "/fancy-symbols",
+      "/urdu-stylish-text",
       "/free-fire-stylish-name",
       "/clan-name-generator",
       "/gaming-name-generator",
-      "/gothic-font-generator",
+      "/roblox-username-generator",
     ],
   },
 
@@ -84,7 +84,7 @@ export const PHASE4_GAMING_PAGES: Readonly<
     shortTitle: "Roblox Username Generator",
     seoTitle: "Roblox Username Generator: Rare Roblox Font Generator Text",
     seoDescription:
-      "Roblox username generator with rare ideas, font text styles and display names copy and paste rules.",
+      "Roblox username generator with rare font text styles and display name copy and paste rules.",
     h1: "Roblox Username Generator",
     intro:
       "Style your Roblox Display Name, bio and group text with 144 pro, gothic, bold, cute, aesthetic and framed Unicode fonts — every card shows whether it fits 20 characters.",
@@ -132,7 +132,7 @@ export const PHASE4_GAMING_PAGES: Readonly<
     shortTitle: "Clan Name Generator",
     seoTitle: "Clan Name Generator: Cool Gaming and Fantasy Clan Names",
     seoDescription:
-      "Clan name generator for good cool gaming names, fantasy and viking clan names, letter tags and mottos.",
+      "Clan name generator for good cool gaming names, fantasy and viking clan names and letter tags.",
     h1: "Clan Name Generator – Guild Tags & Squad Names",
     intro:
       "Style your clan name with 144 elite, gothic, bold, cute, aesthetic and framed Unicode fonts — every card shows whether it fits your game's clan budget.",

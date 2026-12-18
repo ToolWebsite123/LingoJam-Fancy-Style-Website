@@ -42,7 +42,7 @@ export const MONOSPACE_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "Can I use monospace numbers?",
     answer:
-      "Yes, because the set includes digits 𝟶 to 𝟿, unlike script or italic styles. Dates and prices keep the typewriter look. Punctuation between numbers stays plain.",
+      "Yes, because the set includes digits 𝟶 to 𝟿, unlike script or italic styles. Punctuation between numbers stays plain, and screen readers may not read styled digits as numbers, so keep important figures in plain text.",
   },
   {
     question: "Why does the space look narrower than the letters?",
@@ -205,7 +205,7 @@ export function MonospaceContent() {
     <div data-testid="monospace-content">
       <Section id="monospace-font-generator-intro">
         <SectionHeading icon={Keyboard}>
-          {"Monospace Font Generator"}
+          {"Even-width styles at a glance"}
         </SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0 space-y-4">
@@ -249,7 +249,7 @@ export function MonospaceContent() {
         tinted
       >
         <SectionHeading icon={Sparkles}>
-          {"Monospace Font Generator: Typewriter Font Copy and Paste"}
+          {"Typewriter styles you can copy and paste"}
         </SectionHeading>
         <Prose>
           <p>
@@ -271,7 +271,7 @@ export function MonospaceContent() {
         <Prose>
           <p>
             {
-              "People reach this page with different words for the same job. A typewriter font, a typewriter font generator and plain monospace text all describe letters that look typed rather than written. The typewriter font style here is built from Unicode characters, so no font file is installed on your device."
+              "The typewriter look here is built from Unicode characters that look typed rather than written, so no font file is installed on your device."
             }
           </p>
         </Prose>
@@ -394,7 +394,7 @@ export function MonospaceContent() {
         <Prose>
           <p>
             {
-              "The typewriter font copy paste route works the same on every device, because the characters carry the look with them. Nothing is uploaded to make the styles, and the preview updates letter by letter. If a style looks uneven, switch to the plain monospace family first, since it has the widest support."
+              "Copy and paste works the same on every device, because the characters carry the look with them. Nothing is uploaded to make the styles, and the preview updates letter by letter. If a style looks uneven, switch to the plain monospace family first, since it has the widest support."
             }
           </p>
         </Prose>
@@ -456,7 +456,7 @@ export function MonospaceContent() {
               </th>
               <td className={cellClass}>
                 <code className="rounded bg-bg-subtle px-1.5 py-0.5 font-mono text-[0.9em]">
-                  {"𝚑𝚎𝚕𝚕𝚘"}
+                  {"`𝚑𝚎𝚕𝚕𝚘`"}
                 </code>
               </td>
               <td className={cellClass}>{"Chat lines that mimic code"}</td>
@@ -473,7 +473,7 @@ export function MonospaceContent() {
         <Prose>
           <p>
             {
-              "A typewriter font word by word is still the same set of characters, whether you style one word or a whole sentence. Softer mixes of script, bold and decoration live on the "
+              "Styled word by word, it is still the same set of characters, whether you style one word or a whole sentence. Softer mixes of script, bold and decoration live on the "
             }
             <Link href="/fancy-text-generator" className={inlineLink}>
               {"fancy text generator"}
@@ -675,7 +675,7 @@ export function MonospaceContent() {
         <Prose>
           <p>
             {
-              "Names feel this first, because a 30 character field holds only 15 styled letters. Test the full name in the platform preview before saving, and shorten the words rather than mixing plain and styled letters. Mixed lines look like a rendering error."
+              "Names feel this first, because a 30 character field holds only 15 styled letters. Test the full pasted name in the destination field before saving, and shorten the words rather than mixing plain and styled letters. Mixed lines look like a rendering error."
             }
           </p>
         </Prose>
@@ -701,14 +701,14 @@ export function MonospaceContent() {
         <Prose>
           <p>
             {
-              "A typewriter font google fonts search leads to the same library, where Courier Prime, Special Elite and Cutive Mono are free to use. Typewriter fonts in word are simpler still, because Courier New is already installed. Pick one typewriter font name and use it for the whole document, so headings and body match."
+              "For a document, real typewriter typefaces such as Courier Prime, Special Elite and Cutive Mono are available under open licences, and Courier New is already installed with many word processors. Pick one and use it for the whole document, so headings and body match."
             }
           </p>
         </Prose>
         <Prose>
           <p>
             {
-              "People also ask about a typewriter font google search result that leads to a download. Check the licence before commercial use, even when a typewriter font free download looks harmless. The image fonts on this page carry open licences, and each card shows which one applies."
+              "Check the licence before commercial use of any downloaded typeface, even a free one. The image fonts on this page carry open licences, and each card shows which one applies."
             }
           </p>
         </Prose>
@@ -720,7 +720,7 @@ export function MonospaceContent() {
         <Prose>
           <p>
             {
-              "Searchers ask what font is typewriter font, what is the typewriter font and what is typewriter font called, and the honest answer is a family, not one name. Courier is the famous one, designed for typewriters in the 1950s. The name of typewriter font styles in documents is usually Courier New, Courier Prime or American Typewriter."
+              "There is no single typewriter typeface; it is a family. Courier is the famous one, designed for typewriters in the 1950s. In documents the usual names are Courier New, Courier Prime or American Typewriter."
             }
           </p>
         </Prose>
@@ -887,7 +887,7 @@ export function MonospaceContent() {
             </span>
             <span className="text-[15px] leading-relaxed text-text-secondary sm:text-base">
               {
-                "Use monospace for code-like lines, dates, prices and short labels."
+                "Use monospace for code-like lines and short labels; keep dates, prices and other key figures in plain text."
               }
             </span>
           </li>

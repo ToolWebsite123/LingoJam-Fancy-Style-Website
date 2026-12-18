@@ -20,8 +20,10 @@ function renderInline(text: string): ReactNode[] {
     if (link) {
       const href = link[2]!;
       if (href.startsWith("https://lingojam.online")) {
+        // Keep the absolute lingojam.online link exactly as written in
+        // content — do not convert it to a relative path (Max instruction).
         return (
-          <Link key={i} href={href.replace("https://lingojam.online", "") || "/"} className={inlineLink}>
+          <Link key={i} href={href} className={inlineLink}>
             {link[1]}
           </Link>
         );
@@ -34,7 +36,7 @@ function renderInline(text: string): ReactNode[] {
         );
       }
       return (
-        <a key={i} href={href} target="_blank" rel="noopener" className={inlineLink}>
+        <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={inlineLink}>
           {link[1]}
         </a>
       );

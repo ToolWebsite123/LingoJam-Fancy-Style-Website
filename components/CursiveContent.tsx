@@ -67,7 +67,7 @@ export const CURSIVE_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "Does it work with Russian or other Cyrillic names?",
     answer:
-      "No. Unicode only has script versions of the 26 basic Latin letters, so Cyrillic, Arabic and other alphabets stay in their normal shape. For a Cyrillic name in cursive, use a real script font in a design app instead.",
+      "No. The Unicode script alphabets cover the 26 basic Latin letters A to Z, so accented letters, Cyrillic, Arabic and other scripts stay in their normal shape. For a Cyrillic name in cursive, use a real script font in a design app instead.",
   },
   {
     question: "Do cursive fonts affect SEO?",
@@ -95,10 +95,10 @@ const WHAT_YOU_WANT = [
 const STEPS = [
   "Write your text in the box, or tap a TRY sample such as Love, Olivia or Happy Birthday.",
   "Pick a RECIPE (Wedding Invite, Tattoo, Signature, Instagram Bio, Logo or Thank You Note) to see styles chosen for that job.",
-  'Tap a platform chip, such as Instagram or Free Fire, to check fit; a "Too long" note appears when the name exceeds that field.',
+  'Choose an app from the app dropdown, such as Instagram or Free Fire, to check fit; a "Too long" note appears when the name exceeds that field.',
   "Filter the results by typing a style name, choosing a category, or switching between Popular and alphabetical order.",
   "Add hearts, stars or frames with Decorate, or build your own mix with Customize.",
-  "Copy one style, or Copy All, then check the Platform Preview before the final copy paste.",
+  "Copy one style, or Copy All, then paste it into the destination field and check it there before saving.",
 ] as const;
 
 const STYLES = [
@@ -168,7 +168,7 @@ const PROBLEMS = [
   ],
   [
     "Why do some letters in my name stay plain?",
-    "Unicode only styles the 26 basic Latin letters. Accented letters, digits and non-Latin scripts come through unchanged.",
+    "The script alphabets style the 26 basic Latin letters A to Z. Accented letters, digits and other scripts come through unchanged.",
   ],
 ] as const;
 
@@ -299,7 +299,7 @@ export function CursiveContent() {
       {/* Intro — content H1 rendered as styled H2 (single H1 stays in hero) */}
       <Section id="cursive-font-generator-intro">
         <SectionHeading icon={PenLine}>
-          Cursive Font Generator: Copy and Paste Cursive Text and Letters
+          Cursive styles you can copy and paste
         </SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0">
@@ -343,7 +343,7 @@ export function CursiveContent() {
 
       <Section id="what-is-a-cursive-font-generator" tinted>
         <SectionHeading icon={Sparkles}>
-          What is a cursive font generator?
+          What cursive text is, and is not
         </SectionHeading>
         <Prose>
           <p>
@@ -382,11 +382,8 @@ export function CursiveContent() {
             third.
           </p>
           <p>
-            You will also see this kind of tool called a cursive writing
-            generator, a cursive name generator, a script font generator or a
-            cursive fonts generator. Some people say cursive translator,
-            cursive maker or cursive writer, but nothing is translated: the
-            letters are simply replaced.
+            Nothing here is translated: the letters are simply replaced with
+            script look-alikes.
           </p>
         </Prose>
       </Section>
@@ -539,10 +536,9 @@ export function CursiveContent() {
         </SectionHeading>
         <Prose>
           <p>
-            Cursive letters are easiest to copy one at a time from the
-            alphabet section at the bottom of the tool, which shows each
-            glyph with its Unicode code point. These are the two main cursive
-            alphabet fonts in Unicode:
+            To copy a cursive letter, type that letter in the tool above
+            and tap copy on the style you want. These are the two main
+            cursive alphabet fonts in Unicode:
           </p>
         </Prose>
         <div className="mt-8">
@@ -565,10 +561,9 @@ export function CursiveContent() {
         </div>
         <Prose>
           <p className="mt-6">
-            Unicode has no script digits, so numbers in a date or a year stay
-            plain unless you take styled digits from the Numbers row of the
-            alphabet section. Accented letters such as é and ñ also stay in
-            their normal shape.
+            Unicode has no script digits, so numbers in a date or a year
+            stay plain in cursive styles. Accented letters such as é and ñ
+            also stay in their normal shape.
           </p>
         </Prose>
       </Section>
@@ -579,31 +574,26 @@ export function CursiveContent() {
         </SectionHeading>
         <Prose>
           <p>
-            Many searches, such as how to write b in cursive, how to write v
-            in cursive or how do you write y in cursive, come from people
-            learning handwriting rather than looking for copy-paste text. The
-            same goes for a capital i in cursive or a lowercase cursive n, two
-            letters that confuse many beginners.
+            Some letters confuse beginners learning handwriting, especially
+            b, v, y, a capital I and a lowercase n, which is a different job
+            from copy-paste text.
           </p>
           <p>
             The history behind cursive writing in US schools runs through
             teaching styles such as Spencerian, Palmer, Zaner-Bloser and
             D&apos;Nealian, and capitals like I, Q and Z look noticeably
-            different from one style to the next. If you want to know how to
-            make cursive letters by hand, the script alphabet above is a good
-            shape reference, but it does not show stroke order, so pair it
-            with printed practice sheets in the style your school uses. Short
-            words make good practice, too: writing &quot;the&quot; in cursive
-            joins t, h and e without lifting the pen, and &quot;is&quot; in
-            cursive practises the link from i to s.
+            different from one style to the next. The script alphabet above
+            is a good shape reference, but it does not show stroke order, so
+            pair it with printed practice sheets in the style your school
+            uses. Short words make good practice, too: &quot;the&quot; joins
+            t, h and e without lifting the pen, and &quot;is&quot; practises
+            the link from i to s.
           </p>
           <p>
-            Cursive is important again in many schools, so that children can
-            read documents written in it as well as write it. New Jersey
-            signed a law in January 2026 requiring cursive in grades three to
-            five from the 2026-27 school year, Pennsylvania passed its own
-            requirement the following month, and more than half of US states
-            now require or encourage it.
+            Cursive teaching has returned to many US schools, reportedly
+            including new state requirements in 2026, so that children can
+            read documents written in it as well as write it. Check your own
+            state or school for the current rule.
           </p>
         </Prose>
       </Section>

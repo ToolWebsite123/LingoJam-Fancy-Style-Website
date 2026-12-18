@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 /** Alphabet tile section removed from every tool page (Max, 17 Dec 2026). */
 const PAGES = [
+  "/fancy-text-generator",
   "/cursive-font-generator",
   "/bold-font-generator",
   "/italic-font-generator",
@@ -43,6 +44,7 @@ test.describe("no alphabet section", () => {
         path,
       ).toHaveCount(0);
       await expect(page.getByText("Copy whole alphabet"), path).toHaveCount(0);
+      await expect(page.getByText("Alphabet Panel"), path).toHaveCount(0);
       const overflow = await page.evaluate(
         () =>
           document.documentElement.scrollWidth -

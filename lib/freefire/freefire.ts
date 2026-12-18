@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { countUnicodeCharacters, splitGraphemes} from "@/lib/unicode/limits";
 import { FREEFIRE_FILTER_GROUPS} from "@/lib/freefire/groups";
 
@@ -9,11 +10,11 @@ FREEFIRE_FILTER_GROUPS.filter(
 (group) => group.id!== "all" && group.id!== "safe",
 ).flatMap((group) => [...group.styleIds]);
 
-export const FF_NICK_LIMIT = 12;
-export const FF_GUILD_LIMIT = 12;
-export const FF_GUILD_TAG_LIMIT = 4;
+export const FF_NICK_LIMIT = platformLimit("freeFireName");
+export const FF_GUILD_LIMIT = platformLimit("freeFireGuild");
+export const FF_GUILD_TAG_LIMIT = platformLimit("freeFireGuildTag");
 /** Bio helper budget — site-claimed, not verified in-game. */
-export const FF_BIO_LIMIT = 50;
+export const FF_BIO_LIMIT = platformLimit("freeFireBio");
 
 export interface FfCount {
 /** Visible grapheme clusters — what a player sees. */

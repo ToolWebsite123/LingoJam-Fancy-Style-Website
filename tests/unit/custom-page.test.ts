@@ -6,14 +6,14 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { CUSTOM_IMAGE_FONTS, FANCY_IMAGE_FONTS } from "@/components/CursiveImageFonts";
 
 describe("Custom Style Generator page", () => {
-  it("144 styles 4x36, registry 1795, unique outputs", () => {
-    expect(CUSTOM_STYLE_IDS.length).toBe(144);
-    expect(new Set(CUSTOM_STYLE_IDS).size).toBe(144);
-    for (const g of CUSTOM_FILTER_GROUPS.slice(1, 5)) {
+  it("108 styles 3x36, registry 1759, unique outputs (Audit Part 2: duplicate Custom Alphabets removed)", () => {
+    expect(CUSTOM_STYLE_IDS.length).toBe(108);
+    expect(new Set(CUSTOM_STYLE_IDS).size).toBe(108);
+    for (const g of CUSTOM_FILTER_GROUPS.slice(1, 4)) {
       expect(g.styleIds.length, g.id).toBe(36);
     }
-    expect(CUSTOM_FILTER_GROUPS.at(-1)!.styleIds.length).toBe(12);
-    expect(TEXT_STYLES.length).toBe(1795);
+    expect(CUSTOM_FILTER_GROUPS.at(-1)!.styleIds.length).toBe(11);
+    expect(TEXT_STYLES.length).toBe(1759);
     for (const id of CUSTOM_STYLE_IDS) {
       expect(getStyleById(id), id).toBeTruthy();
       expect(getStyleById(id)!.slug).toBe("/custom-style-builder");
@@ -26,15 +26,13 @@ describe("Custom Style Generator page", () => {
       const outputs = CUSTOM_STYLE_IDS.map((id) =>
         getStyleById(id)!.transform(sample),
       );
-      expect(new Set(outputs).size, sample).toBe(144);
+      expect(new Set(outputs).size, sample).toBe(108);
     }
-    // Alphabets treatment is the plain base alphabet (no trailing
-    // decoration by default), so those outputs match the base styles
-    // elsewhere in the registry by design; the other three treatments
-    // stay unique against the whole registry.
-    for (const id of CUSTOM_STYLE_IDS.filter((i) => i.startsWith("custom-alpha-"))) {
-      expect(getStyleById(id)!.transform("Player One"), id).not.toContain("✧");
-    }
+    // Audit Part 2: the duplicate "Custom Alphabets" treatment and
+    // Custom Plain are gone — no custom-alpha ids remain.
+    expect(CUSTOM_STYLE_IDS.some((i) => i.startsWith("custom-alpha-"))).toBe(false);
+    expect(getStyleById("custom-alpha-plain")).toBeUndefined();
+    expect(getStyleById("custom-alpha-bold-script")).toBeUndefined();
   });
 
   it("base alphabets match the old builder's 36", () => {

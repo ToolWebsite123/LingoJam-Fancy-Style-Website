@@ -68,7 +68,7 @@ export function ResultsToolbar({
   return (
     <div
       data-testid="results-toolbar"
-      className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-border-subtle bg-bg-card px-3.5 py-2.5 sm:px-4"
+      className="flex flex-col gap-2.5 rounded-2xl border border-border-subtle bg-bg-card px-3.5 py-2.5 sm:px-4"
     >
       {/* Left: Active view title + live count + contextual reset actions */}
       <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -101,9 +101,9 @@ export function ResultsToolbar({
       </div>
 
       {/* Right: Style Search + Compact Sorting + Aa slider + Grid/List toggle */}
-      <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto sm:gap-2.5">
+      <div className="flex w-full min-w-0 flex-col gap-2">
         {showStyleSearch ? (
-          <div className="relative flex min-w-[180px] flex-1 items-center overflow-hidden rounded-xl border border-border-subtle bg-[#FFF8FB] transition-colors focus-within:border-brand-primary/50 focus-within:bg-bg-card sm:w-48 sm:flex-none">
+          <div data-testid="style-search-row" className="relative flex w-full items-center overflow-hidden rounded-xl border border-border-subtle bg-[#FFF8FB] transition-colors focus-within:border-brand-primary/50 focus-within:bg-bg-card">
             <Search
               className="ml-2.5 h-3.5 w-3.5 shrink-0 text-text-secondary"
               aria-hidden="true"
@@ -134,6 +134,7 @@ export function ResultsToolbar({
           </div>
         ) : null}
 
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
         {showSort ? (
           <div className="relative flex shrink-0 items-center rounded-xl border border-border-subtle bg-[#FFF8FB] transition-colors focus-within:border-brand-primary/50 focus-within:bg-bg-card">
             <ArrowUpDown
@@ -249,6 +250,7 @@ export function ResultsToolbar({
           >
             <List className="h-4 w-4" aria-hidden="true" />
           </button>
+        </div>
         </div>
       </div>
     </div>

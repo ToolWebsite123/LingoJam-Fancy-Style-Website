@@ -2,7 +2,7 @@ import type { LegalSection } from "@/components/LegalArticle";
 
 export const accessibilityIntro: string[] = [
   "This statement describes how this website is built for keyboards, screen readers, magnification, and reduced-motion settings — and where styled text itself creates limits no page design can remove.",
-  "The short version: the pages aim to be navigable and readable for everyone, while decorative Unicode characters can be skipped or read awkwardly by assistive technology. Understanding that difference helps you choose where styling is harmless fun and where it would shut someone out of information they need. Generator pages therefore include a Copy plain text option for essential information.",
+  "The short version: the pages aim to be navigable and readable for everyone, while decorative Unicode characters can be skipped or read awkwardly by assistive technology. Understanding that difference helps you choose where styling is harmless fun and where it would shut someone out of information they need. Many generator pages therefore include a Copy plain text option for essential information.",
 ];
 
 export const accessibilitySections: LegalSection[] = [
@@ -39,13 +39,13 @@ export const accessibilitySections: LegalSection[] = [
     id: "reading-comfort",
     heading: "Reading comfort",
     paragraphs: [
-      "The site offers light and dark themes, and text is set with readable contrast in both. Layouts stack on narrow screens instead of forcing sideways scrolling, and tables rearrange into labelled rows.",
+      "The site offers light and dark themes. The main text and background colour pairs in both themes, including secondary text and white text on brand-colour buttons, were measured on 18 December 2026 and each measured at least 4.5 to 1, the WCAG AA contrast ratio for normal text; a dark-theme brand colour that measured below that was darkened as part of that check. That is a measurement of those colour pairs, not a claim that every element on every page meets WCAG. Layouts stack on narrow screens instead of forcing sideways scrolling, and tables rearrange into labelled rows.",
       "Motion is restrained, and animations respect the reduced-motion setting in your operating system or browser. Decorative animation should quieten accordingly.",
     ],
     list: {
       title: "Reading features to know about",
       items: [
-        "Light and dark themes with contrast checked in both.",
+        "Light and dark themes; main text and button colour pairs measured at 4.5 to 1 or better on 18 December 2026.",
         "Responsive layouts that stack instead of scrolling sideways.",
         "Reduced-motion support for decorative animation.",
         "Visible focus outlines for keyboard navigation.",
@@ -66,7 +66,7 @@ export const accessibilitySections: LegalSection[] = [
     id: "the-plain-text-option",
     heading: "The plain text option",
     paragraphs: [
-      "Generator pages include a Copy plain text option alongside the styled results, plus an accessibility reminder near the output. Use it whenever the words carry information someone needs.",
+      "Many generator pages include a Copy plain text option alongside the styled results, in the style card menu or beside the output. Use it whenever the words carry information someone needs.",
     ],
     table: {
       caption: "Where each kind of text belongs",
@@ -110,6 +110,13 @@ export const accessibilitySections: LegalSection[] = [
         ["Apps render symbols inconsistently", "Test in the destination app before publishing"],
       ],
     },
+  },
+  {
+    id: "testing-status",
+    heading: "Testing status, stated plainly",
+    paragraphs: [
+      "This statement does not claim WCAG conformance, and no formal WCAG audit has been completed. The checks actually run for the 18 December 2026 update were: measuring the main light and dark text, secondary-text, and brand-button colour pairs; automated type, unit, and build checks; and local browser checks of the legal pages, the cookie preferences dialog, and the contact form. Screen readers, voice control, braille displays, and magnification software were not tested in that update, so problems with those tools may exist and are worth reporting.",
+    ],
   },
   {
     id: "reporting-a-barrier",

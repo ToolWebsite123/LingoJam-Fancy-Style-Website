@@ -56,13 +56,9 @@ describe("audit fixes — fancy text tools (10 pages)", () => {
     expect(spaced.transform("AB")).not.toBe(wide.transform("AB"));
   });
 
-  it("custom alphabets carry no default trailing decoration", () => {
-    expect(getStyleById("custom-alpha-bold-script")!.transform("Player One")).toBe(
-      "𝓟𝓵𝓪𝔂𝓮𝓻 𝓞𝓷𝓮",
-    );
-    expect(getStyleById("custom-alpha-plain")!.transform("Player One")).toBe(
-      "Player One",
-    );
+  it("duplicate Custom Alphabets + Custom Plain removed (Audit Part 2)", () => {
+    expect(getStyleById("custom-alpha-bold-script")).toBeUndefined();
+    expect(getStyleById("custom-alpha-plain")).toBeUndefined();
   });
 
   it("page-specific OG assets exist and custom OG is compressed", () => {

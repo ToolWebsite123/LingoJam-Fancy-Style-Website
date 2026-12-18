@@ -18,6 +18,7 @@ export default function AboutPage() {
       breadcrumbLabel="About"
       path="/about"
       subtitle="A fast, privacy-first Unicode fancy text studio built for modern browsers and mobile devices."
+      lastUpdated="December 18, 2026"
     >
       <LegalArticle slug="about" intro={aboutIntro} sections={aboutSections} />
     </LegalPageLayout>

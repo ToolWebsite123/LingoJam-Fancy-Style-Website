@@ -3,7 +3,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { CookiePreferencesButton } from "@/components/CookiePreferencesButton";
 import { InstallAppButton } from "@/components/InstallAppButton";
 import {
-  BRAND_NAME,
+  BRAND_DISPLAY_NAME,
   activeSocialLinks,
   type SocialNetwork,
 } from "@/lib/site-config";
@@ -77,7 +77,7 @@ export function Footer() {
           <div className="space-y-3">
             <Link
               href="/"
-              aria-label={`${BRAND_NAME} — Home`}
+              aria-label={`${BRAND_DISPLAY_NAME} — Home`}
               className="inline-flex min-h-11 items-center rounded-lg sm:min-h-0"
             >
               <BrandLogo variant="dark" showTagline />
@@ -206,7 +206,7 @@ export function Footer() {
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${BRAND_NAME} on ${item.name}`}
+                      aria-label={`${BRAND_DISPLAY_NAME} on ${item.name}`}
                       className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/12 text-white transition-colors hover:bg-white hover:text-[#52001F] sm:h-10 sm:w-10"
                     >
                       <svg
@@ -228,7 +228,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col justify-between gap-2 border-t border-white/15 pt-6 text-xs text-[#FCEAF1]/75 sm:flex-row sm:items-center">
           <p>
-            &copy; {currentYear} {BRAND_NAME}. All rights reserved.
+            &copy; {currentYear} {BRAND_DISPLAY_NAME}. All rights reserved.
           </p>
           <p>Made with ♥ for creative minds</p>
         </div>

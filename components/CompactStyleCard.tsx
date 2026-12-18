@@ -4,13 +4,12 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Bug, Check, Columns2, Heart, ImageDown } from "lucide-react";
 import { ShareStyleMenu } from "@/components/ShareStyleMenu";
+import { StyleCardCounts } from "@/components/StyleCardCounts";
 import {
   clampedOutputFontSize,
   useExpandableOutput,
 } from "@/components/useExpandableOutput";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
-import { countUnicodeCharacters } from "@/lib/unicode/limits";
-import { xWeightedLength, X_POST_LIMIT } from "@/lib/x/x";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { downloadStylePng } from "@/lib/utils/pngExport";
 import { cn } from "@/lib/utils/cn";
@@ -21,6 +20,8 @@ interface CompactStyleCardProps {
   styleItem: TextStyle;
   output: string;
   rawInput: string;
+  /** Plain (unstyled) text for the Copy plain text menu option */
+  plainText?: string;
   toolPath: string;
   decoratorId?: string;
   /** User Aa slider size; long output clamps below this (item 8) */
@@ -38,6 +39,7 @@ interface CompactStyleCardProps {
   ffBudget?: number;
  /** Badge label after Fits (default FF; empty for plain Fits 14) */
  ffBudgetLabel?: string;
+  appLimit?: number;
   onToggleFavorite: (styleId: string) => void;
   onToggleCompare?: (styleId: string) => void;
   onStyleCopied?: (styleItem: TextStyle) => void;
@@ -57,6 +59,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
   styleItem,
   output,
   rawInput,
+  plainText,
   toolPath,
   decoratorId = "none",
   fontSize = 21,
@@ -64,10 +67,10 @@ export const CompactStyleCard = memo(function CompactStyleCard({
   isCompared = false,
   isHighlighted = false,
   deferRender = false,
-  showCharCount = false,
   xWeightedCount = false,
   ffBudget,
  ffBudgetLabel = "FF",
+  appLimit,
   onToggleFavorite,
   onToggleCompare,
   onStyleCopied,
@@ -103,7 +106,7 @@ export const CompactStyleCard = memo(function CompactStyleCard({
     if (!button) return;
     const rect = button.getBoundingClientRect();
     const pos = computeMenuPosition(
-      rect, 208, onToggleCompare ? 246 : 206,
+      rect, 208, onToggleCompare ? 286 : 246,
       window.innerWidth, window.innerHeight,
     );
     setMenuPos({ ...pos, flipped: pos.placement === "above" });
@@ -177,6 +180,21 @@ export const CompactStyleCard = memo(function CompactStyleCard({
       setCopyState("copied");
       onStyleCopied?.(styleItem);
       resetTimerRef.current = setTimeout(() => setCopyState("idle"), 1600);
+    } else {
+      setCopyState("error");
+      resetTimerRef.current = setTimeout(() => setCopyState("idle"), 3200);
+    }
+  }
+
+  async function triggerCopyPlain() {
+    const plain = plainText ?? rawInput;
+    if (!plain) return;
+    setMenuOpen(false);
+    const result = await copyTextToClipboard(plain);
+    if (result.ok) {
+      setCopyState("copied");
+      resetTimerRef.current = setTimeout(() => setCopyState("idle"), 1600);
+      onShareFeedback?.("Plain text copied ✓");
     } else {
       setCopyState("error");
       resetTimerRef.current = setTimeout(() => setCopyState("idle"), 3200);
@@ -262,12 +280,12 @@ export const CompactStyleCard = memo(function CompactStyleCard({
       {/* Left: style name (+ ⚠️ only for may-show-boxes styles) */}
       <div className="cc-label">
         <div className="cc-name-row">
-        <h3
+        <p
           title={styleItem.name}
           className="cc-name"
         >
           {styleItem.name}
-        </h3>
+        </p>
         {isRisky ? (
           <span
             role="img"
@@ -281,33 +299,14 @@ export const CompactStyleCard = memo(function CompactStyleCard({
           </span>
         ) : null}
         </div>
-        {showCharCount ? (
-          <span
-            data-testid={`char-count-${styleItem.id}`}
-            className="cc-count"
-          >
-            {ffBudget
-              ? `${countUnicodeCharacters(output)} vis · ${output.length} UTF-16`
-              : xWeightedCount
-                ? `${xWeightedLength(output)} / ${X_POST_LIMIT} weighted`
-                : `${countUnicodeCharacters(output)} chars`}
-          </span>
-        ) : null}
-        {ffBudget ? (
-          <span
-            data-testid={`ff-fits-${styleItem.id}`}
-            className={cn(
-              "text-[10px] leading-none font-bold",
-              countUnicodeCharacters(output) <= ffBudget
-                ? "text-emerald-600"
-                : "text-[#DC2626]",
-            )}
-          >
-            {countUnicodeCharacters(output) <= ffBudget
-              ? ffBudgetLabel? `✓ Fits ${ffBudgetLabel} ${ffBudget}`: `✓ Fits ${ffBudget}`
-              : "Too long"}
-          </span>
-        ) : null}
+        <StyleCardCounts
+          styleId={styleItem.id}
+          output={output}
+          appLimit={appLimit}
+          ffBudget={ffBudget}
+          ffBudgetLabel={ffBudgetLabel}
+          xWeightedCount={xWeightedCount}
+        />
       </div>
 
       {/* Center: single-line ellipsis (clamped font); hover/long-press
@@ -376,6 +375,17 @@ export const CompactStyleCard = memo(function CompactStyleCard({
                   aria-hidden="true"
                 />
                 <span>{isFavorite ? "Favorited ✓" : "Favorite"}</span>
+              </button>
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => void triggerCopyPlain()}
+                data-testid={`copy-plain-${styleItem.id}`}
+                className={menuItemClass}
+              >
+                <span aria-hidden="true" className="text-[11px] font-bold text-brand-primary">Aa</span>
+                <span>Copy plain text</span>
               </button>
 
               <ShareStyleMenu

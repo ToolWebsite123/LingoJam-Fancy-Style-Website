@@ -8,17 +8,16 @@ interface HeroPhrase {
 }
 
 const DEFAULT_PHRASE: HeroPhrase = {
-  prefix: "More ",
-  highlight: "Creative",
+  prefix: "",
+  highlight: "Generator",
 };
 
 const HERO_PHRASES: readonly HeroPhrase[] = [
   DEFAULT_PHRASE,
-  { prefix: "into ", highlight: "Fancy Fonts" },
-  { prefix: "for ", highlight: "Social Media" },
-  { prefix: "for ", highlight: "Gaming Names" },
-  { prefix: "with ", highlight: "Translators" },
-  { prefix: "with ", highlight: "Cool Symbols" },
+  { prefix: "", highlight: "Fancy Fonts" },
+  { prefix: "", highlight: "Gaming Names" },
+  { prefix: "", highlight: "Social Bios" },
+  { prefix: "", highlight: "Cool Symbols" },
 ];
 
 type TypePhase = "holding" | "deleting" | "pausing" | "typing";
@@ -35,9 +34,9 @@ function getFullLength(phrase: HeroPhrase): number {
 
 /**
  * Typewriter animation on line 2 of the Hero heading.
- * Starts immediately on "More Creative" for SEO/LCP and cycles smoothly
- * letter-by-letter across LingoJam's core tool families (Fancy Fonts, Social Media,
- * Gaming Names, Translators, Cool Symbols) so visitors instantly see what the site offers.
+ * Starts immediately on "Generator" for SEO/LCP and cycles smoothly
+ * letter-by-letter across LingoJam's core tool families (Fancy Fonts, Gaming Names,
+ * Social Bios, Cool Symbols) so visitors instantly see what the site offers.
  */
 export function HomeHeroTypewriter() {
   const [state, setState] = useState<TypeState>({
@@ -135,8 +134,8 @@ export function HomeHeroTypewriter() {
   const showCaretInPrefix = highlightCount === 0;
 
   return (
-    <span className="block whitespace-nowrap">
-      <span className="sr-only">More Creative</span>
+    <span className="block min-h-[1.04em] whitespace-nowrap">
+      <span className="sr-only">Generator</span>
       <span
         aria-hidden="true"
         data-testid="hero-typewriter"
@@ -149,14 +148,14 @@ export function HomeHeroTypewriter() {
         {showCaretInPrefix ? (
           <span
             aria-hidden="true"
-            className="hero-caret-blink ml-[2px] inline-block h-[0.82em] w-[3px] shrink-0 translate-y-[0.06em] rounded-full bg-[#800F3A]"
+            className="hero-caret-blink ml-[2px] inline-block h-[0.82em] w-[3px] shrink-0 translate-y-[0.06em] rounded-full bg-[#800F3A] dark:bg-[#f294b4]"
           />
         ) : (
-          <span className="relative inline-flex items-baseline text-[#800F3A]">
+          <span className="relative inline-flex items-baseline text-[#800F3A] dark:text-[#f294b4]">
             <span>{highlightText}</span>
             <span
               aria-hidden="true"
-              className="hero-caret-blink ml-[2px] inline-block h-[0.82em] w-[3px] shrink-0 translate-y-[0.06em] rounded-full bg-[#800F3A]"
+              className="hero-caret-blink ml-[2px] inline-block h-[0.82em] w-[3px] shrink-0 translate-y-[0.06em] rounded-full bg-[#800F3A] dark:bg-[#f294b4]"
             />
             <svg
               aria-hidden="true"
@@ -167,7 +166,7 @@ export function HomeHeroTypewriter() {
             >
               <path
                 d="M4 12C68 3 148 3 206 12"
-                stroke="#800F3A"
+                stroke="currentColor"
                 strokeOpacity="0.82"
                 strokeWidth="3"
                 strokeLinecap="round"

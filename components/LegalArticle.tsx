@@ -43,17 +43,17 @@ const FAQ: Record<LegalSlug, HomeFaqItem[]> = {
   privacy: [
     { question: "Is my typed text sent to a server?", answer: "The text transformations run in your browser. Copying, sharing or submitting feedback are separate actions you choose." },
     { question: "Do I need an account?", answer: "No account or profile is needed to use the tools." },
-    { question: "What is stored on my device?", answer: "Preferences, favourites and similar functional choices may be stored locally in your browser." },
+    { question: "What is stored on my device?", answer: "Preferences, favourites, recent texts, your last text, and recently copied style IDs may be stored locally in your browser. The Cookie Policy lists every storage name and lifetime." },
     { question: "How can I ask a privacy question?", answer: "Use the contact page and describe your question without sending passwords or sensitive documents." },
   ],
   cookie: [
     { question: "Are cookies needed for the tools?", answer: "The core text tools work in the browser. Functional storage can remember choices such as theme or favourites." },
-    { question: "Can I change my consent choice?", answer: "Yes. Use the cookie choices control on this page whenever it is available." },
+    { question: "Can I change my consent choice?", answer: "Yes. Open Cookie Preferences using the button under Your choices on this page, or the Cookie Preferences button in the footer, then reject, accept, or save your individual choices." },
     { question: "What does the offline cache store?", answer: "It stores site files so pages can load again or work offline. It is not a copy of your private documents." },
     { question: "How do I delete browser storage?", answer: "Use your browser site-data or privacy settings to clear stored data for this website." },
   ],
   terms: [
-    { question: "Can I use the styled text commercially?", answer: "You may use text you create, but you remain responsible for platform rules, trademarks and the content you publish." },
+    { question: "Can I use the styled text commercially?", answer: "Yes. You may use styled text you create commercially, including in branding and products, with no fee or credit required for that text. You remain responsible for platform rules, other people's trademarks, and the content you publish; image downloads follow the OFL or Apache 2.0 licence labelled beside the font." },
     { question: "Are styled characters guaranteed to display everywhere?", answer: "No. Display depends on the device, app and fonts available where the text is pasted." },
     { question: "Is this site affiliated with social platforms?", answer: "No. Platform names are used only to explain compatibility and are not an affiliation claim." },
     { question: "Can the tools change?", answer: "Yes. Tools and content may be improved, changed or removed as the website develops." },
@@ -61,7 +61,7 @@ const FAQ: Record<LegalSlug, HomeFaqItem[]> = {
   disclaimer: [
     { question: "Why can styled text show as boxes?", answer: "Some devices or apps do not support every Unicode character. A safer style may display more reliably." },
     { question: "Are platform limits permanent?", answer: "No. Apps can change name, bio and message limits, so check the destination before publishing." },
-    { question: "Does a licence label remove all responsibility?", answer: "No. Check the licence and your intended use before using downloaded image-font artwork commercially." },
+    { question: "Does a licence label remove all responsibility?", answer: "No. Image fonts are labelled OFL or Apache 2.0, which generally allow commercial use of images made with the font, but check the licence and your intended use first, including any trademark in your wording." },
     { question: "Is the information legal advice?", answer: "No. This page gives general website information, not legal advice for a specific situation." },
   ],
   accessibility: [
@@ -85,7 +85,7 @@ function SectionShell({
 }) {
   return (
     <section id={id} className={`scroll-mt-24 ${index % 2 ? "bg-bg-subtle/60" : ""}`}>
-      <div className="home-reveal mx-auto w-full max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <div className="home-reveal mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="mb-8 flex items-start gap-4 sm:mb-10">
           <span aria-hidden="true" className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#800F3A] text-white shadow-[0_10px_20px_-8px_rgba(128,15,58,0.6)]">
             <Sparkles className="h-5 w-5" />
@@ -131,6 +131,14 @@ export function LegalArticle({
                   </li>
                 ))}
               </ol>
+              <p className="mt-4 border-t border-border-subtle pt-4 text-sm text-text-secondary">
+                Related pages:{" "}
+                <a href="/contact" className="font-semibold text-brand-primary underline-offset-4 hover:underline">Contact</a>
+                {" · "}
+                <a href="/privacy-policy" className="font-semibold text-brand-primary underline-offset-4 hover:underline">Privacy Policy</a>
+                {" · "}
+                <a href="/cookie-policy" className="font-semibold text-brand-primary underline-offset-4 hover:underline">Cookie Policy</a>
+              </p>
             </nav>
         </div>
       </SectionShell>
@@ -206,7 +214,7 @@ export function LegalArticle({
       })}
 
       <section id="faq" className="scroll-mt-24 bg-bg-subtle/60">
-        <div className="home-reveal mx-auto w-full max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="home-reveal mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           <div className="mb-8 flex items-start gap-4 sm:mb-10">
             <span aria-hidden="true" className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#800F3A] text-white shadow-[0_10px_20px_-8px_rgba(128,15,58,0.6)]">
               <HelpCircle className="h-5 w-5" />

@@ -59,20 +59,17 @@ test.describe("Part B items 7-8: Urdu stylish text + Bio Builder", () => {
     await page.goto("/bio-builder");
     await expect(page).toHaveTitle(/Bio Builder/);
 
-    // Default Instagram counter + live preview mockup.
+    // Default Instagram counter + exact output; no preview mockup panel.
     await expect(page.getByTestId("bio-counter")).toContainText("/ 150");
-    await expect(page.getByTestId("platform-preview-output")).toContainText(
-      "─ ✦ ─",
-    );
+    await expect(page.getByTestId("platform-preview-output")).toHaveCount(0);
+    await expect(page.getByTestId("bio-output")).toContainText("─ ✦ ─");
 
-    // Platform switch updates limit + preview.
+    // Platform switch updates limit.
     await page.getByTestId("bio-platform-tiktok").click();
     await expect(page.getByTestId("bio-counter")).toContainText("/ 80");
     await page.getByTestId("bio-platform-free-fire").click();
     await expect(page.getByTestId("bio-counter")).toContainText("/ 50");
-    await expect(page.getByTestId("platform-preview-stage")).toContainText(
-      "Free Fire",
-    );
+    await expect(page.getByTestId("platform-preview-stage")).toHaveCount(0);
     await page.getByTestId("bio-platform-instagram").click();
 
     // Edit a line + change its style.

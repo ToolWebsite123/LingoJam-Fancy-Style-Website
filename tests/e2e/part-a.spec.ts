@@ -88,9 +88,13 @@ test.describe("Part A items 1-9 and 12", () => {
     const headingBox = await heading.boundingBox();
     const illustrationBox = await illustration.boundingBox();
     expect(headingBox && illustrationBox).toBeTruthy();
-    // Text left, illustration right, vertically overlapping at 768-1024
-    expect(illustrationBox!.x).toBeGreaterThan(headingBox!.x + 200);
-    expect(illustrationBox!.y).toBeLessThan(headingBox!.y + headingBox!.height + 400);
+    // Centered heading/intro first; tool + illustration below at 768-1024
+    expect(Math.abs(headingBox!.x + headingBox!.width / 2 - 450)).toBeLessThan(2);
+    expect(illustrationBox!.y).toBeGreaterThan(headingBox!.y + headingBox!.height);
+    await expect(page.locator(".hero-ambient-wave")).toHaveCount(0);
+    await expect(page.getByTestId("hero-intro")).toContainText(
+      "Type any name or sentence and see it in bold, cursive, gothic, bubble and other styles.",
+    );
 
     // Mini live generator
     await page.getByTestId("hero-mini-input").fill("Alex");

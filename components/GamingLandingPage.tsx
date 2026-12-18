@@ -1,6 +1,5 @@
 import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { GamingNameGenerator } from "@/components/GamingNameGenerator";
 import { CursiveTool } from "@/components/CursiveTool";
 import { RelatedTools } from "@/components/RelatedTools";
 import { GamingContent } from "@/components/GamingContent";
@@ -32,7 +31,6 @@ export function GamingLandingPage({ slug }: GamingLandingPageProps) {
   const config = getGamingPageConfig(slug);
 
 
-  if (slug === "free-fire-stylish-name" || slug === "pubg-stylish-name" || slug === "roblox-username-generator" || slug === "gaming-name-generator" || slug === "clan-name-generator") {
     const isPubg = slug === "pubg-stylish-name";
     const isRoblox = slug === "roblox-username-generator";
     const isGamingNick = slug === "gaming-name-generator";
@@ -107,52 +105,4 @@ export function GamingLandingPage({ slug }: GamingLandingPageProps) {
         <RelatedTools urls={config.relatedToolUrls} excludeUrl={config.url} />
       </div>
     );
-  }
-
-  return (
-    <div className="w-full">
-      <JsonLd
-        data={buildWebApplicationSchema({
-          name: `${config.shortTitle} — ${BRAND_CONFIG.name}`,
-          description: config.seoDescription,
-          path: config.url,
-        })}
-      />
-
-      <section
-        aria-labelledby="hero-heading"
-        className="hero-accent-band w-full text-white"
-      >
-        <div className="mx-auto max-w-[1280px] px-4 py-5 text-center sm:px-6 sm:py-6">
-          <h1
-            id="hero-heading"
-            className="font-heading text-[26px] leading-[1.12] font-extrabold tracking-[-0.025em] text-white sm:text-[36px] lg:text-[40px]"
-          >
-            {config.h1}
-          </h1>
-          <p className="mx-auto mt-1.5 max-w-2xl text-xs leading-relaxed text-white sm:text-sm">
-            {config.intro}
-          </p>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[1280px] px-3 pt-3 sm:px-6">
-        <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: config.shortTitle, href: config.url },
-          ]}
-        />
-      </div>
-
-      <GamingNameGenerator
-        defaultCategory={config.defaultCategory}
-        defaultCompatTarget={config.defaultCompatTarget}
-        inputPlaceholder={config.inputPlaceholder}
-      />
-
-      <RelatedTools urls={config.relatedToolUrls} excludeUrl={config.url} />
-    </div>
-  );
 }
-

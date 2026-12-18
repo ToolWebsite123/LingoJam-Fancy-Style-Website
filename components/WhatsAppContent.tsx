@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AtSign, Code, Image as ImageIcon, Layers, LayoutGrid, Lightbulb, MessageCircle, Sparkles, Star, Type, WholeWord, Wrench } from "lucide-react";
 import { HomeFaqAccordion, type HomeFaqItem } from "./HomeFaqAccordion";
 import { withTableDataLabels } from "./contentTableLabels";
+import { platformLimit } from "@/lib/platform-limits";
 
 /** WhatsApp Fonts content, implemented 17 Dec 2026 from approved article md. */
 export const WHATSAPP_FAQ_ITEMS: readonly HomeFaqItem[] = [
@@ -44,9 +45,9 @@ export function WhatsAppContent() {
   return (
     <div data-testid="whatsapp-content">
 <Section id="top">
-<SectionHeading icon={MessageCircle}>{"WhatsApp Fonts"}</SectionHeading>
+<SectionHeading icon={MessageCircle}>{"Styled text for WhatsApp"}</SectionHeading>
 <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10"><div className="order-1 min-w-0 space-y-4">
-<Prose><p>{"A whatsapp font generator turns a profile name, About line, status or group title into lettering that stands out in a long chat list. Here you get 132 alphabets ready to copy, 24 picture fonts for status artwork, and a plain explanation of the formatting codes WhatsApp already understands."}</p></Prose>
+<Prose><p>{"Styled text turns a profile name, About line, status or group title into lettering that stands out in a long chat list. Here you get 132 alphabets ready to copy, 24 picture fonts for status artwork, and a plain explanation of the formatting codes WhatsApp already understands."}</p></Prose>
 <Prose><p><Link href="#tool" className={inlineLink}>{"Jump back to the tool"}</Link></p></Prose>
 <div aria-hidden="true" className="grid grid-cols-3 gap-3 text-center">{["\u{1D420}\u{1D428}\u{1D428}\u{1D41D} \u{1D40C}\u{1D428}\u{1D42B}\u{1D427}\u{1D422}\u{1D427}\u{1D420}", "\u{1D4A2}\u{1D4AA}\u{1D4AA}\u{1D4B9} \u{1D4A8}\u{1D4AA}\u{1D4BB}\u{1D4A9}\u{1D4BE}\u{1D4A9}\u{1D4BC}", "\u24BC\u24DE\u24DE\u24D3 \u24DC\u24DE\u24E1\u24DD\u24D8\u24DD\u24D6"].map((x) => (<div key={x} className="flex min-h-16 items-center justify-center rounded-3xl border border-border-subtle bg-bg-card px-2 text-base font-bold text-brand-primary shadow-[var(--shadow-list)]">{x}</div>))}</div>
 </div>
@@ -54,24 +55,24 @@ export function WhatsAppContent() {
 </div>
 </Section>
 <Section id="whatsapp-font-generator" tinted>
-<SectionHeading icon={Sparkles}>{"WhatsApp Font Generator: Copy and Paste Stylish Text"}</SectionHeading>
+<SectionHeading icon={Sparkles}>{"Styles you can copy and paste"}</SectionHeading>
 <Prose><p>{"Enter a name, greeting or short line and each card redraws with the same words in a new alphabet. Bold, script, aesthetic, cute, gothic and decorated groups share the grid, and one-tap samples include "} <code className={codeClass}>{"Good Morning"}</code> {", "} <code className={codeClass}>{"Family Group"}</code> {" and "} <code className={codeClass}>{"Busy Right Now"}</code> {"."}</p></Prose>
-<Prose><p>{"This whatsapp font generator also has recipes that set the words, decoration and category together for a profile name, About line, status text, group name, birthday wish or gothic name. Search, sort, category filters, Decorate frames and Customize symbols sit above the grid, so a plain line can gain hearts, stars or brackets before copying. Searches for a font generator for whatsapp, a whatsapp fonts generator, a whatsapp font style generator and lingojam fonts for whatsapp all describe this same copy and paste job, and a whatsapp stylish name is the most common result people take away."}</p></Prose>
+<Prose><p>{"This page also has recipes that set the words, decoration and category together for a profile name, About line, status text, group name, birthday wish or gothic name. Search, sort, category filters, Decorate frames and Customize symbols sit above the grid, so a plain line can gain hearts, stars or brackets before copying. A stylish name is the most common result people take away."}</p></Prose>
 </Section>
 <Section id="what-is-it">
-<SectionHeading icon={Type}>{"What is a WhatsApp font generator and how does it work?"}</SectionHeading>
+<SectionHeading icon={Type}>{"How styled WhatsApp text works"}</SectionHeading>
 <Prose><p>{"WhatsApp does not offer a font picker for names or messages, and there is no setting that changes the typeface other people see. A generator works around that by replacing each plain letter with a similar-looking Unicode symbol, so the result remains text and needs no install, keyboard app or account."}</p></Prose>
 <Prose><p>{"Two different systems get mixed up under one label. Unicode styles travel anywhere text is accepted, including names and group titles, while built-in codes such as "} <code className={codeClass}>{"*bold*"}</code> {" only render inside chat messages and captions."}</p></Prose>
 </Section>
 <Section id="how-to-use" tinted>
-<SectionHeading icon={Layers}>{"How to use this whatsapp font generator"}</SectionHeading>
+<SectionHeading icon={Layers}>{"How to use this page"}</SectionHeading>
 <ol className="mt-8 grid gap-4 sm:grid-cols-2">
 <li key={0} className="relative overflow-hidden rounded-3xl border border-border-subtle bg-bg-card p-6 pt-7 shadow-[var(--shadow-list)]"><span aria-hidden="true" className="absolute -top-3 right-3 font-display text-6xl font-bold text-brand-primary/10">1</span><span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#800F3A] text-base font-bold text-white">1</span><p className="relative text-[15px] leading-relaxed text-text-secondary">{"Type your name, About line, status words or group title into the box."}</p></li>
 <li key={1} className="relative overflow-hidden rounded-3xl border border-border-subtle bg-bg-card p-6 pt-7 shadow-[var(--shadow-list)]"><span aria-hidden="true" className="absolute -top-3 right-3 font-display text-6xl font-bold text-brand-primary/10">2</span><span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#800F3A] text-base font-bold text-white">2</span><p className="relative text-[15px] leading-relaxed text-text-secondary">{"Choose a category, or open Decorate to add a frame and Customize to add symbols."}</p></li>
 <li key={2} className="relative overflow-hidden rounded-3xl border border-border-subtle bg-bg-card p-6 pt-7 shadow-[var(--shadow-list)]"><span aria-hidden="true" className="absolute -top-3 right-3 font-display text-6xl font-bold text-brand-primary/10">3</span><span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#800F3A] text-base font-bold text-white">3</span><p className="relative text-[15px] leading-relaxed text-text-secondary">{"Tap copy on the card you like, or use Copy All to take several styles at once."}</p></li>
 <li key={3} className="relative overflow-hidden rounded-3xl border border-border-subtle bg-bg-card p-6 pt-7 shadow-[var(--shadow-list)]"><span aria-hidden="true" className="absolute -top-3 right-3 font-display text-6xl font-bold text-brand-primary/10">4</span><span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#800F3A] text-base font-bold text-white">4</span><p className="relative text-[15px] leading-relaxed text-text-secondary">{"Paste into WhatsApp, check the preview, and send or save only when it reads clearly."}</p></li>
 </ol>
-<Prose><p>{"A whatsapp name font generator result belongs in the profile name field, while a longer greeting fits a chat or status better. Message the result to your own number as a trial, then judge it on the smallest screen you own."}</p></Prose>
+<Prose><p>{"A styled name belongs in the profile name field, while a longer greeting fits a chat or status better. Message the result to your own number as a trial, then judge it on the smallest screen you own."}</p></Prose>
 <Prose><p>{"The same whatsapp font generator cards work as a stylish font generator for whatsapp greetings, festival wishes and announcement headings. Keep prices, dates, addresses and phone numbers in plain letters underneath, because styled digits are harder to search and copy correctly."}</p></Prose>
 </Section>
 <Section id="styles-you-can-make">
@@ -85,25 +86,25 @@ export function WhatsAppContent() {
 <tr className={rowClass}><td className={firstCellClass}>{"Gothic"}</td><td className={cellClass}>{"22"}</td><td className={cellClass}>{"Attitude names"}</td><td className={cellClass}>{"Dark Knight"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Decorated"}</td><td className={cellClass}>{"22"}</td><td className={cellClass}>{"Announcements, festivals"}</td><td className={cellClass}>{"Weekend Plan"}</td></tr>
 </StyledTable>
-<Prose><p>{"Bold text for whatsapp is the most searched look, and the first cards cover it several ways: serif bold, sans bold, spaced bold and caps, then framed versions with stars, crowns and hearts. Searches worded as text bold whatsapp, bold writing on whatsapp or bold text on whatsapp all point at this same row of cards."}</p></Prose>
-<Prose><p>{"Italic sits inside the bold group here, which covers an italic font for whatsapp, an italic font on whatsapp and an italic font in whatsapp without a separate page. A whatsapp italic font generator search is really asking for those slanted alphabets, and they pair well with a short About line."}</p></Prose>
+<Prose><p>{"Bold is the most used look, and the first cards cover it several ways: serif bold, sans bold, spaced bold and caps, then framed versions with stars, crowns and hearts."}</p></Prose>
+<Prose><p>{"Italic sits inside the bold group here, so those slanted alphabets pair well with a short About line without a separate page."}</p></Prose>
 <Prose><p>{"Small lettering lives in the aesthetic and decorated groups, where whatsapp small text styles shrink a line without changing its meaning. For a dedicated tiny alphabet, the "} <Link href="https://lingojam.online/small-text-generator" className={inlineLink}>{"small text generator"}</Link> {" goes further than this page does."}</p></Prose>
 </Section>
 <Section id="formatting-codes" tinted>
 <SectionHeading icon={Code}>{"Built-in WhatsApp formatting codes"}</SectionHeading>
-<Prose><p>{"WhatsApp font generator copy and paste styles are only half the story, because chats already understand eight formatting codes as of December 2026. These codes keep the original letters, so search, translation and screen readers still work on the message."}</p></Prose>
+<Prose><p>{"Copy and paste styles are only half the story, because chats already understand eight formatting codes as of December 2026. These codes keep the original letters, so search, translation and screen readers still work on the message."}</p></Prose>
 <StyledTable caption="whatsapp table" head={["Effect", "Type this", "Notes"]}>
 <tr className={rowClass}><td className={firstCellClass}>{"Bold"}</td><td className={cellClass}><code className={codeClass}>{"*text*"}</code></td><td className={cellClass}>{"Symbols must touch the words"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Italic"}</td><td className={cellClass}><code className={codeClass}>{"_text_"}</code></td><td className={cellClass}>{"Combine as "} <code className={codeClass}>{"*_text_*"}</code> {" for both"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Strikethrough"}</td><td className={cellClass}><code className={codeClass}>{"~text~"}</code></td><td className={cellClass}>{"One tilde on each side"}</td></tr>
-<tr className={rowClass}><td className={firstCellClass}>{"Monospace"}</td><td className={cellClass}><code className={codeClass}>{" "}</code> <code className={codeClass}>{"text"}</code> <code className={codeClass}>{" "}</code></td><td className={cellClass}>{"Three backticks, contents stay literal"}</td></tr>
-<tr className={rowClass}><td className={firstCellClass}>{"Inline code"}</td><td className={cellClass}><code className={codeClass}>{""}</code> <code className={codeClass}>{" "}</code> {"text"} <code className={codeClass}>{" "}</code> <code className={codeClass}>{""}</code></td><td className={cellClass}>{"One backtick, added in 2024"}</td></tr>
+<tr className={rowClass}><td className={firstCellClass}>{"Monospace"}</td><td className={cellClass}><code className={codeClass}>{"```text```"}</code></td><td className={cellClass}>{"Three backticks on each side, contents stay literal"}</td></tr>
+<tr className={rowClass}><td className={firstCellClass}>{"Inline code"}</td><td className={cellClass}><code className={codeClass}>{"`text`"}</code></td><td className={cellClass}>{"One backtick on each side, added in 2024"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Bulleted list"}</td><td className={cellClass}><code className={codeClass}>{"- text"}</code></td><td className={cellClass}>{"At the start of a line"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Numbered list"}</td><td className={cellClass}><code className={codeClass}>{"1. text"}</code></td><td className={cellClass}>{"At the start of a line"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Quote"}</td><td className={cellClass}><code className={codeClass}>{"> text"}</code></td><td className={cellClass}>{"At the start of a line"}</td></tr>
 </StyledTable>
-<Prose><p>{"The official "} <Link href="https://faq.whatsapp.com/539178204879377/" className={inlineLink}>{"WhatsApp formatting help"}</Link> {" lists the same syntax, and the list, quote and inline code options arrived in February 2024. There is no native underline and no coloured text code, whatever a forwarded message claims."}</p></Prose>
-<Prose><p>{"Native codes do not render in a profile name, About line, status text or group name, where the symbols simply show. Those fields are exactly where Unicode whatsapp fancy text earns its place, while chats are better served by the codes above."}</p></Prose>
+<Prose><p>{"The official "} <a href="https://faq.whatsapp.com/539178204879377/" target="_blank" rel="noopener noreferrer" className={inlineLink}>{"WhatsApp formatting help"}</a> {" lists the same syntax, and the list, quote and inline code options arrived in February 2024. There is no native underline and no coloured text code, whatever a forwarded message claims."}</p></Prose>
+<Prose><p>{"Native codes do not render in a profile name, About line, status text or group name, where the symbols simply show. Those fields are exactly where Unicode styled text earns its place, while chats are better served by the codes above."}</p></Prose>
 </Section>
 <Section id="where-it-works">
 <SectionHeading icon={LayoutGrid}>{"Where styled text works on WhatsApp"}</SectionHeading>
@@ -114,7 +115,7 @@ export function WhatsAppContent() {
 </div>
 <StyledTable caption="whatsapp table" head={["Field", "Limit", "Styled text", "Watch out"]}>
 <tr className={rowClass}><td className={firstCellClass}>{"Profile name"}</td><td className={cellClass}>{"25 characters"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"People who saved you see their saved name"}</td></tr>
-<tr className={rowClass}><td className={firstCellClass}>{"About"}</td><td className={cellClass}>{"Emoji plus 50 characters, timed"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Older builds still show a 139 character field"}</td></tr>
+<tr className={rowClass}><td className={firstCellClass}>{"About"}</td><td className={cellClass}>{`Emoji plus ${platformLimit("whatsappAbout")} characters, timed`}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Older builds still show a 139 character field"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Text status"}</td><td className={cellClass}>{"700 characters, reported"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Disappears after 24 hours"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Status caption"}</td><td className={cellClass}>{"1,024 characters, reported"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Caption editable for 15 minutes"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Group name"}</td><td className={cellClass}>{"100 characters"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Admins may control who can edit"}</td></tr>
@@ -124,25 +125,26 @@ export function WhatsAppContent() {
 <tr className={rowClass}><td className={firstCellClass}>{"Chat message"}</td><td className={cellClass}>{"Long messages allowed"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Codes render here, Unicode also works"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Broadcast list"}</td><td className={cellClass}>{"256 contacts per list"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Recipients must have saved your number"}</td></tr>
 </StyledTable>
-<Prose><p>{"A whatsapp style name fits the profile field when it stays short, and a stylish whatsapp name with two symbols usually fits more comfortably than a full sentence. Anyone who saved your number under their own label will keep seeing that label instead of your styled name. Business display names face review rules against emoji and symbols, and the new optional usernames rolling out gradually are plain handles, so styling belongs in the profile name rather than either of those fields."}</p></Prose>
+<Prose><p>{"A styled name fits the profile field when it stays short, and a name with two symbols usually fits more comfortably than a full sentence. Anyone who saved your number under their own label will keep seeing that label instead of your styled name. Business display names face review rules against emoji and symbols, and the new optional usernames rolling out gradually are plain handles, so styling belongs in the profile name rather than either of those fields."}</p></Prose>
 </Section>
 <Section id="name-rules" tinted>
 <SectionHeading icon={AtSign}>{"Name, About and status rules"}</SectionHeading>
+<Prose><p>{"Official sources: "} <a href="https://faq.whatsapp.com/752120927696324/?cms_platform=web" target="_blank" rel="noopener noreferrer" className={inlineLink}>{"WhatsApp Help Centre on About"}</a> {" and "} <a href="https://faq.whatsapp.com/859240711908360/?cms_platform=android" target="_blank" rel="noopener noreferrer" className={inlineLink}>{"on profile names"}</a> {" give the About and profile-name limits. Other figures in the table are reported."}</p></Prose>
 <Prose><p>{"Counting is where styled names surprise people, because many fancy letters are stored as two units instead of one. A 25 character profile field can therefore hold roughly 12 fully styled letters, even though the name looks short on screen."}</p></Prose>
 <Prose><p>{"The name checker above includes a WhatsApp name option set to 25, so paste a finished style into the box and read the count before saving. Symbols, spaces and emoji add their own units, which is why framed names run out of room first."}</p></Prose>
-<Prose><p>{"About changed recently: the current personal About is an emoji plus up to 50 characters that expires after a chosen duration, as of December 2026. The familiar 139 character About still appears on older builds and on business profiles, so two phones can honestly show different limits."}</p></Prose>
+<Prose><p>{`About changed recently: the current personal About is an emoji plus up to ${platformLimit("whatsappAbout")} characters that expires after a chosen duration, as of December 2026. The familiar 139 character About still appears on older builds and on business profiles, so two phones can honestly show different limits.`}</p></Prose>
 <Prose><p>{"Status text disappears after 24 hours, and a caption can be edited within 15 minutes of posting. Mentions in photo and video status are private and capped at five people, while text and voice status cannot mention anyone yet."}</p></Prose>
 </Section>
 <Section id="symbols-and-ideas">
 <SectionHeading icon={Star}>{"Symbols, names and ready-made ideas"}</SectionHeading>
-<Prose><p>{"Symbols do the decorating when an alphabet alone feels plain, and whatsapp symbols text styles add hearts, stars, flowers and dividers around ordinary words. The Customize panel groups those marks so a name can gain one symbol pair without a full frame."}</p></Prose>
-<Prose><p>{"For symbols for whatsapp status, a short line with one divider reads better than a wall of marks on a small screen. Try a moon and star pair for night status, or a flower pair for a morning greeting, then stop before the words get crowded."}</p></Prose>
-<Prose><p>{"Searches for a style name whatsapp, a whatsapp name stylish result or whatsapp stylish text usually want a name that still reads at a glance. One alphabet, one symbol pair and correct spelling beat three alphabets mixed together, especially for family groups."}</p></Prose>
-<Prose><p>{"Superscript and subscript letters are part of this toolkit too, because superscript in whatsapp messages makes exponents and footnote-style notes visible. The small alphabets on this page cover casual use, and the FAQ below explains the exact typing method."}</p></Prose>
+<Prose><p>{"Symbols do the decorating when an alphabet alone feels plain, adding hearts, stars, flowers and dividers around ordinary words. The Customize menu groups those marks so a name can gain one symbol pair without a full frame."}</p></Prose>
+<Prose><p>{"For a status, a short line with one divider reads better than a wall of marks on a small screen. Try a moon and star pair for night status, or a flower pair for a morning greeting, then stop before the words get crowded."}</p></Prose>
+<Prose><p>{"A styled name still has to read at a glance. One alphabet, one symbol pair and correct spelling beat three alphabets mixed together, especially for family groups."}</p></Prose>
+<Prose><p>{"Superscript and subscript letters are part of this toolkit too, because superscript makes exponents and footnote-style notes visible in messages. The small alphabets on this page cover casual use, and the FAQ below explains the exact typing method."}</p></Prose>
 <Prose><p>{"Urdu, Hindi and Arabic letters have no styled Unicode alphabets, so those words stay unchanged inside a frame. Put the decoration around the line, keep the script itself plain, and the result still looks deliberate on every phone."}</p></Prose>
 </Section>
 <Section id="image-fonts" tinted>
-<SectionHeading icon={ImageIcon}>{"Image fonts in this whatsapp font generator"}</SectionHeading>
+<SectionHeading icon={ImageIcon}>{"Image fonts for status artwork"}</SectionHeading>
 <Prose><p>{"Under Image Fonts, actual typefaces become downloadable pictures, 24 in total, including Great Vibes, Dancing Script, Pacifico, Lobster, Cinzel, Bebas Neue and Luckiest Guy. Every design exports as PNG or SVG, with controls for colour, size and backdrop."}</p></Prose>
 <Prose><p>{"Pictures suit status slides, greeting cards and group icons, where the words are part of the artwork. They cannot go into a profile name, About line or chat as editable text, so the copy and paste tab remains the right tool for fields. The "} <Link href="https://lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {" holds the wider alphabet library behind these curated cards."}</p></Prose>
 </Section>
@@ -153,7 +155,7 @@ export function WhatsAppContent() {
 <SubHeading>{"Why will WhatsApp not save my profile name?"}</SubHeading>
 <Prose><p>{"The styled version is probably over 25 counted units, even if it looks like 14 letters. Shorten the name, drop a symbol pair, or use a plainer alphabet where letters count once instead of twice."}</p></Prose>
 <SubHeading>{"Why did my About limit change?"}</SubHeading>
-<Prose><p>{"WhatsApp replaced the long About field with a timed emoji plus 50 character version on newer builds, as of December 2026. A friend on an older build may still see 139 characters, and business profiles keep their own About rules."}</p></Prose>
+<Prose><p>{`WhatsApp replaced the long About field with a timed emoji plus ${platformLimit("whatsappAbout")} character version on newer builds, as of December 2026. A friend on an older build may still see 139 characters, and business profiles keep their own About rules.`}</p></Prose>
 <SubHeading>{"Why do asterisks show instead of bold text?"}</SubHeading>
 <Prose><p>{"The code only renders in chats and captions, not in names, About lines, status text or group titles. Inside a chat, check that the symbols touch the words with no space, like "} <code className={codeClass}>{"*this*"}</code> {" rather than "} <code className={codeClass}>{"* this *"}</code> {"."}</p></Prose>
 <SubHeading>{"Why can nobody search for my styled message?"}</SubHeading>

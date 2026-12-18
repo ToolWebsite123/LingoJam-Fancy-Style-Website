@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 /**
  * Audit-fix sweep for the 10 Fancy Text Tools pages: jump links, OG,
- * breadcrumb schema, related tools, image order, FAQ, platform-preview
+ * breadcrumb schema, related tools, image order, FAQ, no preview panel
  * picker, Copy All/Share enabled state, small-text duplicates, monospace
  * table, custom heading/decoration/image fonts. Runs on desktop + mobile
  * projects; screenshots land in test-results/audit-fix-*.png.
@@ -40,7 +40,7 @@ for (const { slug, prefix } of PAGES) {
     await page.goto(`/${slug}`, { waitUntil: "domcontentloaded" });
     await expect(page.locator("h1")).toHaveCount(1);
     const h1 = (await page.locator("h1").innerText()).replace(/\s+/g, " ").trim();
-    expect(h1).toContain(" Generator");
+    expect(h1).toMatch(/ (Generator|Builder)$/); // Audit Part 3 renamed Custom Style Builder
     expect(h1).not.toMatch(/StyleGenerator|FontGenerator|TextGenerator|CapsGenerator/);
 
     // Tool input present with default text; typing updates cards.
@@ -83,20 +83,9 @@ for (const { slug, prefix } of PAGES) {
       )
       .toBeGreaterThan(20);
 
-    // Platform Preview picker: page-filtered, deduped names.
-    const styleSelect = page.getByTestId("platform-preview-style");
-    await styleSelect.scrollIntoViewIfNeeded();
-    const optionTexts = await styleSelect
-      .locator("option")
-      .allInnerTexts();
-    expect(optionTexts.length).toBeGreaterThan(10);
-    expect(new Set(optionTexts).size).toBe(optionTexts.length);
-    if (prefix) {
-      // Curated page: never the full ~1795 library.
-      expect(optionTexts.length).toBeLessThan(300);
-    } else {
-      expect(optionTexts.length).toBeLessThan(1795);
-    }
+    // No builder/preview panels (Max 18 Dec 2026): stylish cards only.
+    await expect(page.getByTestId("platform-preview")).toHaveCount(0);
+    await expect(page.getByTestId("platform-preview-style")).toHaveCount(0);
 
     // Content + FAQ present.
     await expect(
@@ -106,11 +95,11 @@ for (const { slug, prefix } of PAGES) {
     expect(faqCount).toBeGreaterThanOrEqual(9);
     if (slug === "gothic-font-generator") expect(faqCount).toBe(10);
 
-    // Related Tools: exactly 5, no Home slot.
+    // Related Tools: exactly 5 (6 on fancy, Audit Part 3), no Home slot.
     const relatedLinks = page.locator(
       '[aria-labelledby="related-tools-heading"] a',
     );
-    await expect(relatedLinks).toHaveCount(5);
+    await expect(relatedLinks).toHaveCount(slug === "fancy-text-generator" ? 6 : 5);
     const relatedHrefs = await relatedLinks.evaluateAll((els) =>
       els.map((el) => el.getAttribute("href")),
     );

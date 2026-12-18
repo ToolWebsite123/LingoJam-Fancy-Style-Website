@@ -32,7 +32,7 @@ export const GOTHIC_FAQ_ITEMS: readonly HomeFaqItem[] = [
   {
     question: "Is gothic text the same as old English text?",
     answer:
-      "For copying and pasting, yes. Old English text and gothic text searches return the same Fraktur characters; the label describes the look, not the language.",
+      "For copying and pasting, yes. Both labels describe the same Fraktur characters and the look, not the language.",
   },
   {
     question: "Is this an Old English translator?",
@@ -101,7 +101,7 @@ const FORMATS = [
 ] as const;
 
 const TAKEAWAYS = [
-  "Gothic, blackletter, Fraktur and Old English generators all give the same Unicode characters.",
+  "Gothic, blackletter, Fraktur and Old English labels all give the same Unicode characters here.",
   "Five light Fraktur capitals come from an older block, and no gothic digits exist.",
   "Each gothic letter uses two units of most character limits.",
   "Tattoos and print need a PNG or real font, not pasted text.",
@@ -113,7 +113,7 @@ const STEPS = [
   "Browse the styles, search by name, or sort by Popular or A to Z.",
   "Add crosses, daggers or frames with Decorate, or blend styles with Customize.",
   "Copy one style, or Copy All to test several at once.",
-  "Use Platform Preview to see the line in eight social layouts first.",
+  "Copy the card you like and check the pasted line in the destination app first.",
 ] as const;
 
 const NAMES = [
@@ -413,7 +413,7 @@ export function GothicContent() {
       {/* Intro — content H1 rendered as styled H2 (single H1 stays in hero) */}
       <Section id="gothic-font-generator-intro">
         <SectionHeading icon={Crown}>
-          Gothic Font Generator: Old English Letters and Blackletter Text
+          Old English and blackletter styles
         </SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0">
@@ -456,7 +456,7 @@ export function GothicContent() {
 
       <Section id="what-is-a-gothic-font-generator" tinted>
         <SectionHeading icon={Sparkles}>
-          What is a gothic font generator?
+          What gothic text is, and is not
         </SectionHeading>
         <Prose>
           <p>
@@ -508,9 +508,6 @@ export function GothicContent() {
         </ul>
         <Prose>
           <p className="mt-6">
-            People also search for a gothic text maker, old English font
-            generator, old English text generator or medieval font generator.
-            All of those searches lead to this one free page.
           </p>
         </Prose>
       </Section>
@@ -594,8 +591,8 @@ export function GothicContent() {
         <SubHeading>Four things the word gothic can mean</SubHeading>
         <Prose>
           <p className="mt-3">
-            Gothic is an overloaded word in type, so check which meaning a
-            search intends:
+            Gothic is an overloaded word in type, so check which meaning
+            applies:
           </p>
         </Prose>
         <ul className="mt-4 space-y-3">

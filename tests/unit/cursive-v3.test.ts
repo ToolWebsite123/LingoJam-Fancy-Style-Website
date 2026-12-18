@@ -12,12 +12,12 @@ const NEW_IDS = [
 ] as const;
 
 describe("cursive v3 expansion", () => {
-  it("adds 18 cursive styles; page lists 128, registry 1795", () => {
+  it("adds 18 cursive styles; page lists 128, registry 1759", () => {
     for (const id of NEW_IDS) expect(getStyleById(id), id).toBeDefined();
     expect(MVP_TOOL_PAGES["cursive-font-generator"].styleIds).toHaveLength(128);
-    expect(TEXT_STYLES.length).toBe(1795);
-    // custom-alpha plain presets intentionally match their base alphabets
-    const pool = TEXT_STYLES.filter((s) => !s.id.startsWith("custom-alpha-"));
+    expect(TEXT_STYLES.length).toBe(1759);
+    // Audit Part 2: no duplicate custom-alpha styles remain
+    const pool = TEXT_STYLES;
     const outputs = pool.map((s) => s.transform("Hello World 2026"));
     expect(new Set(outputs).size).toBe(outputs.length);
   });

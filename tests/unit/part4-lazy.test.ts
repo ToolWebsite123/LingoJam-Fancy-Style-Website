@@ -14,11 +14,14 @@ describe("Part 4 item 23 lazy style rendering", () => {
     expect(FULL_CATALOG_LAZY_RENDER_COUNT).toBe(40);
     expect(LOAD_MORE_INCREMENT).toBe(40);
   });
-  it("StyleList uses IntersectionObserver with Load More fallback", () => {
+  it("StyleList loads more on click only, never on scroll (Audit Part 2)", () => {
     const src = readFileSync("components/StyleList.tsx", "utf8");
-    expect(src).toContain("IntersectionObserver");
-    expect(src).toContain("lazy-load-sentinel");
+    expect(src).not.toContain("new IntersectionObserver");
+    // lazy-load-sentinel testid is kept as the Load More panel container
+    // for e2e compatibility; it no longer triggers loading on scroll.
     expect(src).toContain("load-more-styles-button");
+    // Final partial batch must stay reachable (remaining 1..39).
+    expect(src).toContain("remainingCount > 0");
     // only visible slice is transformed
     expect(src).toContain("styles.slice(renderStart, renderEnd)");
   });
@@ -37,10 +40,10 @@ describe("Part 4 item 23 lazy style rendering", () => {
     expect(src).toContain("return filteredStyles");
     expect(src).toContain("styles={curatedStyles ?? TEXT_STYLES}");
   });
-  it("symbols render 40 first with IO batches and reset on filter", () => {
+  it("symbols render 40 first, Show more click only (Audit Part 2)", () => {
     const src = readFileSync("components/SymbolsTool.tsx", "utf8");
     expect(src).toContain("const PAGE_SIZE = 40");
-    expect(src).toContain("IntersectionObserver");
+    expect(src).not.toContain("new IntersectionObserver");
     expect(src).toContain("symbols-show-more");
   });
 });

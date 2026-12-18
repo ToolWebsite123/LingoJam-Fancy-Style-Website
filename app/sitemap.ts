@@ -8,13 +8,13 @@ import { buildCanonicalUrl } from "@/lib/seo/metadata";
  * live static pages (no unbuilt or noindexed URLs).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  // Audit Part 5: no lastModified — real per-page edit dates are not tracked,
+  // and request/build time would be a false freshness signal. Omit unknown.
   const entries: MetadataRoute.Sitemap = [];
 
   for (const tool of getLiveTools()) {
     entries.push({
       url: buildCanonicalUrl(tool.url),
-      lastModified,
       changeFrequency: tool.url === "/" ? "weekly" : "monthly",
       priority: tool.url === "/" ? 1.0 : 0.85,
     });
@@ -23,7 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const url of ["/tools"]) {
     entries.push({
       url: buildCanonicalUrl(url),
-      lastModified,
       changeFrequency: "monthly",
       priority: 0.85,
     });
@@ -32,7 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const page of LIVE_STATIC_PAGES) {
     entries.push({
       url: buildCanonicalUrl(page.url),
-      lastModified,
       changeFrequency: "yearly",
       priority: page.url === "/about" || page.url === "/contact" ? 0.5 : 0.3,
     });

@@ -9,7 +9,6 @@ import {
   Plus,
   Trash2,
 } from "lucide-react";
-import { PlatformPreview, type PlatformPreviewMode } from "@/components/PlatformPreview";
 import {
   BIO_BUILDER_STYLE_IDS,
   BIO_DIVIDERS,
@@ -32,16 +31,6 @@ import { getStyleById } from "@/lib/unicode/registry";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { cn } from "@/lib/utils/cn";
 
-const PREVIEW_MODE: Record<BioPlatformId, PlatformPreviewMode> = {
-  instagram: "instagram-bio",
-  tiktok: "tiktok-bio",
-  "free-fire": "free-fire",
-  discord: "discord-profile",
-  x: "x-profile",
-  facebook: "facebook",
-  whatsapp: "whatsapp",
-};
-
 let lineCounter = 0;
 function nextLineId(): string {
   lineCounter += 1;
@@ -58,8 +47,8 @@ const DEFAULT_LINES: BioBuilderLine[] = [
 /**
  * Multi-platform Bio Builder: line-by-line editor (add / remove / reorder,
  * per-line registry style, emoji & symbol picker, divider insert),
- * platform select with honest per-platform character counter, live
- * PlatformPreview mockup, presets, and copy-whole-bio.
+ * platform select with honest per-platform character counter, presets,
+ * exact copy-text output, and copy-whole-bio. No preview mockup panel.
  */
 export function BioBuilder() {
   const [lines, setLines] = useState<BioBuilderLine[]>(DEFAULT_LINES);
@@ -473,14 +462,9 @@ export function BioBuilder() {
           </p>
         </div>
 
-        {/* Preview column */}
+        {/* Exact output column */}
         <div className="min-w-0">
-          <PlatformPreview
-            exactText={bioText}
-            platform={PREVIEW_MODE[platformId]}
-            hideControls
-          />
-          <div className={cn(card, "mt-4")}>
+          <div className={card}>
             <p className="text-[11px] font-bold tracking-[0.04em] text-text-secondary uppercase">
               Your bio (exact copy text)
             </p>

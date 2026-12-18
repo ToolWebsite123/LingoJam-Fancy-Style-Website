@@ -49,10 +49,10 @@ test.describe("Facebook Fonts page content", () => {
       const bodyOverflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
       expect(bodyOverflow).toBeLessThanOrEqual(0);
     }
-    // checker defaults Facebook bio 101; FacebookPanel present
+    // checker defaults Facebook bio 101; no builder/preview panel (Max 18 Dec)
     await page.goto("/facebook-fonts");
-    await expect(page.getByTestId("facebook-panel")).toBeVisible();
-    await expect(page.getByTestId("facebook-post-preview")).toBeVisible();
+    await expect(page.getByTestId("facebook-panel")).toHaveCount(0);
+    await expect(page.getByTestId("facebook-post-preview")).toHaveCount(0);
     await expect(page.getByTestId("name-limit-platform")).toHaveValue("facebook-bio");
     await expect(page.getByTestId("name-limit-counts")).toContainText("/101");
     const input=page.locator("textarea, input[type='text']").first();

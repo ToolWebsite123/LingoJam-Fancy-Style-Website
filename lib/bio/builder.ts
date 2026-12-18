@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { BIO_LINE_STYLE_IDS, BIO_TEMPLATES } from "@/lib/instagram/bio";
 import { FF_BIO_LIMIT } from "@/lib/freefire/freefire";
 import { getStyleById, getStylesByCategory } from "@/lib/unicode/registry";
@@ -38,15 +39,15 @@ export const BIO_PLATFORMS: readonly BioPlatform[] = [
   {
     id: "instagram",
     label: "Instagram",
-    limit: 150,
+    limit: platformLimit("instagramBio"),
     limitLabel: "Instagram bio limit",
     countMode: "utf16",
-    note: "Fancy mathematical letters count double toward Instagram's limit, so the counter uses the true styled length.",
+    note: "Instagram may count fancy mathematical letters double toward its limit, so the counter uses the styled length to stay safe.",
   },
   {
     id: "tiktok",
     label: "TikTok",
-    limit: 80,
+    limit: platformLimit("tiktokBio"),
     limitLabel: "TikTok bio limit",
     countMode: "grapheme",
     note: "TikTok bios are short — keep it to two or three punchy lines.",
@@ -62,34 +63,34 @@ export const BIO_PLATFORMS: readonly BioPlatform[] = [
   {
     id: "discord",
     label: "Discord",
-    limit: 190,
+    limit: platformLimit("discordBio"),
     limitLabel: "Discord About Me limit",
     countMode: "grapheme",
-    note: "Discord About Me allows longer bios; line breaks are kept.",
+    note: "Discord About Me allows 300 characters; line breaks are kept.",
   },
   {
     id: "x",
     label: "X",
-    limit: 160,
+    limit: platformLimit("xBio"),
     limitLabel: "X bio limit",
     countMode: "grapheme",
-    note: "X bios cap at 160 characters.",
+    note: `X bios cap at ${platformLimit("xBio")} characters.`,
   },
   {
     id: "facebook",
     label: "Facebook",
-    limit: 101,
+    limit: platformLimit("facebookBio"),
     limitLabel: "Facebook intro limit",
     countMode: "grapheme",
-    note: "Facebook profile intro is limited to 101 characters.",
+    note: `Facebook profile intro is limited to ${platformLimit("facebookBio")} characters.`,
   },
   {
     id: "whatsapp",
     label: "WhatsApp",
-    limit: 139,
+    limit: platformLimit("whatsappAbout"),
     limitLabel: "WhatsApp About limit",
     countMode: "grapheme",
-    note: "WhatsApp About text is limited to 139 characters.",
+    note: "WhatsApp About is an emoji plus up to 50 characters of text (official); older builds may still show 139.",
   },
 ] as const;
 

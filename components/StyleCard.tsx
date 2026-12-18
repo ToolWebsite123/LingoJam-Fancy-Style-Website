@@ -4,6 +4,7 @@ import { memo, useEffect, useId, useRef, useState } from "react";
 import { Check, Columns2, Copy, Heart, ImageDown, Info } from "lucide-react";
 import { CompatibilityBadge } from "@/components/CompatibilityBadge";
 import { ShareStyleMenu } from "@/components/ShareStyleMenu";
+import { StyleCardCounts } from "@/components/StyleCardCounts";
 import {
   clampedOutputFontSize,
   useExpandableOutput,
@@ -18,6 +19,11 @@ interface StyleCardProps {
   styleItem: TextStyle;
   output: string;
   rawInput: string;
+  plainText?: string;
+  appLimit?: number;
+  ffBudget?: number;
+  ffBudgetLabel?: string;
+  xWeightedCount?: boolean;
   toolPath: string;
   decoratorId?: string;
   fontSize: number;
@@ -42,6 +48,11 @@ export const StyleCard = memo(function StyleCard({
   styleItem,
   output,
   rawInput,
+  plainText,
+  appLimit,
+  ffBudget,
+  ffBudgetLabel,
+  xWeightedCount = false,
   toolPath,
   decoratorId = "none",
   fontSize,
@@ -95,6 +106,20 @@ export const StyleCard = memo(function StyleCard({
     }
   }
 
+  async function triggerCopyPlain() {
+    const plain = plainText ?? rawInput;
+    if (!plain) return;
+    const result = await copyTextToClipboard(plain);
+    if (result.ok) {
+      setCopyState("copied");
+      resetTimerRef.current = setTimeout(() => setCopyState("idle"), 1600);
+      onShareFeedback?.("Plain text copied ✓");
+    } else {
+      setCopyState("error");
+      resetTimerRef.current = setTimeout(() => setCopyState("idle"), 3200);
+    }
+  }
+
   function handleCardClick() {
     if (shouldSuppressClick()) return;
     const selection =
@@ -125,12 +150,12 @@ export const StyleCard = memo(function StyleCard({
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 space-y-1">
           <div className="flex min-w-0 items-center gap-1">
-            <h3
+            <p
               title={styleItem.name}
               className="line-clamp-2 font-heading text-sm leading-snug font-semibold tracking-tight break-words text-text-main sm:line-clamp-1"
             >
               {styleItem.name}
-            </h3>
+            </p>
 
             <div
               className="relative inline-flex shrink-0"
@@ -188,6 +213,14 @@ export const StyleCard = memo(function StyleCard({
             </span>
             <CompatibilityBadge styleItem={styleItem} />
           </span>
+          <StyleCardCounts
+            styleId={styleItem.id}
+            output={output}
+            appLimit={appLimit}
+            ffBudget={ffBudget}
+            ffBudgetLabel={ffBudgetLabel}
+            xWeightedCount={xWeightedCount}
+          />
         </div>
 
         {/* Compare + Share + Favorite ♡ icon buttons in top-right corner */}
@@ -305,6 +338,17 @@ export const StyleCard = memo(function StyleCard({
               <span>Copy</span>
             </>
           )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void triggerCopyPlain()}
+          aria-label={`Copy plain text for ${styleItem.name}`}
+          title="Copy plain text"
+          data-testid={`copy-plain-${styleItem.id}`}
+          className="inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-xl border border-border-subtle bg-bg-card px-2.5 text-xs font-semibold text-text-secondary transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+        >
+          Plain
         </button>
 
         <button

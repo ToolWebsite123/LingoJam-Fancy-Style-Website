@@ -7,7 +7,8 @@ import {
   fancyToolbarButtonClass,
   SafeOnlyToggleItem,
   stickyFilterBarClass,
-  StyleSearchSort,
+  StyleSearch,
+  StyleSort,
   type CustomizeMenuProps,
 } from "@/components/FancyControlRows";
 import type { StyleSortOption } from "@/components/ResultsToolbar";
@@ -115,13 +116,13 @@ export function CursiveControlRows(props: CursiveControlRowsProps) {
     "absolute -top-1 -right-1 inline-flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#800F3A] px-1 text-[10px] leading-none font-bold text-white ring-2 ring-white dark:ring-[#1a0a10]";
 
   return (
+    <div className="flex flex-col gap-2">
+      <StyleSearch
+        styleQuery={styleQuery}
+        onStyleQueryChange={onStyleQueryChange}
+      />
     <div data-testid="results-toolbar" data-sticky-filter-bar="true" className={stickyFilterBarClass}>
-        <StyleSearchSort
-          styleQuery={styleQuery}
-          onStyleQueryChange={onStyleQueryChange}
-          sortMode={sortMode}
-          onSortModeChange={onSortModeChange}
-        />
+        <StyleSort sortMode={sortMode} onSortModeChange={onSortModeChange} />
 
         <ControlMenu
           testId="category-menu"
@@ -361,6 +362,7 @@ className="menu-chip"
 
           <CustomizeMenu {...customizeProps} />
         </div>
+    </div>
     </div>
   );
 }

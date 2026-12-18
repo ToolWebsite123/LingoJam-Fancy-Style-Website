@@ -22,7 +22,7 @@ import { withTableDataLabels } from "./contentTableLabels";
 export const SMALL_CAPS_FAQ_ITEMS: readonly HomeFaqItem[] = [
   { question: "What is small caps used for?", answer: "Headings, names, bios, channel labels and acronyms that should look formal without shouting. In print it also marks opening words and speaker names. Online it gives a clean, engraved look in one paste." },
   { question: "Is this site connected to lingojam.com?", answer: "No, this is LingoJam Online, an independent project at lingojam.online, separate from lingojam.com. Every tool and page here is our own work." },
-  { question: "Do I need to install a small caps font?", answer: "A small caps font generator copy and paste result needs no install, because the letters are Unicode characters. Image fonts download as PNG or SVG under the Open Font License." },
+  { question: "Do I need to install a small caps font?", answer: "A copy and paste result needs no install, because the letters are Unicode characters. Image fonts download as PNG or SVG under the Open Font License." },
   { question: "Why do numbers stay the same size?", answer: "Unicode never encoded small capital digits, so numbers keep their normal height. Superscript or subscript variants can shrink a year visually. Check support before using them in a game name." },
   { question: "Can I use small caps in a username?", answer: "Handles accept plain letters, digits, periods and underscores, so styled letters usually fail there. Use display names, nicknames and bios instead, keeping the handle searchable." },
   { question: "How do I type small caps on my phone?", answer: "Generate the text here, copy a style, then long-press and paste in the destination app. There is no phone keyboard setting for true small capitals. Save favorites so repeat names take seconds." },
@@ -83,7 +83,7 @@ export function SmallCapsContent() {
   return (
     <div data-testid="small-caps-content">
       <Section id="small-caps-generator-intro">
-        <SectionHeading icon={CaseSensitive}>{"Small Caps Generator"}</SectionHeading>
+        <SectionHeading icon={CaseSensitive}>{"Miniature capitals at a glance"}</SectionHeading>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0 space-y-4">
             <Prose><p>{"A small caps generator turns ordinary words into neat capital-shaped letters at lowercase height, like ʜᴇʟʟᴏ ᴡᴏʀʟᴅ, ready for a name, bio or heading. Inside are 128 styles and 24 image fonts, with the missing X and plain digits explained."}</p></Prose>
@@ -98,18 +98,17 @@ export function SmallCapsContent() {
         </div>
       </Section>
       <Section id="small-caps-generator-small-caps-font-copy-and-paste" tinted>
-        <SectionHeading icon={Sparkles}>{"Small Caps Generator: Small Caps Font Copy and Paste"}</SectionHeading>
+        <SectionHeading icon={Sparkles}>{"Small caps styles you can copy"}</SectionHeading>
         <Prose><p>{"Type once and every style updates together. The 128 styles sit in Classic (40), Decorated (52) and Framed (36) groups, with a Safe-only switch narrowing the grid to 6."}</p></Prose>
         <Prose><p>{"TRY samples load Minimal Bio, Design Studio, Royal Name, Est. 2026, Chapter One and Location. RECIPES such as Logo, Instagram Bio, Heading, Discord Channel and Wedding apply a ready-made look in one tap."}</p></Prose>
-        <Prose><p>{"One honest limit belongs up front: Unicode has 25 true small capital letters, and X is missing. The letter x stays plain because no small capital X exists, while q uses the true ꞯ on this page. Anyone promising a perfect 26-letter set is hiding that gap."}</p></Prose>
+        <Prose><p>{"One honest limit belongs up front: Unicode has 25 true small capital letters, and X is missing, so x stays plain. This tool also writes q as ǫ, a look-alike substitute, not the true small capital ꞯ, because many phone fonts cannot draw ꞯ yet. Anyone promising a perfect 26-letter set is hiding those gaps."}</p></Prose>
       </Section>
       <Section id="what-is-small-caps-text">
         <SectionHeading icon={Copy}>{"What is small caps text?"}</SectionHeading>
         <Prose><p>{"What is small caps? Unlike full caps, small caps use capital shapes near lowercase height instead of towering over the line. Printers have used the effect for headings, acronyms and opening words for centuries. On social apps the same look is faked with special Unicode characters."}</p></Prose>
         <Prose><p>{"Those characters are not a font file, whatever a small caps font label suggests. Each letter is swapped for a different character, such as ʜ for h, so the style travels with plain text. That is why a small caps copy and paste result keeps its shape inside another app."}</p></Prose>
         <Prose><p>{"All 25 dedicated letters have Unicode category Ll, meaning lowercase letter, despite their capital shape. Software treats ʜᴇʟʟᴏ as lowercase text, not shouting."}</p></Prose>
-        <Prose><p>{"People also search for a small cap generator, a small cap text generator or a small cap font generator when they mean the same swap. The singular wording changes nothing about the output."}</p></Prose>
-      </Section>
+              </Section>
       <Section id="how-to-use-the-small-caps-generator" tinted>
         <SectionHeading icon={Layers}>{"How to use the small caps generator"}</SectionHeading>
         <ol className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -126,7 +125,7 @@ export function SmallCapsContent() {
           <li key={2} className="relative overflow-hidden rounded-3xl border border-border-subtle bg-bg-card p-6 pt-7 shadow-[var(--shadow-list)]">
             <span aria-hidden="true" className="absolute -top-3 right-3 font-display text-6xl font-bold text-brand-primary/10">3</span>
             <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#800F3A] text-base font-bold text-white">3</span>
-            <p className="relative text-[15px] leading-relaxed text-text-secondary">{"Use small caps generator copy and paste by tapping Copy, or Copy All for several options. Share sends a style to another app."}</p>
+            <p className="relative text-[15px] leading-relaxed text-text-secondary">{"Tap Copy to take a style, or Copy All for several options. Share sends a style to another app."}</p>
           </li>
           <li key={3} className="relative overflow-hidden rounded-3xl border border-border-subtle bg-bg-card p-6 pt-7 shadow-[var(--shadow-list)]">
             <span aria-hidden="true" className="absolute -top-3 right-3 font-display text-6xl font-bold text-brand-primary/10">4</span>
@@ -134,12 +133,12 @@ export function SmallCapsContent() {
             <p className="relative text-[15px] leading-relaxed text-text-secondary">{"Paste into the destination field, then check the result on that device. Test words with q, f and s before saving a name."}</p>
           </li>
         </ol>
-        <Prose><p>{"Small caps generator output should be previewed where it will live, because each app draws these characters differently. Platform Preview shows eight layouts, and a name-limit checker estimates fit for six platforms."}</p></Prose>
+        <Prose><p>{"Output should be checked where it will live, because each app draws these characters differently. The style cards show what will copy, and a name-limit checker estimates fit for six platforms."}</p></Prose>
         <Prose><p>{"Decorate adds frames plus digit and case controls. Customize adjusts size, order and view, while Favorites keeps styles you reuse."}</p></Prose>
       </Section>
       <Section id="small-caps-styles-you-can-make">
         <SectionHeading icon={WholeWord}>{"Small caps styles you can make"}</SectionHeading>
-        <Prose><p>{"The core choice is capitalization mode. The all small caps generator mode converts every letter, giving ʜᴇʟʟᴏ ᴡᴏʀʟᴅ with digits plain. The Small Caps style keeps initial capitals full size, the classic typographic pattern."}</p></Prose>
+        <Prose><p>{"The core choice is capitalization mode. One mode converts every letter, giving ʜᴇʟʟᴏ ᴡᴏʀʟᴅ with digits plain. The Small Caps style keeps initial capitals full size, the classic typographic pattern."}</p></Prose>
         <StyledTable caption="Small caps styles you can make table" head={["Style", "Example", "Best for"]}>
           <tr className={rowClass}><td className={firstCellClass}>{"All Small Caps"}</td><td className={cellClass}>{"ʜᴇʟʟᴏ ᴡᴏʀʟᴅ"}</td><td className={cellClass}>{"Uniform names and labels"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Small Caps"}</td><td className={cellClass}>{"Hᴇʟʟᴏ Wᴏʀʟᴅ"}</td><td className={cellClass}>{"Headings with tall initials"}</td></tr>
@@ -149,17 +148,17 @@ export function SmallCapsContent() {
           <tr className={rowClass}><td className={firstCellClass}>{"Decorated and Framed"}</td><td className={cellClass}>{"✦ ʜᴇʟʟᴏ ✦"}</td><td className={cellClass}>{"Royal names and channels"}</td></tr>
         </StyledTable>
         <Prose><p>{"Modes matter beyond this page: keep capitals, all small, title or word initial and sentence initial are the four patterns generators offer. Headings suit tall initials, while usernames read cleaner fully uniform."}</p></Prose>
-        <Prose><p>{"A bold small caps generator or small caps bold font generator cannot add true weight, since no bold partner set exists. For heavy letters, use the "} <Link href="/bold-font-generator" className={inlineLink}>{"bold font generator"}</Link> {"."}</p></Prose>
-        <Prose><p>{"A small caps fonts generator page can mix stars, lines and brackets around letters. Those decorations add characters, so keep them out of tight game nicknames."}</p></Prose>
+        <Prose><p>{"Small caps cannot add true bold weight, since no bold partner set exists. For heavy letters, use the "} <Link href="/bold-font-generator" className={inlineLink}>{"bold font generator"}</Link> {"."}</p></Prose>
+        <Prose><p>{"Decorations can mix stars, lines and brackets around letters. Those decorations add characters, so keep them out of tight game nicknames."}</p></Prose>
       </Section>
       <Section id="small-caps-alphabet-letters-and-numbers" tinted>
         <SectionHeading icon={CaseSensitive}>{"Small caps alphabet, letters and numbers"}</SectionHeading>
-        <Prose><p>{"Tap a letter to copy it from the chart below, as a small caps letter generator and small caps letters generator in one. The smallcaps alphabet runs ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘꞯʀꜱᴛᴜᴠᴡxʏᴢ, and c, o, s, v, w and z barely change."}</p></Prose>
+        <Prose><p>{"Tap a letter to copy it from the chart below. The alphabet as this tool writes it runs ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ, and c, o, s, v, w and z barely change."}</p></Prose>
         <StyledTable caption="Small caps alphabet, letters and numbers table" head={["Letter", "Small capital", "Code point", "Letter", "Small capital", "Code point"]}>
           <tr className={rowClass}><td className={firstCellClass}>{"A"}</td><td className={cellClass}>{"ᴀ"}</td><td className={cellClass}>{"U+1D00"}</td><td className={cellClass}>{"N"}</td><td className={cellClass}>{"ɴ"}</td><td className={cellClass}>{"U+0274"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"B"}</td><td className={cellClass}>{"ʙ"}</td><td className={cellClass}>{"U+0299"}</td><td className={cellClass}>{"O"}</td><td className={cellClass}>{"ᴏ"}</td><td className={cellClass}>{"U+1D0F"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"C"}</td><td className={cellClass}>{"ᴄ"}</td><td className={cellClass}>{"U+1D04"}</td><td className={cellClass}>{"P"}</td><td className={cellClass}>{"ᴘ"}</td><td className={cellClass}>{"U+1D18"}</td></tr>
-          <tr className={rowClass}><td className={firstCellClass}>{"D"}</td><td className={cellClass}>{"ᴅ"}</td><td className={cellClass}>{"U+1D05"}</td><td className={cellClass}>{"Q"}</td><td className={cellClass}>{"ꞯ"}</td><td className={cellClass}>{"U+A7AF"}</td></tr>
+          <tr className={rowClass}><td className={firstCellClass}>{"D"}</td><td className={cellClass}>{"ᴅ"}</td><td className={cellClass}>{"U+1D05"}</td><td className={cellClass}>{"Q"}</td><td className={cellClass}>{"ǫ (tool output)"}</td><td className={cellClass}>{"U+01EB; true ꞯ is U+A7AF"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"E"}</td><td className={cellClass}>{"ᴇ"}</td><td className={cellClass}>{"U+1D07"}</td><td className={cellClass}>{"R"}</td><td className={cellClass}>{"ʀ"}</td><td className={cellClass}>{"U+0280"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"F"}</td><td className={cellClass}>{"ꜰ"}</td><td className={cellClass}>{"U+A730"}</td><td className={cellClass}>{"S"}</td><td className={cellClass}>{"ꜱ"}</td><td className={cellClass}>{"U+A731"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"G"}</td><td className={cellClass}>{"ɢ"}</td><td className={cellClass}>{"U+0262"}</td><td className={cellClass}>{"T"}</td><td className={cellClass}>{"ᴛ"}</td><td className={cellClass}>{"U+1D1B"}</td></tr>
@@ -176,8 +175,8 @@ export function SmallCapsContent() {
       <Section id="why-do-q-and-x-look-different">
         <SectionHeading icon={ShieldCheck}>{"Why do Q and X look different?"}</SectionHeading>
         <Prose><p>{"No small capital X exists in Unicode, as of December 2026. Plain x already has a capital shape at lowercase height, so it stays unchanged."}</p></Prose>
-        <Prose><p>{"Q has the opposite problem, because two characters compete. The true small capital Q is ꞯ (U+A7AF), added in Unicode 11.0 in 2018 for Japanese transcription. Older tools substitute ǫ, an o with a hook, because more device fonts can draw it."}</p></Prose>
-        <Prose><p>{"That substitute is not a small capital, and search may treat it as an o. This page uses true ꞯ, so test q, ꜰ and ꜱ on the target phone first."}</p></Prose>
+        <Prose><p>{"Q has the opposite problem, because two characters compete. The true small capital Q is ꞯ (U+A7AF), added in Unicode 11.0 in 2018. This tool substitutes ǫ, an o with a hook (U+01EB), because more device fonts can draw it."}</p></Prose>
+        <Prose><p>{"That substitute is not a small capital, and search may treat it as an o, so avoid q in a name people must search for. Test ꜰ and ꜱ on the target phone first, as they are newer letters. Character details are in the "} <a href="https://www.unicode.org/charts/" target="_blank" rel="noopener noreferrer" className={inlineLink}>{"Unicode code charts"}</a> {"." }</p></Prose>
         <Prose><p>{"Some generators use Cyrillic ғ for f and plain s instead. That variant renders on older phones, but filters may read ғ as another language's letter."}</p></Prose>
       </Section>
       <Section id="where-small-caps-works" tinted>
@@ -194,7 +193,7 @@ export function SmallCapsContent() {
           <tr className={rowClass}><td className={firstCellClass}>{"X name and bio"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Name 50, bio 160 characters, as reported"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Game nickname"}</td><td className={cellClass}>{"Sometimes"}</td><td className={cellClass}>{"Check the rename screen first"}</td></tr>
         </StyledTable>
-        <Prose><p>{"A small caps name generator result suits Free Fire, PUBG and clan tags when accepted. Other players may see boxes, so keep a plain fallback before spending a rename card."}</p></Prose>
+        <Prose><p>{"A small caps name suits Free Fire, PUBG and clan tags when accepted. Other players may see boxes, so keep a plain fallback before spending a rename card."}</p></Prose>
         <Prose><p>{"For bio lines, the "} <Link href="/instagram-fonts" className={inlineLink}>{"Instagram fonts page"}</Link> {" gathers layout-ready styles. Pair one styled line with plain text."}</p></Prose>
         <Prose><p>{"Discord markdown headings and grey subtext are not small caps and do not render in names. A channel called ʀᴜʟᴇꜱ needs pasted Unicode letters."}</p></Prose>
       </Section>
@@ -229,7 +228,7 @@ export function SmallCapsContent() {
       <Section id="common-small-caps-problems">
         <SectionHeading icon={Lightbulb}>{"Common small caps problems"}</SectionHeading>
         <SubHeading>{"Why do some letters show as boxes?"}</SubHeading>
-        <Prose><p>{"Boxes mean the viewing device lacks a font for that character, not that your text is broken. The newest letters, ꞯ, ꜰ and ꜱ, break first on older phones. Switch to Safe only styles, or drop decorations, when a name must render everywhere."}</p></Prose>
+        <Prose><p>{"Boxes mean the viewing device lacks a font for that character, not that your text is broken. The newest letters, ꜰ and ꜱ, break first on older phones. Switch to Safe only styles, or drop decorations, when a name must render everywhere."}</p></Prose>
         <SubHeading>{"Why can search miss a styled name?"}</SubHeading>
         <Prose><p>{"Normalization does not fold these letters back to plain A-Z, because they have no compatibility decomposition. A search for hello may miss ʜᴇʟʟᴏ entirely. Keep the searchable handle and one plain keyword line in normal letters."}</p></Prose>
         <SubHeading>{"Why does my name get rejected?"}</SubHeading>

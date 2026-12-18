@@ -2,10 +2,18 @@ import type { LegalSection } from "@/components/LegalArticle";
 
 export const aboutIntro: string[] = [
   "This website is a collection of free fancy-text tools. You type ordinary words, choose a style you like, copy the result, and paste it into a profile, caption, chat, game name, or document. There is no account to create and nothing to install: the tools run in the browser you are already using.",
-  "This page explains what the site does, how its two kinds of output differ, and where its limits are.",
+  "This page explains who runs the site, what it does, how its two kinds of output differ, and where its limits are.",
 ];
 
 export const aboutSections: LegalSection[] = [
+  {
+    id: "who-runs-this-site",
+    heading: "Who runs this site, and why",
+    paragraphs: [
+      "This website is operated by [OPERATOR NAME], based in [COUNTRY]. Those details are placeholders to be completed by the operator before publication; no operator identity is claimed until they are filled in.",
+      "Why the site was built: [WHY THE SITE WAS BUILT]. That explanation is also still to be written by the operator rather than invented here. What can be said from the site itself is what it does, described below.",
+    ],
+  },
   {
     id: "what-this-site-does",
     heading: "What this site does",
@@ -99,7 +107,7 @@ export const aboutSections: LegalSection[] = [
     heading: "Honest limits",
     paragraphs: [
       "No styled text works everywhere. Apps can strip unusual characters, limit name length, or render a style differently from the preview here. Testing the final text in the destination app is the only reliable check.",
-      "Accessibility is the other limit. Screen readers may skip styled characters or read them out as long technical names, so important information such as instructions, prices, dates, and contact details should stay in plain text. Generator pages include a Copy plain text option to make that easy.",
+      "Accessibility is the other limit. Screen readers may skip styled characters or read them out as long technical names, so important information such as instructions, prices, dates, and contact details should stay in plain text. Many generator pages include a Copy plain text option to make that easy.",
     ],
     list: {
       title: "Good habits when styling text",

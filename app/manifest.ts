@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { BRAND_NAME } from "@/lib/site-config";
+import { BRAND_DISPLAY_NAME } from "@/lib/site-config";
 
 /** Web app manifest, generated from site-config (was a static file). */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${BRAND_NAME} — Fancy Text Generator`,
-    short_name: BRAND_NAME,
+    name: `${BRAND_DISPLAY_NAME} — Fancy Text Generator`,
+    short_name: BRAND_DISPLAY_NAME,
     description:
       "Transform ordinary text into beautiful Unicode fonts and stylish copy-paste text instantly in your browser.",
     start_url: "/",

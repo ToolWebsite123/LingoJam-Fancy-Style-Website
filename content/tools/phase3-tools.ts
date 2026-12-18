@@ -178,12 +178,12 @@ export const PHASE3_TOOL_PAGES: Readonly<
     url: "/zalgo-text-generator",
     shortTitle: "Zalgo & Glitch Text Generator",
     categoryLabel: "Special Styles",
-    seoTitle: "Zalgo & Glitch Text Generator – 132 Cursed Styles, Seed + GIF + 24 PNG Image Fonts",
+    seoTitle: "Zalgo & Glitch Text Generator – 132 Cursed Styles + 24 PNG Image Fonts",
     seoDescription:
-      "Create creepy Zalgo and glitch text with 132 styles, above/through/below sliders, a repeatable seed with share link, unzalgo cleaner, platform limit counts, animated GIF export and 24 horror image fonts (PNG + SVG).",
+      "Create creepy Zalgo and glitch text with 132 copy and paste styles from light flicker to heavy cursed stacks, plus 24 horror image fonts (PNG + SVG).",
     h1: "Zalgo & Glitch Text Generator",
     intro:
-      "Cursed, creepy, corrupted — 132 zalgo & glitch styles with direction sliders, a seed you can share and repeat exactly, an unzalgo cleaner, or horror fonts as PNG, SVG and animated GIF.",
+      "Cursed, creepy, corrupted — type once and copy from 132 zalgo & glitch style cards, or download horror image fonts as PNG and SVG.",
     inputPlaceholder: "Type a spooky phrase or username...",
     styleIds: ZALGO_STYLE_IDS,
     ogImage: "/og/zalgo-text-generator.png",
@@ -205,10 +205,10 @@ export const PHASE3_TOOL_PAGES: Readonly<
     categoryLabel: "Special Styles",
     seoTitle: "Vaporwave Text Generator – 132 Aesthetic Fullwidth Styles + 24 PNG Image Fonts",
     seoDescription:
-      "Convert text into 132 vaporwave and aesthetic fullwidth styles with a letter-spacing slider, katakana decoration with meanings, username/bio fit checks and 24 retro image fonts with gradient PNG + SVG export.",
+      "Convert text into 132 vaporwave and aesthetic fullwidth styles — compact, spaced, Japanese and framed — plus 24 retro image fonts with gradient PNG + SVG export.",
     h1: "Vaporwave Text Generator",
     intro:
-      "Retro wide-spaced aesthetic text — 132 fullwidth, spaced, Japanese and framed styles, a spacing slider that keeps word gaps clear, katakana with meanings, or gradient retro fonts as PNG/SVG.",
+      "Retro wide-spaced aesthetic text — type once and copy from 132 fullwidth, spaced, Japanese and framed style cards, or download gradient retro image fonts as PNG/SVG.",
     inputPlaceholder: "Type a playlist, bio or aesthetic phrase...",
     styleIds: VAPORWAVE_STYLE_IDS,
     ogImage: "/og/vaporwave-text-generator.png",
@@ -410,10 +410,10 @@ export const PHASE3_TOOL_PAGES: Readonly<
     categoryLabel: "Text Styles",
     seoTitle: "Mirror & Reverse Text Generator – 132 Mirror, Backwards & Sentence Styles + 24 PNG Image Fonts",
     seoDescription:
-      "Mirror text, reverse characters, words, lines and sentences in 132 styles with a read-it-back decoder, palindrome checker, virtual mirror and 24 image fonts with exact flip PNG + SVG export.",
+      "Mirror text and reverse characters, words, lines and sentences in 132 copy and paste styles, plus 24 image fonts with exact flip PNG + SVG export.",
     h1: "Mirror & Reverse Text Generator",
     intro:
-      "132 mirror, backwards, word, line, sentence and decorated styles — grapheme-safe so flags and family emoji never break, with a decoder, palindrome checker and exact-flip image fonts.",
+      "132 mirror, backwards, word, line, sentence and decorated style cards — grapheme-safe so flags and family emoji never break, plus exact-flip image fonts.",
     inputPlaceholder: "Type a word or phrase to mirror backwards...",
     styleIds: MIRROR_STYLE_IDS,
     ogImage: "/og/mirror-text-generator.png",
@@ -433,12 +433,12 @@ export const PHASE3_TOOL_PAGES: Readonly<
     url: "/decorated-text-generator",
     shortTitle: "Decorated Text Generator",
     categoryLabel: "Text Styles",
-    seoTitle: "Decorated Text Generator – 132 Frames + Custom Prefix & Suffix Builder",
+    seoTitle: "Decorated Text Generator – 132 Symbol Frames + 24 PNG Image Fonts",
     seoDescription:
-      "Wrap any name or bio in 132 royal, cute, dark, gaming and aesthetic frames — or build your own custom prefix and suffix with symbols. Copy and paste anywhere, free.",
+      "Wrap any name or bio in 132 royal, cute, dark, gaming and aesthetic symbol frames. Type once, copy a style card and paste anywhere, free.",
     h1: "Decorated Text Generator",
     intro:
-      "132 royal, cute, dark, gaming, aesthetic and framed styles plus a custom prefix + suffix builder with symbol palette, between-letters separators and name/bio fit checks.",
+      "132 royal, cute, dark, gaming, aesthetic and framed style cards — type once, add symbols with the Decorate and Customize menus, then copy and paste.",
     inputPlaceholder: "Type a name or phrase to decorate...",
     styleIds: [
       "crown-decorated",
@@ -579,8 +579,8 @@ export const PHASE3_TOOL_PAGES: Readonly<
     relatedToolUrls: [
       "/fancy-symbols",
       "/fancy-text-generator",
-      "/vaporwave-text-generator",
-      "/mirror-text-generator",
+      "/custom-style-builder",
+      "/urdu-stylish-text",
       "/zalgo-text-generator",
       "/upside-down-text",
     ],
@@ -588,14 +588,14 @@ export const PHASE3_TOOL_PAGES: Readonly<
   "custom-style-builder": {
     slug: "custom-style-builder",
     url: "/custom-style-builder",
-    shortTitle: "Custom Style Generator",
+    shortTitle: "Custom Style Builder",
     categoryLabel: "Text Styles",
     seoTitle: "Font Maker: Custom Font Creator Copy and Paste Online Free",
     seoDescription:
       "Font maker for custom fonts copy and paste, stylish font maker styles and custom font copy paste online free.",
-    h1: "Custom Style Generator",
+    h1: "Custom Style Builder",
     intro:
-      "144 custom style presets — 36 base alphabets in alphabet, framed, symbol and spaced treatments — then make it yours with the Decorate and Customize menus. Copy and paste anywhere, free.",
+      "108 custom style presets — 36 base alphabets in framed, symbol and spaced treatments — then make it yours with the Decorate and Customize menus. Copy and paste anywhere, free.",
     inputPlaceholder: "Type a name or phrase to style your way...",
     styleIds: CUSTOM_STYLE_IDS,
     ogImage: "/og/custom-style-builder.jpg",

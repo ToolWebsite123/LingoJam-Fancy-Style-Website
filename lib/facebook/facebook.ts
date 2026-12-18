@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { getStyleById } from "@/lib/unicode/registry";
 
 /**
@@ -6,10 +7,10 @@ import { getStyleById } from "@/lib/unicode/registry";
  * 101-char bio counter in the tool. Fancy Unicode letters are astral,
  * so counters show BOTH visible characters and UTF-16 units, labelled.
  */
-export const FACEBOOK_BIO_LIMIT = 101;
-export const FACEBOOK_NAME_LIMIT = 50;
-export const FACEBOOK_PAGE_NAME_LIMIT = 75;
-export const FACEBOOK_GROUP_NAME_LIMIT = 75;
+export const FACEBOOK_BIO_LIMIT = platformLimit("facebookBio");
+export const FACEBOOK_NAME_LIMIT = platformLimit("facebookName");
+export const FACEBOOK_PAGE_NAME_LIMIT = platformLimit("facebookPageName");
+export const FACEBOOK_GROUP_NAME_LIMIT = platformLimit("facebookGroupName");
 
 export interface DualCount { visible: number; utf16: number }
 export function dualCount(text: string): DualCount {

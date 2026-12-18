@@ -178,7 +178,7 @@ export function composeCustomStyledText(options: CustomBuilderOptions): string {
 
 
 /* ------------------------------------------------------------------ */
-/* Custom Style Generator v2 — full builder (deep-audit gap closer).  */
+/* Custom Style Builder v2 — full builder (deep-audit gap closer).  */
 /* Base alphabet + frame + letter spacing + case + stackable          */
 /* combining marks + symbols + digits, save/share. Pure + testable.   */
 /* ------------------------------------------------------------------ */

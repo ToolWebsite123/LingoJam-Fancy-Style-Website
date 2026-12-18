@@ -1169,7 +1169,7 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "monospace-double-paren": "(( 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 ))",
   "monospace-double-square": "[[ 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 ]]",
   "monospace-double-curly": "{{ 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥 }}",
-  // Monospace expansion (+25; page 155, registry 1795)
+  // Monospace expansion (+25; page 155, registry 1759)
   "monospace-chevron-prompt": "❯ 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
   "monospace-arrow-prompt": "-> 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
   "monospace-fat-arrow": "=> 𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
@@ -1776,42 +1776,6 @@ const EXACT_STYLE_EXPECTATIONS: Record<string, string> = {
   "decor-frame-pipe": "| Hi BHRZ egho 019! 🔥 |",
   "decor-frame-between-pipes": "| H|i B|H|R|Z e|g|h|o 0|1|9|! 🔥 |",
   "decor-frame-between-stars": "★ 𝗛★𝗶 𝗕★𝗛★𝗥★𝗭 𝗲★𝗴★𝗵★𝗼 𝟬★𝟭★𝟵★! 🔥 ★",
-  "custom-alpha-bold-script": "𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥",
-  "custom-alpha-bold-sans": "𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥",
-  "custom-alpha-script": "ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥",
-  "custom-alpha-bold": "𝐇𝐢 𝐁𝐇𝐑𝐙 𝐞𝐠𝐡𝐨 𝟎𝟏𝟗! 🔥",
-  "custom-alpha-gothic": "ℌ𝔦 𝔅ℌℜℨ 𝔢𝔤𝔥𝔬 019! 🔥",
-  "custom-alpha-bubble": "Ⓗⓘ ⒷⒽⓇⓏ ⓔⓖⓗⓞ ⓪①⑨! 🔥",
-  "custom-alpha-small-caps": "Hɪ BHRZ ᴇɢʜᴏ 019! 🔥",
-  "custom-alpha-italic": "𝐻𝑖 𝐵𝐻𝑅𝑍 𝑒𝑔ℎ𝑜 019! 🔥",
-  "custom-alpha-bold-italic": "𝑯𝒊 𝑩𝑯𝑹𝒁 𝒆𝒈𝒉𝒐 019! 🔥",
-  "custom-alpha-clean-sans": "𝖧𝗂 𝖡𝖧𝖱𝖹 𝖾𝗀𝗁𝗈 𝟢𝟣𝟫! 🔥",
-  "custom-alpha-sans-italic": "𝘏𝘪 𝘉𝘏𝘙𝘡 𝘦𝘨𝘩𝘰 019! 🔥",
-  "custom-alpha-sans-bold-italic": "𝙃𝙞 𝘽𝙃𝙍𝙕 𝙚𝙜𝙝𝙤 019! 🔥",
-  "custom-alpha-swash-cursive": "ღ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ღ",
-  "custom-alpha-bold-fraktur": "𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥",
-  "custom-alpha-royal-blackletter": "♛ 𝕳𝖎 𝕭𝕳𝕽𝖅 𝖊𝖌𝖍𝖔 019! 🔥 ♛",
-  "custom-alpha-double-struck": "ℍ𝕚 𝔹ℍℝℤ 𝕖𝕘𝕙𝕠 𝟘𝟙𝟡! 🔥",
-  "custom-alpha-negative-circle": "🅗🅘 🅑🅗🅡🅩 🅔🅖🅗🅞 ⓿❶❾! 🔥",
-  "custom-alpha-squared": "🄷🄸 🄱🄷🅁🅉 🄴🄶🄷🄾 019! 🔥",
-  "custom-alpha-negative-squared": "🅷🅸 🅱🅷🆁🆉 🅴🅶🅷🅾 019! 🔥",
-  "custom-alpha-parenthesized": "🄗⒤ 🄑🄗🄡🄩 ⒠⒢⒣⒪ 0⑴⑼! 🔥",
-  "custom-alpha-small-text": "ʜɪ ʙʜʀᴢ ᴇɢʜᴏ 019! 🔥",
-  "custom-alpha-superscript": "ᴴⁱ ᴮᴴᴿᶻ ᵉᵍʰᵒ ⁰¹⁹! 🔥",
-  "custom-alpha-subscript": "Hᵢ BHRZ ₑgₕₒ ₀₁₉! 🔥",
-  "custom-alpha-tiny-text": "ʜⁱ ʙʜʀᴢ ᵉᵍʰᵒ ⁰¹⁹! 🔥",
-  "custom-alpha-monospace": "𝙷𝚒 𝙱𝙷𝚁𝚉 𝚎𝚐𝚑𝚘 𝟶𝟷𝟿! 🔥",
-  "custom-alpha-fullwidth": "Ｈｉ　ＢＨＲＺ　ｅｇｈｏ　０１９！　🔥",
-  "custom-alpha-vaporwave": "Ｈ ｉ 　 Ｂ Ｈ Ｒ Ｚ 　 ｅ ｇ ｈ ｏ 　 ０ １ ９ ！ 　 🔥",
-  "custom-alpha-aesthetic-spaced": "H ɪ   B H R Z   ᴇ ɢ ʜ ᴏ   0 1 9 !   🔥",
-  "custom-alpha-nordic-runic": "ᚺᛁ ᛒᚺᚱᛉ ᛖᚷᚺᛟ 019! 🔥",
-  "custom-alpha-stroked-latin": "Ħɨ ɃĦɌƵ ɇǥħø 019! 🔥",
-  "custom-alpha-currency-style": "ⱧĪ ฿ⱧⱤⱫ €₲ⱧØ 019! 🔥",
-  "custom-alpha-upside-down": "🔥 ¡6Ɩ0 oɥᵷǝ ZᴚH𐐒 ᴉH",
-  "custom-alpha-mirror-text": "🔥 !9Ɩ0 oʜǫɘ ƸЯHᙠ iH",
-  "custom-alpha-regional-indicator": "🇭 🇮  🇧 🇭 🇷 🇿  🇪 🇬 🇭 🇴 019! 🔥",
-  "custom-alpha-halo-circled": "H⃝i⃝ B⃝H⃝R⃝Z⃝ e⃝g⃝h⃝o⃝ 0⃝1⃝9⃝! 🔥",
-  "custom-alpha-plain": "Hi BHRZ egho 019! 🔥",
   "custom-framed-bold-script": "꧁༺✧ 𝓗𝓲 𝓑𝓗𝓡𝓩 𝓮𝓰𝓱𝓸 019! 🔥 ✧༻꧂",
   "custom-framed-bold-sans": "꧁༺✧ 𝗛𝗶 𝗕𝗛𝗥𝗭 𝗲𝗴𝗵𝗼 𝟬𝟭𝟵! 🔥 ✧༻꧂",
   "custom-framed-script": "꧁༺✧ ℋ𝒾 ℬℋℛ𝒵 ℯℊ𝒽ℴ 019! 🔥 ✧༻꧂",
@@ -1926,7 +1890,7 @@ describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", ()
   it("has an exact expected-output unit test for every registered style", () => {
     const registeredIds = TEXT_STYLES.map((s) => s.id).sort();
     const testedIds = Object.keys(EXACT_STYLE_EXPECTATIONS).sort();
-    expect(TEXT_STYLES.length).toBe(1795);
+    expect(TEXT_STYLES.length).toBe(1759);
     expect(testedIds).toEqual(registeredIds);
   });
 
@@ -1934,12 +1898,9 @@ describe("Central Style Registry — Exhaustive Style Coverage & Uniqueness", ()
     const sampleA = "Hello World 2026";
     const sampleB = CANONICAL_INPUT;
 
-    // Custom Alphabets presets are the plain base alphabets with no
-    // default decoration, so they intentionally match their base styles.
-    // Every other style must still be unique.
-    const uniquePool = TEXT_STYLES.filter(
-      (style) => !style.id.startsWith("custom-alpha-"),
-    );
+    // Audit Part 2 removed the duplicate Custom Alphabets presets, so
+    // the WHOLE registry must now be output-unique, no exclusions.
+    const uniquePool = TEXT_STYLES;
     const outputsA = uniquePool.map((style) => style.transform(sampleA));
     const outputsB = uniquePool.map((style) => style.transform(sampleB));
 

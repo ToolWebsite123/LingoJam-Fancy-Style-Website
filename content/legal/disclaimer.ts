@@ -18,7 +18,7 @@ export const disclaimerSections: LegalSection[] = [
     id: "unicode-not-fonts",
     heading: "Styled text is Unicode, not a font",
     paragraphs: [
-      "Our generators do not create, install, or embed fonts. They replace ordinary letters with similar-looking Unicode characters, the standard character set built into phones and computers. Bold, script, and bubble styles are different characters, not a fancy typeface.",
+      "Our copy-and-paste generators do not create, install, or embed fonts. They replace ordinary letters with similar-looking Unicode characters, the standard character set built into phones and computers. Bold, script, and bubble styles are different characters, not a fancy typeface. Image-font tools instead draw your words with a real typeface into a picture.",
       "Because the characters differ, a styled word may not match searches for the plain word, may be read strangely by screen readers, and may be rejected by fields that accept only ordinary letters, such as some username forms.",
     ],
     callout:
@@ -46,8 +46,8 @@ export const disclaimerSections: LegalSection[] = [
     id: "scripts-and-languages",
     heading: "Script and language limits",
     paragraphs: [
-      "Most decorative Unicode alphabets, including the mathematical alphanumeric alphabets behind bold, italic, and script styles, cover Latin letters only. They were designed for mathematics, so there is no styled version of most non-Latin characters to convert to.",
-      "Urdu and Arabic text is therefore preserved exactly as typed, not converted or deleted. In a mixed sentence, Latin words are styled while Urdu or Arabic words stay in their original form. That is expected behaviour, and it protects your words from being mangled.",
+      "Most decorative Unicode alphabets, including the mathematical alphanumeric alphabets behind bold, italic, and script styles, cover only the basic Latin letters A to Z and a to z, with Greek in some sets. They were designed for mathematics, so there is no styled version of most other characters to convert to. Accented Latin letters such as é, ñ, and ü are not converted by those alphabets and usually pass through unchanged.",
+      "Urdu and Arabic text is therefore preserved as typed, not converted or deleted, although some tools can frame it or stretch it with kashida. In a mixed sentence, Latin words are styled while Urdu or Arabic words stay in their original form. That is expected behaviour, and it protects your words from being mangled.",
     ],
     subsections: [
       {
@@ -87,20 +87,21 @@ export const disclaimerSections: LegalSection[] = [
     id: "image-licences",
     heading: "Images and licence guidance",
     paragraphs: [
-      "Where a tool helps you create or download an image, the result may combine your text with decorative elements, icons, or artwork owned by someone else. We cannot grant rights we do not own, so a download is not automatically cleared for every use.",
+      "Image-font downloads combine your text with a real typeface. Every image font offered is labelled with its licence: most are under the SIL Open Font License (OFL), and some, such as Yellowtail, Homemade Apple, Luckiest Guy, Chewy, Smokum, and Ultra, are under the Apache License 2.0. Those licences generally allow commercial use of images made with the font, subject to their conditions.",
+      "The tools do not supply icons, stock artwork, or licensed characters. Decorative frames are Unicode symbol characters, and colours and backgrounds are settings you choose. We cannot grant rights in wording, names, or trademarks you put into an image, so a download is not automatically cleared for every use.",
     ],
     table: {
       caption: "Checking an image before use",
       headers: ["Question to ask", "Why it matters"],
       rows: [
-        ["Does the licence allow commercial use?", "Personal use and selling are usually treated differently."],
-        ["Is creator credit required?", "Some licences allow use only when the creator is named."],
-        ["Does it contain a logo or character?", "Brands and characters belong to their creators."],
-        ["Can it go on merchandise?", "Many licences forbid this even when social use is allowed."],
+        ["Which licence is labelled beside the font?", "OFL and Apache 2.0 set different conditions; the label tells you which to read."],
+        ["Does your wording use someone else's brand?", "Names, logos, and trademarks belong to their owners, whatever font draws them."],
+        ["Are you redistributing the font itself?", "Font files may only be shared as their licence allows; an image of your words is different."],
+        ["Does the destination platform restrict images?", "Platform rules apply on top of the font licence."],
       ],
     },
     callout:
-      "When in doubt, check the original licence for each element. Without clear permission, do not use it commercially.",
+      "The licence label is guidance, not legal advice. For an important commercial use, read the font's actual OFL or Apache 2.0 licence first.",
   },
   {
     id: "accuracy-and-availability",

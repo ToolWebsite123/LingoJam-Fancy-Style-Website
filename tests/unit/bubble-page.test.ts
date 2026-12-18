@@ -7,14 +7,14 @@ import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 import { normalizeFancyUnicodeToPlain } from "@/lib/unicode/utilities";
 
 describe("bubble text generator page", () => {
-  it("lists 126 bubble styles, registry 1795, all ids resolve, outputs unique", () => {
+  it("lists 126 bubble styles, registry 1759, all ids resolve, outputs unique", () => {
     const config = getStyleToolConfig("bubble-text-generator");
     expect(config.styleIds).toHaveLength(126);
     expect(new Set(config.styleIds).size).toBe(126);
     for (const id of config.styleIds) {
       expect(getStyleById(id), id).toBeDefined();
     }
-    expect(TEXT_STYLES.length).toBe(1795);
+    expect(TEXT_STYLES.length).toBe(1759);
     expect(config.seoTitle).toContain("126 Circled & Squared Styles");
     const outputs = config.styleIds.map((id) =>
       getStyleById(id)!.transform("Bubble Tea 10"),

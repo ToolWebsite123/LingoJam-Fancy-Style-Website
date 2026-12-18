@@ -22,12 +22,12 @@ import { getStyleById, TEXT_STYLES } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
 describe("vaporwave text generator page", () => {
-  it("132 styles 6x22, registry 1795, unique outputs", () => {
+  it("132 styles 6x22, registry 1759, unique outputs", () => {
     expect(VAPORWAVE_STYLE_IDS).toHaveLength(132);
     expect(new Set(VAPORWAVE_STYLE_IDS).size).toBe(132);
     for (const id of VAPORWAVE_STYLE_IDS)
       expect(getStyleById(id), id).toBeDefined();
-    expect(TEXT_STYLES.length).toBe(1795);
+    expect(TEXT_STYLES.length).toBe(1759);
     const groups = VAPORWAVE_FILTER_GROUPS.filter(
       (g) => g.id !== "all" && g.id !== "safe",
     );

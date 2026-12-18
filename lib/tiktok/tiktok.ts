@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { getStyleById } from "@/lib/unicode/registry";
 import { getStyleCompatibility } from "@/lib/unicode/compatibility";
 
@@ -12,12 +13,12 @@ import { getStyleCompatibility } from "@/lib/unicode/compatibility";
  * 2). If the UTF-16 count fits, the text fits under either method.
  */
 
-export const TIKTOK_BIO_LIMIT = 80;
-export const TIKTOK_NAME_LIMIT = 30;
+export const TIKTOK_BIO_LIMIT = platformLimit("tiktokBio");
+export const TIKTOK_NAME_LIMIT = platformLimit("tiktokNickname");
 export const TIKTOK_USERNAME_MIN = 2;
 export const TIKTOK_USERNAME_MAX = 24;
-export const TIKTOK_COMMENT_LIMIT = 150;
-export const TIKTOK_CAPTION_LIMIT = 4000;
+export const TIKTOK_COMMENT_LIMIT = platformLimit("tiktokComment");
+export const TIKTOK_CAPTION_LIMIT = platformLimit("tiktokCaption");
 
 export interface TikTokBioLine {
   id: string;

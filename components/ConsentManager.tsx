@@ -12,6 +12,12 @@ import {
   subscribeConsent,
   subscribeConsentDialog,
 } from "@/lib/utils/consent";
+import {
+  clearSavedRecentTexts,
+  clearSavedRecentlyCopied,
+  countSavedRecentTexts,
+  countSavedRecentlyCopied,
+} from "@/lib/utils/recentStorage";
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim();
@@ -42,6 +48,16 @@ export function ConsentManager() {
   const [modalOpen, setModalOpen] = useState(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
   const [adsEnabled, setAdsEnabled] = useState(false);
+  const [recentTextsCount, setRecentTextsCount] = useState(0);
+  const [recentlyCopiedCount, setRecentlyCopiedCount] = useState(0);
+  const [recentClearedMessage, setRecentClearedMessage] = useState<
+    string | null
+  >(null);
+
+  function refreshRecentCounts() {
+    setRecentTextsCount(countSavedRecentTexts());
+    setRecentlyCopiedCount(countSavedRecentlyCopied());
+  }
 
   // Initialize Consent Mode v2 defaults + listen for Footer "Cookie Preferences" trigger
   useEffect(() => {
@@ -52,6 +68,8 @@ export function ConsentManager() {
       const current = getConsentSnapshot();
       setAnalyticsEnabled(current?.analyticsStorage === "granted");
       setAdsEnabled(current?.adStorage === "granted");
+      setRecentClearedMessage(null);
+      refreshRecentCounts();
       setModalOpen(true);
     });
   }, []);
@@ -166,6 +184,8 @@ export function ConsentManager() {
                 onClick={() => {
                   setAnalyticsEnabled(false);
                   setAdsEnabled(false);
+                  setRecentClearedMessage(null);
+                  refreshRecentCounts();
                   setModalOpen(true);
                 }}
                 data-testid="consent-customize-button"
@@ -237,13 +257,67 @@ export function ConsentManager() {
                     Essential browser storage
                   </p>
                   <p className="text-xs leading-relaxed text-text-secondary">
-                    Stores your local theme, favorites, font size, and consent
-                    choice directly in your browser.
+                    Stores your local theme, favorites, font size, consent
+                    choice, recent texts you typed, and styles you recently
+                    copied — all directly in your browser on this device,
+                    never sent to our servers.
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full bg-bg-subtle px-2.5 py-1 text-[11px] font-semibold text-text-secondary">
                   Always on
                 </span>
+              </div>
+
+              {/* Saved recent texts / copied styles (Audit Part 2) */}
+              <div className="space-y-2 rounded-xl border border-border-subtle bg-[#FAFAF7] p-3.5">
+                <p className="text-sm font-semibold text-text-main">
+                  Saved on this device
+                </p>
+                <p
+                  className="text-xs leading-relaxed text-text-secondary"
+                  data-testid="consent-recent-saved-summary"
+                >
+                  Recent texts saved: {recentTextsCount}. Recently copied
+                  styles saved: {recentlyCopiedCount}. Both stay in local
+                  browser storage on this device only.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    data-testid="clear-recent-texts"
+                    onClick={() => {
+                      clearSavedRecentTexts();
+                      refreshRecentCounts();
+                      setRecentClearedMessage("Recent texts cleared ✓");
+                    }}
+                    className="min-h-10 cursor-pointer rounded-full border border-border-subtle bg-white px-3 text-xs font-semibold text-text-main hover:border-brand-primary hover:text-brand-primary"
+                  >
+                    Clear recent texts
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="clear-recently-copied"
+                    onClick={() => {
+                      clearSavedRecentlyCopied();
+                      refreshRecentCounts();
+                      setRecentClearedMessage(
+                        "Recently copied styles cleared ✓",
+                      );
+                    }}
+                    className="min-h-10 cursor-pointer rounded-full border border-border-subtle bg-white px-3 text-xs font-semibold text-text-main hover:border-brand-primary hover:text-brand-primary"
+                  >
+                    Clear recently copied
+                  </button>
+                </div>
+                {recentClearedMessage ? (
+                  <p
+                    role="status"
+                    data-testid="consent-recent-cleared"
+                    className="text-xs font-semibold text-brand-primary"
+                  >
+                    {recentClearedMessage}
+                  </p>
+                ) : null}
               </div>
 
               {/* Analytics Storage */}

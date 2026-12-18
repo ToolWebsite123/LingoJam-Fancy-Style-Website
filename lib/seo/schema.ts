@@ -84,6 +84,37 @@ export function buildBreadcrumbSchema(items: readonly BreadcrumbItem[]) {
   };
 }
 
+export interface CollectionPageItem {
+  name: string;
+  href: string;
+}
+
+/** CollectionPage whose mainEntity is an ItemList of every listed page. */
+export function buildCollectionPageSchema(options: {
+  name: string;
+  description: string;
+  path: string;
+  items: readonly CollectionPageItem[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: options.name,
+    description: options.description,
+    url: buildCanonicalUrl(options.path),
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: options.items.length,
+      itemListElement: options.items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: buildCanonicalUrl(item.href),
+      })),
+    },
+  };
+}
+
 export function buildArticleSchema(options: {
   headline: string;
   description: string;

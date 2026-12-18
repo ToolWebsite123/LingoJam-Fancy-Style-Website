@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { getStyleById } from "@/lib/unicode/registry";
 
 /**
@@ -7,11 +8,11 @@ import { getStyleById } from "@/lib/unicode/registry";
  * fancy Unicode letters are astral, so counters show BOTH visible
  * characters and UTF-16 units, labelled.
  */
-export const WHATSAPP_NAME_LIMIT = 25;
-export const WHATSAPP_ABOUT_LIMIT = 139;
-export const WHATSAPP_GROUP_NAME_LIMIT = 100;
-export const WHATSAPP_GROUP_DESC_LIMIT = 2048;
-export const WHATSAPP_STATUS_CAPTION_LIMIT = 700;
+export const WHATSAPP_NAME_LIMIT = platformLimit("whatsappName");
+export const WHATSAPP_ABOUT_LIMIT = platformLimit("whatsappAbout");
+export const WHATSAPP_GROUP_NAME_LIMIT = platformLimit("whatsappGroupName");
+export const WHATSAPP_GROUP_DESC_LIMIT = platformLimit("whatsappGroupDescription");
+export const WHATSAPP_STATUS_CAPTION_LIMIT = platformLimit("whatsappStatusCaption");
 
 export interface DualCount { visible: number; utf16: number }
 export function dualCount(text: string): DualCount {

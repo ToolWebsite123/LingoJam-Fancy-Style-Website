@@ -10,10 +10,7 @@ import { UrduStylishText } from "@/components/UrduStylishText";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { URDU_VARIANTS } from "@/lib/urdu/urdu";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import {
-  buildBreadcrumbSchema,
-  buildWebApplicationSchema,
-} from "@/lib/seo/schema";
+import { buildWebApplicationSchema } from "@/lib/seo/schema";
 
 const PAGE_TITLE = "Urdu Stylish Text Generator Copy and Paste Kashida Frames";
 const PAGE_DESCRIPTION = "Urdu stylish text generator copy and paste kashida frames ornaments for WhatsApp and Instagram free.";
@@ -27,12 +24,6 @@ export const metadata: Metadata = { ...buildPageMetadata({
 export default function UrduStylishTextPage() {
   return (
     <div className="fancy-v3 w-full bg-bg-main">
-      <JsonLd
-        data={buildBreadcrumbSchema([
-          { label: "Home", href: "/" },
-          { label: "Urdu Stylish Text Generator", href: "/urdu-stylish-text" },
-        ])}
-      />
       <JsonLd
         data={buildWebApplicationSchema({
           name: `${BRAND_CONFIG.name} Urdu Stylish Text Generator`,

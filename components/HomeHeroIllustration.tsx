@@ -9,7 +9,7 @@ export function HomeHeroIllustration() {
   return (
     <div
       data-testid="home-hero-illustration"
-      className="hero-area-illustration relative mx-auto flex w-full max-w-[260px] items-start justify-center self-start select-none sm:max-w-[540px] md:-mt-3 md:max-w-[430px] lg:-mt-6 lg:max-w-[640px]"
+      className="hero-area-illustration relative mx-auto flex w-full max-w-[260px] items-center justify-center self-center select-none sm:max-w-[460px] lg:max-w-[540px]"
     >
       <div className="hero-illustration-stage w-full">
         <Image

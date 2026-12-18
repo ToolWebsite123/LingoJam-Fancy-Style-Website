@@ -3,21 +3,9 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Copy, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { BRAND_NAME } from "@/lib/site-config";
 import { FancyTextGenerator } from "@/components/FancyTextGenerator";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedTools } from "@/components/RelatedTools";
-import type { PlatformPreviewMode } from "@/components/PlatformPreview";
-
-const CompatibilityChecker = dynamic(() =>
-  import("@/components/CompatibilityChecker").then(
-    (mod) => mod.CompatibilityChecker,
-  ),
-);
-
-const PlatformPreview = dynamic(() =>
-  import("@/components/PlatformPreview").then((mod) => mod.PlatformPreview),
-);
 
 const SymbolsTool = dynamic(() =>
   import("@/components/SymbolsTool").then((mod) => mod.SymbolsTool),
@@ -37,7 +25,6 @@ import {
   getStyleToolConfig,
   type LiveStyleToolSlug,
 } from "@/content/tools";
-import type { CompatibilityTargetId } from "@/types/compatibility";
 import { UPSIDE_DOWN_FILTER_GROUPS } from "@/lib/upsidedown/groups";
 import { ZALGO_FILTER_GROUPS } from "@/lib/zalgo/groups";
 import { VAPORWAVE_FILTER_GROUPS } from "@/lib/vaporwave/groups";
@@ -46,16 +33,10 @@ import { DECORATED_FILTER_GROUPS } from "@/lib/decorated/groups";
 import { CUSTOM_FILTER_GROUPS } from "@/lib/custom/groups";
 import { SYMBOL_COUNT } from "@/lib/symbols/count";
 
-const PLATFORM_PREVIEW_BY_SLUG: Partial<
-  Record<
-    LiveStyleToolSlug,
-    { mode: PlatformPreviewMode; compatTarget: CompatibilityTargetId }
-  >
-> = {};
 /**
  * Fancy-standard tool pages: built with the same method as the Fancy Text
  * Generator page (compact gradient hero, compact cards, prefilled demo,
- * utility strip, synced platform preview). Cursive is the first; add slugs
+ * utility strip, stylish design cards only). Cursive is the first; add slugs
  * here as each next page is rebuilt.
  */
 const FANCY_STANDARD_SLUGS: ReadonlySet<string> = new Set([
@@ -2559,7 +2540,6 @@ const INSTAGRAM_FILTER_GROUPS = [
 
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { buildWebApplicationSchema } from "@/lib/seo/schema";
-import { getStyleById } from "@/lib/unicode/registry";
 
 interface ToolLandingPageProps {
   slug: LiveStyleToolSlug;
@@ -2581,21 +2561,6 @@ export function ToolLandingPage({
 }: ToolLandingPageProps) {
   const config = getStyleToolConfig(slug);
 
-  const primaryStyles = config.styleIds
-    .slice(0, 3)
-    .map((id) => getStyleById(id))
-    .filter((style): style is NonNullable<typeof style> => Boolean(style));
-
-  const realExamples = primaryStyles.map((style, index) => {
-    const sample =
-      config.examplePhrases[index] ?? config.examplePhrases[0] ?? "Fancy Text";
-    return {
-      styleId: style.id,
-      styleName: style.name,
-      input: sample,
-      output: style.transform(sample),
-    };
-  });
 
   const isFancyStandard = FANCY_STANDARD_SLUGS.has(slug);
 
@@ -2701,7 +2666,9 @@ export function ToolLandingPage({
                                                       : slug === "custom-style-builder"
                                                         ? "Custom Style"
                                     : "Cursive Font"}
-                <span className="fancy-gradient-word"> Generator</span>
+                <span className="fancy-gradient-word">
+                  {slug === "custom-style-builder" ? " Builder" : " Generator"}
+                </span>
               </h1>
               {hideHeroIntro ? null : (
                 <p className="mx-auto max-w-xl text-[13px] leading-snug text-white/85 sm:text-[15px]">
@@ -2904,22 +2871,6 @@ export function ToolLandingPage({
             Try Small Caps Generator →
           </Link>
         </p>
-      ) : null}
-
-      {/* Platform Preview & Honest Compatibility Checker on Platform Tool Pages (PRD Section 5.1 & 5.2) */}
-      {PLATFORM_PREVIEW_BY_SLUG[slug] ? (
-        <div className="mx-auto max-w-[1280px] space-y-6 px-3 pb-10 sm:px-6">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <PlatformPreview
-              defaultPlatform={PLATFORM_PREVIEW_BY_SLUG[slug]!.mode}
-              initialText={config.examplePhrases[0] ?? `${BRAND_NAME} Studio`}
-            />
-            <CompatibilityChecker
-              defaultTarget={PLATFORM_PREVIEW_BY_SLUG[slug]!.compatTarget}
-              initialText={realExamples[0]?.output ?? "𝐋𝐢𝐧𝐠𝐨𝐉𝐚𝐦"}
-            />
-          </div>
-        </div>
       ) : null}
 
       {children}

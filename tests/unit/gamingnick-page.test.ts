@@ -24,7 +24,7 @@ it("144 curated styles in 6 groups of 24, registry unchanged, unique outputs", (
 expect(GAMINGNICK_STYLE_IDS).toHaveLength(144);
 expect(new Set(GAMINGNICK_STYLE_IDS).size).toBe(144);
 for (const id of GAMINGNICK_STYLE_IDS) expect(getStyleById(id), id).toBeDefined();
-expect(TEXT_STYLES.length).toBe(1795);
+expect(TEXT_STYLES.length).toBe(1759);
 const groups = GAMINGNICK_FILTER_GROUPS.filter((g) => g.id!== "all" && g.id!== "safe");
 expect(groups.map((g) => g.id)).toEqual(["pro", "gothic", "bold", "cute", "aesthetic", "framed"]);
 for (const group of groups) expect(group.styleIds, group.id).toHaveLength(24);

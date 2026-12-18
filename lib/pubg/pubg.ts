@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 import { countUnicodeCharacters} from "@/lib/unicode/limits";
 import { PUBG_FILTER_GROUPS} from "@/lib/pubg/groups";
 import { INVISIBLE_SPACES, trimSuggestion, type FfSymbol} from "@/lib/freefire/freefire";
@@ -16,12 +17,12 @@ export const PUBG_STYLE_IDS: readonly string[] = PUBG_FILTER_GROUPS.filter(
 * another FAQ claims 16. Neither was verified in-game, so the page
 * budgets to the stricter 14 and says so.
 */
-export const PUBG_NICK_LIMIT = 14;
-export const PUBG_NICK_LIMIT_ALT = 16;
+export const PUBG_NICK_LIMIT = platformLimit("pubgName");
+export const PUBG_NICK_LIMIT_ALT = platformLimit("pubgNameAlt");
 /** Clan/clan-tag/bio helper budgets — site-claimed, unverified in-game. */
-export const PUBG_CLAN_LIMIT = 20;
-export const PUBG_CLAN_TAG_LIMIT = 6;
-export const PUBG_BIO_LIMIT = 50;
+export const PUBG_CLAN_LIMIT = platformLimit("pubgClan");
+export const PUBG_CLAN_TAG_LIMIT = platformLimit("pubgClanTag");
+export const PUBG_BIO_LIMIT = platformLimit("pubgBio");
 
 export interface PubgCount {
 visible: number;

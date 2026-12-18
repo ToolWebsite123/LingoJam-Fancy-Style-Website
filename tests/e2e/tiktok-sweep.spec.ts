@@ -119,7 +119,7 @@ test.describe("tiktok font generator sweep", () => {
       ["/small-caps-generator", /128/],
       ["/monospace-font-generator", /155/],
       ["/custom-style-builder", /Custom/],
-      ["/instagram-fonts", /132/],
+      ["/instagram-fonts", /144/],
       ["/discord-fonts", /132/],
     ];
     for (const [url, pattern] of pages) {

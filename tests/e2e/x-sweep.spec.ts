@@ -84,7 +84,7 @@ test.describe("x font generator sweep", () => {
       ["/fancy-text-generator", /1795|Fancy/],
       ["/cursive-font-generator", /128/],
       ["/bold-font-generator", /132/],
-      ["/instagram-fonts", /132/],
+      ["/instagram-fonts", /144/],
       ["/discord-fonts", /132/],
       ["/tiktok-fonts", /132/],
       ["/whatsapp-fonts", /132/],

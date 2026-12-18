@@ -1,7 +1,7 @@
 import type { LegalSection } from "@/components/LegalArticle";
 
 export const cookieIntro: string[] = [
-  "This Cookie Policy explains cookies and similar browser storage used by our free Unicode text tools. Most of what the site remembers today is practical information on your own device, such as your theme, favourite styles, and consent choice, not advertising data.",
+  "This Cookie Policy explains cookies and similar browser storage used by our free Unicode text tools. Most of what the site remembers today is practical information on your own device, such as your theme, favourite styles, recent texts, recently copied styles, and consent choice, not advertising data.",
   "Google Analytics 4 and Google AdSense are planned, not described here as active. If enabled later, their cookies or similar identifiers must follow the consent approach below, especially in the European Economic Area, the United Kingdom, and Switzerland.",
 ];
 
@@ -26,15 +26,27 @@ export const cookieSections: LegalSection[] = [
     heading: "Browser storage used now",
     paragraphs: [
       "The tools use functional browser storage to remember choices you made on the site. These values support the interface and saved items; they are not an account or server-side profile. Clearing them resets this browser only, not another browser or device.",
+      "The site's own code sets no cookies: everything it saves today uses local storage, session storage, or the service worker cache listed below. Local-storage values have no expiry date in the code, so they stay until you clear them, the site overwrites them, or your browser removes site data.",
     ],
     table: {
-      caption: "Current storage by purpose",
-      headers: ["Type", "Purpose", "If cleared"],
+      caption: "Every storage name used by the current code",
+      headers: ["Name", "Type", "Purpose", "Lifetime"],
       rows: [
-        ["Local storage", "Theme, consent, favourites, font size, and view mode", "Preferences return to their defaults"],
-        ["Local storage", "Recent inputs and your last text for convenience", "Recent entries are no longer shown"],
-        ["Service worker cache", "Visited pages, scripts, styles, fonts, and images", "Pages download again when you revisit"],
-        ["Session storage", "Short-lived recovery information for page loading", "Removed when the browser session ends"],
+        ["lingojam_consent_v1", "Local storage", "Your analytics and advertising consent choices and when you saved them", "Until you change it or clear site data; no expiry in code"],
+        ["lingojam_theme_v1", "Local storage", "Light or dark theme choice", "Until changed or cleared"],
+        ["lingojam-last-text", "Local storage", "Last non-empty text you typed, up to 1,000 characters, to restore previews", "Until overwritten by new text or cleared with site data"],
+        ["lingojam-recent-history", "Local storage", "Up to 6 recent texts, each up to 120 characters", "Until cleared in Cookie Preferences or with site data"],
+        ["lingojam-recently-copied", "Local storage", "Up to 20 recently copied style IDs, not the copied text", "Until cleared in Cookie Preferences or with site data"],
+        ["lingojam-favorites", "Local storage", "Favourite style IDs", "Until you remove them or clear site data"],
+        ["lingojam-font-size", "Local storage", "Preview font size", "Until changed or cleared"],
+        ["lingojam-view-mode", "Local storage", "Grid or list view choice", "Until changed or cleared"],
+        ["lingojam-symbols-favorites", "Local storage", "Favourite symbol glyphs", "Until you remove them or clear site data"],
+        ["lingojam-symbols-recent", "Local storage", "Up to 48 recently used symbol glyphs", "Until cleared with site data"],
+        ["lingojam:gaming-favorites:v1", "Local storage", "Up to 30 favourite gaming names you saved", "Until you remove them or clear site data"],
+        ["lingojam-custom-styles-v1", "Local storage (defined in code)", "Reserved for saved custom style names and settings; no current page writes it", "Nothing is stored under it today"],
+        ["__nt_storage_probe__", "Local storage (transient)", "Written and immediately removed to test whether local storage is available", "Removed straight away"],
+        ["lingojam-chunk-reload-at", "Session storage", "Timestamp that stops stale-page recovery from reloading in a loop", "Browser session; only used for a 60-second guard window"],
+        ["lingojam-pages-v2 and lingojam-static-v2", "Service worker cache", "Visited pages by path, plus scripts, styles, fonts, and images for faster or offline loading", "Until the cache version changes or you clear site data"],
       ],
     },
   },
@@ -50,7 +62,8 @@ export const cookieSections: LegalSection[] = [
         "Light or dark theme selection",
         "Saved favourite styles and symbols",
         "Preview font size and grid or list view",
-        "Recent inputs and the last text you were editing",
+        "Recent texts you typed and the last text you were editing",
+        "Styles you recently copied",
         "Your cookie and privacy consent choice",
       ],
     },
@@ -61,6 +74,7 @@ export const cookieSections: LegalSection[] = [
     paragraphs: [
       "Your cookie or privacy choice is stored locally in your browser, with the separate analytics and advertising settings you selected, so it can be respected on later visits. Storing the choice is functional: without it, the site could keep asking or fail to honour a rejection.",
       "Clearing site data removes that choice too. The site may then ask again before any future non-essential service is allowed to run.",
+      "Current control: the Cookie Preferences button in the footer, and the same button under Your choices on this page, open the preferences dialog at any time, whether or not a consent banner is showing. In that dialog you can reject non-essential storage, accept all, or save individual analytics and advertising choices, and you can also clear your saved recent texts and recently copied styles. Clearing recent texts there does not clear lingojam-last-text; clearing site data in your browser removes that too.",
     ],
   },
   {
@@ -88,8 +102,8 @@ export const cookieSections: LegalSection[] = [
       caption: "Planned services and consent status",
       headers: ["Planned service", "Intended purpose", "Consent approach"],
       rows: [
-        ["Google Analytics 4", "Understand tool visits and actions such as Copy", "Non-essential; consent where required"],
-        ["Google AdSense", "Show advertising that supports free tools", "Advertising choices controlled by consent"],
+        ["Google Analytics 4", "Understand tool visits and actions such as Copy", "Non-essential; consent where required. Cookie names and lifetimes must be listed here before activation"],
+        ["Google AdSense", "Show advertising that supports free tools", "Advertising choices controlled by consent. Cookie names and lifetimes must be listed here before activation"],
         ["Consent platform", "Record and communicate visitor choices", "Planned for EEA, UK, and Switzerland"],
       ],
     },
@@ -117,7 +131,7 @@ export const cookieSections: LegalSection[] = [
     id: "how-to-control-storage",
     heading: "How to control or delete storage",
     paragraphs: [
-      "You remain in control of storage in your own browser. Use the site's cookie preferences control where available to review optional analytics and advertising choices, and use browser settings to block or delete cookies, local storage, and cached site data. Browser controls vary, but they are usually found under privacy, site settings, or clear browsing data.",
+      "You remain in control of storage in your own browser. Use the Cookie Preferences button in the footer or under Your choices on this page to review optional analytics and advertising choices and to clear recent texts and recently copied styles, and use browser settings to block or delete cookies, local storage, and cached site data. Browser controls vary, but they are usually found under privacy, site settings, or clear browsing data.",
       "Changing a consent choice affects future optional storage; it does not rewrite preferences you saved locally, such as favourites or theme. Clearing all site data is the broader reset and removes both kinds of values from that browser.",
     ],
     list: {
@@ -135,7 +149,7 @@ export const cookieSections: LegalSection[] = [
     id: "rejecting-cookies-and-changes",
     heading: "Rejecting cookies, changes, and questions",
     paragraphs: [
-      "Rejecting non-essential cookies, blocking local storage, or clearing the offline cache must not prevent the core text generators from working. You may lose remembered themes, favourites, recent inputs, display settings, or offline copies, but you can still type, generate, and copy styled text without an account.",
+      "Rejecting non-essential cookies, blocking local storage, or clearing the offline cache must not prevent the core text generators from working. You may lose remembered themes, favourites, recent texts, recently copied styles, display settings, or offline copies, but you can still type, generate, and copy styled text without an account.",
       "We may update this policy when browser storage changes or when planned analytics, advertising, or consent tools are activated. The revised version will appear on this page and should describe the services actually in use. Questions about cookies or consent can be sent through the contact page; please do not include passwords or sensitive personal information.",
     ],
   },

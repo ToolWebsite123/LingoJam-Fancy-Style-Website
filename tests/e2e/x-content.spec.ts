@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("X / Twitter Fonts page content", () => {
-  test("meta, H1, no hero intro, sections, tables, links, images, FAQ schema, related order, checker, XPanel, tool, no overflow", async ({ page }) => {
+  test("meta, H1, no hero intro, sections, tables, links, images, FAQ schema, related order, checker, no panel, tool, no overflow", async ({ page }) => {
     await page.goto("/x-fonts");
     await expect(page).toHaveTitle("Twitter Fonts: Twitter Font Generator Copy and Paste Text");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", "Twitter fonts copy and paste for twitter name font and fonts for twitter, with twitter bold text and twitter italics.");
@@ -49,9 +49,9 @@ test.describe("X / Twitter Fonts page content", () => {
       const bodyOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(bodyOverflow).toBeLessThanOrEqual(0);
     }
-    // checker defaults X bio 160, X display name 50 option present; XPanel kept
+    // checker defaults X bio 160, X display name 50 option present; no panel
     await page.goto("/x-fonts");
-    await expect(page.getByTestId("x-panel")).toBeVisible();
+    await expect(page.getByTestId("x-panel")).toHaveCount(0);
     await expect(page.getByTestId("name-limit-platform")).toHaveValue("x-bio");
     await expect(page.getByTestId("name-limit-counts")).toContainText("/160");
     await page.getByTestId("name-limit-platform").selectOption("x-name");

@@ -1,3 +1,4 @@
+import { platformLimit } from "@/lib/platform-limits";
 /**
  * Zalgo / glitch engine.
  *
@@ -321,11 +322,11 @@ export function zalgoCounts(text: string): ZalgoCounts {
 }
 
 export const ZALGO_PLATFORMS = [
-  { id: "x", label: "X post", limit: 280, measure: "xWeighted" },
-  { id: "discord", label: "Discord message", limit: 2000, measure: "codePoints" },
-  { id: "instagram", label: "Instagram caption", limit: 2200, measure: "codePoints" },
-  { id: "instagram-bio", label: "Instagram bio", limit: 150, measure: "codePoints" },
-  { id: "tiktok-bio", label: "TikTok bio", limit: 80, measure: "codePoints" },
+  { id: "x", label: "X post", limit: platformLimit("xPost"), measure: "xWeighted" },
+  { id: "discord", label: "Discord message", limit: platformLimit("discordMessage"), measure: "codePoints" },
+  { id: "instagram", label: "Instagram caption", limit: platformLimit("instagramCaption"), measure: "codePoints" },
+  { id: "instagram-bio", label: "Instagram bio", limit: platformLimit("instagramBio"), measure: "codePoints" },
+  { id: "tiktok-bio", label: "TikTok bio", limit: platformLimit("tiktokBio"), measure: "codePoints" },
 ] as const;
 
 export interface ZalgoShareState {

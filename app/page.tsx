@@ -8,7 +8,7 @@ import {
   Zap,
 } from "lucide-react";
 import { HomeHeroIllustration } from "@/components/HomeHeroIllustration";
-import { HomeHeroMiniGenerator } from "@/components/HomeHeroMiniGenerator";
+import { HomeHeroTypewriter } from "@/components/HomeHeroTypewriter";
 import { HomeContent, HOME_FAQ_ITEMS } from "@/components/HomeContent";
 import { JsonLd } from "@/components/JsonLd";
 import { BRAND_NAME } from "@/lib/site-config";
@@ -18,17 +18,21 @@ import {
   buildWebApplicationSchema,
 } from "@/lib/seo/schema";
 
-/* Meta from Max's home page content doc (16 Dec 2026). */
+/* Audit Part 3 exact title/meta (18 Dec 2026). */
 const HOMEPAGE_TITLE =
-  "LingoJam Font Generator Free: Copy and Paste Different Fonts";
+  "LingoJam Online: Free Font Generator to Copy and Paste";
 const HOMEPAGE_DESCRIPTION =
-  "LingoJam font generator free: see different fonts and fun fonts, then copy and paste them into any bio or chat.";
+  "Type once and copy bold, cursive, gothic, bubble and tiny text for bios, names and chats. Free Unicode font generator, no sign-up or download.";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: HOMEPAGE_TITLE,
-  description: HOMEPAGE_DESCRIPTION,
-  path: "/",
-});
+export const metadata: Metadata = {
+  ...buildPageMetadata({
+    title: HOMEPAGE_TITLE,
+    description: HOMEPAGE_DESCRIPTION,
+    path: "/",
+  }),
+  // Exact audit title; no layout brand suffix.
+  title: { absolute: HOMEPAGE_TITLE },
+};
 
 const WHY_CHOOSE_BENEFITS = [
   {
@@ -37,12 +41,12 @@ const WHY_CHOOSE_BENEFITS = [
     icon: Zap,
   },
   {
-    title: "100% Free Forever",
+    title: "Free to Use",
     description: "No fees or hidden limits",
     icon: ShieldCheck,
   },
   {
-    title: "Works Everywhere",
+    title: "Works in Most Apps",
     description: "Social apps, chats & mobile",
     icon: Smartphone,
   },
@@ -66,91 +70,39 @@ export default function HomePage() {
       />
       <JsonLd data={buildFaqSchema(HOME_FAQ_ITEMS)} />
 
-      {/* 1. Spacious White Minimal Hero Section with mini live generator */}
-      <section
-        aria-labelledby="hero-heading"
-        data-testid="home-hero"
-        className="relative overflow-hidden bg-bg-main"
-      >
-        {/* Very subtle bottom-left pastel blush wave accent fading smoothly into white */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 720 140"
-          fill="none"
-          preserveAspectRatio="none"
-          className="hero-ambient-wave pointer-events-none absolute bottom-0 left-0 h-16 w-[55%] max-w-[600px] sm:h-24"
-        >
-          <defs>
-            <linearGradient id="heroWaveFade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FCEAF1" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#FCEAF1" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0 24C118 76 238 40 388 86C504 122 612 134 720 140H0V24Z"
-            fill="url(#heroWaveFade)"
-          />
-        </svg>
-
-        <div className="home-hero-grid relative mx-auto grid max-w-[1200px] items-start gap-5 px-4 pt-6 pb-10 sm:px-6 sm:pt-10 sm:pb-16 md:gap-x-6 md:gap-y-5 md:pt-8 md:pb-14 lg:gap-x-8 lg:pt-8 lg:pb-16">
-          <div className="hero-area-intro min-w-0 max-w-xl space-y-4 sm:space-y-5">
-            {/* Soft-pink pill badge */}
-            <div>
-              <span
-                data-testid="hero-badge"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FCEAF1] px-4 py-1.5 text-xs font-semibold tracking-[0.01em] text-[#52001F] sm:text-[13px]"
-              >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  className="h-3.5 w-3.5 shrink-0 text-[#800F3A]"
-                >
-                  <path
-                    d="M8.5 2L10 7L15 8.5L10 10L8.5 15L7 10L2 8.5L7 7L8.5 2Z"
-                    fill="currentColor"
-                  />
-                  <path
-                    d="M15.5 11.5L16.3 14.2L19 15L16.3 15.8L15.5 18.5L14.7 15.8L12 15L14.7 14.2L15.5 11.5Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <span>Free Text Tools · No Sign-up</span>
-              </span>
-            </div>
-
-            <h1
-              id="hero-heading"
-              className="font-display text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-[#24121D] min-[380px]:text-[35px] sm:text-[48px] md:text-[40px] lg:text-[54px]"
-            >
-              <span className="block">Make Your Text</span>
-              <span className="block text-[#800F3A]">More Creative</span>
+      {/* Compact balanced hero: copy left, style-card preview right. */}
+      <section aria-labelledby="hero-heading" data-testid="home-hero" className="relative overflow-hidden bg-transparent">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-32 right-[8%] h-72 w-72 rounded-full bg-[#FCEAF1] blur-3xl dark:bg-[#331a27]" />
+        <div className="relative mx-auto grid max-w-[1200px] items-center gap-9 px-4 pt-9 pb-12 sm:px-6 sm:pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:pt-14 lg:pb-16">
+          <div className="mx-auto min-w-0 w-full max-w-2xl text-center lg:mx-0 lg:text-left">
+            <span data-testid="hero-badge" className="inline-flex items-center gap-2 rounded-full border border-[#E8CBD7] bg-white/80 px-4 py-1.5 text-xs font-semibold text-[#52001F] shadow-sm sm:text-[13px] dark:border-[#5b3346] dark:bg-[#21121a] dark:text-[#f6e9ef]">
+              <span aria-hidden="true" className="text-[#800F3A] dark:text-[#f294b4]">✦</span>
+              Free Text Tools · No Sign-up
+            </span>
+            <h1 id="hero-heading" className="font-display mt-5 text-[36px] leading-[1.04] font-bold tracking-[-0.035em] text-balance text-[#24121D] min-[380px]:text-[42px] sm:text-[54px] lg:text-[58px] dark:text-[#f6e9ef]">
+              Free Font
+              <HomeHeroTypewriter />
             </h1>
-
-          </div>
-
-
-          <div className="hero-area-actions min-w-0 max-w-xl space-y-4 sm:space-y-5 lg:max-w-none">
-            <div className="flex flex-col items-stretch gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center sm:gap-4">
-              <Link
-                href="/fancy-text-generator"
-                data-testid="hero-fancy-text"
-                className="group inline-flex min-h-14 w-full max-w-full items-center justify-center gap-2 rounded-full min-[480px]:w-auto bg-[#800F3A] px-6 py-3.5 text-center text-sm font-bold tracking-wide text-white uppercase shadow-[0_16px_30px_-12px_rgba(128,15,58,0.55)] transition-colors hover:bg-[#52001F] sm:px-8 sm:text-base md:px-5 md:text-[13px] lg:px-8 lg:text-base"
-              >
-                <span>Fancy Text Generator</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
+            <p data-testid="hero-intro" className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-pretty text-[#5c4450] sm:text-base lg:mx-0 dark:text-[#d8bcc9]">
+              Type any name or sentence and see it in bold, cursive, gothic, bubble and other styles. Copy the one you like and paste it into a bio, chat or game name. The styles are Unicode characters, so there is nothing to install. It is free and needs no sign-up.
+            </p>
+            <div className="mt-7 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
+              <Link href="/fancy-text-generator" data-testid="hero-fancy-text" className="group inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[#800F3A] px-7 py-3.5 text-sm font-bold tracking-wide text-white uppercase shadow-[0_16px_30px_-12px_rgba(128,15,58,0.55)] transition hover:-translate-y-0.5 hover:bg-[#52001F] sm:w-auto sm:text-[15px]">
+                Fancy Text Generator
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
-
+              <p className="text-sm font-medium text-[#75606B] dark:text-[#d8bcc9]">Instant preview · One-click copy</p>
             </div>
-
-            <HomeHeroMiniGenerator />
-
+            <div aria-hidden="true" className="mt-7 hidden flex-wrap gap-2 lg:flex">
+              {["𝗕𝗼𝗹𝗱", "𝒞𝓊𝓇𝓈𝒾𝓋𝑒", "𝔊𝔬𝔱𝔥𝔦𝔠", "Ⓑⓤⓑⓑⓛⓔ"].map((x) => (
+                <span key={x} className="rounded-full border border-[#F1DCE5] bg-white px-3.5 py-1.5 text-sm text-[#52001F] shadow-sm dark:border-[#4a2b3a] dark:bg-[#21121a] dark:text-[#f6e9ef]">{x}</span>
+              ))}
+            </div>
           </div>
 
-          <HomeHeroIllustration />
+          <div className="relative mx-auto w-full max-w-[560px] lg:justify-self-end">
+            <HomeHeroIllustration />
+          </div>
         </div>
       </section>
 

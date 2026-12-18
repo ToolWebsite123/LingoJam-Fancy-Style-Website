@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AtSign, BookOpen, Code, Image as ImageIcon, Layers, LayoutGrid, Lightbulb, MessageCircle, Sparkles, Star, Type, WholeWord, Wrench } from "lucide-react";
 import { HomeFaqAccordion, type HomeFaqItem } from "./HomeFaqAccordion";
 import { withTableDataLabels } from "./contentTableLabels";
+import { platformLimit, platformLimitLabel } from "@/lib/platform-limits";
 
 /** X / Twitter Fonts content, implemented 17 Dec 2026 from approved article md. */
 export const X_FAQ_ITEMS: readonly HomeFaqItem[] = [
@@ -11,10 +12,10 @@ export const X_FAQ_ITEMS: readonly HomeFaqItem[] = [
   { question: "What is the twitter font called?", answer: "The proprietary interface face is called Chirp, made with Grilli Type. It is not sold or licensed for public download, and the styled alphabets on this page are Unicode characters, not Chirp." },
   { question: "What is the font of twitter posts?", answer: "Posts render in the same interface face as the rest of the app, Chirp since 2021, at the size each reader chose in their own settings. A generator cannot change that; it can only swap the characters you paste." },
   { question: "What is the font on twitter for the logo?", answer: "The current X wordmark is a custom letterform rather than a downloadable typeface. Older bird-era branding used custom lettering too, so logo font downloads claiming to be official are lookalikes at best." },
-  { question: "How long can a styled display name be?", answer: "The display name limit is 50 characters, and styled letters may count more than once inside it. Watch the counter in Edit profile while pasting, and shorten frames or symbols first if it overflows." },
+  { question: "How long can a styled display name be?", answer: `The display name limit is ${platformLimit("xDisplayName")} characters, and styled letters may count more than once inside it. Watch the counter in Edit profile while pasting, and shorten frames or symbols first if it overflows.` },
   { question: "Will these styles fit inside my username?", answer: "No, the handle field refuses them outright. Move the decoration to the display name, where fonts for twitter profiles actually show." },
-  { question: "Do twitter fonts work on mobile and desktop?", answer: "Yes, since the output is ordinary text for either platform. Rendering still differs by device, so a style perfect on desktop can show boxes on an older phone. Safe only cards travel best on old and new phones alike, which makes them the sensible default choice for a display name everywhere. For a wider alphabet choice beyond this page, the fancy text generator holds the full collection in one place." },
-  { question: "Is a twitter font generator safe to use?", answer: "A generator that runs in the browser and never asks for your password is safe. This one needs no sign-in and no account access. Leave any font site that asks you to log in to X." },
+  { question: "Does styled text work on mobile and desktop?", answer: "Yes, since the output is ordinary text for either platform. Rendering still differs by device, so a style perfect on desktop can show boxes on an older phone. Safe only cards travel best on old and new phones alike, which makes them the sensible default choice for a display name everywhere. For a wider alphabet choice beyond this page, the fancy text generator holds the full collection in one place." },
+  { question: "Is this safe to use?", answer: "A generator that runs in the browser and never asks for your password is safe. This one needs no sign-in and no account access. Leave any font site that asks you to log in to X." },
   { question: "Will styled text hurt my reach?", answer: "No evidence was found that Unicode styles change ranking or risk account restriction. The real costs are readability, search matching and screen reader access, which is why decoration belongs on headlines, not whole posts." },
   { question: "Can Premium replace a font generator?", answer: "Partly, for posts, if the formatting controls reach your account and composer. Premium never formats a display name, bio or handle, so name and bio styling stays a Unicode job either way." },
   { question: "Is LingoJam Online part of X or lingojam.com?", answer: "No. LingoJam Online is an independent site at lingojam.online. It is not part of X, not affiliated with X, and not lingojam.com." },
@@ -43,33 +44,33 @@ export function XContent() {
   return (
     <div data-testid="x-content">
 <Section id="top">
-<SectionHeading icon={AtSign}>{"X Fonts Generator"}</SectionHeading>
+<SectionHeading icon={AtSign}>{"Styled text for X"}</SectionHeading>
 <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10"><div className="order-1 min-w-0 space-y-4">
-<Prose><p>{"Twitter fonts give a headline, display name or bio a look the plain composer cannot. Here are 132 alphabets, weighted counters, a thread splitter and 24 picture typefaces for posts, names and bios."}</p></Prose>
+<Prose><p>{"Twitter fonts give a headline, display name or bio a look the plain composer cannot. Here are 132 alphabets with weighted counts on the cards and 24 picture typefaces for posts, names and bios."}</p></Prose>
 <Prose><p><Link href="#tool" className={inlineLink}>{"Jump back to the tool"}</Link></p></Prose>
 </div>
 <XImage testId="x-image-intro" src="/images/x/twitter-fonts-post-nameplate.webp" alt="Smartphone social post card beside letter bubbles with a Twitter Fonts Building in Public nameplate, in burgundy and pink" />
 </div>
 </Section>
 <Section id="twitter-fonts-generator" tinted>
-<SectionHeading icon={Sparkles}>{"Twitter Fonts: Copy and Paste Styles for Posts and Bios"}</SectionHeading>
+<SectionHeading icon={Sparkles}>{"Styles for posts and bios"}</SectionHeading>
 <Prose><p>{"Enter a headline, name or bio line and the cards repaint it across alphabets. One tap loads samples like "} <code className={codeClass}>{"Building in Public"}</code> {" or "} <code className={codeClass}>{"Hot Take"}</code> {", and each recipe fixes the wording, frame and category together."}</p></Prose>
-<Prose><p>{"No app, keyboard or account is involved: the output is plain text for any typing field. The toolbar carries search, sorting, category filters, Decorate and Customize. Searches for fonts on twitter, a twitter font or fonts in twitter usually mean this twitter copy and paste result."}</p></Prose>
+<Prose><p>{"No app, keyboard or account is involved: the output is plain text for any typing field. The toolbar carries search, sorting, category filters, Decorate and Customize. Every result is copy-and-paste text."}</p></Prose>
 </Section>
 <Section id="what-are-they">
 <SectionHeading icon={Type}>{"What are twitter fonts and how do they work?"}</SectionHeading>
-<Prose><p>{"Posts, names and bios get no typeface menu on X. A twitter font changer exchanges plain letters for look-alike Unicode symbols, so "} <code className={codeClass}>{"Ship It"}</code> {" becomes "} <code className={codeClass}>{"𝐒𝐡𝐢𝐩 𝐈𝐭"}</code> {"."}</p></Prose>
-<Prose><p>{"The catch hides in the method: styled letters are separate characters, not familiar letters wearing a new typeface. Hashtags, mentions and screen readers may miss the original word, so decorate the headline and keep links, handles and facts plain. A twitter fond search is usually a typo, and twitter text can mean styled words or the post itself."}</p></Prose>
+<Prose><p>{"Posts, names and bios get no typeface menu on X. Styled text exchanges plain letters for look-alike Unicode symbols, so "} <code className={codeClass}>{"Ship It"}</code> {" becomes "} <code className={codeClass}>{"𝐒𝐡𝐢𝐩 𝐈𝐭"}</code> {"."}</p></Prose>
+<Prose><p>{"The catch hides in the method: styled letters are separate characters, not familiar letters wearing a new typeface. Hashtags, mentions and screen readers may miss the original word, so decorate the headline and keep links, handles and facts plain. "}</p></Prose>
 </Section>
 <Section id="how-to-use" tinted>
-<SectionHeading icon={Layers}>{"How to use this twitter font generator"}</SectionHeading>
+<SectionHeading icon={Layers}>{"How to use this page"}</SectionHeading>
 <ol className="mt-8 grid gap-4 sm:grid-cols-2">
 <li key={1} className="relative overflow-hidden rounded-3xl border border-border-subtle bg-bg-card p-6 pt-7 shadow-[var(--shadow-list)]"><span aria-hidden="true" className="absolute -top-3 right-3 font-display text-6xl font-bold text-brand-primary/10">1</span><span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#800F3A] text-base font-bold text-white">1</span><p className="relative text-[15px] leading-relaxed text-text-secondary">{"Enter a headline, display name or bio line."}</p></li>
 <li key={2} className="relative overflow-hidden rounded-3xl border border-border-subtle bg-bg-card p-6 pt-7 shadow-[var(--shadow-list)]"><span aria-hidden="true" className="absolute -top-3 right-3 font-display text-6xl font-bold text-brand-primary/10">2</span><span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#800F3A] text-base font-bold text-white">2</span><p className="relative text-[15px] leading-relaxed text-text-secondary">{"Choose a category, adding a frame in Decorate or symbols in Customize."}</p></li>
 <li key={3} className="relative overflow-hidden rounded-3xl border border-border-subtle bg-bg-card p-6 pt-7 shadow-[var(--shadow-list)]"><span aria-hidden="true" className="absolute -top-3 right-3 font-display text-6xl font-bold text-brand-primary/10">3</span><span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#800F3A] text-base font-bold text-white">3</span><p className="relative text-[15px] leading-relaxed text-text-secondary">{"Read the weighted count, then copy one card or use Copy All."}</p></li>
 <li key={4} className="relative overflow-hidden rounded-3xl border border-border-subtle bg-bg-card p-6 pt-7 shadow-[var(--shadow-list)]"><span aria-hidden="true" className="absolute -top-3 right-3 font-display text-6xl font-bold text-brand-primary/10">4</span><span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#800F3A] text-base font-bold text-white">4</span><p className="relative text-[15px] leading-relaxed text-text-secondary">{"Paste into X and preview before publishing."}</p></li>
 </ol>
-<Prose><p>{"Use a twitter fonts generator result for a short opening line, not a full post: styled paragraphs tire readers and cost double. The same twitter generator cards serve as a text generator twitter users reuse for replies, and change twitter font or twitter font change searches mean this job."}</p></Prose>
+<Prose><p>{"Use a styled result for a short opening line, not a full post: styled paragraphs tire readers and cost double. The same cards serve replies and bios."}</p></Prose>
 </Section>
 <Section id="styles-you-can-make">
 <SectionHeading icon={WholeWord}>{"Twitter font styles you can make"}</SectionHeading>
@@ -82,7 +83,7 @@ export function XContent() {
 <tr className={rowClass}><td className={firstCellClass}>{"Cute"}</td><td className={cellClass}>{"22"}</td><td className={cellClass}>{"Friendly names, replies"}</td><td className={cellClass}>{"hello cuties"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Decorated"}</td><td className={cellClass}>{"22"}</td><td className={cellClass}>{"Launches, framed hooks"}</td><td className={cellClass}>{"Thread: 5 Lessons"}</td></tr>
 </StyledTable>
-<Prose><p>{"Most searches ask for twitter bold text, so this group mixes serif, sans, italic, spaced and caps forms with star, crown and heart frames. Twitter text generator and twitter font style searches land here too. For heavier options, try the "} <Link href="https://lingojam.online/bold-font-generator" className={inlineLink}>{"bold font generator"}</Link> {"."}</p></Prose>
+<Prose><p>{"Bold is the most used look, so this group mixes serif, sans, italic, spaced and caps forms with star, crown and heart frames. For heavier options, try the "} <Link href="https://lingojam.online/bold-font-generator" className={inlineLink}>{"bold font generator"}</Link> {"."}</p></Prose>
 <Prose><p>{"Slanted twitter italics live inside the bold group. Italics on twitter suit a quoted line, gothic fits darker names, and a nickname twitter profile shows sits in the display name field."}</p></Prose>
 <Prose><p>{"Choosing between groups is easier by job than by taste. Twitter fonts in bold sans suit announcements that must survive a fast scroll, script suits a personal name, and aesthetic spacing suits a bio that already carries plain keywords underneath. Decorated frames draw the eye once, then start competing with the words inside them, so save crowns and borders for launches, milestones and pinned posts rather than everyday replies."}</p></Prose>
 </Section>
@@ -95,19 +96,19 @@ export function XContent() {
 </div>
 <StyledTable caption="twitter fonts table" head={["Field", "Limit", "Styled text", "Watch out for"]}>
 <tr className={rowClass}><td className={firstCellClass}>{"Post"}</td><td className={cellClass}>{"280 weighted"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Styled letters usually count as 2"}</td></tr>
-<tr className={rowClass}><td className={firstCellClass}>{"Display name"}</td><td className={cellClass}>{"50 characters"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Checkmark review after a change"}</td></tr>
-<tr className={rowClass}><td className={firstCellClass}>{"Username"}</td><td className={cellClass}>{"5 to 15 characters"}</td><td className={cellClass}>{"No"}</td><td className={cellClass}>{"Letters, numbers, underscores only"}</td></tr>
+<tr className={rowClass}><td className={firstCellClass}>{"Display name"}</td><td className={cellClass}>{`${platformLimit("xDisplayName")} characters`}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Checkmark review after a change"}</td></tr>
+<tr className={rowClass}><td className={firstCellClass}>{"Username"}</td><td className={cellClass}>{`${platformLimitLabel("xUsername")} characters (reported minimum)`}</td><td className={cellClass}>{"No"}</td><td className={cellClass}>{"Letters, numbers, underscores only"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Bio"}</td><td className={cellClass}>{"160 characters"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Trust the Edit profile counter"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Reply"}</td><td className={cellClass}>{"280 weighted"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Keep mentions plain"}</td></tr>
 <tr className={rowClass}><td className={firstCellClass}>{"Quote post"}</td><td className={cellClass}>{"280 weighted"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Quoted post does not count"}</td></tr>
 </StyledTable>
 <Prose><p>{"The username is the hard wall: only letters, numbers and underscores, so fancy letters are rejected. A twitter name font belongs above the handle, in the display name."}</p></Prose>
-<Prose><p>{"Hashtags, mentions and links break when styled, because X recognises plain characters. The panel here warns you, so style around them and paste those tokens plainly."}</p></Prose>
+<Prose><p>{"Hashtags, mentions and links break when styled, because X recognises plain characters. Style around them and paste those tokens plainly."}</p></Prose>
 </Section>
 <Section id="name-rules">
 <SectionHeading icon={AtSign}>{"Name, username, bio and post limits"}</SectionHeading>
-<Prose><p>{"A display name holds up to 50 characters, as of December 2026, and can be changed any time through Edit profile. Name fonts for twitter fit here, although how styled letters count inside the 50 is disputed, so trust the counter X shows while you type."}</p></Prose>
-<Prose><p>{"A username runs from 5 to 15 characters. Changing it releases the old handle and changes your profile address; followers stay. Use the web route, since app support is inconsistent."}</p></Prose>
+<Prose><p>{"A display name holds up to 50 characters, as of December 2026, and can be changed any time through Edit profile. Styled names fit here, although how styled letters count inside the 50 is disputed, so trust the counter X shows while you type."}</p></Prose>
+<Prose><p>{`A username runs from ${platformLimitLabel("xUsername")} characters (reported minimum; some guides say 4). Changing it releases the old handle and changes your profile address; followers stay. Use the web route, since app support is inconsistent.`}</p></Prose>
 <Prose><p>{"The bio holds 160 characters, with the same counting dispute for styled letters. A fully styled bio can run out sooner than its visible length suggests."}</p></Prose>
 <Prose><p>{"A standard post holds 280 weighted characters. Plain Latin letters count as 1, most styled letters, CJK characters and emoji count as 2, and a plain link counts as 23 however long it is. That means roughly 140 styled letters fill a whole post, which is why every card here shows its weighted count."}</p></Prose>
 <Prose><p>{"Premium long posts are reported up to 25,000 characters as of December 2026, although one X Help page still says 4,000. Mentions only notify inside the first 280 characters."}</p></Prose>
@@ -115,7 +116,7 @@ export function XContent() {
 </Section>
 <Section id="native-options" tinted>
 <SectionHeading icon={Code}>{"Bold, italic and native X options"}</SectionHeading>
-<Prose><p>{"The standard composer has no bold control, and asterisks print as asterisks. Hence the constant twitter bold text and twitter italics searches: standard accounts paste Unicode letters like "} <code className={codeClass}>{"𝐁𝐨𝐥𝐝"}</code> {"."}</p></Prose>
+<Prose><p>{"The standard composer has no bold control, and asterisks print as asterisks. Standard accounts paste Unicode letters like "} <code className={codeClass}>{"𝐁𝐨𝐥𝐝"}</code> {"."}</p></Prose>
 <Prose><p>{"Premium formatting is unsettled: November 2026 paid-account tests found bold and italic in the ordinary composer, while other guides say long posts and Articles only. Do not buy Premium expecting it everywhere."}</p></Prose>
 <Prose><p>{"Articles are a separate editor with headings, bold, italic and lists for Premium and Premium+ as of December 2026; Basic is excluded and no official maximum length was found."}</p></Prose>
 <Prose><p>{"Native formatting keeps letters plain for search and screen readers. Unicode swaps the characters, which is why it works in names and bios where native formatting never reaches. A font for twitter name field is therefore always a Unicode job, Premium or not. Font size settings change only your own screen, never what followers see."}</p></Prose>
@@ -128,15 +129,15 @@ export function XContent() {
 <Prose><p>{"Nobody can download Chirp publicly, and this page does not supply it. Font in twitter means the interface face; fonts for x means paste-ready styles. For a clean post image, Anton, Bebas Neue and Oswald below carry open licences."}</p></Prose>
 </Section>
 <Section id="symbols-and-ideas" tinted>
-<SectionHeading icon={Star}>{"Symbols, ideas and ready-made lines"}</SectionHeading>
-<Prose><p>{"The panel under the grid makes ready-made thread hooks, announcements, questions, quote frames, bio lines and name frames, each copying on its own."}</p></Prose>
-<Prose><p>{"A twitter tweet creator search wants that starting point. The thread splitter cuts long text into numbered posts fitting the weighted limit, numbering included."}</p></Prose>
-<Prose><p>{"Ascii twitter art collapses in a proportional typeface because columns stop lining up. Post it as an image with alt text, or keep one line. Spanish searches such as tweets para twitter, the joined twitterfonts and an x fonts search all point at this same generator."}</p></Prose>
+<SectionHeading icon={Star}>{"Symbols and ideas"}</SectionHeading>
+<Prose><p>{"Type a thread hook, announcement, question, quote, bio line or name into the box and every style card redraws it, each copying on its own."}</p></Prose>
+<Prose><p>{"For a long thread, style only the opening hook and keep the numbered posts plain, so each post stays inside the weighted limit."}</p></Prose>
+<Prose><p>{"Ascii twitter art collapses in a proportional typeface because columns stop lining up. Post it as an image with alt text, or keep one line. "}</p></Prose>
 </Section>
 <Section id="image-fonts">
 <SectionHeading icon={ImageIcon}>{"Image fonts, safety and tool features"}</SectionHeading>
 <Prose><p>{"Image Fonts holds 24 display faces, including Black Ops One, Bungee, Anton, Bebas Neue, Oswald Bold, Metal Mania and Pirata One. Pick colour, size and backdrop, then download PNG or SVG for headers and post images."}</p></Prose>
-<Prose><p>{"The live preview shows profile and post mocks, weighted counters for post, name and bio, and a username checker that flags problems before X rejects them. The generator runs in your browser and never asks for a password or account access; leave any font site that does. A twitter glitch style sits in the decorated set, although heavy marks show as boxes most often."}</p></Prose>
+<Prose><p>{"Each style card shows its weighted count, so you can judge a post, name or bio line against the limit before pasting. Usernames stay plain letters, numbers and underscores, so keep the handle unstyled. The generator runs in your browser and never asks for a password or account access; leave any font site that does. A glitch style sits in the decorated set, although heavy marks show as boxes most often."}</p></Prose>
 <Prose><p>{"A practical pattern is one styled element per surface. Twitter fonts can carry the display name while the bio stays plain, or headline the pinned post while replies stay ordinary. When name, bio and every post all shout in different alphabets, none of them reads as the brand, and returning visitors have to decode the profile before they recognise it. Consistency beats novelty here: pick one family, reuse it for a month, and let followers learn the shape of your name at a glance, in replies, quote posts and the following list alike, without pausing to decode it each time."}</p></Prose>
 </Section>
 <Section id="common-problems" tinted>
@@ -144,7 +145,7 @@ export function XContent() {
 <SubHeading>{"Why do certain styles render as boxes?"}</SubHeading>
 <Prose><p>{"A box appears when a device lacks the glyph for a character. Decorated, gothic and glitch forms fail most; choose Safe only and test on another phone."}</p></Prose>
 <SubHeading>{"Why was my styled username rejected?"}</SubHeading>
-<Prose><p>{"Usernames accept only letters, numbers and underscores, from 5 to 15 characters. Styled letters count as symbols there, so the save fails however good the name looks. Put the styled version in the display name and keep the handle plain."}</p></Prose>
+<Prose><p>{`Usernames accept only letters, numbers and underscores, from ${platformLimitLabel("xUsername")} characters (reported minimum). Styled letters count as symbols there, so the save fails however good the name looks. Put the styled version in the display name and keep the handle plain.`}</p></Prose>
 <SubHeading>{"Why did my post run out of space so fast?"}</SubHeading>
 <Prose><p>{"Styled letters mostly weigh 2 toward 280, halving how much fits. Spaced forms add a real space between letters, so reserve styling for the headline."}</p></Prose>
 <SubHeading>{"Why did my hashtag or mention stop working?"}</SubHeading>

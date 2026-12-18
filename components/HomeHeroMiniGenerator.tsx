@@ -92,7 +92,7 @@ export function HomeHeroMiniGenerator() {
               <span className="min-w-0 flex-1">
                 <span
                   title={style.name}
-                  className="block truncate text-[10px] font-semibold tracking-[0.04em] text-[#9a8791] uppercase dark:text-[#b99aa8]"
+                  className="block truncate text-xs font-semibold tracking-[0.04em] text-[#75606B] uppercase dark:text-[#d8bcc9]"
                 >
                   {style.name}
                 </span>
