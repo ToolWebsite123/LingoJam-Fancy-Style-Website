@@ -66,11 +66,17 @@ export default function AboutPage() {
       </section>
 
       <section className="space-y-3">
+        <h2>Independent Website</h2>
+        <p>{BRAND_CONFIG.name} Online is an independent fancy-text tool website. It is not lingojam.com and does not claim affiliation with that website or with the social networks and games named in tool titles.</p>
+        <p>Some tools also create downloadable PNG or SVG artwork using self-hosted open-licence typefaces. Licence labels are shown with those image fonts, while ordinary copy-and-paste results remain Unicode text.</p>
+      </section>
+
+      <section className="space-y-3">
         <h2>Explore Our Tools</h2>
         <p>
           Start with the{" "}
           <Link
-            href="/"
+            href="/fancy-text-generator"
             className="font-medium text-brand-primary-soft underline underline-offset-4"
           >
             Main Fancy Text Generator

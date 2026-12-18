@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
       breadcrumbLabel="Privacy Policy"
       path="/privacy-policy"
       subtitle={`How ${BRAND_CONFIG.name} protects your privacy when using our online Unicode text tools.`}
-      lastUpdated="December 4, 2026"
+      lastUpdated="December 18, 2026"
     >
       <section className="space-y-3">
         <h2>1. Your Text Stays in Your Browser</h2>
@@ -90,7 +90,17 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section className="space-y-3">
-        <h2>5. Contacting Us About Privacy</h2>
+        <h2>5. Feedback and Broken-Style Reports</h2>
+        <p>If you choose to submit the contact form or a broken-style report, the details you provide, such as an optional name, email address, message, page, browser and device information, are sent to the website server so the issue can be reviewed. Do not include passwords or sensitive personal information in a report.</p>
+      </section>
+
+      <section className="space-y-3">
+        <h2>6. Offline Cache</h2>
+        <p>The site may register a service worker that caches page files and assets on your device so previously visited tools can load faster or work with a poor connection. This cache stays in your browser and can be removed through browser site-data settings.</p>
+      </section>
+
+      <section className="space-y-3">
+        <h2>7. Contacting Us About Privacy</h2>
         <p>
           If you have any questions about this Privacy Policy, email us at{" "}
           <a

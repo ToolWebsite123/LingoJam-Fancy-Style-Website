@@ -16,7 +16,7 @@ export default function DisclaimerPage() {
       breadcrumbLabel="Disclaimer"
       path="/disclaimer"
       subtitle="Clear disclosures on Unicode character display, third-party platforms, and language support."
-      lastUpdated="December 4, 2026"
+      lastUpdated="December 18, 2026"
     >
       <section className="space-y-3">
         <h2>1. Unicode Characters, Not Downloadable Fonts</h2>
@@ -51,6 +51,15 @@ export default function DisclaimerPage() {
           scripts, our tools preserve your original text intact and offer
           decorative borders and symbols.
         </p>
+      </section>
+      <section className="space-y-3">
+        <h2>4. Names, Bios and Platform Rules</h2>
+        <p>Character limits, reserved symbols and username rules can change without notice. A style shown as fitting a limit is an estimate based on the information available when the tool was updated, so always check the final result inside the app or game before saving it.</p>
+      </section>
+
+      <section className="space-y-3">
+        <h2>5. Image Downloads</h2>
+        <p>Image-font downloads are artwork created in your browser from self-hosted typefaces. Their licence labels are provided for guidance; if you plan a large commercial campaign, check the licence for the specific typeface before use.</p>
       </section>
     </LegalPageLayout>
   );

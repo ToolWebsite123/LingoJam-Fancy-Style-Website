@@ -21,13 +21,12 @@ export default function ContactPage() {
       title="Contact Us"
       breadcrumbLabel="Contact"
       path="/contact"
-      subtitle="Have a question, found a broken Unicode character, or want to suggest a new style? Reach out directly by email."
+      subtitle="Have a question, found a broken Unicode character, or want to suggest a new style? Send feedback below or use the contact address."
     >
       <section className="space-y-4">
         <h2>Direct Email</h2>
         <p>
-          To keep {BRAND_CONFIG.name} lightweight and avoid collecting form
-          submissions in a database, we handle inquiries directly by email:
+          You can use the feedback form below or write to the address shown here. Please do not send passwords, payment details, or private documents.
         </p>
 
         <div className="results-list-surface flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-white p-5 ring-1 ring-[#0F0F14]/[0.07]">

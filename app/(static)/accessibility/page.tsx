@@ -16,7 +16,7 @@ export default function AccessibilityPage() {
       breadcrumbLabel="Accessibility"
       path="/accessibility"
       subtitle={`Our commitment to keeping ${BRAND_CONFIG.name} usable for everyone—and honest guidance on Unicode text accessibility.`}
-      lastUpdated="December 4, 2026"
+      lastUpdated="December 18, 2026"
     >
       <section className="space-y-3">
         <h2>1. Website Accessibility Features</h2>
@@ -30,7 +30,7 @@ export default function AccessibilityPage() {
             hierarchy, skip-to-content navigation, and accessible form labels.
           </li>
           <li>
-            <strong>Keyboard support:</strong> All buttons, category tabs,
+            <strong>Keyboard support:</strong> All buttons, dropdown menus,
             compatibility tooltips, and menus operate with keyboard navigation
             and visible focus outlines.
           </li>
@@ -64,7 +64,12 @@ export default function AccessibilityPage() {
       </section>
 
       <section className="space-y-3">
-        <h2>3. Report an Accessibility Issue</h2>
+        <h2>3. Known Limitations</h2>
+        <p>Some decorative symbols, combining marks and image-font previews may be difficult for assistive technology to interpret. Plain-text copying is the safest choice for essential information, and we continue to review labels, focus order and contrast as tools change.</p>
+      </section>
+
+      <section className="space-y-3">
+        <h2>4. Report an Accessibility Issue</h2>
         <p>
           If you encounter any barrier while using {BRAND_CONFIG.name}, please
           email us at{" "}

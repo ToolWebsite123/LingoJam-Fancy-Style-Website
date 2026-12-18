@@ -16,7 +16,7 @@ export default function TermsPage() {
       breadcrumbLabel="Terms of Use"
       path="/terms"
       subtitle={`Simple, plain-English terms for using ${BRAND_CONFIG.name}.`}
-      lastUpdated="December 4, 2026"
+      lastUpdated="December 18, 2026"
     >
       <section className="space-y-3">
         <h2>1. Free Utility Use</h2>
@@ -64,7 +64,12 @@ export default function TermsPage() {
       </section>
 
       <section className="space-y-3">
-        <h2>5. Updates &amp; Contact</h2>
+        <h2>5. Availability and Liability</h2>
+        <p>Tools may be changed, paused or removed as the website develops. To the extent permitted by law, {BRAND_CONFIG.name} is not responsible for losses caused by a third-party platform rejecting, altering or removing text you copied from this site.</p>
+      </section>
+
+      <section className="space-y-3">
+        <h2>6. Updates &amp; Contact</h2>
         <p>
           We may update these Terms as new tools launch. Questions can be sent
           to{" "}

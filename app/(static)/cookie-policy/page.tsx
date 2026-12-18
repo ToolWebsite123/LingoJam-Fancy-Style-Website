@@ -18,7 +18,7 @@ export default function CookiePolicyPage() {
       breadcrumbLabel="Cookie Policy"
       path="/cookie-policy"
       subtitle="Clear information about browser storage, cookies, and your consent choices."
-      lastUpdated="December 4, 2026"
+      lastUpdated="December 18, 2026"
     >
       <section className="space-y-3">
         <h2>1. What Are Cookies &amp; Local Storage?</h2>
@@ -69,7 +69,12 @@ export default function CookiePolicyPage() {
       </section>
 
       <section className="space-y-3">
-        <h2>4. Managing Browser Cookies &amp; Consent</h2>
+        <h2>4. Offline Cache</h2>
+        <p>A service worker may cache visited pages and static assets on your device for faster loading and limited offline use. Clearing site data in your browser removes this cache.</p>
+      </section>
+
+      <section className="space-y-3">
+        <h2>5. Managing Browser Cookies &amp; Consent</h2>
         <p>
           You can review or change your Google Consent Mode v2 preferences at
           any time using our{" "}
