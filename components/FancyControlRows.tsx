@@ -11,7 +11,6 @@ import {
   Layers,
   LayoutGrid,
   List,
-  Search,
   Settings2,
   Shuffle,
   SlidersHorizontal,
@@ -107,11 +106,9 @@ export function StyleSearch(props: {
 }) {
   const { styleQuery, onStyleQueryChange } = props;
   return (
+    <div className="w-full">
+      {/* Clean search bar: nothing inside except the typed text */}
       <div data-testid="style-search-row" className="flex h-10 w-full items-center rounded-full border border-[#eee] bg-white transition-colors focus-within:border-brand-primary/50 dark:border-white/10 dark:bg-transparent">
-        <Search
-          className="ml-3 h-4 w-4 shrink-0 text-text-secondary"
-          aria-hidden="true"
-        />
         <label htmlFor="filter-styles-input" className="sr-only">
           Search styles by name or category
         </label>
@@ -122,20 +119,24 @@ export function StyleSearch(props: {
           value={styleQuery}
           onChange={(event) => onStyleQueryChange(event.target.value)}
           placeholder="Search styles…"
-          className="h-9 min-w-0 flex-1 bg-transparent px-2 text-sm text-text-main placeholder:text-text-secondary/70 focus:outline-none"
+          className="h-9 min-w-0 flex-1 bg-transparent px-4 text-sm text-text-main placeholder:text-text-secondary/70 focus:outline-none"
         />
-        {styleQuery.length > 0 ? (
+      </div>
+      {styleQuery.length > 0 ? (
+        <div className="mt-1.5 flex justify-end">
           <button
             type="button"
             onClick={() => onStyleQueryChange("")}
             aria-label="Clear style search"
             data-testid="clear-style-search"
-            className="mr-1 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
+            className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
           >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
+            <X className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+            Clear search
           </button>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
+    </div>
   );
 }
 

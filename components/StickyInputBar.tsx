@@ -1,7 +1,7 @@
 "use client";
 
 import type { KeyboardEvent, ReactNode, RefObject } from "react";
-import { ClipboardPaste, Clock, Dices, Eraser, EyeOff, MoreHorizontal, PenLine, Share2, X } from "lucide-react";
+import { ClipboardPaste, Clock, Dices, Eraser, EyeOff, MoreHorizontal, Share2, X } from "lucide-react";
 import { ControlMenu, controlMenuItemClass } from "@/components/ControlMenu";
 import { CopyButton } from "@/components/CopyButton";
 import { MAX_INPUT_LENGTH } from "@/lib/unicode/limits";
@@ -86,14 +86,6 @@ export function StickyInputBar({
             <label htmlFor="fancy-text-input" className="sr-only">
               Type any name, word, or sentence
             </label>
-
-            <span
-              aria-hidden="true"
-              className="ml-2.5 hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#800F3A] text-white shadow-2xs min-[480px]:flex sm:ml-3"
-            >
-              <PenLine className="h-4 w-4" />
-            </span>
-
             <input
               ref={inputRef}
               id="fancy-text-input"
@@ -105,159 +97,8 @@ export function StickyInputBar({
               placeholder={placeholder}
               spellCheck={false}
               autoComplete="off"
-              className="min-h-[48px] min-w-0 flex-1 bg-transparent py-2 pr-1 pl-3 text-base font-medium text-text-main placeholder:font-normal placeholder:text-text-secondary/65 focus:outline-none focus-visible:outline-none sm:min-h-[50px] sm:pr-2 sm:pl-3.5 sm:text-[17px]"
+              className="min-h-[48px] min-w-0 flex-1 bg-transparent py-2 px-4 text-base font-medium text-text-main placeholder:font-normal placeholder:text-text-secondary/65 focus:outline-none focus-visible:outline-none sm:min-h-[50px] sm:text-[17px]"
             />
-
-            {/* Inline Clear (×) button inside input */}
-            {value.length > 0 ? (
-              <button
-                type="button"
-                onClick={() => {
-                  onClear();
-                  inputRef.current?.focus();
-                }}
-                aria-label="Clear text"
-                data-testid="clear-button"
-                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-xl sm:h-10 sm:w-10 text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            ) : null}
-
-
-            {simplified && onPaste ? (
-              <button
-                type="button"
-                onClick={onPaste}
-                aria-label="Paste from clipboard"
-                title="Paste"
-                data-testid="paste-button"
-                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg sm:h-9 sm:w-9 text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
-              >
-                <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
-              </button>
-            ) : null}
-            {simplified ? (
-              <ControlMenu
-                testId="recent-history-menu"
-                ariaLabel="Recent texts"
-                buttonClassName="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg sm:h-9 sm:w-9 text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
-                label={<Clock className="h-4 w-4" aria-hidden="true" />}
-              >
-                {(close) => (
-                  <div data-testid="recent-history-bar">
-                    {recentInputs.length > 0 ? (
-                      <>
-                        {recentInputs.slice(0, 5).map((entry, idx) => (
-                          <button
-                            key={`${entry}-${idx}`}
-                            type="button"
-                            role="menuitem"
-                            data-testid={`recent-history-item-${idx}`}
-                            onClick={() => {
-                              onSelectRecent(entry);
-                              close();
-                            }}
-                            className={controlMenuItemClass}
-                          >
-                            <Clock className="menu-icon" aria-hidden="true" />
-                            <span className="min-w-0 truncate">{entry}</span>
-                          </button>
-                        ))}
-                        <button
-                          type="button"
-                          role="menuitem"
-                          data-testid="clear-recent-history"
-                          onClick={() => {
-                            onClearRecentHistory();
-                            close();
-                          }}
-                          className="menu-item menu-muted"
-                        >
-                          Clear
-                        </button>
-                      </>
-                    ) : (
-                      <p className="menu-muted px-3 py-2 text-sm">
-                        No recent texts yet
-                      </p>
-                    )}
-                  </div>
-                )}
-              </ControlMenu>
-            ) : null}
-            {simplified ? (
-              <ControlMenu
-                testId="input-more-menu"
-                ariaLabel="More input actions"
-                buttonClassName="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg sm:h-9 sm:w-9 text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
-                label={<MoreHorizontal className="h-4 w-4" aria-hidden="true" />}
-              >
-                {(close) => (
-                  <>
-                    {onRandomExample ? (
-                      <button
-                        type="button"
-                        role="menuitem"
-                        data-testid="random-example-button"
-                        onClick={() => {
-                          onRandomExample();
-                          close();
-                        }}
-                        className={controlMenuItemClass}
-                      >
-                        <Dices className="menu-icon" aria-hidden="true" />
-                        Random example
-                      </button>
-                    ) : null}
-                    {onCopyInvisible ? (
-                      <button
-                        type="button"
-                        role="menuitem"
-                        data-testid="copy-invisible-button"
-                        title="Copies the invisible Hangul filler character gamers use as a space in names"
-                        onClick={() => {
-                          onCopyInvisible();
-                          close();
-                        }}
-                        className={controlMenuItemClass}
-                      >
-                        <EyeOff className="menu-icon" aria-hidden="true" />
-                        Copy invisible space (gaming name)
-                      </button>
-                    ) : null}
-                    {onPlainText ? (
-                      <button
-                        type="button"
-                        role="menuitem"
-                        data-testid="plain-text-button"
-                        title="Convert fancy Unicode text in the box back to normal plain text"
-                        onClick={() => {
-                          onPlainText();
-                          close();
-                        }}
-                        className={controlMenuItemClass}
-                      >
-                        <Eraser className="menu-icon" aria-hidden="true" />
-                        Fancy → Plain text
-                      </button>
-                    ) : null}
-                  </>
-                )}
-              </ControlMenu>
-            ) : null}
-            {/* Live character counter pill inside input */}
-            <span
-              data-testid="character-count"
-              className={`mr-2.5 shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums sm:mr-3 sm:text-xs ${simplified ? "hidden min-[480px]:inline-block " : ""}${
-                isAtLimit
-                  ? "bg-bg-subtle text-brand-primary ring-1 ring-brand-primary/25"
-                  : "bg-bg-subtle/80 text-text-secondary"
-              }`}
-            >
-              {characterCount.toLocaleString("en-US")} /{" "}
-              {MAX_INPUT_LENGTH.toLocaleString("en-US")}
-            </span>
           </div>
 
           {/* Copy All action on the right */}
@@ -291,14 +132,192 @@ export function StickyInputBar({
         </div>
 
 
+        {/* Input utility row: Clear/Paste/Recent/More below the clean bar */}
+        {simplified ? (
+          <div
+            data-testid="input-utility-bar"
+            className="mt-2.5 flex min-w-0 flex-wrap items-center gap-1.5"
+          >
+            {value.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onClear();
+                  inputRef.current?.focus();
+                }}
+                aria-label="Clear text"
+                data-testid="clear-button"
+                className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+              >
+                <X className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+                Clear
+              </button>
+            ) : null}
+            {onPaste ? (
+              <button
+                type="button"
+                onClick={onPaste}
+                aria-label="Paste from clipboard"
+                title="Paste"
+                data-testid="paste-button"
+                className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+              >
+                <ClipboardPaste className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+                Paste
+              </button>
+            ) : null}
+            <ControlMenu
+              testId="recent-history-menu"
+              ariaLabel="Recent texts"
+              buttonClassName="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+              label={(
+                <>
+                  <Clock className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+                  Recent
+                </>
+              )}
+            >
+              {(close) => (
+                <div data-testid="recent-history-bar">
+                  {recentInputs.length > 0 ? (
+                    <>
+                      {recentInputs.slice(0, 5).map((entry, idx) => (
+                        <button
+                          key={`${entry}-${idx}`}
+                          type="button"
+                          role="menuitem"
+                          data-testid={`recent-history-item-${idx}`}
+                          onClick={() => {
+                            onSelectRecent(entry);
+                            close();
+                          }}
+                          className={controlMenuItemClass}
+                        >
+                          <Clock className="menu-icon" aria-hidden="true" />
+                          <span className="min-w-0 truncate">{entry}</span>
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        role="menuitem"
+                        data-testid="clear-recent-history"
+                        onClick={() => {
+                          onClearRecentHistory();
+                          close();
+                        }}
+                        className="menu-item menu-muted"
+                      >
+                        Clear
+                      </button>
+                    </>
+                  ) : (
+                    <p className="menu-muted px-3 py-2 text-sm">
+                      No recent texts yet
+                    </p>
+                  )}
+                </div>
+              )}
+            </ControlMenu>
+            <ControlMenu
+              testId="input-more-menu"
+              ariaLabel="More input actions"
+              buttonClassName="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+              label={(
+                <>
+                  <MoreHorizontal className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+                  More
+                </>
+              )}
+            >
+              {(close) => (
+                <>
+                  {onRandomExample ? (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-testid="random-example-button"
+                      onClick={() => {
+                        onRandomExample();
+                        close();
+                      }}
+                      className={controlMenuItemClass}
+                    >
+                      <Dices className="menu-icon" aria-hidden="true" />
+                      Random example
+                    </button>
+                  ) : null}
+                  {onCopyInvisible ? (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-testid="copy-invisible-button"
+                      title="Copies the invisible Hangul filler character gamers use as a space in names"
+                      onClick={() => {
+                        onCopyInvisible();
+                        close();
+                      }}
+                      className={controlMenuItemClass}
+                    >
+                      <EyeOff className="menu-icon" aria-hidden="true" />
+                      Copy invisible space (gaming name)
+                    </button>
+                  ) : null}
+                  {onPlainText ? (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-testid="plain-text-button"
+                      title="Convert fancy Unicode text in the box back to normal plain text"
+                      onClick={() => {
+                        onPlainText();
+                        close();
+                      }}
+                      className={controlMenuItemClass}
+                    >
+                      <Eraser className="menu-icon" aria-hidden="true" />
+                      Fancy → Plain text
+                    </button>
+                  ) : null}
+                </>
+              )}
+            </ControlMenu>
+            <span
+              data-testid="character-count"
+              className={`ml-auto shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums sm:text-xs ${
+                isAtLimit
+                  ? "bg-bg-subtle text-brand-primary ring-1 ring-brand-primary/25"
+                  : "bg-bg-subtle/80 text-text-secondary"
+              }`}
+            >
+              {characterCount.toLocaleString("en-US")} /{" "}
+              {MAX_INPUT_LENGTH.toLocaleString("en-US")}
+            </span>
+          </div>
+        ) : null}
+
         {footer}
 
         {/* Utility actions: paste, random example, invisible space, plain-text decode */}
-        {!simplified && (onPaste || onRandomExample || onCopyInvisible || onPlainText) ? (
+        {!simplified ? (
           <div
             data-testid="input-utility-bar"
             className="mt-2.5 flex min-w-0 flex-wrap items-center gap-1.5 pb-0.5"
           >
+            {value.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onClear();
+                  inputRef.current?.focus();
+                }}
+                aria-label="Clear text"
+                data-testid="clear-button"
+                className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+              >
+                <X className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+                Clear
+              </button>
+            ) : null}
             {onPaste ? (
               <button
                 type="button"
@@ -345,6 +364,17 @@ export function StickyInputBar({
                 Fancy → Plain text
               </button>
             ) : null}
+            <span
+              data-testid="character-count"
+              className={`ml-auto shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums sm:text-xs ${
+                isAtLimit
+                  ? "bg-bg-subtle text-brand-primary ring-1 ring-brand-primary/25"
+                  : "bg-bg-subtle/80 text-text-secondary"
+              }`}
+            >
+              {characterCount.toLocaleString("en-US")} /{" "}
+              {MAX_INPUT_LENGTH.toLocaleString("en-US")}
+            </span>
           </div>
         ) : null}
 

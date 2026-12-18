@@ -15,7 +15,6 @@ import {
   Eraser,
   EyeOff,
   MoreHorizontal,
-  PenLine,
   Share2,
   X,
 } from "lucide-react";
@@ -842,15 +841,10 @@ export function CursiveTool({
             />
           </div>
 
-          {/* One shared input for both tabs */}
+          {/* One shared input for both tabs — clean bar, no icons inside;
+              Clear/Paste/Recent/More live in the utility row below. */}
           <div className="mt-4 flex min-w-0 flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-3">
             <div className="relative flex min-w-0 flex-1 basis-full items-center rounded-2xl border-2 border-brand-primary/60 sm:basis-auto bg-bg-main transition-all duration-150 focus-within:border-brand-primary focus-within:shadow-[0_0_0_3px_rgba(217,70,120,0.12)]">
-              <span
-                aria-hidden="true"
-                className="ml-2.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#800F3A] text-white min-[480px]:flex sm:ml-3"
-              >
-                <PenLine className="h-4 w-4" aria-hidden="true" />
-              </span>
               <label htmlFor={`${prefix}-shared-input`} className="sr-only">
                 Type your text
               </label>
@@ -867,131 +861,8 @@ export function CursiveTool({
                   }
                 }}
                 placeholder={inputPlaceholder}
-                className="min-h-12 min-w-0 flex-1 bg-transparent px-3 text-base text-text-main outline-none"
+                className="min-h-12 min-w-0 flex-1 bg-transparent px-4 text-base text-text-main outline-none"
               />
-              {inputText ? (
-                <button
-                  type="button"
-                  aria-label="Clear text"
-                  data-testid={`${prefix}-clear-input`}
-                  onClick={() => setInputText("")}
-                  className="mr-0.5 inline-flex h-8 w-8 shrink-0 sm:mr-1 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-bg-subtle hover:text-brand-primary"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              ) : null}
-              <button
-                type="button"
-                onClick={() => void handlePaste()}
-                aria-label="Paste from clipboard"
-                title="Paste"
-                data-testid={`${prefix}-paste`}
-                className="inline-flex h-8 w-8 shrink-0 cursor-pointer sm:h-9 sm:w-9 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
-              >
-                <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <ControlMenu
-                testId={`${prefix}-recent-menu`}
-                ariaLabel="Recent texts"
-                buttonClassName="inline-flex h-8 w-8 cursor-pointer sm:h-9 sm:w-9 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
-                label={<Clock className="h-4 w-4" aria-hidden="true" />}
-              >
-                {(close) => (
-                  <div data-testid="recent-history-bar">
-                    {recentInputs.length > 0 ? (
-                      <>
-                        {recentInputs.slice(0, 5).map((entry, idx) => (
-                          <button
-                            key={`${entry}-${idx}`}
-                            type="button"
-                            role="menuitem"
-                            data-testid={`recent-history-item-${idx}`}
-                            onClick={() => {
-                              setInputText(entry);
-                              close();
-                            }}
-                            className={controlMenuItemClass}
-                          >
-                            <Clock className="menu-icon" aria-hidden="true" />
-                            <span className="min-w-0 truncate">{entry}</span>
-                          </button>
-                        ))}
-                        <button
-                          type="button"
-                          role="menuitem"
-                          data-testid="clear-recent-history"
-                          onClick={() => {
-                            clearRecentInputs();
-                            close();
-                          }}
-                          className="menu-item menu-muted"
-                        >
-                          Clear
-                        </button>
-                      </>
-                    ) : (
-                      <p className="menu-muted px-3 py-2 text-sm">
-                        No recent texts yet
-                      </p>
-                    )}
-                  </div>
-                )}
-              </ControlMenu>
-              <ControlMenu
-                testId={`${prefix}-more-menu`}
-                ariaLabel="More input actions"
-                buttonClassName="inline-flex h-8 w-8 cursor-pointer sm:h-9 sm:w-9 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-[#f5f5f5] hover:text-brand-primary dark:hover:bg-white/5"
-                label={<MoreHorizontal className="h-4 w-4" aria-hidden="true" />}
-              >
-                {(close) => (
-                  <>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      data-testid={`${prefix}-random`}
-                      onClick={() => {
-                        handleRandom();
-                        close();
-                      }}
-                      className={controlMenuItemClass}
-                    >
-                      <Dices className="menu-icon" aria-hidden="true" />
-                      Random example
-                    </button>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      data-testid={`${prefix}-copy-invisible`}
-                      title="Copies the invisible Hangul filler character gamers use as a space in names"
-                      onClick={() => {
-                        void handleCopyInvisible();
-                        close();
-                      }}
-                      className={controlMenuItemClass}
-                    >
-                      <EyeOff className="menu-icon" aria-hidden="true" />
-                      Copy invisible space (gaming name)
-                    </button>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      data-testid={`${prefix}-plain-text`}
-                      title="Convert fancy Unicode text in the box back to normal plain text"
-                      onClick={() => {
-                        handlePlainText();
-                        close();
-                      }}
-                      className={controlMenuItemClass}
-                    >
-                      <Eraser className="menu-icon" aria-hidden="true" />
-                      Fancy → Plain text
-                    </button>
-                  </>
-                )}
-              </ControlMenu>
-              <span className="mr-3 hidden shrink-0 text-xs font-medium text-text-secondary tabular-nums min-[480px]:block">
-                {inputText.length} / 1,000
-              </span>
             </div>
             {tab === "copy" ? (
               <>
@@ -1019,6 +890,148 @@ export function CursiveTool({
                 </button>
               </>
             ) : null}
+          </div>
+
+          {/* Input utility row: actions arranged below the clean input bar */}
+          <div
+            data-testid={`${prefix}-input-utility-row`}
+            className="mt-2.5 flex min-w-0 flex-wrap items-center gap-1.5"
+          >
+            {inputText ? (
+              <button
+                type="button"
+                aria-label="Clear text"
+                data-testid={`${prefix}-clear-input`}
+                onClick={() => setInputText("")}
+                className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+              >
+                <X className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+                Clear
+              </button>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => void handlePaste()}
+              aria-label="Paste from clipboard"
+              title="Paste"
+              data-testid={`${prefix}-paste`}
+              className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+            >
+              <ClipboardPaste className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+              Paste
+            </button>
+            <ControlMenu
+              testId={`${prefix}-recent-menu`}
+              ariaLabel="Recent texts"
+              buttonClassName="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+              label={(
+                <>
+                  <Clock className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+                  Recent
+                </>
+              )}
+            >
+              {(close) => (
+                <div data-testid="recent-history-bar">
+                  {recentInputs.length > 0 ? (
+                    <>
+                      {recentInputs.slice(0, 5).map((entry, idx) => (
+                        <button
+                          key={`${entry}-${idx}`}
+                          type="button"
+                          role="menuitem"
+                          data-testid={`recent-history-item-${idx}`}
+                          onClick={() => {
+                            setInputText(entry);
+                            close();
+                          }}
+                          className={controlMenuItemClass}
+                        >
+                          <Clock className="menu-icon" aria-hidden="true" />
+                          <span className="min-w-0 truncate">{entry}</span>
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        role="menuitem"
+                        data-testid="clear-recent-history"
+                        onClick={() => {
+                          clearRecentInputs();
+                          close();
+                        }}
+                        className="menu-item menu-muted"
+                      >
+                        Clear
+                      </button>
+                    </>
+                  ) : (
+                    <p className="menu-muted px-3 py-2 text-sm">
+                      No recent texts yet
+                    </p>
+                  )}
+                </div>
+              )}
+            </ControlMenu>
+            <ControlMenu
+              testId={`${prefix}-more-menu`}
+              ariaLabel="More input actions"
+              buttonClassName="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
+              label={(
+                <>
+                  <MoreHorizontal className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+                  More
+                </>
+              )}
+            >
+              {(close) => (
+                <>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    data-testid={`${prefix}-random`}
+                    onClick={() => {
+                      handleRandom();
+                      close();
+                    }}
+                    className={controlMenuItemClass}
+                  >
+                    <Dices className="menu-icon" aria-hidden="true" />
+                    Random example
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    data-testid={`${prefix}-copy-invisible`}
+                    title="Copies the invisible Hangul filler character gamers use as a space in names"
+                    onClick={() => {
+                      void handleCopyInvisible();
+                      close();
+                    }}
+                    className={controlMenuItemClass}
+                  >
+                    <EyeOff className="menu-icon" aria-hidden="true" />
+                    Copy invisible space (gaming name)
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    data-testid={`${prefix}-plain-text`}
+                    title="Convert fancy Unicode text in the box back to normal plain text"
+                    onClick={() => {
+                      handlePlainText();
+                      close();
+                    }}
+                    className={controlMenuItemClass}
+                  >
+                    <Eraser className="menu-icon" aria-hidden="true" />
+                    Fancy → Plain text
+                  </button>
+                </>
+              )}
+            </ControlMenu>
+            <span className="ml-auto shrink-0 text-xs font-medium text-text-secondary tabular-nums">
+              {inputText.length} / 1,000
+            </span>
           </div>
 
           {/* Compact name-limit line (same as Fancy page, under the input) */}

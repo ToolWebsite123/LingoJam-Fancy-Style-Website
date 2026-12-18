@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Search, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { toolsLabel } from "@/lib/utils/plural";
 
 export interface ToolsDirectoryGroup {
@@ -81,10 +81,6 @@ export function ToolsDirectory({
     <div className="space-y-10">
       <div className="mx-auto max-w-md">
         <div className="relative flex items-center overflow-hidden rounded-2xl border border-border-subtle bg-bg-card transition-colors focus-within:border-brand-primary/50">
-          <Search
-            className="ml-3.5 h-4 w-4 shrink-0 text-text-secondary"
-            aria-hidden="true"
-          />
           <label htmlFor="tools-filter-input" className="sr-only">
             Filter tools by name or category
           </label>
@@ -95,20 +91,23 @@ export function ToolsDirectory({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Filter tools… e.g. twitter, emoji, glitch, font maker"
-            className="min-h-12 min-w-0 flex-1 bg-transparent px-2.5 text-sm text-text-main placeholder:text-text-secondary/65 focus:outline-none"
+            className="min-h-12 min-w-0 flex-1 bg-transparent px-4 text-sm text-text-main placeholder:text-text-secondary/65 focus:outline-none"
           />
-          {query.length > 0 ? (
+        </div>
+        {query.length > 0 ? (
+          <div className="mt-1.5 flex justify-end">
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear tool filter"
               data-testid="tools-filter-clear"
-              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-secondary hover:text-brand-primary"
+              className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full border border-border-subtle bg-bg-card px-3 text-xs font-semibold text-text-main transition-colors hover:border-brand-primary/45 hover:bg-bg-subtle hover:text-brand-primary"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <X className="h-3.5 w-3.5 text-brand-primary" aria-hidden="true" />
+              Clear filter
             </button>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
         <p
           role="status"
           data-testid="tools-filter-count"
