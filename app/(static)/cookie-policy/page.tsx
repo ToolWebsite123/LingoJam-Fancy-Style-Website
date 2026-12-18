@@ -21,7 +21,7 @@ export default function CookiePolicyPage() {
       subtitle="Clear information about browser storage, cookies, and your consent choices."
       lastUpdated="December 18, 2026"
     >
-      <LegalArticle intro={cookieIntro} sections={cookieSections} afterFirstSection={<section className="space-y-3"><h2>Your Cookie Choices</h2><p>Review or change your consent preferences at any time:</p><p><span className="inline-block underline underline-offset-4"><CookiePreferencesButton /></span></p></section>} />
+      <LegalArticle slug="cookie" intro={cookieIntro} sections={cookieSections} afterFirstSection={<section className="space-y-3"><h2>Your Cookie Choices</h2><p>Review or change your consent preferences at any time:</p><p><span className="inline-block underline underline-offset-4"><CookiePreferencesButton /></span></p></section>} />
     </LegalPageLayout>
   );
 }

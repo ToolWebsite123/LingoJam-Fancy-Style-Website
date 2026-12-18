@@ -20,7 +20,7 @@ export default function AccessibilityPage() {
       subtitle="Our commitment to keeping the tools usable for everyone, with honest guidance on styled Unicode text."
       lastUpdated="December 18, 2026"
     >
-      <LegalArticle intro={accessibilityIntro} sections={accessibilitySections} />
+      <LegalArticle slug="accessibility" intro={accessibilityIntro} sections={accessibilitySections} />
     </LegalPageLayout>
   );
 }

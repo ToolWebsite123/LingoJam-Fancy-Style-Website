@@ -21,7 +21,7 @@ export default function ContactPage() {
       path="/contact"
       subtitle="Have a question, found a broken Unicode character, or want to suggest a new style? Send feedback below or use the contact address."
     >
-      <LegalArticle
+      <LegalArticle slug="contact"
         intro={contactIntro}
         sections={contactSections}
         afterFirstSection={

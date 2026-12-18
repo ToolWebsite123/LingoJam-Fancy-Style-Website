@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { RelatedTools } from "@/components/RelatedTools";
 
 interface LegalPageLayoutProps {
   title: string;
@@ -10,10 +11,18 @@ interface LegalPageLayoutProps {
   children: ReactNode;
 }
 
-/**
- * Reusable editorial layout for static and legal pages (/about, /contact,
- * /privacy-policy, /cookie-policy, /terms, /disclaimer, /accessibility).
- */
+const RELATED = [
+  "/fancy-text-generator",
+  "/cursive-font-generator",
+  "/bold-font-generator",
+  "/instagram-fonts",
+  "/fancy-symbols",
+  "/bio-builder",
+] as const;
+
+/** Legal/static pages use the same visual structure as tool pages:
+ * compact burgundy hero, full-width content sections, FAQ, then
+ * Related Tools directly before the footer. */
 export function LegalPageLayout({
   title,
   breadcrumbLabel,
@@ -23,36 +32,41 @@ export function LegalPageLayout({
   children,
 }: LegalPageLayoutProps) {
   return (
-    <div className="mx-auto max-w-[880px] space-y-10 px-4 py-10 sm:px-6 sm:py-16">
-      <div className="space-y-4 border-b border-border-subtle/80 pb-8">
-        <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: breadcrumbLabel, href: path },
-          ]}
-        />
-
-        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-text-main sm:text-4xl">
-          {title}
-        </h1>
-
-        {subtitle ? (
-          <p className="text-base leading-relaxed text-text-secondary">
-            {subtitle}
+    <div>
+      <section className="bg-[#800F3A] text-white">
+        <div className="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <div className="[&_a]:text-pink-100 [&_span]:text-pink-100">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: breadcrumbLabel, href: path },
+              ]}
+            />
+          </div>
+          <p className="mt-8 inline-flex rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold tracking-wide uppercase">
+            Free Text Tools · No Sign-up
           </p>
-        ) : null}
+          <h1 className="mt-5 font-display text-4xl leading-tight font-bold tracking-[-0.02em] sm:text-5xl">
+            {title}
+          </h1>
+          {subtitle ? (
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-pink-50 sm:text-lg">
+              {subtitle}
+            </p>
+          ) : null}
+          <div className="mt-7 flex flex-wrap gap-2 text-sm font-semibold">
+            <span className="rounded-full bg-white px-4 py-2 text-[#800F3A]">Clear information</span>
+            <span className="rounded-full bg-white/15 px-4 py-2">Browser-based tools</span>
+            {lastUpdated ? (
+              <span className="rounded-full bg-white/15 px-4 py-2">Last updated: {lastUpdated}</span>
+            ) : null}
+          </div>
+        </div>
+      </section>
 
-        {lastUpdated ? (
-          <p className="text-xs font-medium text-text-secondary">
-            Last updated: {lastUpdated}
-          </p>
-        ) : null}
-      </div>
+      <article>{children}</article>
 
-      <article className="space-y-8 text-sm leading-relaxed text-text-secondary sm:text-base [&_h2]:font-heading [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-text-main [&_strong]:font-semibold [&_strong]:text-text-main [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_h3]:font-heading [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-text-main [&_a]:text-brand-primary-soft">
-        {children}
-      </article>
+      <RelatedTools urls={RELATED} />
     </div>
   );
 }
-

@@ -20,7 +20,7 @@ export default function TermsPage() {
       subtitle="Simple, plain-English terms for using the free text tools."
       lastUpdated="December 18, 2026"
     >
-      <LegalArticle intro={termsIntro} sections={termsSections} />
+      <LegalArticle slug="terms" intro={termsIntro} sections={termsSections} />
     </LegalPageLayout>
   );
 }

@@ -19,7 +19,7 @@ export default function AboutPage() {
       path="/about"
       subtitle="A fast, privacy-first Unicode fancy text studio built for modern browsers and mobile devices."
     >
-      <LegalArticle intro={aboutIntro} sections={aboutSections} />
+      <LegalArticle slug="about" intro={aboutIntro} sections={aboutSections} />
     </LegalPageLayout>
   );
 }

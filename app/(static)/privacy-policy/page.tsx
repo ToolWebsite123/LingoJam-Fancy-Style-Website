@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
       subtitle="How your privacy is protected when you use these online Unicode text tools."
       lastUpdated="December 18, 2026"
     >
-      <LegalArticle intro={privacyIntro} sections={privacySections} />
+      <LegalArticle slug="privacy" intro={privacyIntro} sections={privacySections} />
     </LegalPageLayout>
   );
 }

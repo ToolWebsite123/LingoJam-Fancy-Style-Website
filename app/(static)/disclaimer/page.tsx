@@ -20,7 +20,7 @@ export default function DisclaimerPage() {
       subtitle="Clear disclosures on Unicode character display, third-party platforms, and language support."
       lastUpdated="December 18, 2026"
     >
-      <LegalArticle intro={disclaimerIntro} sections={disclaimerSections} />
+      <LegalArticle slug="disclaimer" intro={disclaimerIntro} sections={disclaimerSections} />
     </LegalPageLayout>
   );
 }
