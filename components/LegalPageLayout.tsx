@@ -23,7 +23,7 @@ export function LegalPageLayout({
   children,
 }: LegalPageLayoutProps) {
   return (
-    <div className="mx-auto max-w-[680px] space-y-10 px-4 py-10 sm:px-6 sm:py-16">
+    <div className="mx-auto max-w-[880px] space-y-10 px-4 py-10 sm:px-6 sm:py-16">
       <div className="space-y-4 border-b border-border-subtle/80 pb-8">
         <Breadcrumbs
           items={[
@@ -49,7 +49,7 @@ export function LegalPageLayout({
         ) : null}
       </div>
 
-      <article className="space-y-8 text-sm leading-relaxed text-text-secondary sm:text-base [&_h2]:font-heading [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-text-main [&_strong]:font-semibold [&_strong]:text-text-main [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+      <article className="space-y-8 text-sm leading-relaxed text-text-secondary sm:text-base [&_h2]:font-heading [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-text-main [&_strong]:font-semibold [&_strong]:text-text-main [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_h3]:font-heading [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-text-main [&_a]:text-brand-primary-soft">
         {children}
       </article>
     </div>
