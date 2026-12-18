@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import sitemap from "@/app/sitemap";
-import { getAllBlogPosts } from "@/content/blog/posts";
 import {
   ALL_STYLE_TOOL_PAGES,
   ALL_STYLE_TOOL_SLUGS,
@@ -18,7 +17,6 @@ import {
   getLiveNavigationItems,
   getLiveTools,
   getToolByUrl,
-  IS_BLOG_LIVE,
   LIVE_STATIC_PAGES,
   MASTER_TOOL_REGISTRY,
 } from "@/lib/constants/tools";
@@ -114,7 +112,7 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
     expect(urls.has("/fancy-text-generator")).toBe(true);
   });
 
-  it("exposes all 34 live Phase 2–6 routes, all 7 navigation items, and Blog", () => {
+  it("exposes all 34 live Phase 2–6 routes and all 6 navigation items", () => {
     const liveTools = getLiveTools();
     expect(liveTools).toHaveLength(34);
     expect(liveTools.map((t) => t.url)).toContain("/fancy-text-generator");
@@ -141,13 +139,11 @@ describe("Master Tool Registry Integrity (PRD Section 10.8)", () => {
       "Social Media",
       "Gaming Names",
       "Text Translators",
-      "Blog",
     ]);
-    expect(IS_BLOG_LIVE).toBe(true);
   });
 });
 
-describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 10.7, 10.8 & 11.2)", () => {
+describe("Phase 2–4 Dedicated Tool Configurations & Assets (PRD Section 10.7, 10.8 & 11.2)", () => {
   it("validates all 21 live style/platform tool pages against Master Tool Registry, TEXT_STYLES, unique SEO fields, and on-disk OG PNGs", () => {
     expect(ALL_STYLE_TOOL_SLUGS).toHaveLength(21);
 
@@ -209,36 +205,13 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     expect(h1s.size).toBe(21);
   });
 
-  it("validates all 6 published Phase 3–6 blog articles, their OG PNGs, and related live tool links", () => {
-    const posts = getAllBlogPosts();
-    expect(posts).toHaveLength(6);
 
-    for (const post of posts) {
-      expect(post.title.length).toBeGreaterThan(20);
-      expect(post.description.length).toBeGreaterThan(50);
-      expect(post.sections.length).toBeGreaterThanOrEqual(3);
-      expect(post.ogImage).toBeTruthy();
-
-      if (post.ogImage) {
-        const ogDiskPath = path.join(process.cwd(), "public", post.ogImage);
-        expect(fs.existsSync(ogDiskPath), `Missing blog OG: ${ogDiskPath}`).toBe(
-          true,
-        );
-      }
-
-      for (const toolUrl of post.relatedToolUrls) {
-        expect(getToolByUrl(toolUrl)?.isLive).toBe(true);
-      }
-    }
-  });
-
-  it("generates an accurate sitemap containing all live routes, static pages, and published blog posts", async () => {
+  it("generates an accurate sitemap containing all live routes and static pages, with no blog URLs", async () => {
     const entries = await sitemap();
     const urls = entries.map((entry) => entry.url);
-    const posts = getAllBlogPosts();
 
     expect(entries).toHaveLength(
-      getLiveTools().length + LIVE_STATIC_PAGES.length + 1 + posts.length + 1, // + /tools
+      getLiveTools().length + LIVE_STATIC_PAGES.length + 1, // + /tools
     );
     expect(urls).toContain(buildCanonicalUrl("/"));
     expect(urls).toContain(buildCanonicalUrl("/fancy-text-generator"));
@@ -257,8 +230,7 @@ describe("Phase 2–4 Dedicated Tool Configurations, Blog & Assets (PRD Section 
     expect(urls).toContain(buildCanonicalUrl("/urdu-stylish-text"));
     expect(urls).toContain(buildCanonicalUrl("/bio-builder"));
     expect(urls).not.toContain(buildCanonicalUrl("/social-bio-previewer"));
-    expect(urls).toContain(buildCanonicalUrl("/blog"));
-    expect(urls).toContain(buildCanonicalUrl("/blog/free-fire-stylish-name-guide"));
+    expect(urls.some((url) => url.includes("/blog"))).toBe(false);
     expect(urls).toContain(buildCanonicalUrl("/privacy-policy"));
   });
 });
@@ -295,7 +267,7 @@ describe("Central Brand Config & SEO Helpers (PRD Section 11)", () => {
     const article = buildArticleSchema({
       headline: "How Unicode Fonts Work",
       description: "Plain-English guide to Unicode fancy text.",
-      path: "/blog/how-unicode-fonts-work",
+      path: "/fancy-text-generator",
       datePublished: "2026-04-01",
     });
 
@@ -314,7 +286,7 @@ describe("Central Brand Config & SEO Helpers (PRD Section 11)", () => {
     );
     expect(article["@type"]).toBe("Article");
     expect(article.mainEntityOfPage).toBe(
-      buildCanonicalUrl("/blog/how-unicode-fonts-work"),
+      buildCanonicalUrl("/fancy-text-generator"),
     );
   });
 });

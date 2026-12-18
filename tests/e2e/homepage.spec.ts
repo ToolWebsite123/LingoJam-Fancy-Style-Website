@@ -60,20 +60,20 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(page.getByTestId("style-grid")).toHaveCount(0);
     await expect(page.locator('[data-testid^="style-card-"]')).toHaveCount(0);
 
-    // Desktop clean single-line navigation: Home, Tools (interactive tabbed mega-menu), Blog, About, Contact (no desktop Explore Tools CTA)
+    // Desktop clean single-line navigation: Home, Tools (interactive tabbed mega-menu), About, Contact (no desktop Explore Tools CTA)
     const viewport = page.viewportSize();
     if (viewport && viewport.width >= 1024) {
       const navItems = page.locator(
         'header nav[aria-label="Primary navigation"] [data-nav-item="true"]',
       );
       const itemCount = await navItems.count();
-      expect(itemCount).toBe(5);
+      expect(itemCount).toBe(4);
       for (let i = 0; i < itemCount; i += 1) {
         const box = await navItems.nth(i).boundingBox();
         expect(box && box.height <= 44).toBe(true);
       }
 
-      await expect(page.getByTestId("nav-link-blog")).toBeVisible();
+      await expect(page.getByTestId("nav-link-blog")).toHaveCount(0);
       await page.getByTestId("nav-dropdown-all-tools").click();
       await expect(page.getByTestId("nav-menu-all-tools")).toBeVisible();
       await expect(page.getByTestId("nav-menu-all-tools")).toContainText(
@@ -779,7 +779,8 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     expect(sitemapXml).toContain("/discord-fonts");
     expect(sitemapXml).toContain("/privacy-policy");
     expect(sitemapXml).toContain("/accessibility");
-    expect(sitemapXml).toContain("/blog");
+    expect(sitemapXml).not.toContain("/blog");
+    expect((await request.get("/blog")).status()).toBe(404);
 
     expect((await request.get("/favicon.ico")).status()).toBe(200);
     expect((await request.get("/manifest.webmanifest")).status()).toBe(200);

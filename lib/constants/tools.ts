@@ -421,7 +421,6 @@ const NAVIGATION_SECTION_LABELS: Record<NavigationSectionId, string> = {
   "social-media": "Social Media",
   "gaming-names": "Gaming Names",
   "text-translators": "Text Translators",
-  blog: "Blog",
 };
 
 const NAVIGATION_ORDER: readonly NavigationSectionId[] = [
@@ -431,11 +430,8 @@ const NAVIGATION_ORDER: readonly NavigationSectionId[] = [
   "social-media",
   "gaming-names",
   "text-translators",
-  "blog",
 ];
 
-/** Live in Phase 3 now that the first 3 Unicode guides are published (PRD Section 10.7). */
-export const IS_BLOG_LIVE = true;
 
 export interface StaticPageEntry {
   label: string;
@@ -478,7 +474,7 @@ export interface ToolSection {
 }
 
 export function getToolSections(): ToolSection[] {
-  return NAVIGATION_ORDER.filter((id) => id !== "home" && id !== "blog")
+  return NAVIGATION_ORDER.filter((id) => id !== "home")
     .map((id) => ({
       id,
       label: NAVIGATION_SECTION_LABELS[id],
@@ -507,17 +503,6 @@ export function getLiveNavigationItems(): NavigationItem[] {
   const items: NavigationItem[] = [];
 
   for (const sectionId of NAVIGATION_ORDER) {
-    if (sectionId === "blog") {
-      if (IS_BLOG_LIVE) {
-        items.push({
-          id: "blog",
-          label: NAVIGATION_SECTION_LABELS.blog,
-          href: "/blog",
-        });
-      }
-      continue;
-    }
-
     const liveSectionTools = getLiveToolsBySection(sectionId);
     const firstLive = liveSectionTools[0];
     if (firstLive) {

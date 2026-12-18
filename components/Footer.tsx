@@ -7,7 +7,6 @@ import {
   activeSocialLinks,
   type SocialNetwork,
 } from "@/lib/site-config";
-import { IS_BLOG_LIVE } from "@/lib/constants/tools";
 
 /** Icon paths only — profile URLs live in lib/site-config.ts (SOCIAL). */
 const SOCIAL_ICONS: Record<SocialNetwork, { name: string; path: string }> = {
@@ -136,16 +135,6 @@ export function Footer() {
                   Contact
                 </Link>
               </li>
-              {IS_BLOG_LIVE ? (
-                <li>
-                  <Link
-                    href="/blog"
-                    className={footerLinkClass}
-                  >
-                    Blog
-                  </Link>
-                </li>
-              ) : null}
             </ul>
           </div>
 

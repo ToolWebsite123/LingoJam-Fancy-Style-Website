@@ -1,7 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getAllBlogPosts, getBlogPostBySlug } from "@/content/blog/posts";
 import {
   applyGoogleConsentMode,
   CONSENT_STORAGE_KEY,
@@ -139,20 +136,4 @@ describe("Phase 6 Google Consent Mode v2 & Privacy Controls (PRD Section 13.2 & 
   });
 });
 
-describe("Phase 6 Complete Blog Catalog (All 6 PRD Section 10.7 Guides)", () => {
-  it("publishes all 6 English blog guides including /blog/urdu-stylish-names with on-disk OG PNGs", () => {
-    const posts = getAllBlogPosts();
-    expect(posts).toHaveLength(6);
-
-    const urduGuide = getBlogPostBySlug("urdu-stylish-names");
-    expect(urduGuide).toBeDefined();
-    expect(urduGuide?.title).toContain("Urdu");
-    expect(urduGuide?.ogImage).toBe("/og/blog-urdu-stylish-names.png");
-
-    if (urduGuide?.ogImage) {
-      const ogDiskPath = path.join(process.cwd(), "public", urduGuide.ogImage);
-      expect(fs.existsSync(ogDiskPath)).toBe(true);
-    }
-  });
-});
 

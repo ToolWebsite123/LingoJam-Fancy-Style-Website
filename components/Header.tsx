@@ -12,7 +12,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
-  BookOpen,
   ChevronDown,
   ChevronRight,
   Gamepad2,
@@ -30,10 +29,7 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import {
-  getLiveToolsBySection,
-  IS_BLOG_LIVE,
-} from "@/lib/constants/tools";
+import { getLiveToolsBySection } from "@/lib/constants/tools";
 import { cn } from "@/lib/utils/cn";
 import {
   FAVORITES_CHANGED_EVENT,
@@ -71,7 +67,7 @@ interface ToolMenuGroup {
 /**
  * Clean, balanced 3-zone sticky Header for LingoJam.online.
  * - Left: LingoJam brand wordmark.
- * - Center (>= 1024px): Home, Tools (interactive 2-pane tabbed mega-menu), Blog, About, Contact.
+ * - Center (>= 1024px): Home, Tools (interactive 2-pane tabbed mega-menu), About, Contact.
  * - Right: Compact Search pill (Ctrl K), Theme icon control, Mobile Drawer (< 1024px).
  */
 export function Header() {
@@ -175,7 +171,6 @@ export function Header() {
     group.tools.some((tool) => tool.url === pathname),
   );
   const isAnyToolActive = Boolean(currentToolGroup);
-  const isBlogActive = pathname === "/blog" || pathname.startsWith("/blog/");
 
   const selectedToolGroup =
     toolGroups.find((group) => group.id === activeToolGroupId) ?? toolGroups[0];
@@ -368,23 +363,6 @@ export function Header() {
               />
             </button>
 
-            {IS_BLOG_LIVE ? (
-              <Link
-                href="/blog"
-                data-nav-item="true"
-                data-testid="nav-link-blog"
-                aria-current={isBlogActive ? "page" : undefined}
-                onClick={() => setToolsMenuOpen(false)}
-                className={cn(
-                  desktopNavLinkBase,
-                  isBlogActive
-                    ? "bg-bg-subtle font-semibold text-brand-primary"
-                    : "font-medium text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
-                )}
-              >
-                Blog
-              </Link>
-            ) : null}
 
             <Link
               href="/about"
@@ -724,25 +702,6 @@ export function Header() {
                     <span>Home</span>
                   </Link>
 
-                  {IS_BLOG_LIVE ? (
-                    <Link
-                      href="/blog"
-                      aria-current={isBlogActive ? "page" : undefined}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={cn(
-                        "flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition-colors",
-                        isBlogActive
-                          ? "border-brand-primary/30 bg-bg-subtle text-brand-primary"
-                          : "border-border-subtle bg-bg-card text-text-main hover:bg-bg-subtle/70 hover:text-brand-primary",
-                      )}
-                    >
-                      <BookOpen
-                        className="h-4 w-4 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>Blog</span>
-                    </Link>
-                  ) : null}
 
                   <Link
                     href="/about"

@@ -123,61 +123,11 @@ test.describe("Part B items 4-6", () => {
     await page.keyboard.press("Escape");
   });
 
-  test("6: blog listing covers, category chips, and client search", async ({
-    page,
-  }) => {
-    await page.goto("/blog");
-
-    const grid = page.getByTestId("blog-post-grid");
-    await expect(grid).toBeVisible();
-    const cards = grid.locator('[data-testid^="blog-post-"]');
-    const total = await cards.count();
-    expect(total).toBeGreaterThan(1);
-    await expect(page.getByTestId("blog-result-count")).toContainText(
-      `${total} articles`,
-    );
-
-    // Every card has a cover image (existing OG art) that actually loads.
-    const firstCover = cards.first().locator("img");
-    await expect(firstCover).toBeVisible();
-    await expect
-      .poll(() =>
-        firstCover.evaluate((img) => (img as HTMLImageElement).naturalWidth),
-      )
-      .toBeGreaterThan(0);
-
-    // Category chip narrows to the gaming guide only.
-    await page.getByTestId("blog-category-gaming").click();
-    await expect(cards).toHaveCount(1);
-    await expect(page.getByTestId("blog-post-free-fire-stylish-name-guide")).toBeVisible();
-    await page.getByTestId("blog-category-all").click();
-    await expect(cards).toHaveCount(total);
-
-    // Search matches description text; empty state can be cleared.
-    await page.getByTestId("blog-search").fill("tofu");
-    await expect(cards).toHaveCount(1);
-    await expect(page.getByTestId("blog-post-why-fancy-text-shows-as-boxes")).toBeVisible();
-    await page.getByTestId("blog-search").fill("zzzz-no-match");
-    await expect(page.getByTestId("blog-empty")).toBeVisible();
-    await page.getByTestId("blog-clear-filters").click();
-    await expect(cards).toHaveCount(total);
-
-    // Dark mode card surface + no horizontal overflow.
-    await page.getByTestId("theme-toggle").click();
-    await expect
-      .poll(() =>
-        cards
-          .first()
-          .evaluate((el) => getComputedStyle(el).backgroundColor),
-      )
-      .not.toBe("rgb(255, 255, 255)");
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
-
-    // Card still opens the article.
-    await page.getByTestId("blog-post-how-unicode-fancy-text-works").click();
-    await expect(page).toHaveURL(/\/blog\/how-unicode-fancy-text-works$/);
+  test("6: blog removed - /blog 404 and no blog links", async ({ page }) => {
+    const res = await page.goto("/blog");
+    expect(res?.status()).toBe(404);
+    await page.goto("/");
+    await expect(page.locator('a[href="/blog"]')).toHaveCount(0);
+    await expect(page.locator('a[href^="/blog/"]')).toHaveCount(0);
   });
 });

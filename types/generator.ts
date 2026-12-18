@@ -16,8 +16,7 @@ export type NavigationSectionId =
   | "text-styles"
   | "social-media"
   | "gaming-names"
-  | "text-translators"
-  | "blog";
+  | "text-translators";
 
 /**
  * PRD Section 10.8 — Authoritative Master Tool Registry entry.

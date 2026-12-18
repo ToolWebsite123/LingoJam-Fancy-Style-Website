@@ -130,25 +130,6 @@ const OG_PAGES = [
     title: "DECORATED TEXT",
     subtitle: "STARS HEARTS CROWNS AND FRAMES",
   },
-  // Phase 3 — Blog Guides
-  {
-    filename: "blog-best-instagram-bio-fonts.png",
-    eyebrow: `${BRAND_NAME.toUpperCase()}  /  BLOG GUIDE`,
-    title: "INSTAGRAM BIO FONTS",
-    subtitle: "CLEAN UNICODE FOR IOS AND ANDROID",
-  },
-  {
-    filename: "blog-how-unicode-fancy-text-works.png",
-    eyebrow: `${BRAND_NAME.toUpperCase()}  /  BLOG GUIDE`,
-    title: "HOW UNICODE WORKS",
-    subtitle: "MATHEMATICAL SYMBOLS AND GLYPHS",
-  },
-  {
-    filename: "blog-why-fancy-text-shows-as-boxes.png",
-    eyebrow: `${BRAND_NAME.toUpperCase()}  /  BLOG GUIDE`,
-    title: "WHY BOXES APPEAR",
-    subtitle: "HOW TO FIX UNICODE TOFU GLYPHS",
-  },
   // Phase 4 — Social Media Platform Pages
   {
     filename: "instagram-bio-fonts.png",
@@ -217,19 +198,6 @@ const OG_PAGES = [
     title: "CLAN NAME GENERATOR",
     subtitle: "ESPORTS TAGS AND GUILD FRAMES",
   },
-  // Phase 4 — Blog Guides
-  {
-    filename: "blog-free-fire-stylish-name-guide.png",
-    eyebrow: `${BRAND_NAME.toUpperCase()}  /  BLOG GUIDE`,
-    title: "FREE FIRE NAME GUIDE",
-    subtitle: "CLEAN SYMBOLS AND CLAN TAGS",
-  },
-  {
-    filename: "blog-gothic-text-guide.png",
-    eyebrow: `${BRAND_NAME.toUpperCase()}  /  BLOG GUIDE`,
-    title: "GOTHIC TEXT GUIDE",
-    subtitle: "FRAKTUR AND BLACKLETTER UNICODE",
-  },
   // Phase 5 — Text Translators & Converters
   {
     filename: "morse-code-translator.png",
@@ -272,13 +240,6 @@ const OG_PAGES = [
     eyebrow: `${BRAND_NAME.toUpperCase()}  /  TRANSLATORS`,
     title: "TEXT REPEATER",
     subtitle: "SAFE REPETITIONS AND SEPARATORS",
-  },
-  // Phase 6 — Final Blog Guide
-  {
-    filename: "blog-urdu-stylish-names.png",
-    eyebrow: `${BRAND_NAME.toUpperCase()}  /  BLOG GUIDE`,
-    title: "URDU STYLISH NAMES",
-    subtitle: "CLEAN SYMBOLS FRAMES AND RTL TIPS",
   },
 ];
 

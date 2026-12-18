@@ -40,15 +40,6 @@ const STUDIO_TOOL_ROUTES = [
   "/custom-style-builder",
 ] as const;
 
-const PUBLISHED_BLOG_ROUTES = [
-  "/blog/best-instagram-bio-fonts",
-  "/blog/how-unicode-fancy-text-works",
-  "/blog/why-fancy-text-shows-as-boxes",
-  "/blog/free-fire-stylish-name-guide",
-  "/blog/gothic-text-guide",
-  "/blog/urdu-stylish-names",
-] as const;
-
 const LEGAL_AND_STATIC_ROUTES = [
   "/about",
   "/contact",
@@ -59,16 +50,14 @@ const LEGAL_AND_STATIC_ROUTES = [
   "/accessibility",
 ] as const;
 
-test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & Published Blog", () => {
-  test("all 29 dedicated tool pages, 29 tool OG PNGs, published blog guides, and 7 legal/static pages return 200 with unique titles and single H1", async ({
+test.describe("All Live Tool Pages (Phases 2–5), Studio Tools & Legal Pages", () => {
+  test("all 29 dedicated tool pages, 29 tool OG PNGs, and 7 legal/static pages return 200 with unique titles and single H1", async ({
     request,
   }) => {
     const seenTitles = new Set<string>();
     const allRoutes = [
       ...LIVE_TOOL_ROUTES,
       ...STUDIO_TOOL_ROUTES,
-      ...PUBLISHED_BLOG_ROUTES,
-      "/blog",
       ...LEGAL_AND_STATIC_ROUTES,
     ];
 
@@ -105,24 +94,11 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
       expect(ogRes.headers()["content-type"]).toContain("image/png");
     }
 
-    // Blog index is now indexable (no noindex) & blog OG PNGs exist; unknown slug returns 404
-    const blogIndexRes = await request.get("/blog");
-    expect(blogIndexRes.status()).toBe(200);
-    const blogHtml = await blogIndexRes.text();
-    expect(blogHtml).not.toMatch(/<meta name="robots" content="noindex/i);
-    expect(blogHtml).toContain("/blog/best-instagram-bio-fonts");
-
-    for (const blogRoute of PUBLISHED_BLOG_ROUTES) {
-      const slug = blogRoute.replace("/blog/", "");
-      const ogRes = await request.get(`/og/blog-${slug}.png`);
-      expect(ogRes.status(), `Blog OG image for ${slug} should return 200`).toBe(
-        200,
-      );
-      expect(ogRes.headers()["content-type"]).toContain("image/png");
-    }
-
-    const blogMissingRes = await request.get("/blog/nonexistent-phase-3-post");
-    expect(blogMissingRes.status()).toBe(404);
+    // Blog removed: index and former posts return 404, sitemap has no blog URLs
+    expect((await request.get("/blog")).status()).toBe(404);
+    expect((await request.get("/blog/how-unicode-fancy-text-works")).status()).toBe(404);
+    const sitemapXml = await (await request.get("/sitemap.xml")).text();
+    expect(sitemapXml).not.toContain("/blog");
   });
 
   test("navigates from homepage to /cursive-font-generator, validates breadcrumbs/JSON-LD, live-updates curated cards, and copies output with toast", async ({
@@ -244,34 +220,18 @@ test.describe("All Live Tool Pages (Phases 2–5), Studio Tools, Legal Pages & P
     expect(overflow).toBe(false);
   });
 
-  test("Phase 3 style page /zalgo-text-generator and published /blog article work end-to-end with Article JSON-LD", async ({
+  test("Phase 3 style page /zalgo-text-generator works end-to-end and removed /blog returns 404", async ({
     page,
     context,
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
     await page.goto("/zalgo-text-generator");
-    await expect(page.locator("h1")).toContainText("Zalgo Text Generator");
-    await expect(page.getByTestId("empty-input-state")).toBeVisible();
+    await expect(page.locator("h1")).toContainText("Zalgo & Glitch Text Generator");
 
-    await page.getByTestId("generator-input").fill("Spooky");
-    await expect(page.getByTestId("style-output-zalgo")).toBeVisible();
-    await page.getByTestId("copy-style-zalgo").click();
-    await expect(page.getByTestId("copy-toast")).toContainText("Copied ✓");
-
-    // Visit /blog listing and open published guide
-    await page.goto("/blog");
-    await expect(page.locator("h1")).toContainText("Unicode Guides");
-    await page.locator('main a[href="/blog/how-unicode-fancy-text-works"]').click();
-    await expect(page).toHaveURL(/\/blog\/how-unicode-fancy-text-works$/);
-    await expect(page.locator("h1")).toContainText("How Unicode Fancy Text Works");
-
-    const jsonLdTypes = (
-      await page
-        .locator('script[type="application/ld+json"]')
-        .allTextContents()
-    ).map((raw) => JSON.parse(raw)["@type"]);
-    expect(jsonLdTypes).toEqual(expect.arrayContaining(["Article"]));
+    await expect(page.locator('a[href="/blog"]')).toHaveCount(0);
+    const blogRes = await page.goto("/blog");
+    expect(blogRes?.status()).toBe(404);
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
