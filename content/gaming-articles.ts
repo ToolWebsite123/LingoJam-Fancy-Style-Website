@@ -2298,16 +2298,6 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
             ]
           }
         ]
-      },
-      {
-        "id": "related-tools",
-        "heading": "Related tools",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "For individual handles, the gaming nickname tool linked above styles member names to sit beside your tag. For a community home, the Discord fonts page covers server and display names. Each tool keeps the same copy and paste routine, so a clan identity can stay consistent across game, chat and social profiles."
-          }
-        ]
       }
     ],
     "faqHeading": "Frequently asked questions",

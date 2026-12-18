@@ -3650,16 +3650,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
             "text": "Keep one plain copy of anything important, including your own display name spelling. A glitched username lookalike cannot be typed back for login, and friends searching the plain name may not find the decorated one. For a flipped companion effect, [upside down text](https://lingojam.online/upside-down-text) turns letters over without adding a single mark."
           }
         ]
-      },
-      {
-        "id": "related-tools",
-        "heading": "Related tools",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Pair a light glitch name with a decorated bio, or clean a cursed caption before quoting it in plain text. The builder, cleaner and animated export in this zalgo text generator cover the full round trip from plain words to haunted line and back. Start with one short word, check the fit, and let the marks do the scaring."
-          }
-        ]
       }
     ],
     "faqHeading": "Frequently asked questions",
@@ -4080,16 +4070,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
             "text": "Match the katakana meaning to the line, such as ネオン beside a night city title or ドリーム beside a sleep playlist. Mismatched Japanese reads as random to anyone who knows the language. The picker meanings exist so the accent says something true about your words."
           }
         ]
-      },
-      {
-        "id": "related-tools",
-        "heading": "Related tools",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Pair one wide title with plain supporting lines, and let the spacing do the slowing down. The builder, katakana picker and fit list in this vaporwave text generator cover the full path from plain words to a profile ready line. Start with two words at spacing 1, then decorate only if the line still fits."
-          }
-        ]
       }
     ],
     "faqHeading": "Frequently asked questions",
@@ -4498,16 +4478,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "Check digits and brackets after flipping, because digits mostly stay plain and brackets move to the other end. Read the result in a real mirror or with the virtual mirror toggle before printing anything. For a glitched companion style, [zalgo text](https://lingojam.online/zalgo-text-generator) stacks marks on letters instead of reversing them."
-          }
-        ]
-      },
-      {
-        "id": "related-tools",
-        "heading": "Related tools",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Pair a flipped clue with plain instructions, or decode a friend message before answering it. The modes, decoder, palindrome checker and virtual mirror in this mirror text generator cover the full round trip from plain words to reflection and back. Start with one word in mirror glyphs, then try sentence order on a paragraph."
           }
         ]
       }
@@ -4940,28 +4910,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "For right-to-left text, symmetric frames are also safer. Identical marks on both sides still look correct if the app flips their display order, which is why the [urdu stylish text](https://lingojam.online/urdu-stylish-text) page leans on balanced pairs."
-          }
-        ]
-      },
-      {
-        "id": "related-tools",
-        "heading": "Related tools",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "A decorated text generator works best as one part of a profile, not the whole profile. Keep the framed line short, and let plain lines carry the facts people need to find."
-          },
-          {
-            "type": "p",
-            "text": "When a decorated text generator result fails in one app, the same words usually succeed with a plainer frame. That fallback is a feature of working in text, not a failure of the design."
-          },
-          {
-            "type": "p",
-            "text": "Use the fancy text tools when the letters themselves should change shape, and this page when the frame should do the work. A framed plain name plus one styled line is a reliable profile pattern."
-          },
-          {
-            "type": "p",
-            "text": "For a full profile, build the lines first and decorate only the heading line. That keeps the design visible without making every fact harder to read, search or copy."
           }
         ]
       }
@@ -5437,20 +5385,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
             "text": "For a decorated Latin name beside your Urdu line, the [decorated text generator](https://lingojam.online/decorated-text-generator) offers the same frame language in the other script."
           }
         ]
-      },
-      {
-        "id": "related-tools",
-        "heading": "Related tools",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Pair a framed Urdu name with one plain or fancy Latin line rather than decorating every line. The contrast makes the Urdu line stand out and keeps the profile readable."
-          },
-          {
-            "type": "p",
-            "text": "For greetings and poetry, light kashida inside an Islamic ornament pair is usually enough. Save heavy wings and extra-long stretches for statuses and captions with room to spare."
-          }
-        ]
       }
     ],
     "faqHeading": "Frequently asked questions",
@@ -5869,20 +5803,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "That plain line is not a design failure. It is the part of the profile that works for search boxes, screen readers and people copying your details into a note."
-          }
-        ]
-      },
-      {
-        "id": "related-tools",
-        "heading": "Related tools",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Build the structure here first, then decorate or restyle single lines with the other tools. That order keeps the character budget visible while the design changes."
-          },
-          {
-            "type": "p",
-            "text": "A short, honest bio beats a long decorated one on every platform. Spend characters on facts first, and let one styled heading and one divider carry the look."
           }
         ]
       }
