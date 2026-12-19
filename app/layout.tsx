@@ -61,7 +61,9 @@ export const metadata: Metadata = {
     : {}),
   icons: {
     icon: [
-      { url: BRAND_CONFIG.assets.faviconIco, sizes: "32x32" },
+      { url: BRAND_CONFIG.assets.faviconIco, sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/icons/favicon-16.png?v=20261219", sizes: "16x16", type: "image/png" },
+      { url: "/icons/favicon-32.png?v=20261219", sizes: "32x32", type: "image/png" },
       { url: BRAND_CONFIG.assets.iconSvg, type: "image/svg+xml" },
       { url: BRAND_CONFIG.assets.icon192, sizes: "192x192", type: "image/png" },
       { url: BRAND_CONFIG.assets.icon512, sizes: "512x512", type: "image/png" },

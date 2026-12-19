@@ -17,7 +17,7 @@
 
 // v2: purge v1 caches, which could hold a poisoned static entry (an HTML
 // fallback cached under a JS/CSS URL) that made chunk recovery loop.
-const VERSION = "v2";
+const VERSION = "v3"; // v3: purge caches so new logo favicon/icons load
 const STATIC_CACHE = `lingojam-static-${VERSION}`;
 const PAGE_CACHE = `lingojam-pages-${VERSION}`;
 const KNOWN_CACHES = [STATIC_CACHE, PAGE_CACHE];

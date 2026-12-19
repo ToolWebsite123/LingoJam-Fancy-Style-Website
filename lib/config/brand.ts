@@ -40,11 +40,11 @@ export const BRAND_CONFIG = {
   },
   /** Open Graph and app icon asset paths */
   assets: {
-    faviconIco: "/favicon.ico",
-    iconSvg: "/icons/logo-mark.svg",
-    icon192: "/icons/icon-192.png",
-    icon512: "/icons/icon-512.png",
-    appleTouchIcon: "/icons/apple-touch-icon.png",
+    faviconIco: "/favicon.ico?v=20261219",
+    iconSvg: "/icons/logo-mark.svg?v=20261219",
+    icon192: "/icons/icon-192.png?v=20261219",
+    icon512: "/icons/icon-512.png?v=20261219",
+    appleTouchIcon: "/icons/apple-touch-icon.png?v=20261219",
     defaultOgImage: "/og/default.png",
     manifest: "/manifest.webmanifest",
   },

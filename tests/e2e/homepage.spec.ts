@@ -48,10 +48,11 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     ).toBe("rgba(0, 0, 0, 0)");
     await expect(page.getByTestId("hero-create-translator")).toHaveCount(0);
     await expect(page.getByTestId("hero-browse-tools")).toHaveCount(0);
-    await expect(page.getByTestId("hero-fancy-text")).toHaveAttribute(
+    await expect(page.getByTestId("hero-all-tools")).toHaveAttribute(
       "href",
-      "/fancy-text-generator",
+      "/tools",
     );
+    await expect(page.getByTestId("hero-all-tools")).toContainText("All Tools");
     await expect(page.getByTestId("hero-watch-demo")).toHaveCount(0);
     await expect(page.getByTestId("home-hero-illustration")).toBeVisible();
 
@@ -230,7 +231,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     expect(failedRequests).toEqual([]);
   });
 
-  test("navigates from homepage Fancy Text Generator CTA to /fancy-text-generator and runs full automatic typing-to-results-to-copy workflow", async ({
+  test("navigates from homepage All Tools CTA to /tools then Fancy Text Generator and runs full automatic typing-to-results-to-copy workflow", async ({
     page,
     context,
   }) => {
@@ -238,8 +239,10 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/");
 
-    // Click hero CTA -> /fancy-text-generator
-    await page.getByTestId("hero-fancy-text").click();
+    // Click hero CTA -> /tools, then open Fancy Text Generator
+    await page.getByTestId("hero-all-tools").click();
+    await expect(page).toHaveURL(/\/tools$/);
+    await page.getByRole("link", { name: /Fancy Text Generator/ }).first().click();
     await expect(page).toHaveURL(/\/fancy-text-generator$/);
 
     // Clearing the input shows the empty state, NO Generate button
@@ -733,7 +736,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     await expect(mobileNav).toHaveCount(0);
 
     const heroCtaBox = await page
-      .getByTestId("hero-fancy-text")
+      .getByTestId("hero-all-tools")
       .boundingBox();
     expect(heroCtaBox && heroCtaBox.height >= 44).toBe(true);
   });

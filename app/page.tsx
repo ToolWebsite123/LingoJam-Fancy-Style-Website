@@ -87,8 +87,8 @@ export default function HomePage() {
               Type any name or sentence and see it in bold, cursive, gothic, bubble and other styles. Copy the one you like and paste it into a bio, chat or game name. The styles are Unicode characters, so there is nothing to install. It is free and needs no sign-up.
             </p>
             <div className="mt-7 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
-              <Link href="/fancy-text-generator" data-testid="hero-fancy-text" className="group inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[#800F3A] px-7 py-3.5 text-sm font-bold tracking-wide text-white uppercase shadow-[0_16px_30px_-12px_rgba(128,15,58,0.55)] transition hover:-translate-y-0.5 hover:bg-[#52001F] sm:w-auto sm:text-[15px]">
-                Fancy Text Generator
+              <Link href="/tools" data-testid="hero-all-tools" className="group inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[#800F3A] px-7 py-3.5 text-sm font-bold tracking-wide text-white uppercase shadow-[0_16px_30px_-12px_rgba(128,15,58,0.55)] transition hover:-translate-y-0.5 hover:bg-[#52001F] sm:w-auto sm:text-[15px]">
+                All Tools
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <p className="text-sm font-medium text-[#75606B] dark:text-[#d8bcc9]">Instant preview · One-click copy</p>

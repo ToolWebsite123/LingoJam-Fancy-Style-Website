@@ -9,7 +9,7 @@ test.describe("Home cleanup (Max, 16 Dec 2026)", () => {
     await expect(page.getByTestId("hero-browse-tools")).toHaveCount(0);
     await expect(page.getByTestId("hero-explore-all-tools")).toHaveCount(0);
     await expect(page.getByTestId("hero-watch-demo")).toHaveCount(0);
-    await expect(page.getByTestId("hero-fancy-text")).toBeVisible();
+    await expect(page.getByTestId("hero-all-tools")).toBeVisible();
     await expect(page.getByTestId("hero-mini-generator")).toBeVisible();
     const trust = page.getByTestId("why-choose-section");
     await expect(trust).toContainText("Instant Results");

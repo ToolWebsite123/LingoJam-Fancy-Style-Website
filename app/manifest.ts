@@ -13,9 +13,9 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#FFFFFF",
     theme_color: "#800F3A",
     icons: [
-      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-      { src: "/icons/logo-mark.svg", sizes: "any", type: "image/svg+xml" },
+      { src: "/icons/icon-192.png?v=20261219", sizes: "192x192", type: "image/png" },
+      { src: "/icons/icon-512.png?v=20261219", sizes: "512x512", type: "image/png" },
+      { src: "/icons/logo-mark.svg?v=20261219", sizes: "any", type: "image/svg+xml" },
     ],
   };
 }
