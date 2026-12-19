@@ -128,7 +128,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "The Image Fonts tab renders code in 24 mono and tech image fonts for PNG or SVG stickers, profile art and printed clues. For decorative lettering, try our [fancy text styles](https://lingojam.online/fancy-text-generator)."
+            "text": "The Image Fonts tab renders code in 24 mono and tech image fonts for PNG or SVG stickers, profile art and printed clues. For decorative lettering, try our [fancy text styles](https://www.lingojam.online/fancy-text-generator)."
           }
         ]
       },
@@ -352,7 +352,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "A morse code generator also teaches rhythm and pattern, from flashing names across a garden to comparing on and off signals. Our [binary text converter](https://lingojam.online/binary-text-converter) shows that cousin code as zeros and ones."
+            "text": "A morse code generator also teaches rhythm and pattern, from flashing names across a garden to comparing on and off signals. Our [binary text converter](https://www.lingojam.online/binary-text-converter) shows that cousin code as zeros and ones."
           },
           {
             "type": "p",
@@ -360,7 +360,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Limits are speed and coverage: long prose is slow to send, and other scripts need national tables. For a joke between friends, a [Pig Latin translator](https://lingojam.online/pig-latin-translator) reads faster."
+            "text": "Limits are speed and coverage: long prose is slow to send, and other scripts need national tables. For a joke between friends, a [Pig Latin translator](https://www.lingojam.online/pig-latin-translator) reads faster."
           }
         ]
       },
@@ -873,7 +873,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "A pig latin name generator is really the same rules applied to each part of a name. Emma becomes Emmaway, Tom becomes Omtay and a two part name keeps its space and capitals. Try names on the Image Fonts tab for a card or profile picture, or pair a coded name with [fancy text styles](https://lingojam.online/fancy-text-generator)."
+            "text": "A pig latin name generator is really the same rules applied to each part of a name. Emma becomes Emmaway, Tom becomes Omtay and a two part name keeps its space and capitals. Try names on the Image Fonts tab for a card or profile picture, or pair a coded name with [fancy text styles](https://www.lingojam.online/fancy-text-generator)."
           }
         ]
       },
@@ -927,7 +927,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "It is not privacy or security, so never code passwords or addresses. For a sterner look, our [dots and dashes tool](https://lingojam.online/morse-code-translator) turns words into signals."
+            "text": "It is not privacy or security, so never code passwords or addresses. For a sterner look, our [dots and dashes tool](https://www.lingojam.online/morse-code-translator) turns words into signals."
           }
         ]
       },
@@ -941,7 +941,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Against real ciphers it loses on secrecy and wins on speed and fun. Use proper encryption for anything private. For machine style code, a [binary text converter](https://lingojam.online/binary-text-converter) turns words into zeros and ones."
+            "text": "Against real ciphers it loses on secrecy and wins on speed and fun. Use proper encryption for anything private. For machine style code, a [binary text converter](https://www.lingojam.online/binary-text-converter) turns words into zeros and ones."
           },
           {
             "type": "p",
@@ -1452,7 +1452,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "It struggles as everyday communication: eight digits per byte make a wall of symbols, and one lost digit shifts later bytes. For a playful note, a [Pig Latin translator](https://lingojam.online/pig-latin-translator) is kinder."
+            "text": "It struggles as everyday communication: eight digits per byte make a wall of symbols, and one lost digit shifts later bytes. For a playful note, a [Pig Latin translator](https://www.lingojam.online/pig-latin-translator) is kinder."
           },
           {
             "type": "p",
@@ -1460,7 +1460,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Binary is encoding, not encryption, so never protect passwords with zeros and ones. Use real encryption for secrets. For signals instead of bytes, a [dots and dashes tool](https://lingojam.online/morse-code-translator) needs only two marks."
+            "text": "Binary is encoding, not encryption, so never protect passwords with zeros and ones. Use real encryption for secrets. For signals instead of bytes, a [dots and dashes tool](https://www.lingojam.online/morse-code-translator) needs only two marks."
           }
         ]
       },
@@ -1550,7 +1550,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Download .bin for exact bytes, TXT for readable formats and PNG for classroom walls. Pair a binary line with [fancy text styles](https://lingojam.online/fancy-text-generator) for a readable headline."
+            "text": "Download .bin for exact bytes, TXT for readable formats and PNG for classroom walls. Pair a binary line with [fancy text styles](https://www.lingojam.online/fancy-text-generator) for a readable headline."
           }
         ]
       }
@@ -1733,7 +1733,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "A custom separator accepts typed characters plus \\n for a line break and \\t for a tab. That makes dividers such as \" ★ \" or \" | \" easy, and a divider keeps a long wall readable. For a ready-made divider character, the [fancy symbols library](https://lingojam.online/fancy-symbols) has stars, hearts and lines you can paste into the custom box."
+            "text": "A custom separator accepts typed characters plus \\n for a line break and \\t for a tab. That makes dividers such as \" ★ \" or \" | \" easy, and a divider keeps a long wall readable. For a ready-made divider character, the [fancy symbols library](https://www.lingojam.online/fancy-symbols) has stars, hearts and lines you can paste into the custom box."
           },
           {
             "type": "p",
@@ -1865,7 +1865,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a styled version of a short message, repeat first and style second, or style a short phrase and repeat the styled result. The [WhatsApp fonts page](https://lingojam.online/whatsapp-fonts) can dress up the phrase before you repeat it. Keep the styled copy short, because decorative characters can count for more than plain letters in some apps."
+            "text": "For a styled version of a short message, repeat first and style second, or style a short phrase and repeat the styled result. The [WhatsApp fonts page](https://www.lingojam.online/whatsapp-fonts) can dress up the phrase before you repeat it. Keep the styled copy short, because decorative characters can count for more than plain letters in some apps."
           }
         ]
       },
@@ -1937,7 +1937,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "This text repeater is not a font tool, and repeating does not style letters. Build decoration into the input with symbols or styled letters from the [fancy text generator](https://lingojam.online/fancy-text-generator), then repeat that finished unit."
+            "text": "This text repeater is not a font tool, and repeating does not style letters. Build decoration into the input with symbols or styled letters from the [fancy text generator](https://www.lingojam.online/fancy-text-generator), then repeat that finished unit."
           }
         ]
       },
@@ -2490,7 +2490,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Games vary most, rejecting rare glyphs or drawing boxes. Test a flipped name before spending a rename item, and keep a plain version ready. The [gaming name generator](https://lingojam.online/gaming-name-generator) builds names for those fields."
+            "text": "Games vary most, rejecting rare glyphs or drawing boxes. Test a flipped name before spending a rename item, and keep a plain version ready. The [gaming name generator](https://www.lingojam.online/gaming-name-generator) builds names for those fields."
           },
           {
             "type": "p",
@@ -2576,7 +2576,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a mirrored result on its own, the [mirror text generator](https://lingojam.online/mirror-text-generator) focuses on that family. A flipped text generator and an upside down text maker are the same tool under different search names."
+            "text": "For a mirrored result on its own, the [mirror text generator](https://www.lingojam.online/mirror-text-generator) focuses on that family. A flipped text generator and an upside down text maker are the same tool under different search names."
           }
         ]
       },
@@ -2650,7 +2650,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Use punctuation as part of the joke, and frame a name with brackets or stars from the [fancy symbols library](https://lingojam.online/fancy-symbols). Table flip kaomoji such as (╯°□°)╯︵ ┻━┻ pair well with a flipped line."
+            "text": "Use punctuation as part of the joke, and frame a name with brackets or stars from the [fancy symbols library](https://www.lingojam.online/fancy-symbols). Table flip kaomoji such as (╯°□°)╯︵ ┻━┻ pair well with a flipped line."
           },
           {
             "type": "p",
@@ -2979,7 +2979,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Pair symbols with styled letters sparingly. The [fancy text generator](https://lingojam.online/fancy-text-generator) can style the name itself, while this page frames it. Styled letters plus heavy symbols plus a divider is usually one layer too many, and screen readers handle plain names far better."
+            "text": "Pair symbols with styled letters sparingly. The [fancy text generator](https://www.lingojam.online/fancy-text-generator) can style the name itself, while this page frames it. Styled letters plus heavy symbols plus a divider is usually one layer too many, and screen readers handle plain names far better."
           }
         ]
       },
@@ -3087,7 +3087,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a clan or player name, gaming symbols and frames are built for that job, and the [clan name generator](https://lingojam.online/clan-name-generator) combines them with name styles. Test the finished name inside the game, because the game font is the final judge. A symbol that boxes in game chat undermines the whole design."
+            "text": "For a clan or player name, gaming symbols and frames are built for that job, and the [clan name generator](https://www.lingojam.online/clan-name-generator) combines them with name styles. Test the finished name inside the game, because the game font is the final judge. A symbol that boxes in game chat undermines the whole design."
           }
         ]
       },
@@ -3141,7 +3141,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "A symbol generator cannot make a username accept symbols, and no copy trick changes an app rule. Fancy text symbols also do not replace styled letters: symbols frame and accent, while letter styles change the words themselves. The [Custom Style Builder](https://lingojam.online/custom-style-builder) mixes alphabets, frames and symbols when you want both layers designed together."
+            "text": "A symbol generator cannot make a username accept symbols, and no copy trick changes an app rule. Fancy text symbols also do not replace styled letters: symbols frame and accent, while letter styles change the words themselves. The [Custom Style Builder](https://www.lingojam.online/custom-style-builder) mixes alphabets, frames and symbols when you want both layers designed together."
           }
         ]
       },
@@ -3407,7 +3407,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Spaces, punctuation and emoji stay untouched, and Urdu or Arabic words are preserved exactly rather than broken apart. That matters for mixed lines, where a name in one script sits beside English words. If you want a cleaner decorative look instead, a [fancy text generator](https://lingojam.online/fancy-text-generator) swaps letters without stacking anything on them."
+            "text": "Spaces, punctuation and emoji stay untouched, and Urdu or Arabic words are preserved exactly rather than broken apart. That matters for mixed lines, where a name in one script sits beside English words. If you want a cleaner decorative look instead, a [fancy text generator](https://www.lingojam.online/fancy-text-generator) swaps letters without stacking anything on them."
           }
         ]
       },
@@ -3592,7 +3592,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a Discord profile that needs decoration without deletion risk, [discord fonts](https://lingojam.online/discord-fonts) offer styled letters that bots treat as ordinary text. Save the heavy stacks for servers you run or for friends who expect them. A single glitched word in a plain sentence also reads better than a whole paragraph of towers."
+            "text": "For a Discord profile that needs decoration without deletion risk, [discord fonts](https://www.lingojam.online/discord-fonts) offer styled letters that bots treat as ordinary text. Save the heavy stacks for servers you run or for friends who expect them. A single glitched word in a plain sentence also reads better than a whole paragraph of towers."
           }
         ]
       },
@@ -3648,7 +3648,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Keep one plain copy of anything important, including your own display name spelling. A glitched username lookalike cannot be typed back for login, and friends searching the plain name may not find the decorated one. For a flipped companion effect, [upside down text](https://lingojam.online/upside-down-text) turns letters over without adding a single mark."
+            "text": "Keep one plain copy of anything important, including your own display name spelling. A glitched username lookalike cannot be typed back for login, and friends searching the plain name may not find the decorated one. For a flipped companion effect, [upside down text](https://www.lingojam.online/upside-down-text) turns letters over without adding a single mark."
           }
         ]
       }
@@ -3832,7 +3832,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Aesthetic styles also borrow small caps, script, italic and bubble letters, then space them out for the same slow rhythm. Greek swaps such as Λ for A and Ξ for E appear in a few styles, a nod to the statues and columns in vaporwave art. For a different decorative direction, a [fancy text generator](https://lingojam.online/fancy-text-generator) offers script, gothic and bubble alphabets without the wide grid."
+            "text": "Aesthetic styles also borrow small caps, script, italic and bubble letters, then space them out for the same slow rhythm. Greek swaps such as Λ for A and Ξ for E appear in a few styles, a nod to the statues and columns in vaporwave art. For a different decorative direction, a [fancy text generator](https://www.lingojam.online/fancy-text-generator) offers script, gothic and bubble alphabets without the wide grid."
           },
           {
             "type": "p",
@@ -4004,7 +4004,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Usernames and handles reject wide letters, because they accept only plain letters, numbers, underscores and periods. A vaporwave username therefore belongs in the display name field, with the plain handle kept searchable. For a profile built around decoration, [instagram fonts](https://lingojam.online/instagram-fonts) pair well with one wide line in the bio."
+            "text": "Usernames and handles reject wide letters, because they accept only plain letters, numbers, underscores and periods. A vaporwave username therefore belongs in the display name field, with the plain handle kept searchable. For a profile built around decoration, [instagram fonts](https://www.lingojam.online/instagram-fonts) pair well with one wide line in the bio."
           },
           {
             "type": "p",
@@ -4054,7 +4054,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Some apps trim or collapse ordinary spaces, which can squeeze a spaced line after pasting. The ideographic space in word gaps resists that squeeze better than plain spaces. If a field still mangles the result, compact fullwidth with no letter spacing is the most robust version. For a sharper contrast effect, [zalgo text](https://lingojam.online/zalgo-text-generator) stacks marks instead of spreading letters."
+            "text": "Some apps trim or collapse ordinary spaces, which can squeeze a spaced line after pasting. The ideographic space in word gaps resists that squeeze better than plain spaces. If a field still mangles the result, compact fullwidth with no letter spacing is the most robust version. For a sharper contrast effect, [zalgo text](https://www.lingojam.online/zalgo-text-generator) stacks marks instead of spreading letters."
           }
         ]
       },
@@ -4317,7 +4317,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Alternating styles mirror or reverse only some words, and first or last word styles flip a single word for emphasis. Those partial styles keep a caption readable while one word carries the mystery. For decoration without flipping, a [fancy text generator](https://lingojam.online/fancy-text-generator) offers script and gothic alphabets that read normally."
+            "text": "Alternating styles mirror or reverse only some words, and first or last word styles flip a single word for emphasis. Those partial styles keep a caption readable while one word carries the mystery. For decoration without flipping, a [fancy text generator](https://www.lingojam.online/fancy-text-generator) offers script and gothic alphabets that read normally."
           }
         ]
       },
@@ -4450,7 +4450,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Screen readers read flipped and reversed text as nonsense or letter by letter, and search does not match flipped spellings. Keep your real name and key details in plain text on the profile. For a rotated companion effect, [upside down text](https://lingojam.online/upside-down-text) flips letters over instead of sideways."
+            "text": "Screen readers read flipped and reversed text as nonsense or letter by letter, and search does not match flipped spellings. Keep your real name and key details in plain text on the profile. For a rotated companion effect, [upside down text](https://www.lingojam.online/upside-down-text) flips letters over instead of sideways."
           },
           {
             "type": "p",
@@ -4478,7 +4478,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Check digits and brackets after flipping, because digits mostly stay plain and brackets move to the other end. Read the result in a real mirror, or check the Image Fonts flip, before printing anything. For a glitched companion style, [zalgo text](https://lingojam.online/zalgo-text-generator) stacks marks on letters instead of reversing them."
+            "text": "Check digits and brackets after flipping, because digits mostly stay plain and brackets move to the other end. Read the result in a real mirror, or check the Image Fonts flip, before printing anything. For a glitched companion style, [zalgo text](https://www.lingojam.online/zalgo-text-generator) stacks marks on letters instead of reversing them."
           }
         ]
       }
@@ -4825,7 +4825,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a longer profile, pair one framed line with plain lines underneath. The [bio builder](https://lingojam.online/bio-builder) arranges that mix line by line with dividers and a character counter."
+            "text": "For a longer profile, pair one framed line with plain lines underneath. The [bio builder](https://www.lingojam.online/bio-builder) arranges that mix line by line with dividers and a character counter."
           }
         ]
       },
@@ -4881,7 +4881,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "The [fancy text generator](https://lingojam.online/fancy-text-generator) is the better tool when the letters themselves need to change. This page is better when the words should stay readable inside a design."
+            "text": "The [fancy text generator](https://www.lingojam.online/fancy-text-generator) is the better tool when the letters themselves need to change. This page is better when the words should stay readable inside a design."
           },
           {
             "type": "p",
@@ -4910,7 +4910,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "For right-to-left text, symmetric frames are also safer. Identical marks on both sides still look correct if the app flips their display order, which is why the [urdu stylish text](https://lingojam.online/urdu-stylish-text) page leans on balanced pairs."
+            "text": "For right-to-left text, symmetric frames are also safer. Identical marks on both sides still look correct if the app flips their display order, which is why the [urdu stylish text](https://www.lingojam.online/urdu-stylish-text) page leans on balanced pairs."
           }
         ]
       }
@@ -5298,7 +5298,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a multi-line profile, one Urdu line inside a frame plus plain lines below is a strong pattern. The [bio builder](https://lingojam.online/bio-builder) includes an Urdu Poetry preset built that way."
+            "text": "For a multi-line profile, one Urdu line inside a frame plus plain lines below is a strong pattern. The [bio builder](https://www.lingojam.online/bio-builder) includes an Urdu Poetry preset built that way."
           }
         ]
       },
@@ -5354,7 +5354,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "Roman Urdu still has a place beside Urdu script. A short Latin line in fancy letters under a framed Urdu name is common in bios, and the [fancy text generator](https://lingojam.online/fancy-text-generator) handles that Latin line."
+            "text": "Roman Urdu still has a place beside Urdu script. A short Latin line in fancy letters under a framed Urdu name is common in bios, and the [fancy text generator](https://www.lingojam.online/fancy-text-generator) handles that Latin line."
           },
           {
             "type": "p",
@@ -5383,7 +5383,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a decorated Latin name beside your Urdu line, the [decorated text generator](https://lingojam.online/decorated-text-generator) offers the same frame language in the other script."
+            "text": "For a decorated Latin name beside your Urdu line, the [decorated text generator](https://www.lingojam.online/decorated-text-generator) offers the same frame language in the other script."
           }
         ]
       }
@@ -5693,7 +5693,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a single styled name line with a frame, the [decorated text generator](https://lingojam.online/decorated-text-generator) offers royal, cute and gaming frames that paste into the heading line here."
+            "text": "For a single styled name line with a frame, the [decorated text generator](https://www.lingojam.online/decorated-text-generator) offers royal, cute and gaming frames that paste into the heading line here."
           }
         ]
       },
@@ -5719,7 +5719,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "An Urdu example keeps the Urdu line plain and undecorated by Latin letter swaps. The [urdu stylish text](https://lingojam.online/urdu-stylish-text) page can frame that line with kashida or ornaments before it is pasted in."
+            "text": "An Urdu example keeps the Urdu line plain and undecorated by Latin letter swaps. The [urdu stylish text](https://www.lingojam.online/urdu-stylish-text) page can frame that line with kashida or ornaments before it is pasted in."
           },
           {
             "type": "p",
@@ -5773,7 +5773,7 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           },
           {
             "type": "p",
-            "text": "For more letter styles for a single line, the [fancy text generator](https://lingojam.online/fancy-text-generator) can style a heading that you then paste into the first line here."
+            "text": "For more letter styles for a single line, the [fancy text generator](https://www.lingojam.online/fancy-text-generator) can style a heading that you then paste into the first line here."
           }
         ]
       },

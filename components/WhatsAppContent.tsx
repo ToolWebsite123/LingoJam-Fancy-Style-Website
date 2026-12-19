@@ -88,7 +88,7 @@ export function WhatsAppContent() {
 </StyledTable>
 <Prose><p>{"Bold is the most used look, and the first cards cover it several ways: serif bold, sans bold, spaced bold and caps, then framed versions with stars, crowns and hearts."}</p></Prose>
 <Prose><p>{"Italic sits inside the bold group here, so those slanted alphabets pair well with a short About line without a separate page."}</p></Prose>
-<Prose><p>{"Small lettering lives in the aesthetic and decorated groups, where whatsapp small text styles shrink a line without changing its meaning. For a dedicated tiny alphabet, the "} <Link href="https://lingojam.online/small-text-generator" className={inlineLink}>{"small text generator"}</Link> {" goes further than this page does."}</p></Prose>
+<Prose><p>{"Small lettering lives in the aesthetic and decorated groups, where whatsapp small text styles shrink a line without changing its meaning. For a dedicated tiny alphabet, the "} <Link href="https://www.lingojam.online/small-text-generator" className={inlineLink}>{"small text generator"}</Link> {" goes further than this page does."}</p></Prose>
 </Section>
 <Section id="formatting-codes" tinted>
 <SectionHeading icon={Code}>{"Built-in WhatsApp formatting codes"}</SectionHeading>
@@ -146,7 +146,7 @@ export function WhatsAppContent() {
 <Section id="image-fonts" tinted>
 <SectionHeading icon={ImageIcon}>{"Image fonts for status artwork"}</SectionHeading>
 <Prose><p>{"Under Image Fonts, actual typefaces become downloadable pictures, 24 in total, including Great Vibes, Dancing Script, Pacifico, Lobster, Cinzel, Bebas Neue and Luckiest Guy. Every design exports as PNG or SVG, with controls for colour, size and backdrop."}</p></Prose>
-<Prose><p>{"Pictures suit status slides, greeting cards and group icons, where the words are part of the artwork. They cannot go into a profile name, About line or chat as editable text, so the copy and paste tab remains the right tool for fields. The "} <Link href="https://lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {" holds the wider alphabet library behind these curated cards."}</p></Prose>
+<Prose><p>{"Pictures suit status slides, greeting cards and group icons, where the words are part of the artwork. They cannot go into a profile name, About line or chat as editable text, so the copy and paste tab remains the right tool for fields. The "} <Link href="https://www.lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {" holds the wider alphabet library behind these curated cards."}</p></Prose>
 </Section>
 <Section id="common-problems">
 <SectionHeading icon={Wrench}>{"Common WhatsApp font problems"}</SectionHeading>
@@ -166,7 +166,7 @@ export function WhatsAppContent() {
 <Section id="tips" tinted>
 <SectionHeading icon={Lightbulb}>{"Tips for readable WhatsApp fonts"}</SectionHeading>
 <Prose><p>{"Pick one alphabet per field and let symbols do the rest, because mixed alphabets slow reading in a chat list. Bold suits group names and headings, script suits names and wishes, and aesthetic spacing suits a short About line."}</p></Prose>
-<Prose><p>{"The same Unicode text pastes into other apps, and the "} <Link href="https://lingojam.online/instagram-fonts" className={inlineLink}>{"instagram fonts"}</Link> {" page tunes styles for bios and captions instead."}</p></Prose>
+<Prose><p>{"The same Unicode text pastes into other apps, and the "} <Link href="https://www.lingojam.online/instagram-fonts" className={inlineLink}>{"instagram fonts"}</Link> {" page tunes styles for bios and captions instead."}</p></Prose>
 <Prose><p>{"Screen readers often spell styled letters one by one or skip them, so never hide essential information inside decoration. A readable headline with a plain sentence under it respects every reader and still looks designed."}</p></Prose>
 </Section>
 <Section id="faq">

@@ -503,7 +503,7 @@ describe("MVP User Preferences Persistence (PRD v1.6 — Favorites, Font Size & 
 describe("Local Client-Side Search Index & LingoJam Brand Config (PRD v1.7)", () => {
   it("uses approved LingoJam.online brand metadata and searches only live tools + styles", () => {
     expect(BRAND_CONFIG.name).toBe("LingoJam Online");
-    expect(BRAND_CONFIG.siteUrl).toBe("https://lingojam.online");
+    expect(BRAND_CONFIG.siteUrl).toBe("https://www.lingojam.online"); // www canonical
     expect(BRAND_CONFIG.contactEmail).toBe("hello@lingojam.online");
 
     const cursiveRes = searchLocalCatalog("cursive");

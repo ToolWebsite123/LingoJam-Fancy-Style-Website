@@ -189,7 +189,7 @@ export function InstagramContent() {
           <tr className={rowClass}><td className={firstCellClass}>{"Highlight names"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"Short labels only, test the width"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Hashtags"}</td><td className={cellClass}>{"No"}</td><td className={cellClass}>{"A styled hashtag is not a working hashtag"}</td></tr>
         </StyledTable>
-        <Prose><p>{"Symbols can sit beside styled words as decoration, never as information. The "} <Link href="https://lingojam.online/fancy-symbols" className={inlineLink}>{"fancy symbols collection"}</Link> {" gathers hearts, stars and dividers. One or two per line is plenty, since each spends character budget."}</p></Prose>
+        <Prose><p>{"Symbols can sit beside styled words as decoration, never as information. The "} <Link href="https://www.lingojam.online/fancy-symbols" className={inlineLink}>{"fancy symbols collection"}</Link> {" gathers hearts, stars and dividers. One or two per line is plenty, since each spends character budget."}</p></Prose>
       </Section>
       <Section id="character-limits" tinted>
         <SectionHeading icon={Ruler}>{"Character limits and how styled letters count"}</SectionHeading>
@@ -209,7 +209,7 @@ export function InstagramContent() {
         <SectionHeading icon={AtSign}>{"Name field versus username"}</SectionHeading>
         <Prose><p>{"Only one of your two name fields can be styled. The Name field accepts styled characters freely. The username @handle accepts only plain letters, numbers, periods and underscores, never a period at the start, end or doubled."}</p></Prose>
         <Prose><p>{"So styled text belongs in the bio and Name field, never the handle. The username stays a plain, typeable address."}</p></Prose>
-        <Prose><p>{"Search matches usernames, profile names, bios, captions and hashtags in ordinary spelling. A fully styled Name field can hide you, so keep part of it plain. A styled first line for mood above plain keywords for discovery works well, and the "} <Link href="https://lingojam.online/bio-builder" className={inlineLink}>{"Instagram bio builder"}</Link> {" helps assemble that shape."}</p></Prose>
+        <Prose><p>{"Search matches usernames, profile names, bios, captions and hashtags in ordinary spelling. A fully styled Name field can hide you, so keep part of it plain. A styled first line for mood above plain keywords for discovery works well, and the "} <Link href="https://www.lingojam.online/bio-builder" className={inlineLink}>{"Instagram bio builder"}</Link> {" helps assemble that shape."}</p></Prose>
         <Prose><p>{"VoiceOver and TalkBack can read styled letters as Unicode names, spell them, or pass over them. Keep contact details, prices and instructions plain."}</p></Prose>
         <Prose><p>{"A shop profile shows the pattern clearly. Put the shop name in script, then write the city, opening hours and ordering details in ordinary letters underneath. A photographer can style a tagline while leaving the booking email and location searchable. The decoration sets the mood, and the plain lines do the work of being found, read aloud and acted on."}</p></Prose>
       </Section>
@@ -232,7 +232,7 @@ export function InstagramContent() {
           <tr className={rowClass}><td className={firstCellClass}>{"Searchable"}</td><td className={cellClass}>{"Poorly"}</td><td className={cellClass}>{"Yes, in documents"}</td><td className={cellClass}>{"No"}</td></tr>
           <tr className={rowClass}><td className={firstCellClass}>{"Read by screen readers"}</td><td className={cellClass}>{"Unreliably"}</td><td className={cellClass}>{"Yes"}</td><td className={cellClass}>{"No"}</td></tr>
         </StyledTable>
-        <Prose><p>{"A real font wins where you control the canvas, such as posters and edited video; Edits even imports fonts for Reels. For bios and captions, characters are the only route, and broader mixes sit in the "} <Link href="https://lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {"."}</p></Prose>
+        <Prose><p>{"A real font wins where you control the canvas, such as posters and edited video; Edits even imports fonts for Reels. For bios and captions, characters are the only route, and broader mixes sit in the "} <Link href="https://www.lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {"."}</p></Prose>
       </Section>
       <Section id="common-problems" tinted>
         <SectionHeading icon={Wrench}>{"Common problems with styled Instagram text"}</SectionHeading>

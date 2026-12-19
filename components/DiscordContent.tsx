@@ -173,7 +173,7 @@ export function DiscordContent() {
           <tr className={rowClass}><td className={firstCellClass}><code className={codeClass}>{"`code`"}</code></td><td className={cellClass}>{"Inline code"}</td></tr>
         </StyledTable>
         <Prose><p>{"Headings and subtext need the start of a line, with a space after the symbols. These Markdown commands render in messages and bios, never in name fields, where "} <code className={codeClass}>{"**name**"}</code> {" shows its asterisks."}</p></Prose>
-        <Prose><p>{"Discord also has a native small-text option: the "} <code className={codeClass}>{"-#"}</code> {" subtext line, which Discord renders small and grey in messages. Tiny Unicode letters are different: you paste them, so they also work in names where Markdown does nothing. Our "} <Link href="https://lingojam.online/small-text-generator" className={inlineLink}>{"small text generator"}</Link> {" makes those raised and lowered forms."}</p></Prose>
+        <Prose><p>{"Discord also has a native small-text option: the "} <code className={codeClass}>{"-#"}</code> {" subtext line, which Discord renders small and grey in messages. Tiny Unicode letters are different: you paste them, so they also work in names where Markdown does nothing. Our "} <Link href="https://www.lingojam.online/small-text-generator" className={inlineLink}>{"small text generator"}</Link> {" makes those raised and lowered forms."}</p></Prose>
       </Section>
       <Section id="ansi-colour">
         <SectionHeading icon={Palette}>{"Coloured text with ANSI code blocks"}</SectionHeading>
@@ -221,12 +221,12 @@ export function DiscordContent() {
         <SectionHeading icon={Star}>{"Symbols, names and ready-made ideas"}</SectionHeading>
         <Prose><p>{"Symbol sets such as ★ ☆ ✦ ♡ ☾ ❀ and dividers like ・ or ┃ are ordinary Unicode characters. They paste into display names, nicknames, bios and some channel names, and each one counts toward the field limit."}</p></Prose>
         <Prose><p>{"Decoration at the edges with a plain core, such as "} <code className={codeClass}>{"★ Nova ★"}</code> {", stays searchable and mentionable. Fully styled names can vanish from plain-word search."}</p></Prose>
-        <Prose><p>{"Fancy text for announcements works when the heading is styled and the body stays plain. Our "} <Link href="https://lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {" covers wider alphabets for headings."}</p></Prose>
+        <Prose><p>{"Fancy text for announcements works when the heading is styled and the body stays plain. Our "} <Link href="https://www.lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {" covers wider alphabets for headings."}</p></Prose>
       </Section>
       <Section id="image-fonts" tinted>
         <SectionHeading icon={ImageIcon}>{"Image fonts for server graphics"}</SectionHeading>
         <Prose><p>{"The Image Fonts tab renders your text as a picture in 24 display typefaces, including Oswald, Bebas Neue, Cinzel, Playfair Display and Nosifer. Download the result as PNG or SVG, with transparent, white, cream and dark backdrop choices."}</p></Prose>
-        <Prose><p>{"Use the downloads for banners, event posters and server icons. Name fields take characters only, so a picture will never fit there. The same picture approach powers our "} <Link href="https://lingojam.online/instagram-fonts" className={inlineLink}>{"instagram fonts"}</Link> {" page."}</p></Prose>
+        <Prose><p>{"Use the downloads for banners, event posters and server icons. Name fields take characters only, so a picture will never fit there. The same picture approach powers our "} <Link href="https://www.lingojam.online/instagram-fonts" className={inlineLink}>{"instagram fonts"}</Link> {" page."}</p></Prose>
       </Section>
       <Section id="common-problems">
         <SectionHeading icon={Wrench}>{"Common Discord font problems"}</SectionHeading>

@@ -277,7 +277,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "The Decorate and Customize menus place symbols around your styled core. One matching pair plus one small extra mark is usually enough, and our [fancy symbols library](https://lingojam.online/fancy-symbols) holds more marks when a name needs a different accent."
+            "text": "The Decorate and Customize menus place symbols around your styled core. One matching pair plus one small extra mark is usually enough, and our [fancy symbols library](https://www.lingojam.online/fancy-symbols) holds more marks when a name needs a different accent."
           },
           {
             "type": "p",
@@ -369,7 +369,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Budget a bio signature at about 50 characters, matching the length most guides report; that limit is not verified in-game. Bio colour codes such as [FF0000] for red, [b] for bold and [c] for centre are reported to work only in the signature field, and every bracket counts toward the total. Our [Bio Builder](https://lingojam.online/bio-builder) drafts longer profile text before you paste it."
+            "text": "Budget a bio signature at about 50 characters, matching the length most guides report; that limit is not verified in-game. Bio colour codes such as [FF0000] for red, [b] for bold and [c] for centre are reported to work only in the signature field, and every bracket counts toward the total. Our [Bio Builder](https://www.lingojam.online/bio-builder) drafts longer profile text before you paste it."
           }
         ]
       },
@@ -469,7 +469,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "For another battle royale, our [PUBG stylish names](https://lingojam.online/pubg-stylish-name) page budgets for that game's longer reported limit."
+            "text": "For another battle royale, our [PUBG stylish names](https://www.lingojam.online/pubg-stylish-name) page budgets for that game's longer reported limit."
           }
         ]
       }
@@ -639,7 +639,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "A pubg nickname style should survive being read at a glance by teammates calling rotations. Heavy frames suit a four-letter word; our [gaming name generator](https://lingojam.online/gaming-name-generator) helps choose that word."
+            "text": "A pubg nickname style should survive being read at a glance by teammates calling rotations. Heavy frames suit a four-letter word; our [gaming name generator](https://www.lingojam.online/gaming-name-generator) helps choose that word."
           }
         ]
       },
@@ -711,7 +711,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a tag name pubg squads can recognise, agree two to four letters, one bracket pair and one separator before anyone renames. Symbols for pubg username designs should match across the squad; see the [fancy symbols library](https://lingojam.online/fancy-symbols) for rarer marks."
+            "text": "For a tag name pubg squads can recognise, agree two to four letters, one bracket pair and one separator before anyone renames. Symbols for pubg username designs should match across the squad; see the [fancy symbols library](https://www.lingojam.online/fancy-symbols) for rarer marks."
           }
         ]
       },
@@ -761,7 +761,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Symbol choices follow the same caution in both games: common brackets and stars first, rare wings only after a preview check. When a squad must copy the name, plain letters with one shared mark beat a fragile alphabet; the [clan name generator](https://lingojam.online/clan-name-generator) styles that tag."
+            "text": "Symbol choices follow the same caution in both games: common brackets and stars first, rare wings only after a preview check. When a squad must copy the name, plain letters with one shared mark beat a fragile alphabet; the [clan name generator](https://www.lingojam.online/clan-name-generator) styles that tag."
           },
           {
             "type": "p",
@@ -1086,7 +1086,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a wider shortlist beyond one game, the [Discord fonts page](https://lingojam.online/discord-fonts) can test the same root word for a server profile. Bring the best plain spelling back here and check the Roblox rules again. A name that works elsewhere can still break the one underscore rule."
+            "text": "For a wider shortlist beyond one game, the [Discord fonts page](https://www.lingojam.online/discord-fonts) can test the same root word for a server profile. Bring the best plain spelling back here and check the Roblox rules again. A name that works elsewhere can still break the one underscore rule."
           }
         ]
       },
@@ -1170,7 +1170,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "For more symbols, the [fancy symbols library](https://lingojam.online/fancy-symbols) gives more copy and paste marks to test in a bio. Start with one mark, save, then view your profile as another player would. If it hashes out or boxes, remove it rather than stacking more decoration."
+            "text": "For more symbols, the [fancy symbols library](https://www.lingojam.online/fancy-symbols) gives more copy and paste marks to test in a bio. Start with one mark, save, then view your profile as another player would. If it hashes out or boxes, remove it rather than stacking more decoration."
           }
         ]
       },
@@ -1188,7 +1188,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Budget group text at about 50 characters, matching the reported Community name cap. Roblox guidance reported in December 2026 says a Community name can be updated only once every 90 days, so a group name needs more care than a display name. A [bio builder tool](https://lingojam.online/bio-builder) can help shape the profile lines that sit under a team name."
+            "text": "Budget group text at about 50 characters, matching the reported Community name cap. Roblox guidance reported in December 2026 says a Community name can be updated only once every 90 days, so a group name needs more care than a display name. A [bio builder tool](https://www.lingojam.online/bio-builder) can help shape the profile lines that sit under a team name."
           },
           {
             "type": "p",
@@ -1595,7 +1595,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "For a wider symbol set, the [fancy text generator](https://lingojam.online/fancy-text-generator) styles longer lines beyond gaming tags. Keep the gaming version shorter than a bio version, because name fields truncate sooner."
+            "text": "For a wider symbol set, the [fancy text generator](https://www.lingojam.online/fancy-text-generator) styles longer lines beyond gaming tags. Keep the gaming version shorter than a bio version, because name fields truncate sooner."
           }
         ]
       },
@@ -1617,7 +1617,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Dedicated pages keep those rules separate from this general tool. Use the [free fire stylish name](https://lingojam.online/free-fire-stylish-name) page for that 12 character budget, rather than forcing one framed result into every game."
+            "text": "Dedicated pages keep those rules separate from this general tool. Use the [free fire stylish name](https://www.lingojam.online/free-fire-stylish-name) page for that 12 character budget, rather than forcing one framed result into every game."
           }
         ]
       },
@@ -1635,7 +1635,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "For the team name itself, the [clan name generator](https://lingojam.online/clan-name-generator) is the separate tool built for guild and squad labels. This page then styles each player tag to sit beside that team identity."
+            "text": "For the team name itself, the [clan name generator](https://www.lingojam.online/clan-name-generator) is the separate tool built for guild and squad labels. This page then styles each player tag to sit beside that team identity."
           },
           {
             "type": "p",
@@ -2029,7 +2029,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Sports crews differ again: basketball words carry the flavour, such as Court Kings or Lockdown Crew. Members can style handles with the [gaming name generator](https://lingojam.online/gaming-name-generator), keeping the tag plain."
+            "text": "Sports crews differ again: basketball words carry the flavour, such as Court Kings or Lockdown Crew. Members can style handles with the [gaming name generator](https://www.lingojam.online/gaming-name-generator), keeping the tag plain."
           },
           {
             "type": "ul",
@@ -2100,7 +2100,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           },
           {
             "type": "p",
-            "text": "Eight member name formats cover most games: agree one shape, type each member line into the box, and copy the styled card that matches. A short clan line under the name works best when it matches the same tone. For a Discord home, the [Discord fonts page](https://lingojam.online/discord-fonts) styles server names to match, while the plain spelling stays searchable."
+            "text": "Eight member name formats cover most games: agree one shape, type each member line into the box, and copy the styled card that matches. A short clan line under the name works best when it matches the same tone. For a Discord home, the [Discord fonts page](https://www.lingojam.online/discord-fonts) styles server names to match, while the plain spelling stays searchable."
           }
         ]
       },
@@ -2289,7 +2289,7 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
               "Avoid in-jokes, current meta references and one game titles if the clan may move.",
               "Skip heavy character swaps, because they break search and spelling.",
               "Claim matching Discord and social handles before announcing the winner.",
-              "Add one accent from the [fancy symbols collection](https://lingojam.online/fancy-symbols), then recheck the counter."
+              "Add one accent from the [fancy symbols collection](https://www.lingojam.online/fancy-symbols), then recheck the counter."
             ]
           }
         ]

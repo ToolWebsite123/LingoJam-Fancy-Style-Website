@@ -22,11 +22,18 @@ export const BRAND_DISPLAY_NAME = "LingoJam Online";
 /** Existing public contact email (was already in lib/config/brand.ts). */
 export const CONTACT_EMAIL = "hello@lingojam.online";
 
-/** Canonical domain, no scheme, no trailing slash. */
+/** Apex domain, no scheme, no trailing slash. */
 export const SITE_DOMAIN = "lingojam.online";
 
+/**
+ * Canonical host: www (Max, 19 Dec 2026). The apex and any http:// request
+ * 301-redirect to https://www.lingojam.online (see lib/seo/canonical-host.ts
+ * and proxy.ts); canonical/OG/sitemap URLs all use the www origin.
+ */
+export const CANONICAL_HOST = `www.${SITE_DOMAIN}`;
+
 /** Canonical origin with no trailing slash. */
-export const SITE_URL = `https://${SITE_DOMAIN}`;
+export const SITE_URL = `https://${CANONICAL_HOST}`;
 
 /**
  * Official social profile URLs. Empty string = no profile yet; the footer

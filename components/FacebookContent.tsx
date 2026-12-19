@@ -132,7 +132,7 @@ export function FacebookContent() {
 <Prose><p>{"Treat decoration as seasoning, not the meal. One crown over a birthday name draws the eye, while symbols on every word turn a message into a puzzle. Decorate frames and the Customize picker add that single accent, then stop."}</p></Prose>
 <Prose><p>{"Three patterns cover most posts. Style an event name and leave date and venue plain underneath. Put script on a birthday name and write the message normally below. Decorate a product line only, since fancy digits make prices easy to misread."}</p></Prose>
 <Prose><p>{"Pasted characters never move. For moving letters, export a picture font as a PNG and animate that instead, or accept a still image with strong lettering."}</p></Prose>
-<Prose><p>{"Most groups keep accents such as á or ñ where a style supports them. Urdu, Hindi and Arabic have no decorative Unicode alphabets in these sets, so emoji frames carry the styling there. The "} <Link href="https://lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {" carries a wider Latin set when an accent goes missing."}</p></Prose>
+<Prose><p>{"Most groups keep accents such as á or ñ where a style supports them. Urdu, Hindi and Arabic have no decorative Unicode alphabets in these sets, so emoji frames carry the styling there. The "} <Link href="https://www.lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {" carries a wider Latin set when an accent goes missing."}</p></Prose>
 <Prose><p>{"Group titles and Marketplace headings are tapped while scanning a list, so a decorated title needs a plain location and date beside it."}</p></Prose>
 </Section>
 <Section id="image-fonts">
@@ -161,7 +161,7 @@ export function FacebookContent() {
 <SectionHeading icon={Lightbulb}>{"Tips for readable Facebook fonts"}</SectionHeading>
 <Prose><p>{"Judge the preview at phone size, at arm's length. If the styled line needs a second look, that alphabet is too ornate for a feed, however pretty it looks enlarged."}</p></Prose>
 <Prose><p>{"Give decoration one job per post. Facebook fonts earn their keep on the hook line, while prices, dates and instructions stay plain. That split protects accessibility, search and readability together, since assistive tools might read symbol labels aloud or pass over styled words."}</p></Prose>
-<Prose><p>{"Business Pages should protect search first: a plain Page name customers can type beats a decorated one nobody finds. Reposting an announcement? Carry it across via the "} <Link href="https://lingojam.online/instagram-fonts" className={inlineLink}>{"instagram fonts"}</Link> {" page."}</p></Prose>
+<Prose><p>{"Business Pages should protect search first: a plain Page name customers can type beats a decorated one nobody finds. Reposting an announcement? Carry it across via the "} <Link href="https://www.lingojam.online/instagram-fonts" className={inlineLink}>{"instagram fonts"}</Link> {" page."}</p></Prose>
 </Section>
 <Section id="faq" tinted>
 <SectionHeading icon={MessageCircle}>{"Frequently asked questions"}</SectionHeading>

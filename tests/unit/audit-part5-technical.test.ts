@@ -98,9 +98,10 @@ describe("Audit Part 5 — technical", () => {
     }
   });
 
-  it("4 no workers.dev -> domain redirect yet; legacy page 301s kept", async () => {
+  it("4 no workers.dev -> domain redirect; legacy page 301s kept; apex/http -> www 301 in proxy", async () => {
     const redirects = (await nextConfig.redirects?.()) ?? [];
-    // Existing 9 legacy/merged page 301s stay; only the host redirect is deferred.
+    // Existing 9 legacy/merged page 301s stay. Host redirect (apex/http ->
+    // https://www, 19 Dec 2026) lives in proxy.ts, never for workers.dev.
     expect(redirects).toHaveLength(9);
     for (const rule of redirects) {
       expect(rule.source).not.toContain("workers.dev");
@@ -110,18 +111,31 @@ describe("Audit Part 5 — technical", () => {
         301,
       );
     }
-    expect(read("proxy.ts")).not.toContain("NextResponse.redirect");
+    const apex = proxy({
+      headers: new Headers({ host: "lingojam.online" }),
+      nextUrl: new URL("https://lingojam.online/tools?x=1"),
+    } as never);
+    expect(apex.status).toBe(301);
+    expect(apex.headers.get("location")).toBe(
+      "https://www.lingojam.online/tools?x=1",
+    );
+    const preview = proxy({
+      headers: new Headers({ host: "lingojam-online.quotescade.workers.dev" }),
+      nextUrl: new URL("https://lingojam-online.quotescade.workers.dev/"),
+    } as never);
+    expect(preview.headers.get("location")).toBeNull();
   });
 
-  it("5 absolute lingojam.online content links kept (not converted/removed)", () => {
+  it("5 absolute www.lingojam.online content links kept (not converted/removed)", () => {
     const files = ["app", "components", "lib", "content"].flatMap(sourceFiles);
     let links = 0;
     for (const file of files) {
       const src = read(file);
-      links += (src.match(/(?:href="|\]\()https:\/\/lingojam\.online/g) ?? [])
+      links += (src.match(/(?:href="|\]\()https:\/\/www\.lingojam\.online/g) ?? [])
         .length;
     }
-    // 67 at Part 5 start (16 href + 51 markdown); must never drop.
+    // 67 at Part 5 start (16 href + 51 markdown), host updated apex -> www
+    // canonical 19 Dec 2026; count must never drop.
     expect(links).toBeGreaterThanOrEqual(67);
     for (const renderer of [
       "components/ArticleContent.tsx",
@@ -129,7 +143,7 @@ describe("Audit Part 5 — technical", () => {
     ]) {
       const src = read(renderer);
       expect(src, renderer).not.toContain(
-        'href.replace("https://lingojam.online"',
+        'href.replace("https://www.lingojam.online"',
       );
       expect(src, renderer).toContain("<Link key={i} href={href}");
     }
@@ -193,12 +207,12 @@ describe("Audit Part 5 — technical", () => {
     expect(articles).not.toContain("[bits and bytes tool]");
     expect(
       articles.match(
-        /\[Pig Latin translator\]\(https:\/\/lingojam\.online\/pig-latin-translator\)/g,
+        /\[Pig Latin translator\]\(https:\/\/www\.lingojam\.online\/pig-latin-translator\)/g,
       ),
     ).toHaveLength(2);
     expect(
       articles.match(
-        /\[binary text converter\]\(https:\/\/lingojam\.online\/binary-text-converter\)/g,
+        /\[binary text converter\]\(https:\/\/www\.lingojam\.online\/binary-text-converter\)/g,
       ),
     ).toHaveLength(2);
   });

@@ -781,7 +781,7 @@ test.describe("LingoJam.online Clean Minimal Homepage & /fancy-text-generator St
     expect(sitemapRes.status()).toBe(200);
     const sitemapXml = await sitemapRes.text();
     expect(sitemapXml).toContain("<urlset");
-    expect(sitemapXml).toContain("https://lingojam.online/");
+    expect(sitemapXml).toContain("https://www.lingojam.online/");
     expect(sitemapXml).toContain("/fancy-text-generator");
     expect(sitemapXml).toContain("/cursive-font-generator");
     expect(sitemapXml).toContain("/instagram-fonts");

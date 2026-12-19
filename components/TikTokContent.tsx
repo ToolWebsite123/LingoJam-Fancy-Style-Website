@@ -121,7 +121,7 @@ export function TikTokContent() {
 <SectionHeading icon={Star}>{"Symbols, names and ready-made ideas"}</SectionHeading>
 <Prose><p>{"Symbols such as \u2661, \ua4b0 \ua4b1, \u2605 and \u263e frame a name without changing its letters. One pair of symbols reads as design, while three pairs read as clutter at feed size."}</p></Prose>
 <Prose><p>{"A three line bio formula fits the 80 character budget: styled heading, plain keyword line, plain call to action. For example "} <code className={codeClass}>{"\u2661 daily edits \u2661"}</code> {" on line one, then plain words about the niche, then where to find new posts."}</p></Prose>
-<Prose><p>{"Creator accounts suit script or aesthetic spacing, gaming accounts suit bold frames, and beauty accounts suit hearts with small caps. A matching profile can reuse the look through "} <Link href="https://lingojam.online/instagram-fonts" className={inlineLink}>{"instagram fonts"}</Link> {" without retyping it. A skinwalker tiktok look uses glitch or zalgo marks for a creepy effect, but heavy combining marks are the first to break on other phones."}</p></Prose>
+<Prose><p>{"Creator accounts suit script or aesthetic spacing, gaming accounts suit bold frames, and beauty accounts suit hearts with small caps. A matching profile can reuse the look through "} <Link href="https://www.lingojam.online/instagram-fonts" className={inlineLink}>{"instagram fonts"}</Link> {" without retyping it. A skinwalker tiktok look uses glitch or zalgo marks for a creepy effect, but heavy combining marks are the first to break on other phones."}</p></Prose>
 <Prose><p>{"For ready symbols rather than alphabets, the Decorate menu adds frames and marks, and Customize mixes alphabets per word when one style alone feels flat."}</p></Prose>
 </Section>
 <Section id="what-font-tiktok-uses">
@@ -136,7 +136,7 @@ export function TikTokContent() {
 <SectionHeading icon={ImageIcon}>{"Image fonts for covers and graphics"}</SectionHeading>
 <Prose><p>{"The Image Fonts tab renders 24 real typefaces as pictures, including Anton, Bebas Neue, Bangers, Pacifico, Dancing Script, Playfair Display, Cinzel and Bungee. Each downloads as PNG or SVG with colour, size and background controls."}</p></Prose>
 <Prose><p>{"Pictures suit video covers, profile banners and pinned post graphics where pasted characters would look thin. An image download is really a small poster, and the words inside a picture cannot be searched or read aloud."}</p></Prose>
-<Prose><p>{"Keep cover words to three or four, large enough to read as a thumbnail. The same phrase in the caption, in plain letters, keeps the post findable, and the "} <Link href="https://lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {" holds more alphabets for matching graphics."}</p></Prose>
+<Prose><p>{"Keep cover words to three or four, large enough to read as a thumbnail. The same phrase in the caption, in plain letters, keeps the post findable, and the "} <Link href="https://www.lingojam.online/fancy-text-generator" className={inlineLink}>{"fancy text generator"}</Link> {" holds more alphabets for matching graphics."}</p></Prose>
 </Section>
 <Section id="common-problems">
 <SectionHeading icon={Wrench}>{"Common TikTok font problems"}</SectionHeading>
@@ -167,7 +167,7 @@ export function TikTokContent() {
 <Prose><p>{"Read the result at arm's length and at thumbnail size. If the niche keyword cannot be read in two seconds, the style is working against the account."}</p></Prose>
 <Prose><p>{"Assistive software can ignore decorated letters or spell out symbol names, turning a pretty bio into confusing audio. Keep contact details, prices and calls to action in plain text, and let decoration carry no meaning."}</p></Prose>
 <Prose><p>{"Save favourite style names here so a bio, nickname and pinned comment can match. Consistency across those three fields looks deliberate, while a new alphabet every week looks random."}</p></Prose>
-<Prose><p>{"Our "} <Link href="https://lingojam.online/small-text-generator" className={inlineLink}>{"small text generator"}</Link> {" suits tiny bio dividers between profile lines."}</p></Prose>
+<Prose><p>{"Our "} <Link href="https://www.lingojam.online/small-text-generator" className={inlineLink}>{"small text generator"}</Link> {" suits tiny bio dividers between profile lines."}</p></Prose>
 </Section>
 <Section id="faq" tinted>
 <SectionHeading icon={MessageCircle}>{"Frequently asked questions"}</SectionHeading>

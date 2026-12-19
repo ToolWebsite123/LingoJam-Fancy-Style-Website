@@ -19,8 +19,11 @@ function renderInline(text: string): ReactNode[] {
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link) {
       const href = link[2]!;
-      if (href.startsWith("https://lingojam.online")) {
-        // Keep the absolute lingojam.online link exactly as written in
+      if (
+        href.startsWith("https://www.lingojam.online") ||
+        href.startsWith("https://lingojam.online")
+      ) {
+        // Keep the absolute www.lingojam.online link exactly as written in
         // content — do not convert it to a relative path (Max instruction).
         return (
           <Link key={i} href={href} className={inlineLink}>

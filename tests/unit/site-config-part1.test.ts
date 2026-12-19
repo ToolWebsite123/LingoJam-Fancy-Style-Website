@@ -28,7 +28,7 @@ describe("site config (single source of truth)", () => {
     expect(BRAND_DISPLAY_NAME).toBe("LingoJam Online"); // Audit Part 5 public brand
     expect(CONTACT_EMAIL).toBe("hello@lingojam.online");
     expect(SITE_DOMAIN).toBe("lingojam.online");
-    expect(SITE_URL).toBe("https://lingojam.online");
+    expect(SITE_URL).toBe("https://www.lingojam.online"); // www canonical, 19 Dec 2026
     expect(SOCIAL).toEqual({
       facebook: "",
       instagram: "",

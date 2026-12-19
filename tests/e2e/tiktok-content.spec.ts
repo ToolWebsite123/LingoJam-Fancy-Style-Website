@@ -13,7 +13,7 @@ test.describe("TikTok Fonts page content", () => {
       await expect(content).toContainText(heading);
     }
     await expect(content.locator("table")).toHaveCount(2);
-    for (const href of ["https://lingojam.online/instagram-fonts","https://lingojam.online/fancy-text-generator","https://lingojam.online/small-text-generator","#tool"]) {
+    for (const href of ["https://www.lingojam.online/instagram-fonts","https://www.lingojam.online/fancy-text-generator","https://www.lingojam.online/small-text-generator","#tool"]) {
       await expect(content.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
     const order = await page.evaluate(() => {
