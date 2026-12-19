@@ -47,7 +47,6 @@ export function XContent() {
 <SectionHeading icon={AtSign}>{"Styled text for X"}</SectionHeading>
 <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10"><div className="order-1 min-w-0 space-y-4">
 <Prose><p>{"Twitter fonts give a headline, display name or bio a look the plain composer cannot. Here are 132 alphabets with weighted counts on the cards and 24 picture typefaces for posts, names and bios."}</p></Prose>
-<Prose><p><Link href="#tool" className={inlineLink}>{"Jump back to the tool"}</Link></p></Prose>
 </div>
 <XImage testId="x-image-intro" src="/images/x/twitter-fonts-post-nameplate.webp" alt="Smartphone social post card beside letter bubbles with a Twitter Fonts Building in Public nameplate, in burgundy and pink" />
 </div>

@@ -217,13 +217,6 @@ export function BubbleContent() {
                 }
               </p>
             </Prose>
-            <Prose>
-              <p>
-                <Link href="#tool" className={inlineLink}>
-                  {"Jump back to the tool"}
-                </Link>
-              </p>
-            </Prose>
             <div
               aria-hidden="true"
               className="grid grid-cols-3 gap-3 text-center"

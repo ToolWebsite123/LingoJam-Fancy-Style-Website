@@ -216,13 +216,6 @@ export function MonospaceContent() {
                 }
               </p>
             </Prose>
-            <Prose>
-              <p>
-                <Link href="#tool" className={inlineLink}>
-                  {"Back to the generator"}
-                </Link>
-              </p>
-            </Prose>
             <div
               aria-hidden="true"
               className="grid grid-cols-3 gap-3 text-center"

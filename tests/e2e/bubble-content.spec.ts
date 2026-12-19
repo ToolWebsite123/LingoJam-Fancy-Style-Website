@@ -41,7 +41,7 @@ test.describe("Bubble Text Generator page content", () => {
       await expect(content).toContainText(heading);
     }
     await expect(content.locator("table")).toHaveCount(6);
-    for (const href of ["/fancy-symbols", "#tool"]) {
+    for (const href of ["/fancy-symbols"]) {
       await expect(content.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
     // Instagram Fonts is a Related Tools card (below the content).

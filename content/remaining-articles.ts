@@ -14,10 +14,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "A morse code translator turns plain words into dots and dashes, then turns dots and dashes back into plain words. This page works both ways as you type, plays the signal as sound and light, and saves it as a WAV, TXT or PNG file. It also shows the full alphabet, 22 copy and paste styles and a listening quiz."
-          },
-          {
-            "type": "p",
-            "text": "[Back to the tool](#tool)"
           }
         ]
       },
@@ -520,10 +516,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "A pig latin translator turns English words into the schoolyard code where pig becomes igpay and hello becomes ellohay. This page converts both ways as you type, reads the result aloud, and shows exactly which letters moved in every word. It also offers four vowel dialects, hyphen mode, share links and a practice quiz."
-          },
-          {
-            "type": "p",
-            "text": "[Back to the tool](#tool)"
           }
         ]
       },
@@ -1087,10 +1079,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "A binary text converter turns words into groups of zeros and ones, then turns those groups back into readable words. This page uses true UTF-8, so emoji, Urdu and accented letters convert correctly beside plain English. It also shows hex, octal, decimal, Base64 and code points for the same message."
-          },
-          {
-            "type": "p",
-            "text": "[Back to the tool](#tool)"
           }
         ]
       },
@@ -1620,10 +1608,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "A text repeater copies a word, sentence, message or emoji as many times as you choose, then joins the copies with a new line, a space or another separator. This free tool repeats up to 50,000 times, shows the exact size, checks app limits and lets you copy paste or download the result. Use it for a birthday wall, a chant, test data or a long decorative message."
-          },
-          {
-            "type": "p",
-            "text": "[Back to the tool](#tool)"
           }
         ]
       },
@@ -2081,10 +2065,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "Upside down text turns a word or message over, so hello becomes ollǝɥ and reads correctly when the phone is rotated 180 degrees. This page has 132 copy and paste styles across true flip, mirror, backwards, decorated, framed and fancy flip families. The alphabet chart below also helps you read flipped, mirrored or reversed writing back into normal letters."
-          },
-          {
-            "type": "p",
-            "text": "[Back to the tool](#tool)"
           }
         ]
       },
@@ -2724,10 +2704,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "Fancy symbols are decorative Unicode characters such as ★, ♡, ✿, ♛ and ꧁༺ that you copy and paste into a bio, name, caption or message. This page holds 1,722 symbols in 18 categories, with search, a composer for building a decorated name, favorites, recent symbols and a Safe only filter. Every symbol shows its name, code point and support risk before you copy it."
-          },
-          {
-            "type": "p",
-            "text": "[Back to the tool](#tool)"
           }
         ]
       },
@@ -3289,10 +3265,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "A zalgo text generator turns plain words into glitch text that looks corrupted, with small marks piled above, through and below every letter. This page gives you 132 copy and paste style cards, from light marks above and below to heavy cursed stacks. Start light for a name or bio, then push toward chaos for a horror caption."
-          },
-          {
-            "type": "p",
-            "text": "[Jump back to the tool](#tool)"
           }
         ]
       },
@@ -3718,10 +3690,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "A vaporwave text generator turns plain words into wide aesthetic letters such as ａｅｓｔｈｅｔｉｃ, spaced out like a title on an old Japanese computer screen. This page gives you 132 copy and paste style cards with letter spacing, case, katakana words and frames, each showing its counts for names and bios. Type a playlist title, a display name or one slow word, then copy the version that fits."
-          },
-          {
-            "type": "p",
-            "text": "[Jump back to the tool](#tool)"
           }
         ]
       },
@@ -4138,10 +4106,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "A mirror text generator flips your words so they read the way a mirror shows them, turning Mirror into ɿoɿɿiM that you can copy and paste anywhere. This page gives you 132 style cards covering mirror glyphs and reversed characters, words, lines and sentences. Type a name, a riddle or a whole paragraph, then copy the version that fits your purpose."
-          },
-          {
-            "type": "p",
-            "text": "[Jump back to the tool](#tool)"
           }
         ]
       },
@@ -4548,10 +4512,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "A decorated text generator wraps your words in symbols such as ꧁༺ Lily Rose ༻꧂, ★彡 Lily Rose 彡★ or ♡₊˚ Lily Rose ˚₊♡, ready to copy and paste into a name, bio or caption. This page holds 132 style cards in six groups of 22, each showing its character cost, with Decorate and Customize menus for extra symbols."
-          },
-          {
-            "type": "p",
-            "text": "[Jump back to the tool](#tool)"
           }
         ]
       },
@@ -4976,10 +4936,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "Urdu stylish text decorates real Urdu words such as احمد, فاطمہ and دل کی بات with kashida stretching, frames and ornaments, ready to copy and paste into WhatsApp, Instagram or a game profile. This page holds 64 styles, an Urdu alphabet grid, and a PNG download for each style."
-          },
-          {
-            "type": "p",
-            "text": "[Jump back to the tool](#tool)"
           }
         ]
       },
@@ -5449,10 +5405,6 @@ export const REMAINING_ARTICLES: Record<RemainingSlug, RemainingArticle> = {
           {
             "type": "p",
             "text": "A bio builder lets you write a profile bio line by line, give each line its own fancy font, add emoji and dividers, and copy the whole result in one tap. This page covers seven platforms, 17 presets, 10 dividers and an honest character counter for each limit."
-          },
-          {
-            "type": "p",
-            "text": "[Jump back to the tool](#tool)"
           }
         ]
       },

@@ -22,10 +22,6 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           {
             "type": "p",
             "text": "A free fire stylish name turns a short nickname into lobby-ready text with styled letters, frames and marks such as 亗, ★ and ꧁ ꧂. This page builds 144 copy and paste styles for a nickname, guild name, guild tag or bio line, and each card shows visible length beside its UTF-16 length with a fits badge."
-          },
-          {
-            "type": "p",
-            "text": "[Back to the generator](#tool)"
           }
         ]
       },
@@ -521,10 +517,6 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           {
             "type": "p",
             "text": "One short word becomes lobby-ready lettering with brackets, crowns and clan marks. This page styles a nickname for PUBG Mobile and BGMI in 144 copy and paste designs, checks each card against a 14-character budget, and adds 24 image fonts for profile art."
-          },
-          {
-            "type": "p",
-            "text": "[Back to the generator](#tool)"
           }
         ]
       },
@@ -924,10 +916,6 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           {
             "type": "p",
             "text": "Type a name and this page shows 144 styled text versions as copy and paste cards, each with its counts and a fits badge. Plain username ideas and the format rules are explained below so you can shape a spelling by hand. Availability is unchecked here, so Roblox sign-up or Settings gives the final answer."
-          },
-          {
-            "type": "p",
-            "text": "[Back to the generator](#tool)"
           }
         ]
       },
@@ -1309,10 +1297,6 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           {
             "type": "p",
             "text": "This gaming name generator turns a plain tag into 144 copy and paste styles, then checks each result against a game budget you select. It also has 24 image fonts for banners and thumbnails, and it works without sign-up on lingojam.online, an independent site."
-          },
-          {
-            "type": "p",
-            "text": "[Back to the generator](#tool)"
           }
         ]
       },
@@ -1795,10 +1779,6 @@ export const GAMING_ARTICLES: Record<Phase4GamingSlug, GamingArticle> = {
           {
             "type": "p",
             "text": "This page styles a clan name, not just a pretty word, with 144 copy and paste style cards and fits badges for your game budget. Type your clan name, then copy the version that fits. The page also covers formulas, historical styles, character limits and what to do when a name is already taken."
-          },
-          {
-            "type": "p",
-            "text": "[Back to the generator](#tool)"
           }
         ]
       },

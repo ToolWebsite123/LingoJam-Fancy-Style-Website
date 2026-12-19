@@ -93,7 +93,6 @@ export function DiscordContent() {
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0 space-y-4">
             <Prose><p>{"Discord fonts let a display name, nickname, bio or channel label stand out without installing anything. This page gives 132 copy and paste styles, 24 image fonts, and separates Unicode letters, message Markdown, ANSI colour and Nitro name styles."}</p></Prose>
-            <Prose><p><Link href="#tool" className={inlineLink}>{"Jump back to the tool"}</Link></p></Prose>
             <div aria-hidden="true" className="grid grid-cols-3 gap-3 text-center">
               {["𝕊𝕙𝕒𝕕𝕠𝕨 𝔽𝕠𝕩", "★ Nova ★", "𝔖𝔥𝔞𝔡𝔬𝔴 𝔉𝔬𝔵"].map((x) => (
                 <div key={x} className="flex min-h-16 items-center justify-center rounded-3xl border border-border-subtle bg-bg-card px-2 text-base font-bold text-brand-primary shadow-[var(--shadow-list)]">{x}</div>

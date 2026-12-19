@@ -20,14 +20,6 @@ const PAGES = [
   { slug: "custom-style-builder", prefix: "custom" },
 ] as const;
 
-const JUMP_PAGES = new Set([
-  "bubble-text-generator",
-  "small-text-generator",
-  "small-caps-generator",
-  "monospace-font-generator",
-  "custom-style-builder",
-]);
-
 for (const { slug, prefix } of PAGES) {
   test(`audit-fix ${slug}`, async ({ page, context }, testInfo) => {
     const consoleErrors: string[] = [];
@@ -105,23 +97,8 @@ for (const { slug, prefix } of PAGES) {
     );
     expect(relatedHrefs).not.toContain("/");
 
-    // Jump back to the tool -> #tool (actual generator card).
-    if (JUMP_PAGES.has(slug)) {
-      const jump = page.getByRole("link", { name: /Jump back to the tool|Back to the generator/ });
-      await expect(jump).toHaveAttribute("href", "#tool");
-      await jump.scrollIntoViewIfNeeded();
-      await jump.click();
-      await expect
-        .poll(async () =>
-          page.evaluate(() => {
-            const el = document.getElementById("tool");
-            if (!el) return false;
-            const r = el.getBoundingClientRect();
-            return r.top < window.innerHeight && r.bottom > 0;
-          }),
-        )
-        .toBe(true);
-    }
+    // No #tool jump links (Max 19 Dec 2026): clean URL.
+    await expect(page.locator('a[href="#tool"]')).toHaveCount(0);
 
     // Page-specific checks.
     if (slug === "fancy-text-generator") {

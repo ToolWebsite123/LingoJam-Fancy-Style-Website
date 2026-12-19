@@ -11,7 +11,7 @@ test.describe("Instagram Fonts page content", () => {
       await expect(content).toContainText(heading);
     }
     await expect(content.locator("table")).toHaveCount(5);
-    for (const href of ["https://www.lingojam.online/fancy-symbols", "https://www.lingojam.online/bio-builder", "https://www.lingojam.online/fancy-text-generator", "#tool"]) {
+    for (const href of ["https://www.lingojam.online/fancy-symbols", "https://www.lingojam.online/bio-builder", "https://www.lingojam.online/fancy-text-generator"]) {
       await expect(content.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
     const order = await page.evaluate(() => {

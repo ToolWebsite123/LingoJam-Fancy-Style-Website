@@ -26,7 +26,7 @@ export function buildCanonicalUrl(path: string): string {
 export function buildPageMetadata(input: PageMetadataInput): Metadata {
   const canonicalUrl = buildCanonicalUrl(input.path);
   const ogImagePath = input.ogImage ?? BRAND_CONFIG.assets.defaultOgImage;
-  const ogImageUrl = buildCanonicalUrl(ogImagePath);
+  const ogImageUrl = `${buildCanonicalUrl(ogImagePath)}?v=20261219`;
 
   return {
     title: input.title,

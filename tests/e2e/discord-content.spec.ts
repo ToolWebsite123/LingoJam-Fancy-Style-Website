@@ -14,7 +14,7 @@ test.describe("Discord Fonts page content", () => {
       await expect(content).toContainText(heading);
     }
     await expect(content.locator("table")).toHaveCount(3);
-    for (const href of ["https://www.lingojam.online/small-text-generator","https://www.lingojam.online/fancy-text-generator","https://www.lingojam.online/instagram-fonts","#tool"]) {
+    for (const href of ["https://www.lingojam.online/small-text-generator","https://www.lingojam.online/fancy-text-generator","https://www.lingojam.online/instagram-fonts"]) {
       await expect(content.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
     const order = await page.evaluate(() => {

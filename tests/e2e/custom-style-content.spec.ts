@@ -39,7 +39,7 @@ test.describe("Custom Style Builder page content", () => {
       await expect(content).toContainText(heading);
     }
     await expect(content.locator("table")).toHaveCount(5);
-    for (const href of ["/instagram-fonts", "/fancy-text-generator", "#tool"]) {
+    for (const href of ["/instagram-fonts", "/fancy-text-generator"]) {
       await expect(content.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
     await expect(content).not.toContainText("Related tools");

@@ -92,7 +92,6 @@ export function InstagramContent() {
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0 space-y-4">
             <Prose><p>{"Instagram fonts turn a plain profile line into script, bold, bubble or small caps lettering that you paste into a bio, name or caption. This page holds 144 copy and paste styles, plus 24 image fonts for graphics, and explains limits, the username rule and boxes."}</p></Prose>
-            <Prose><p><Link href="#tool" className={inlineLink}>{"Jump back to the tool"}</Link></p></Prose>
           </div>
           <InstagramImage testId="instagram-image-intro" src="/images/instagram/instagram-bio-script-phone.webp" alt="Phone showing an Instagram profile with a script with love bio line, Follow and Message buttons, in burgundy and pink" />
         </div>

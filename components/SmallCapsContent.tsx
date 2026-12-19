@@ -87,7 +87,6 @@ export function SmallCapsContent() {
         <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-10">
           <div className="order-1 min-w-0 space-y-4">
             <Prose><p>{"A small caps generator turns ordinary words into neat capital-shaped letters at lowercase height, like ʜᴇʟʟᴏ ᴡᴏʀʟᴅ, ready for a name, bio or heading. Inside are 128 styles and 24 image fonts, with the missing X and plain digits explained."}</p></Prose>
-            <Prose><p><Link href="#tool" className={inlineLink}>{"Jump back to the tool"}</Link></p></Prose>
             <div aria-hidden="true" className="grid grid-cols-3 gap-3 text-center">
               {["ʜᴇʟʟᴏ", "ᴍɪɴɪᴍᴀʟ ʙɪᴏ", "ʀᴏʏᴀʟ ɴᴀᴍᴇ"].map((x) => (
                 <div key={x} className="flex min-h-16 items-center justify-center rounded-3xl border border-border-subtle bg-bg-card px-2 text-base font-bold text-brand-primary shadow-[var(--shadow-list)]">{x}</div>
