@@ -101,6 +101,16 @@ export default function RootLayout({
     >
       <head>
         <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8063949053055363"
+          crossOrigin="anonymous"
+        />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4775184607566297"
+          crossOrigin="anonymous"
+        />
+        <script
           dangerouslySetInnerHTML={{ __html: THEME_INIT_INLINE_SCRIPT }}
         />
         <script
